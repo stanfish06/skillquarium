@@ -9336,9 +9336,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "skillPath": "skills/engineering/to-tickets/SKILL.md",
-      "skillFolderHash": "f0d279fd436cfd2630f2b612cbb3068f3a745e20",
+      "skillFolderHash": "bf9012dd0781987ec693a52e3820f0dffc954824",
       "installedAt": "2026-08-20T03:52:19.232Z",
-      "updatedAt": "2026-11-28T15:29:26.213Z"
+      "updatedAt": "2026-11-29T15:30:58.808Z"
     },
     "triage": {
       "source": "mattpocock/skills",
