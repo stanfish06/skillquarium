@@ -74,8 +74,9 @@ first use. It has two tabs, switched with Tab, `1`/`2`, or a click:
 - **Skills** toggles model invocation. Its Tier 1 column shows each skill's
   [SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator) static-check score and grade
   from `eval/tier1/results.jsonl` (green passed, red failed, yellow incomplete; `*` means the
-  skill changed since the scan, `-` means never scanned). The detail pane lists the failed
-  checks and top findings.
+  skill changed since the scan, `-` means never scanned). CI rescans and records a skill
+  whenever a push or the daily upstream sync changes it on master. The detail pane lists the
+  failed checks and top findings.
 - **Benchmarks** lists the skills under evaluation in `eval/skills/`
 
 Keyboard controls (Skills tab):
