@@ -5753,5 +5753,32 @@
       "find": "- [Helm chart `mimir-distributed`](https://github.com/grafana/mimir/tree/main/operations/helm/charts/mimir-distributed)\n",
       "replace": "- [Helm chart `mimir-distributed`](https://github.com/grafana/mimir/tree/main/operations/helm/charts/mimir-distributed) (deprecation notice: [grafana/mimir#17112](https://github.com/grafana/mimir/issues/17112))\n"
     }
+  ],
+  "apollo-client": [
+    {
+      "id": "cra-deprecated-client-integration",
+      "issue": 1492,
+      "source": "apollographql/skills",
+      "find": "For client-side React applications without SSR (Vite, Create React App, etc.)",
+      "replace": "For client-side React applications without SSR (Vite, etc.; avoid Create React App — deprecated by the React team since Feb 2025)"
+    }
+  ],
+  "base44-cli": [
+    {
+      "id": "cra-deprecated-overview",
+      "issue": 1492,
+      "source": "openai/plugins",
+      "find": "It is framework-agnostic and works with popular frontend frameworks like Vite, Next.js, and Create React App, Svelte, Vue, and more.",
+      "replace": "It is framework-agnostic and works with popular frontend frameworks like Vite, Next.js, Svelte, Vue, and more (avoid Create React App — deprecated by the React team since Feb 2025)."
+    }
+  ],
+  "render-static-sites": [
+    {
+      "id": "cra-deprecated-framework-table",
+      "issue": 1492,
+      "source": "openai/plugins",
+      "find": "| Create React App | `npm ci && npm run build` | `build` |",
+      "replace": "| Create React App (deprecated since Feb 2025; prefer Vite) | `npm ci && npm run build` | `build` |"
+    }
   ]
 }
