@@ -184,7 +184,7 @@
       "source": "neo4j-contrib/neo4j-skills",
       "file": "README.md",
       "find": "# Or download directly\ncurl -L https://github.com/neo4j/neo4j-kafka-connector/releases/latest/download/neo4j-kafka-connector.zip \\\n     -o neo4j-kafka-connector.zip\n",
-      "replace": "# Or download directly. The release asset is named neo4j-kafka-connect-neo4j-<version>\n# and carries the version, so there is no static latest/download name \u2014 resolve it first.\nVERSION=$(curl -fsSL https://api.github.com/repos/neo4j/neo4j-kafka-connector/releases/latest \\\n  | sed -n 's/.*\"tag_name\": *\"\\([^\"]*\\)\".*/\\1/p')\ncurl -fL \"https://github.com/neo4j/neo4j-kafka-connector/releases/latest/download/neo4j-kafka-connect-neo4j-${VERSION}.zip\" \\\n     -o \"neo4j-kafka-connect-neo4j-${VERSION}.zip\"\n"
+      "replace": "# Or download directly. The release asset is named neo4j-kafka-connect-neo4j-<version>\n# and carries the version, so there is no static latest/download name — resolve it first.\nVERSION=$(curl -fsSL https://api.github.com/repos/neo4j/neo4j-kafka-connector/releases/latest \\\n  | sed -n 's/.*\"tag_name\": *\"\\([^\"]*\\)\".*/\\1/p')\ncurl -fL \"https://github.com/neo4j/neo4j-kafka-connector/releases/latest/download/neo4j-kafka-connect-neo4j-${VERSION}.zip\" \\\n     -o \"neo4j-kafka-connect-neo4j-${VERSION}.zip\"\n"
     }
   ],
   "ui-toolkit": [
@@ -3887,6 +3887,56 @@
   "lean-statement-audit": [],
   "lean-learnings": [],
   "lean-workflow": [],
+  "zoom-oauth": [
+    {
+      "id": "sample-repo-renamed",
+      "issue": 1499,
+      "source": "openai/plugins",
+      "file": "examples/device-flow.md",
+      "find": "https://github.com/zoom/oauth-sample-app",
+      "replace": "https://github.com/zoom/zoom-oauth-sample-app"
+    },
+    {
+      "id": "sample-repo-renamed",
+      "issue": 1499,
+      "source": "openai/plugins",
+      "file": "examples/pkce-implementation.md",
+      "find": "https://github.com/zoom/oauth-sample-app",
+      "replace": "https://github.com/zoom/zoom-oauth-sample-app"
+    },
+    {
+      "id": "sample-repo-renamed",
+      "issue": 1499,
+      "source": "openai/plugins",
+      "file": "examples/s2s-oauth-basic.md",
+      "find": "https://github.com/zoom/oauth-sample-app",
+      "replace": "https://github.com/zoom/zoom-oauth-sample-app"
+    },
+    {
+      "id": "sample-repo-renamed",
+      "issue": 1499,
+      "source": "openai/plugins",
+      "file": "examples/token-refresh.md",
+      "find": "https://github.com/zoom/oauth-sample-app",
+      "replace": "https://github.com/zoom/zoom-oauth-sample-app"
+    },
+    {
+      "id": "sample-repo-renamed",
+      "issue": 1499,
+      "source": "openai/plugins",
+      "file": "examples/user-oauth-basic.md",
+      "find": "https://github.com/zoom/oauth-sample-app",
+      "replace": "https://github.com/zoom/zoom-oauth-sample-app"
+    },
+    {
+      "id": "sample-repo-renamed",
+      "issue": 1499,
+      "source": "openai/plugins",
+      "file": "examples/user-oauth-mysql.md",
+      "find": "https://github.com/zoom/oauth-sample-app",
+      "replace": "https://github.com/zoom/zoom-oauth-sample-app"
+    }
+  ],
   "milp-solver-workflow": [
     {
       "id": "alloc-without-global",
