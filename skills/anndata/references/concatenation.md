@@ -414,8 +414,8 @@ a graph after integration when cross-batch relationships are needed. `axis=1` al
 observations by name but does not make RNA counts and protein values statistically
 comparable; preserve modality and use a MuData container for separate matrices.
 
-Sources: [concat](https://anndata.readthedocs.io/en/stable/generated/anndata.concat.html),
-[AnnCollection](https://anndata.readthedocs.io/en/stable/generated/anndata.experimental.AnnCollection.html),
-[to_adata](https://anndata.readthedocs.io/en/stable/generated/anndata.experimental.AnnCollection.to_adata.html),
-[concat_on_disk](https://anndata.readthedocs.io/en/stable/generated/anndata.experimental.concat_on_disk.html),
+Sources: [concat](https://anndata.readthedocs.io/en/latest/generated/anndata.concat.html),
+[AnnCollection](https://anndata.readthedocs.io/en/latest/generated/anndata.experimental.AnnCollection.html),
+[to_adata](https://anndata.readthedocs.io/en/latest/generated/anndata.experimental.AnnCollection.to_adata.html),
+[concat_on_disk](https://anndata.readthedocs.io/en/latest/generated/anndata.experimental.concat_on_disk.html),
 and installed 0.13.4 source. Biological and user-file examples are illustrative.

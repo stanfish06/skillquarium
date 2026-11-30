@@ -184,7 +184,7 @@
       "source": "neo4j-contrib/neo4j-skills",
       "file": "README.md",
       "find": "# Or download directly\ncurl -L https://github.com/neo4j/neo4j-kafka-connector/releases/latest/download/neo4j-kafka-connector.zip \\\n     -o neo4j-kafka-connector.zip\n",
-      "replace": "# Or download directly. The release asset is named neo4j-kafka-connect-neo4j-<version>\n# and carries the version, so there is no static latest/download name \u2014 resolve it first.\nVERSION=$(curl -fsSL https://api.github.com/repos/neo4j/neo4j-kafka-connector/releases/latest \\\n  | sed -n 's/.*\"tag_name\": *\"\\([^\"]*\\)\".*/\\1/p')\ncurl -fL \"https://github.com/neo4j/neo4j-kafka-connector/releases/latest/download/neo4j-kafka-connect-neo4j-${VERSION}.zip\" \\\n     -o \"neo4j-kafka-connect-neo4j-${VERSION}.zip\"\n"
+      "replace": "# Or download directly. The release asset is named neo4j-kafka-connect-neo4j-<version>\n# and carries the version, so there is no static latest/download name — resolve it first.\nVERSION=$(curl -fsSL https://api.github.com/repos/neo4j/neo4j-kafka-connector/releases/latest \\\n  | sed -n 's/.*\"tag_name\": *\"\\([^\"]*\\)\".*/\\1/p')\ncurl -fL \"https://github.com/neo4j/neo4j-kafka-connector/releases/latest/download/neo4j-kafka-connect-neo4j-${VERSION}.zip\" \\\n     -o \"neo4j-kafka-connect-neo4j-${VERSION}.zip\"\n"
     }
   ],
   "ui-toolkit": [
@@ -2678,6 +2678,56 @@
       "source": "emilkowalski/skills",
       "find": "use the `animation-performance`",
       "replace": "use the `emil-animation-performance`"
+    }
+  ],
+  "anndata": [
+    {
+      "id": "rtd-stable-alias-removed",
+      "issue": 1497,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "SKILL.md",
+      "find": "anndata.readthedocs.io/en/stable/",
+      "replace": "anndata.readthedocs.io/en/latest/"
+    },
+    {
+      "id": "rtd-stable-alias-removed",
+      "issue": 1497,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/best_practices.md",
+      "find": "anndata.readthedocs.io/en/stable/",
+      "replace": "anndata.readthedocs.io/en/latest/"
+    },
+    {
+      "id": "rtd-stable-alias-removed",
+      "issue": 1497,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/concatenation.md",
+      "find": "anndata.readthedocs.io/en/stable/",
+      "replace": "anndata.readthedocs.io/en/latest/"
+    },
+    {
+      "id": "rtd-stable-alias-removed",
+      "issue": 1497,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/data_structure.md",
+      "find": "anndata.readthedocs.io/en/stable/",
+      "replace": "anndata.readthedocs.io/en/latest/"
+    },
+    {
+      "id": "rtd-stable-alias-removed",
+      "issue": 1497,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/io_operations.md",
+      "find": "anndata.readthedocs.io/en/stable/",
+      "replace": "anndata.readthedocs.io/en/latest/"
+    },
+    {
+      "id": "rtd-stable-alias-removed",
+      "issue": 1497,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/manipulation.md",
+      "find": "anndata.readthedocs.io/en/stable/",
+      "replace": "anndata.readthedocs.io/en/latest/"
     }
   ],
   "emil-improve-animations": [

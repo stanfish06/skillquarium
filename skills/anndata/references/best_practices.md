@@ -423,7 +423,7 @@ adata.obs = adata.obs.join(external_metadata, how='left', validate='one_to_one')
 
 ### PyTorch integration
 
-`AnnLoader` is deprecated; use the official [annbatch.Loader migration tutorial](https://anndata.readthedocs.io/en/stable/tutorials/notebooks/annbatch.html).
+`AnnLoader` is deprecated; use the official [annbatch.Loader migration tutorial](https://anndata.readthedocs.io/en/latest/tutorials/notebooks/annbatch.html).
 No training, accelerator, or third-party version combination was executed here.
 
 ## Common Pitfalls
@@ -543,8 +543,8 @@ adata.write_h5ad('processed.h5ad', compression='gzip')
 - Reopen native output and compare identifiers in order, dtypes, categories, selected
   matrix values, named layers, raw gene IDs, and source/transformation provenance.
 
-Sources: [AnnData 0.13 release notes](https://anndata.readthedocs.io/en/stable/release-notes/),
-[raw](https://anndata.readthedocs.io/en/stable/generated/anndata.AnnData.raw.html),
-[write_csvs](https://anndata.readthedocs.io/en/stable/generated/anndata.AnnData.write_csvs.html),
-[read_h5ad](https://anndata.readthedocs.io/en/stable/generated/anndata.io.read_h5ad.html),
+Sources: [AnnData 0.13 release notes](https://anndata.readthedocs.io/en/latest/release-notes/),
+[raw](https://anndata.readthedocs.io/en/latest/generated/anndata.AnnData.raw.html),
+[write_csvs](https://anndata.readthedocs.io/en/latest/generated/anndata.AnnData.write_csvs.html),
+[read_h5ad](https://anndata.readthedocs.io/en/latest/generated/anndata.io.read_h5ad.html),
 and installed AnnData 0.13.4 source.
