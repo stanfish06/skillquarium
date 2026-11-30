@@ -1275,9 +1275,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/agent-browser.git",
       "skillPath": "skill-data/core/SKILL.md",
-      "skillFolderHash": "373b33eac5a00fe00a592420914765ed86d0d0f9",
+      "skillFolderHash": "f981f918ce2299dff79ef33eb8bfaa1792e60721",
       "installedAt": "2026-06-09T19:25:40.383Z",
-      "updatedAt": "2026-11-27T16:37:00.196Z"
+      "updatedAt": "2026-11-30T19:04:39.282Z"
     },
     "dogfood": {
       "source": "vercel-labs/agent-browser",
@@ -8792,9 +8792,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/max-sixty/worktrunk.git",
       "skillPath": "skills/worktrunk/SKILL.md",
-      "skillFolderHash": "caa92f79bf9681e613f200292e1a709e96c07c41",
+      "skillFolderHash": "c48a1bbf82f24d128868706da61eabd54b925067",
       "installedAt": "2026-08-13T09:15:09.693Z",
-      "updatedAt": "2026-11-28T15:29:25.118Z"
+      "updatedAt": "2026-11-30T19:04:57.367Z"
     },
     "ast-grep": {
       "source": "ast-grep/agent-skill",
@@ -8819,9 +8819,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/github/gh-aw.git",
       "skillPath": ".github/skills/agentic-workflows/SKILL.md",
-      "skillFolderHash": "bcd934304688b513af64c4bc35cd28c995bf8665",
+      "skillFolderHash": "9121ecdd3a0991316148cb66186eebbb258ed34a",
       "installedAt": "2026-08-17T03:21:27.911Z",
-      "updatedAt": "2026-11-26T16:51:43.842Z"
+      "updatedAt": "2026-11-30T19:05:10.221Z"
     },
     "reverse-skill-router": {
       "source": "zhaoxuya520/reverse-skill",
@@ -9251,9 +9251,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "skillPath": "skills/engineering/domain-modeling/SKILL.md",
-      "skillFolderHash": "db8ef024fb9a7b2022d57289359ae96cff0d8483",
+      "skillFolderHash": "e6ad07cda2c7debcb9cdcf796d6101898b4eb158",
       "installedAt": "2026-08-20T03:52:19.201Z",
-      "updatedAt": "2026-11-25T17:10:25.530Z"
+      "updatedAt": "2026-11-30T19:05:11.059Z"
     },
     "grill-with-docs": {
       "source": "mattpocock/skills",
@@ -9308,9 +9308,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "skillPath": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
-      "skillFolderHash": "b644b684781fd5baae57f6be000a180a4d4448d7",
+      "skillFolderHash": "edea9f8e67fbcf585ec0f84af6bc9b9f2eadd83f",
       "installedAt": "2026-08-20T03:52:19.225Z",
-      "updatedAt": "2026-10-27T12:08:22.370Z"
+      "updatedAt": "2026-11-30T19:05:11.756Z"
     },
     "tdd": {
       "source": "mattpocock/skills",
@@ -9537,9 +9537,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/Imbad0202/academic-research-skills.git",
       "skillPath": "academic-paper-reviewer/SKILL.md",
-      "skillFolderHash": "be6e24e9a65195b0d6ad5d9f787cdec59704da58",
+      "skillFolderHash": "57078f22195b250388fb5655a337100d95bc3587",
       "installedAt": "2026-08-21T01:50:31.549Z",
-      "updatedAt": "2026-11-28T15:29:32.188Z"
+      "updatedAt": "2026-11-30T19:05:13.397Z"
     },
     "academic-pipeline": {
       "source": "Imbad0202/academic-research-skills",
@@ -10364,9 +10364,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/apollographql/skills.git",
       "skillPath": "skills/apollo-kotlin/SKILL.md",
-      "skillFolderHash": "fc0f2273a5dfea791946a979e90dcfd55acec608",
+      "skillFolderHash": "678c3714304373dfe91ceceed96fb4c670abfa47",
       "installedAt": "2026-08-23T17:17:21.653Z",
-      "updatedAt": "2026-08-23T17:17:21.653Z"
+      "updatedAt": "2026-11-30T19:05:14.323Z"
     },
     "apollo-mcp-server": {
       "source": "apollographql/skills",
@@ -10382,9 +10382,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/apollographql/skills.git",
       "skillPath": "skills/apollo-router/SKILL.md",
-      "skillFolderHash": "a66bd42424b09908f7089879333279bfb7041613",
+      "skillFolderHash": "0045e6d8a5990ebcbef779f78d85f9d87f9bab5a",
       "installedAt": "2026-08-23T17:17:21.663Z",
-      "updatedAt": "2026-08-23T17:17:21.663Z"
+      "updatedAt": "2026-11-30T19:05:15.540Z"
     },
     "apollo-router-plugin-creator": {
       "source": "apollographql/skills",
@@ -10427,9 +10427,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/apollographql/skills.git",
       "skillPath": "skills/rover/SKILL.md",
-      "skillFolderHash": "e40381e295dd8217dd24fd4ac1c81c69597b0776",
+      "skillFolderHash": "41a682eb34b7d4113ad4f20505358389e33278ee",
       "installedAt": "2026-08-23T17:17:21.687Z",
-      "updatedAt": "2026-10-27T12:08:28.663Z"
+      "updatedAt": "2026-11-30T19:05:16.577Z"
     },
     "databricks-agent-bricks": {
       "source": "databricks/databricks-agent-skills",
@@ -10742,9 +10742,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/neo4j-contrib/neo4j-skills.git",
       "skillPath": "neo4j-cli-tools-skill/SKILL.md",
-      "skillFolderHash": "bc4dd4f42b79aaf351904540952885c0dda2fa6f",
+      "skillFolderHash": "c02e7c822819f6585d3a2d08a8c3c114a5e5e62e",
       "installedAt": "2026-08-23T17:20:44.715Z",
-      "updatedAt": "2026-11-28T15:29:44.322Z"
+      "updatedAt": "2026-11-30T19:05:20.280Z"
     },
     "neo4j-cypher-skill": {
       "source": "neo4j-contrib/neo4j-skills",
@@ -12087,9 +12087,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/skypilot-org/skypilot.git",
       "skillPath": "agent/skills/skypilot/SKILL.md",
-      "skillFolderHash": "8ab33f3d670d8eecf5304673cfea8553f38dbee0",
+      "skillFolderHash": "e72ea7ee95f76606390c3de709d345b59185d198",
       "installedAt": "2026-10-24T15:58:04.348Z",
-      "updatedAt": "2026-11-26T16:52:10.509Z"
+      "updatedAt": "2026-11-30T19:05:30.425Z"
     },
     "lean4": {
       "source": "cameronfreer/lean4-skills",
@@ -12645,9 +12645,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/GoogleChrome/modern-web-guidance.git",
       "skillPath": "skills/modern-web-guidance/SKILL.md",
-      "skillFolderHash": "94cd548883b7cd735ee0d2bdd723c68a212a0933",
+      "skillFolderHash": "c26284739d4cb94083277681a82e6a8dd8436ed6",
       "installedAt": "2026-11-10T21:09:24.000Z",
-      "updatedAt": "2026-11-23T18:02:58.891Z"
+      "updatedAt": "2026-11-30T19:05:39.375Z"
     },
     "chrome-extensions": {
       "source": "GoogleChrome/modern-web-guidance",
