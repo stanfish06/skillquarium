@@ -5753,5 +5753,108 @@
       "find": "- [Helm chart `mimir-distributed`](https://github.com/grafana/mimir/tree/main/operations/helm/charts/mimir-distributed)\n",
       "replace": "- [Helm chart `mimir-distributed`](https://github.com/grafana/mimir/tree/main/operations/helm/charts/mimir-distributed) (deprecation notice: [grafana/mimir#17112](https://github.com/grafana/mimir/issues/17112))\n"
     }
+  ],
+  "huggingface-llm-trainer": [
+    {
+      "id": "ggerganov-org-rename-description",
+      "issue": 1510,
+      "source": "openai/plugins",
+      "find": "Also covers Unsloth for SFT and vision-language training at roughly 2x speed and 60% less VRAM than standard TRL.",
+      "replace": "Also covers Unsloth for SFT and vision-language training at roughly 2x speed and 70% less VRAM than standard TRL."
+    },
+    {
+      "id": "unsloth-vram-70pct-gpu-memory-bullet",
+      "issue": 1510,
+      "source": "openai/plugins",
+      "find": "- **Limited GPU memory** - Unsloth uses ~60% less VRAM",
+      "replace": "- **Limited GPU memory** - Unsloth uses ~70% less VRAM"
+    },
+    {
+      "id": "unsloth-vram-70pct-references-line",
+      "issue": 1510,
+      "source": "openai/plugins",
+      "find": "- `references/unsloth.md` - Unsloth for fast VLM training (~2x speed, 60% less VRAM)",
+      "replace": "- `references/unsloth.md` - Unsloth for fast VLM training (~2x speed, 70% less VRAM)"
+    },
+    {
+      "id": "ggerganov-org-rename-gguf-update-cmd",
+      "issue": 1510,
+      "source": "openai/plugins",
+      "file": "references/gguf_conversion.md",
+      "find": "- Update llama.cpp to latest: `git clone --depth 1 https://github.com/ggerganov/llama.cpp.git`",
+      "replace": "- Update llama.cpp to latest: `git clone --depth 1 https://github.com/ggml-org/llama.cpp.git`"
+    },
+    {
+      "id": "ggerganov-org-rename-gguf-refs",
+      "issue": 1510,
+      "source": "openai/plugins",
+      "file": "references/gguf_conversion.md",
+      "find": "- [llama.cpp Repository](https://github.com/ggerganov/llama.cpp)\n- [GGUF Specification](https://github.com/ggerganov/ggml/blob/master/docs/gguf.md)",
+      "replace": "- [llama.cpp Repository](https://github.com/ggml-org/llama.cpp)\n- [GGUF Specification](https://github.com/ggml-org/ggml/blob/master/docs/gguf.md)"
+    },
+    {
+      "id": "unsloth-vram-70pct-intro",
+      "issue": 1510,
+      "source": "openai/plugins",
+      "file": "references/unsloth.md",
+      "find": "**Unsloth** is a fine-tuning library that provides ~2x faster training and ~60% less VRAM usage for LLM training. It's particularly useful when working with limited GPU memory or when speed is critical.",
+      "replace": "**Unsloth** is a fine-tuning library that provides ~2x faster training and ~70% less VRAM usage for LLM training. It's particularly useful when working with limited GPU memory or when speed is critical."
+    },
+    {
+      "id": "unsloth-vram-70pct-usecase-table",
+      "issue": 1510,
+      "source": "openai/plugins",
+      "file": "references/unsloth.md",
+      "find": "| Limited GPU memory | **Use Unsloth** - 60% less VRAM |",
+      "replace": "| Limited GPU memory | **Use Unsloth** - 70% less VRAM |"
+    },
+    {
+      "id": "unsloth-vram-70pct-comparison-table",
+      "issue": 1510,
+      "source": "openai/plugins",
+      "file": "references/unsloth.md",
+      "find": "| Memory usage | Standard | ~60% less |",
+      "replace": "| Memory usage | Standard | ~70% less |"
+    },
+    {
+      "id": "ggerganov-org-rename-reliability-clone",
+      "issue": 1510,
+      "source": "openai/plugins",
+      "file": "references/reliability_principles.md",
+      "find": "subprocess.run([\"git\", \"clone\", \"https://github.com/ggerganov/llama.cpp.git\", \"/tmp/llama.cpp\"])",
+      "replace": "subprocess.run([\"git\", \"clone\", \"https://github.com/ggml-org/llama.cpp.git\", \"/tmp/llama.cpp\"])"
+    },
+    {
+      "id": "ggerganov-org-rename-convert-script-clone",
+      "issue": 1510,
+      "source": "openai/plugins",
+      "file": "scripts/convert_to_gguf.py",
+      "find": "    [\"git\", \"clone\", \"https://github.com/ggerganov/llama.cpp.git\", \"/tmp/llama.cpp\"],",
+      "replace": "    [\"git\", \"clone\", \"https://github.com/ggml-org/llama.cpp.git\", \"/tmp/llama.cpp\"],"
+    },
+    {
+      "id": "ggerganov-org-rename-convert-script-shallow-clone",
+      "issue": 1510,
+      "source": "openai/plugins",
+      "file": "scripts/convert_to_gguf.py",
+      "find": "        [\"git\", \"clone\", \"--depth\", \"1\", \"https://github.com/ggerganov/llama.cpp.git\", \"/tmp/llama.cpp\"],",
+      "replace": "        [\"git\", \"clone\", \"--depth\", \"1\", \"https://github.com/ggml-org/llama.cpp.git\", \"/tmp/llama.cpp\"],"
+    },
+    {
+      "id": "unsloth-vram-70pct-script-docstring",
+      "issue": 1510,
+      "source": "openai/plugins",
+      "file": "scripts/unsloth_sft_example.py",
+      "find": "Fine-tune LLMs using Unsloth optimizations for ~60% less VRAM and 2x faster training.",
+      "replace": "Fine-tune LLMs using Unsloth optimizations for ~70% less VRAM and 2x faster training."
+    },
+    {
+      "id": "unsloth-vram-70pct-script-print",
+      "issue": 1510,
+      "source": "openai/plugins",
+      "file": "scripts/unsloth_sft_example.py",
+      "find": "        print(\"  - ~60% less VRAM with Unsloth optimizations\")",
+      "replace": "        print(\"  - ~70% less VRAM with Unsloth optimizations\")"
+    }
   ]
 }
