@@ -4,14 +4,15 @@ description: Use Neo4j GenAI Plugin ai.text.* functions and procedures for in-Cy
   embedding generation, text completion, structured output, chat, tokenization, and
   batch ingestion. Covers ai.text.embed(), ai.text.embedBatch(), ai.text.completion(),
   ai.text.structuredCompletion(), ai.text.aggregateCompletion(), ai.text.chat(),
-  ai.text.tokenCount(), ai.text.chunkByTokenLimit(), and provider configuration for
+  ai.text.tokenCount(), ai.text.chunkByTokenLimit(), ai.file.embedBatch(),
+  ai.image.embed() / ai.image.embedBatch() image embeddings, and provider configuration for
   OpenAI, Azure OpenAI, VertexAI, and Amazon Bedrock. Requires CYPHER 25. Replaces
   deprecated genai.vector.encode(). Use when writing pure-Cypher GraphRAG, embedding
   nodes in-graph, generating structured maps from prompts, or calling LLMs inside
   Cypher queries. Does NOT handle neo4j-graphrag Python library pipelines — use
   neo4j-graphrag-skill. Does NOT handle vector index creation/search — use
   neo4j-vector-index-skill.
-version: 1.0.8
+version: 1.0.9
 status: active
 allowed-tools: Bash WebFetch
 ---
@@ -19,6 +20,8 @@ allowed-tools: Bash WebFetch
 ## When to Use
 - Generating embeddings inside Cypher without external Python (`ai.text.embed()`)
 - Batch-embedding nodes/chunks during ingestion (`ai.text.embedBatch()`)
+- Chunking + embedding a local/remote text file in one call (`ai.file.embedBatch()`)
+- Embedding images for visual similarity search (`ai.image.embed()`, `ai.image.embedBatch()`)
 - Calling LLMs directly in Cypher for completions or GraphRAG (`ai.text.completion()`)
 - Extracting structured JSON maps from LLM inside Cypher (`ai.text.structuredCompletion()`)
 - Aggregating LLM summaries over grouped rows (`ai.text.aggregateCompletion()`)
@@ -118,6 +121,43 @@ CALL ai.text.embed.providers()
 YIELD name, requiredConfigType, optionalConfigType, defaultConfig
 RETURN name, requiredConfigType
 ```
+
+### Embed file — read + chunk + embed [2026.05]
+
+```cypher
+CYPHER 25
+CALL ai.file.embedBatch(
+  'https://example.com/document.txt',   // or 'file:///document.txt' (self-managed only)
+  'openai',
+  { token: $openaiKey, model: 'text-embedding-3-small' },
+  512                                    // tokenCountLimit; null (default) = whole file as one resource
+) YIELD index, resource, vector
+MERGE (c:Chunk {file: 'document.txt', index: index})
+SET c.text = resource, c.embedding = toFloatList(vector)
+```
+
+Signature: `ai.file.embedBatch(file, provider, configuration = {}, tokenCountLimit = null) :: (index, resource, vector)`; `resource` = chunk text. Sources: http/https/ftp (credentials in URL allowed; redirects followed unless protocol changes) or `file:///` (not on Aura; resolved against `server.directories.import`; needs `dbms.security.allow_csv_import_from_file_urls=true`). Requires LOAD privilege.
+
+### Image embed [2026.06]
+
+```cypher
+CYPHER 25
+MATCH (p:Product) WHERE p.imagePath IS NOT NULL AND p.imageEmbedding IS NULL
+WITH collect(p) AS products
+CALL ai.image.embedBatch(
+  [x IN products | 'file://' + x.imagePath],
+  'bedrock-titan',
+  { region: 'us-east-1', accessKeyId: $awsKeyId, secretAccessKey: $awsSecret, model: 'amazon.titan-embed-image-v1' }
+) YIELD index, vector
+WITH products[index] AS p, vector
+SET p.imageEmbedding = toFloatList(vector)
+```
+
+- `ai.image.embed(resource, provider, configuration = {}) :: VECTOR` — single image; `CALL ai.image.embedBatch(resources, provider, configuration = {}) YIELD index, resource, vector`
+- `resource` = base64 image bytes, `file:///path`, or http/https/ftp URL; batch `resource` column returns resolved base64 bytes
+- Providers: `vertexai` (`model: 'multimodalembedding@001'`, `project`, `region`, `token`/`apiKey`; optional `maxBatchSize`) and `bedrock-titan` only — no OpenAI/Azure
+- Discover config: `CALL ai.image.embed.providers() YIELD name, requiredConfigType, optionalConfigType, defaultConfig`
+- Store image vectors in separate property + vector index (dimensions = image model output); never mix with text-model vectors in one index
 
 ---
 

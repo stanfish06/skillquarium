@@ -4,29 +4,29 @@
   "skills": 2272,
   "expert_profiles": 503,
   "nodes": 2345,
-  "edges": 17043,
+  "edges": 17041,
   "generic_names_blocked": 32,
-  "tier1_edges": 5064,
+  "tier1_edges": 5063,
   "tier2_edges": 805,
-  "alias_edges": 4738,
+  "alias_edges": 4737,
   "discipline_edges": 599,
   "ambiguous_aliases": 36,
   "artifact_edges": 543,
   "asserted_edges": 0,
   "recipes": 7,
   "observations": 0,
-  "mean_skill_degree": 5.95,
+  "mean_skill_degree": 5.94,
   "median_skill_degree": 4,
   "orphan_count": 123,
   "orphan_rate": 0.0541,
   "by_provenance": {
-   "EXTRACTED": 16257,
+   "EXTRACTED": 16255,
    "ASSERTED": 668,
    "INFERRED": 118
   },
   "by_relation": {
    "in_domain": 2272,
-   "references": 13442,
+   "references": 13440,
    "in_discipline": 599,
    "touches": 543,
    "has_step": 69,
@@ -20075,7 +20075,7 @@
    "id": "neo4j-genai-plugin-skill",
    "type": "Skill",
    "label": "neo4j-genai-plugin-skill",
-   "description": "Use Neo4j GenAI Plugin ai.text.* functions and procedures for in-Cypher embedding generation, text completion, structured output, chat, tokenization, and batch ingestion. Covers ai.text.embed(), ai.text.embedBatch(), ai.text.completion(), ai.text.structuredCompletion(), ai.text.aggregateCompletion(), ai.text.chat(), ai.text.tokenCount(), ai.text.chunkByTokenLimit(), and provider configuration for OpenAI, Azure OpenAI, VertexAI, and Amazon Bedrock. Requires CYPHER 25. Replaces deprecated genai.vector.encode(). Use when writing pure-Cypher GraphRAG, embedding nodes in-graph, generating structured maps from prompts, or calling LLMs inside Cypher queries. Does NOT handle neo4j-graphrag Python library pipelines — use neo4j-graphrag-skill. Does NOT handle vector index creation/search — use neo4j-vector-index-skill.",
+   "description": "Use Neo4j GenAI Plugin ai.text.* functions and procedures for in-Cypher embedding generation, text completion, structured output, chat, tokenization, and batch ingestion. Covers ai.text.embed(), ai.text.embedBatch(), ai.text.completion(), ai.text.structuredCompletion(), ai.text.aggregateCompletion(), ai.text.chat(), ai.text.tokenCount(), ai.text.chunkByTokenLimit(), ai.file.embedBatch(), ai.image.embed() / ai.image.embedBatch() image embeddings, and provider configuration for OpenAI, Azure OpenAI, VertexAI, and Amazon Bedrock. Requires CYPHER 25. Replaces deprecated genai.vector.encode(). Use when writing pure-Cypher GraphRAG, embedding nodes in-graph, generating structured maps from prompts, or calling LLMs inside Cypher queries. Does NOT handle neo4j-graphrag Python library pipelines — use neo4j-graphrag-skill. Does NOT handle vector index creation/search — use neo4j-vector-index-skill.",
    "source": "skills/neo4j-genai-plugin-skill/SKILL.md",
    "aliases": [
     "neo4j genai plugin skill"
@@ -61456,15 +61456,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "core referenced in code/link context in temporal-developer/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "core",
-   "rel": "references",
-   "dst": "vercel-sandbox",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "vercel-sandbox named in core/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -181795,15 +181786,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "browser-automation named in vercel-sandbox/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "vercel-sandbox",
-   "rel": "references",
-   "dst": "core",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "vercel-sandbox named in core/SKILL.md body",
    "status": "accepted"
   },
   {
