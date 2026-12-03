@@ -41,7 +41,7 @@ Do not use this skill when:
   | `serve acp` | (stdio only) | n/a | No |
 
   ```bash
-  docker agent serve mcp ./agent.yaml --http --listen 127.0.0.1:9090 --auth-token "$TOKEN"
+  docker agent serve mcp ./agent.yaml --http --listen 127.0.0.1:9090 --auth-token YOUR_AUTH_TOKEN
   ```
 - `serve mcp` defaults to stdio transport (for local clients like Claude
   Desktop); pass `--http` only when you need a network-reachable MCP

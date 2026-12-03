@@ -4,9 +4,9 @@
   "skills": 2272,
   "expert_profiles": 503,
   "nodes": 2345,
-  "edges": 17041,
+  "edges": 17039,
   "generic_names_blocked": 32,
-  "tier1_edges": 5063,
+  "tier1_edges": 5061,
   "tier2_edges": 805,
   "alias_edges": 4737,
   "discipline_edges": 599,
@@ -20,13 +20,13 @@
   "orphan_count": 123,
   "orphan_rate": 0.0541,
   "by_provenance": {
-   "EXTRACTED": 16255,
+   "EXTRACTED": 16253,
    "ASSERTED": 668,
    "INFERRED": 118
   },
   "by_relation": {
    "in_domain": 2272,
-   "references": 13440,
+   "references": 13438,
    "in_discipline": 599,
    "touches": 543,
    "has_step": 69,
@@ -39573,15 +39573,6 @@
   {
    "src": "apollo-mcp-server",
    "rel": "references",
-   "dst": "protobuf",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "protobuf named in apollo-mcp-server/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "apollo-mcp-server",
-   "rel": "references",
    "dst": "rover",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -48469,6 +48460,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "browser-use named in verification/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "browser-use",
+   "rel": "references",
+   "dst": "worktrunk",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of worktrunk appears in browser-use/SKILL.md",
    "status": "accepted"
   },
   {
@@ -61411,15 +61411,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "core referenced in code/link context in literature-search-europepmc/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "core",
-   "rel": "references",
-   "dst": "modern-web-guidance",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "modern-web-guidance named in core/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -112167,15 +112158,6 @@
   {
    "src": "modern-web-guidance",
    "rel": "references",
-   "dst": "core",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "modern-web-guidance named in core/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "modern-web-guidance",
-   "rel": "references",
    "dst": "modal",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -138568,15 +138550,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "protobuf named in android-performance/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "protobuf",
-   "rel": "references",
-   "dst": "apollo-mcp-server",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "protobuf named in apollo-mcp-server/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -185224,6 +185197,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "worktrunk",
+   "rel": "references",
+   "dst": "browser-use",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of worktrunk appears in browser-use/SKILL.md",
    "status": "accepted"
   },
   {
