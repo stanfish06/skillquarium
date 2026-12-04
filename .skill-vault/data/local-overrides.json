@@ -1697,6 +1697,22 @@
       "file": "references/ai-observability.md",
       "find": "openlit==1.42.0",
       "replace": "openlit==1.45.0"
+    },
+    {
+      "id": "faro-cdn-bundle-path-1",
+      "issue": 1524,
+      "source": "grafana/skills",
+      "file": "references/frontend-observability.md",
+      "find": "@grafana/faro-web-sdk@latest/dist/library/faro-web-sdk.iife.js",
+      "replace": "@grafana/faro-web-sdk@latest/dist/bundle/faro-web-sdk.iife.js"
+    },
+    {
+      "id": "faro-cdn-bundle-path-2",
+      "issue": 1524,
+      "source": "grafana/skills",
+      "file": "references/frontend-observability.md",
+      "find": "@grafana/faro-web-tracing@latest/dist/library/faro-web-tracing.iife.js",
+      "replace": "@grafana/faro-web-tracing@latest/dist/bundle/faro-web-tracing.iife.js"
     }
   ],
   "nextjs": [
