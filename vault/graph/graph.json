@@ -4,29 +4,29 @@
   "skills": 2272,
   "expert_profiles": 503,
   "nodes": 2345,
-  "edges": 17043,
+  "edges": 17039,
   "generic_names_blocked": 32,
-  "tier1_edges": 5067,
+  "tier1_edges": 5064,
   "tier2_edges": 805,
-  "alias_edges": 4741,
+  "alias_edges": 4740,
   "discipline_edges": 599,
   "ambiguous_aliases": 36,
   "artifact_edges": 543,
   "asserted_edges": 0,
   "recipes": 7,
   "observations": 0,
-  "mean_skill_degree": 5.95,
+  "mean_skill_degree": 5.94,
   "median_skill_degree": 4,
   "orphan_count": 123,
   "orphan_rate": 0.0541,
   "by_provenance": {
-   "EXTRACTED": 16257,
+   "EXTRACTED": 16253,
    "ASSERTED": 668,
    "INFERRED": 118
   },
   "by_relation": {
    "in_domain": 2272,
-   "references": 13442,
+   "references": 13438,
    "in_discipline": 599,
    "touches": 543,
    "has_step": 69,
@@ -1218,7 +1218,7 @@
    "id": "apollo-router",
    "type": "Skill",
    "label": "apollo-router",
-   "description": "> Version-aware guide for configuring and running Apollo Router for federated GraphQL supergraphs. Generates correct YAML for both Router v1.x and v2.x. Use this skill when: (1) setting up Apollo Router to run a supergraph, (2) configuring routing, headers, or CORS, (3) implementing custom plugins (Rhai scripts or coprocessors), (4) configuring telemetry (tracing, metrics, logging), (5) troubleshooting Router performance or connectivity issues, (6) securing the graph with JWT, declarative field-level authorization directives, or persisted-query safelisting, (7) managing router.yaml as version-controlled config with CI/CD validation.",
+   "description": "> Version-aware guide for configuring and running Apollo Router for federated GraphQL supergraphs. Generates correct YAML for both Router v1.x and v2.x. Use this skill when: (1) setting up Apollo Router to run a supergraph, (2) configuring routing, headers, or CORS, (3) implementing custom plugins (Rhai scripts or coprocessors), (4) configuring telemetry (tracing, metrics, logging), (5) troubleshooting Router performance or connectivity issues, (6) securing the graph with JWT, declarative field-level authorization directives, or persisted-query safelisting, (7) managing router.yaml as version-controlled config with CI/CD validation, (8) configuring demand control (cost-based query protection with @cost/@listSize directives).",
    "source": "skills/apollo-router/SKILL.md",
    "aliases": [
     "apollo router"
@@ -9910,7 +9910,7 @@
    "id": "emil-gestures",
    "type": "Skill",
    "label": "emil-gestures",
-   "description": "Build drag, swipe, and sheet interactions that track the finger 1:1 and stay interruptible. Use when building or fixing anything the user drags, swipes, flings, holds, or dismisses with a gesture — drawers, sheets, swipe-to-dismiss toasts and cards, drag-to-reorder, pull-to-refresh, hold-to-confirm — or when a gesture feels laggy, disconnected from the finger, jumps on release, or can't be caught mid-animation. Triggers on — gesture, drag, swipe, fling, sheet, snap points, Vaul, Motion drag props, rubber-band, pull to refresh, hold to delete, touch-action, \"doesn't follow my finger\", \"jumps when I let go\", \"can't grab it mid-animation\".",
+   "description": "Build drag, swipe, and sheet interactions that track the finger 1:1 and stay interruptible. Use when building or fixing anything the user drags, swipes, flings, holds, or dismisses with a gesture — drawers, sheets, swipe-to-dismiss toasts and cards, drag-to-reorder, pull-to-refresh, hold-to-confirm — or when a gesture feels laggy, disconnected from the finger, jumps on release, or can't be caught mid-animation. Triggers on — gesture, drag, swipe, fling, sheet, snap points, Base UI Drawer, Vaul, Motion drag props, rubber-band, pull to refresh, hold to delete, touch-action, \"doesn't follow my finger\", \"jumps when I let go\", \"can't grab it mid-animation\".",
    "source": "skills/emil-gestures/SKILL.md",
    "aliases": [
     "emil gestures"
@@ -20075,7 +20075,7 @@
    "id": "neo4j-genai-plugin-skill",
    "type": "Skill",
    "label": "neo4j-genai-plugin-skill",
-   "description": "Use Neo4j GenAI Plugin ai.text.* functions and procedures for in-Cypher embedding generation, text completion, structured output, chat, tokenization, and batch ingestion. Covers ai.text.embed(), ai.text.embedBatch(), ai.text.completion(), ai.text.structuredCompletion(), ai.text.aggregateCompletion(), ai.text.chat(), ai.text.tokenCount(), ai.text.chunkByTokenLimit(), and provider configuration for OpenAI, Azure OpenAI, VertexAI, and Amazon Bedrock. Requires CYPHER 25. Replaces deprecated genai.vector.encode(). Use when writing pure-Cypher GraphRAG, embedding nodes in-graph, generating structured maps from prompts, or calling LLMs inside Cypher queries. Does NOT handle neo4j-graphrag Python library pipelines — use neo4j-graphrag-skill. Does NOT handle vector index creation/search — use neo4j-vector-index-skill.",
+   "description": "Use Neo4j GenAI Plugin ai.text.* functions and procedures for in-Cypher embedding generation, text completion, structured output, chat, tokenization, and batch ingestion. Covers ai.text.embed(), ai.text.embedBatch(), ai.text.completion(), ai.text.structuredCompletion(), ai.text.aggregateCompletion(), ai.text.chat(), ai.text.tokenCount(), ai.text.chunkByTokenLimit(), ai.file.embedBatch(), ai.image.embed() / ai.image.embedBatch() image embeddings, and provider configuration for OpenAI, Azure OpenAI, VertexAI, and Amazon Bedrock. Requires CYPHER 25. Replaces deprecated genai.vector.encode(). Use when writing pure-Cypher GraphRAG, embedding nodes in-graph, generating structured maps from prompts, or calling LLMs inside Cypher queries. Does NOT handle neo4j-graphrag Python library pipelines — use neo4j-graphrag-skill. Does NOT handle vector index creation/search — use neo4j-vector-index-skill.",
    "source": "skills/neo4j-genai-plugin-skill/SKILL.md",
    "aliases": [
     "neo4j genai plugin skill"
@@ -28784,7 +28784,7 @@
    "id": "skypilot",
    "type": "Skill",
    "label": "skypilot",
-   "description": "Use when launching cloud VMs, Kubernetes pods, or Slurm jobs for GPU/TPU/CPU workloads, training or fine-tuning models on cloud GPUs, deploying inference servers (vllm, TGI, etc.) with autoscaling, writing or debugging SkyPilot task YAML files, using spot/preemptible instances for cost savings, comparing GPU prices across clouds, managing compute across 25+ clouds, Kubernetes, Slurm, and on-prem clusters with failover between them, troubleshooting resource availability or SkyPilot errors, optimizing cost and GPU availability, or migrating an existing Slurm workload (converting sbatch scripts, salloc sessions, job arrays or srun invocations into SkyPilot task YAMLs, and mapping Slurm commands, directives and SLURM_* environment variables to their SkyPilot equivalents).",
+   "description": "Use when launching cloud VMs, Kubernetes pods, or Slurm jobs for GPU/TPU/CPU workloads, training or fine-tuning models on cloud GPUs, deploying inference servers (vllm, TGI, etc.) with autoscaling, writing or debugging SkyPilot task YAML files, using spot/preemptible instances for cost savings, comparing GPU prices across clouds, managing compute across 25+ clouds, Kubernetes, Slurm, and on-prem clusters with failover between them, troubleshooting resource availability or SkyPilot errors, optimizing cost and GPU availability, or migrating an existing Slurm workload (converting sbatch scripts, salloc sessions, job arrays or srun invocations into SkyPilot task YAMLs, and mapping Slurm commands, directives and SLURM_* environment variables to their SkyPilot equivalents), or calling a SkyPilot API server over its REST API when the sky CLI or Python SDK cannot be used.",
    "source": "skills/skypilot/SKILL.md",
    "aliases": [],
    "uses": 0,
@@ -39573,15 +39573,6 @@
   {
    "src": "apollo-mcp-server",
    "rel": "references",
-   "dst": "protobuf",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "protobuf named in apollo-mcp-server/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "apollo-mcp-server",
-   "rel": "references",
    "dst": "rover",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -48469,6 +48460,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "browser-use named in verification/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "browser-use",
+   "rel": "references",
+   "dst": "worktrunk",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of worktrunk appears in browser-use/SKILL.md",
    "status": "accepted"
   },
   {
@@ -61416,15 +61416,6 @@
   {
    "src": "core",
    "rel": "references",
-   "dst": "modern-web-guidance",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "modern-web-guidance named in core/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "core",
-   "rel": "references",
    "dst": "pavement-engineer",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -61456,15 +61447,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "core referenced in code/link context in temporal-developer/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "core",
-   "rel": "references",
-   "dst": "vercel-sandbox",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "vercel-sandbox named in core/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -112176,15 +112158,6 @@
   {
    "src": "modern-web-guidance",
    "rel": "references",
-   "dst": "core",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "modern-web-guidance named in core/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "modern-web-guidance",
-   "rel": "references",
    "dst": "modal",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -138577,15 +138550,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "protobuf named in android-performance/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "protobuf",
-   "rel": "references",
-   "dst": "apollo-mcp-server",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "protobuf named in apollo-mcp-server/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -181800,15 +181764,6 @@
   {
    "src": "vercel-sandbox",
    "rel": "references",
-   "dst": "core",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "vercel-sandbox named in core/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "vercel-sandbox",
-   "rel": "references",
    "dst": "pnpm",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -185242,6 +185197,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "worktrunk",
+   "rel": "references",
+   "dst": "browser-use",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of worktrunk appears in browser-use/SKILL.md",
    "status": "accepted"
   },
   {

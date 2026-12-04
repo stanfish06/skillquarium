@@ -7,7 +7,7 @@ WORKDIR /src
 # rewrites them, so they never need to enter a layer.
 # Registry credentials, if any, are mounted only for the duration of `npm ci`.
 # `required=false` keeps the build green when no .npmrc is provided.
-# Invoke with: docker buildx build --secret id=npmrc,src=$HOME/.npmrc .
+# Invoke with: docker buildx build --secret id=npmrc,src=<path-to-.npmrc> .
 RUN --mount=type=bind,source=package.json,target=package.json \
     --mount=type=bind,source=package-lock.json,target=package-lock.json \
     --mount=type=secret,id=npmrc,target=/root/.npmrc,required=false \

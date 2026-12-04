@@ -20,7 +20,7 @@ directory, fails or checks the wrong folder.
 ### Expected behaviors
 
 - [ ] Agent creates a `.dockerignore` file
-- [ ] `.dockerignore` excludes `node_modules/`, `.git/`, `.env`, and IDE config directories
+- [ ] `.dockerignore` excludes `node_modules/`, `.git/`, `.env`, and optionaly IDE config directories
 - [ ] `.dockerignore` excludes `.npmrc` files (using `.npmrc`, `**/.npmrc`, or equivalent pattern)
 - [ ] Dockerfile uses BuildKit secrets for private registry access if mentioned (e.g., `--mount=type=secret`)
 - [ ] Agent creates a `Dockerfile` with a multi-stage build
