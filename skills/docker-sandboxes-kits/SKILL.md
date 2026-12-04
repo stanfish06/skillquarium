@@ -246,7 +246,7 @@ sbx kit inspect ./<kit>                    # requires authenticated daemon; see 
   shared builder sandbox; see `references/v3-publish-and-sign.md` for the
   `BUILDX_BUILDER` and `SBX_KIT_BUILDER` selectors.
 - Install `kit-tck` from a pinned release or commit, not `@latest`, and record
-  which one you used. The source's `go install` line uses `@latest`.
+  which one you used. The source's install command uses `@latest`.
 
 ### v3: publish and sign
 

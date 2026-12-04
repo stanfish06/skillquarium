@@ -65,8 +65,11 @@ Do not use this skill when:
   registry, same `docker login` auth:
   ```bash
   docker agent share push ./agent.yaml docker.io/username/my-agent:latest
-  docker agent share pull docker.io/username/my-agent:latest
   ```
+  `docker agent share pull` takes the same kind of reference. For someone
+  else's agent, use a digest (`name@sha256:...`) rather than a mutable tag.
+  A pulled config is code from its publisher (models, toolsets, MCP servers,
+  commands): have the user read it before adopting it.
 - `instruction_file` contents are inlined into the pushed artifact
   automatically, so a published agent stays self-contained — you do not need
   to bundle the referenced files separately.
@@ -95,9 +98,11 @@ Do not use this skill when:
   runtime is required. Dedicated provider API keys
   (`ANTHROPIC_API_KEY`/`OPENAI_API_KEY`) are forwarded automatically.
   `GITHUB_TOKEN`/`GH_TOKEN` are **not** forwarded automatically (they're
-  broad host credentials, not model keys) — pass them explicitly with
-  `-e GITHUB_TOKEN` when an agent's provider needs one (e.g.
-  `github-copilot`).
+  broad host credentials, not model keys) — when an agent's provider needs
+  one (e.g. `github-copilot`), the user puts it in an env file they create
+  (`GITHUB_TOKEN=...`) and passes `--env-from-file YOUR_ENV_FILE`, which keeps
+  the value out of process arguments and shell history. Do not forward it
+  from their environment, or read it, on their behalf.
 - Gate CI on regressions, not on absolute scores, with `--baseline`:
   ```bash
   docker agent eval ./agent.yaml --baseline results/2026-08-01-run.json --regression-tolerance 0.05

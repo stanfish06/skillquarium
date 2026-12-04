@@ -22,7 +22,7 @@ created: 2026-07-21
 
 - [crap-score](../../notes/dotnet-development/crap-score.md) — Calculates CRAP (Change Risk Anti-Patterns) for a named .NET method, class, or file
 - [find-untested-sources](../../notes/dotnet-development/find-untested-sources.md) — Use for static source-to-test pairing: find or list source files/modules without corresponding tests, or suggest test locations from repository structure
-- [run-tests](../../notes/dotnet-development/run-tests.md) — Use before running .NET tests or answering with a test command or flags
+- [run-tests](../../notes/dotnet-development/run-tests.md) — Chooses .NET test commands when running tests is the task
 - [test-anti-patterns](../../notes/dotnet-development/test-anti-patterns.md) — Audit a test file or suite; produce a severity-ranked diagnostic report
 - [test-gap-analysis](../../notes/dotnet-development/test-gap-analysis.md) — Find caller-visible production changes existing tests would miss through pseudo-mutation analysis
 - [test-tagging](../../notes/dotnet-development/test-tagging.md) — Classifies existing tests by standard traits and reports their distribution

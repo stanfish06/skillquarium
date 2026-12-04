@@ -14,7 +14,7 @@ created: 2026-07-21
 # run-tests
 
 > [!info] What it does
-> Use before running .NET tests or answering with a test command or flags. Trigger on "run the tests", "exact dotnet test command", one test/class/category/trait/target framework, combined filters, `--filter-query`, `--no-build`, `--diag`, diagnostic logs, TRX, coverage collection, crash/hang dumps, filter errors, or unrecognized options. Chooses repository-compatible classic, VSTest, bridged MTP, or native MTP syntax for MSTest/xUnit/NUnit/TUnit. DO NOT USE for platform identification alone (platform-detection), writing or debugging test code, interpreting an existing coverage report, CI investigation, migration, or a persistent hot reload/watch loop.
+> Chooses .NET test commands when running tests is the task. For routine reproduction and verification during application fixes, use the usual repo command or `dotnet test`; choosing your own filter does not by itself warrant loading this skill. Use when asked for exact commands, subsets or flags (TFM, traits, TRX, coverage, diagnostics, dumps), or when execution needs runner-specific help: classic net4x/packages.config, VSTest vs. bridged or native MTP, repo overlays, rejected options or unexplained zero tests. Not for detection alone, writing tests, coverage analysis, migration, or hot-reload.
 
 **Source:** [skills/run-tests/SKILL.md](../../../skills/run-tests/SKILL.md)  ·  **Domain:** [.NET & C# Development](../../maps/dotnet-development.md)  ·  **Table:** [skills.base](../../skills.base)  ·  **Index:** [Skills Index](../../index.md)
 
@@ -25,6 +25,7 @@ created: 2026-07-21
 - [mtp-hot-reload](../../notes/dotnet-development/mtp-hot-reload.md) — Set up or recover MTP hot reload for a long-lived console-host edit/re-run loop in a Microsoft Testing Platform project
 - [platform-detection](../../notes/dotnet-development/platform-detection.md) — Identify a .NET project's test platform, framework, command mode, and SDK-style vs classic project system
 - [test-anti-patterns](../../notes/dotnet-development/test-anti-patterns.md) — Audit a test file or suite; produce a severity-ranked diagnostic report
+- [verification](../../notes/software-dev/verification.md) — Full-story verification — infers what the user is building, then verifies the complete flow end-to-end: browser → API → data → response
 
 %% ---8<--- personal notes below are preserved on re-run ---8<--- %%
 

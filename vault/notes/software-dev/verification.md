@@ -35,6 +35,7 @@ created: 2026-08-07
 - [prisma-driver-adapter-implementation](../../notes/software-dev/prisma-driver-adapter-implementation.md) — Required reference for Prisma ORM 7 SQL driver adapter work
 - [receiving-code-review](../../notes/software-dev/receiving-code-review.md) — Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification...
 - [render-domains](../../notes/hosting-edge-platforms/render-domains.md) — Configures custom domains and TLS certificates on Render—DNS setup, CNAME records, apex domains, wildcard domains, and certificate troubleshooting
+- [run-tests](../../notes/dotnet-development/run-tests.md) — Chooses .NET test commands when running tests is the task
 - [secure-workflow-guide](../../notes/security-auditing/secure-workflow-guide.md) — Guides through Trail of Bits' 5-step secure development workflow
 - [start](../../notes/vault-meta/start.md) — Use when starting Zoom work
 - [testing-data-visualizations](../../notes/data-visualization/testing-data-visualizations.md) — Test data visualizations and dashboards

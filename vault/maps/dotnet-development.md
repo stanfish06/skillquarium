@@ -55,7 +55,7 @@ created: 2026-07-21
 - [exp-simd-vectorization](../notes/dotnet-development/exp-simd-vectorization.md) — Optimizes hot-path scalar loops in .NET 8+ with cross-platform Vector128/Vector256/Vector512 SIMD intrinsics, or replaces manual math loops with single TensorPrimitives API calls
 - [exp-test-maintainability](../notes/dotnet-development/exp-test-maintainability.md) — Detects duplicate boilerplate, copy-paste tests, and structural maintainability issues across .NET test suites
 - [extension-points](../notes/dotnet-development/extension-points.md) — Own MSBuild import and hook discovery. USE FOR: CustomBefore/CustomAfter hooks, ordered wildcard and NuGet auto-imports, control properties, build/buildTransitive packed layout...
-- [fetch-and-send-data](../notes/dotnet-development/fetch-and-send-data.md) — Call APIs, load data into components, and handle the async lifecycle in Blazor
+- [fetch-and-send-data](../notes/dotnet-development/fetch-and-send-data.md) — Implement API calls and async request lifecycles in Blazor components
 - [filter-syntax](../notes/dotnet-development/filter-syntax.md) — Reference-only filter syntax for VSTest and MTP with MSTest, NUnit, xUnit v3, and TUnit
 - [find-untested-sources](../notes/dotnet-development/find-untested-sources.md) — Use for static source-to-test pairing: find or list source files/modules without corresponding tests, or suggest test locations from repository structure
 - [generate-testability-wrappers](../notes/dotnet-development/generate-testability-wrappers.md) — DO NOT USE when the target already consumes an injected interface or built-in abstraction such as IFileSystem or TimeProvider, even if the request says "generate a wrapper"
@@ -97,7 +97,7 @@ created: 2026-07-21
 - [platform-detection](../notes/dotnet-development/platform-detection.md) — Identify a .NET project's test platform, framework, command mode, and SDK-style vs classic project system
 - [property-patterns](../notes/dotnet-development/property-patterns.md) — Diagnose and fix concrete MSBuild property defects in projects and existing shared-file hierarchies
 - [resolve-project-references](../notes/dotnet-development/resolve-project-references.md) — Guide for interpreting ResolveProjectReferences time in MSBuild performance summaries
-- [run-tests](../notes/dotnet-development/run-tests.md) — Use before running .NET tests or answering with a test command or flags
+- [run-tests](../notes/dotnet-development/run-tests.md) — Chooses .NET test commands when running tests is the task
 - [setup-local-sdk](../notes/dotnet-development/setup-local-sdk.md) — Install a .NET SDK locally for safe preview testing, specific-version pinning, or reproducible team setups — without modifying the system-wide installation
 - [support-prerendering](../notes/dotnet-development/support-prerendering.md) — Make interactive Blazor components work correctly with prerendering
 - [system-text-json-net11](../notes/dotnet-development/system-text-json-net11.md) — Imperative guidance for the System.Text.Json APIs added in .NET 11: the built-in `JsonNamingPolicy.PascalCase` naming policy, and the strongly-typed generic...

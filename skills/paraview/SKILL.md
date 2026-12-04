@@ -9,9 +9,9 @@ description: >
 
 # ParaView Scientific Visualization
 
-> **API Documentation Version: 5.12.1** (ParaView has since released 6.0 and 6.1; this reference has not been re-verified against them)
+> **API Documentation Version: 5.12.1**
 >
-> This skill's API reference is based on ParaView 5.12.1. If you're using a different version, some functions may not be available or behave differently. Notably, **ParaView 6.0** replaced the boolean `UseGradientBackground`/`UseTexturedBackground`/`UseSkyboxBackground` render-view properties with a single `BackgroundColorMode` enum — the simple `renderView.Background = [r, g, b]` calls in this skill are unaffected, but code touching those boolean flags directly will need updating.
+> This skill's API reference is based on ParaView 5.12.1. If you're using a different version, some functions may not be available or behave differently.
 >
 > Check version: `from paraview.simple import GetParaViewVersion; print(GetParaViewVersion())`
 
@@ -41,8 +41,6 @@ Use the **Opening ParaView GUI** section to launch ParaView with pvserver
 ---
 
 ## Opening ParaView GUI
-
-> **Known limitation:** the pvserver↔client connection below relies on a synchronization mechanism that upstream ParaView has deprecated in recent versions. On current ParaView releases this can cause the GUI to not display pvserver content correctly, or general instability. Prefer the headless `pvpython` batch workflow (Rule 1) whenever possible; only fall back to this GUI path when interactive inspection is truly required, and expect to troubleshoot connection issues.
 
 When the user says "Open ParaView GUI" or requests to launch ParaView:
 

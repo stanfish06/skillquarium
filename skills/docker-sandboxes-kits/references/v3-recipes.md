@@ -23,16 +23,29 @@ launch.
 ```dockerfile
 # syntax=docker/dockerfile:1
 ARG BASE_IMAGE=dhi.io/sbx-templates:shell-docker
-FROM ${BASE_IMAGE}
 
+# One download stage per architecture, each pinned to that binary's
+# vendor-published checksum; the build fails on a mismatch. A multi-platform
+# build runs only the stage that matches each target.
+FROM scratch AS tool-amd64
+ARG TOOL_VERSION
+ARG TOOL_SHA256_AMD64
+ADD --checksum=sha256:${TOOL_SHA256_AMD64} --chmod=0755 \
+    "https://example.com/releases/${TOOL_VERSION}/tool-linux-amd64" /tool
+
+FROM scratch AS tool-arm64
+ARG TOOL_VERSION
+ARG TOOL_SHA256_ARM64
+ADD --checksum=sha256:${TOOL_SHA256_ARM64} --chmod=0755 \
+    "https://example.com/releases/${TOOL_VERSION}/tool-linux-arm64" /tool
+
+FROM tool-${TARGETARCH} AS tool
+
+FROM ${BASE_IMAGE}
 ARG TOOL_VERSION
 USER root
-# Prefer pinning a vendor-published checksum as well; none is shown because it
-# is specific to each tool and architecture.
+COPY --from=tool /tool /usr/local/bin/tool
 RUN set -eux; \
-    curl -fsSL "https://example.com/releases/${TOOL_VERSION}/tool-linux-$(dpkg --print-architecture)" \
-      -o /usr/local/bin/tool; \
-    chmod 0755 /usr/local/bin/tool; \
     # The pin is a claim about content: make the build enforce it.
     reported=$(tool --version); \
     test "$reported" = "tool ${TOOL_VERSION}"
@@ -67,11 +80,11 @@ An overlay lands on a filesystem you have never seen. Stage everything under
 # syntax=docker/dockerfile:1
 FROM dhi.io/debian-base:trixie-dev AS build
 ARG TOOL_VERSION
-RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates
-RUN set -eux; \
-    mkdir -p /out/usr/local/bin; \
-    curl -fsSL "https://example.com/releases/${TOOL_VERSION}/tool" -o /out/usr/local/bin/tool; \
-    chmod 0755 /out/usr/local/bin/tool
+ARG TOOL_SHA256
+# An architecture-independent artifact; for a per-architecture binary, use one
+# checksum-pinned stage per architecture as in the workload recipe.
+ADD --checksum=sha256:${TOOL_SHA256} --chmod=0755 \
+    "https://example.com/releases/${TOOL_VERSION}/tool" /out/usr/local/bin/tool
 
 # The overlay: lands on any base.
 FROM scratch
