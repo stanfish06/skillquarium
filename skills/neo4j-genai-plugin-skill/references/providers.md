@@ -148,7 +148,8 @@ Most Bedrock models via the Converse API. Same keys as `'bedrock-nova'` (`model`
 
 | Function | Providers |
 |---|---|
-| `ai.text.embed`, `ai.text.embedBatch` | `openai`, `azure-openai`, `vertexai`, `bedrock-titan` |
+| `ai.text.embed`, `ai.text.embedBatch`, `ai.file.embedBatch` [2026.05] | `openai`, `azure-openai`, `vertexai`, `bedrock-titan` |
+| `ai.image.embed`, `ai.image.embedBatch` [2026.06] | `vertexai` (`multimodalembedding@001`), `bedrock-titan` (`amazon.titan-embed-image-v1`) |
 | `ai.text.completion`, `aggregateCompletion`, `aggregateStructuredCompletion` | `openai`, `azure-openai`, `vertexai`, `bedrock`, `bedrock-nova`, `bedrock-titan` |
 | `ai.text.structuredCompletion` | `openai`, `azure-openai`, `vertexai`, `bedrock` |
 | `ai.text.chat` | `openai`, `azure-openai` |
@@ -163,6 +164,12 @@ Confirm at runtime with each function's `.providers()` procedure (below; also `a
 // Embedding providers
 CYPHER 25
 CALL ai.text.embed.providers()
+YIELD name, requiredConfigType, optionalConfigType, defaultConfig
+RETURN name, requiredConfigType;
+
+// Image embedding providers [2026.06]
+CYPHER 25
+CALL ai.image.embed.providers()
 YIELD name, requiredConfigType, optionalConfigType, defaultConfig
 RETURN name, requiredConfigType;
 

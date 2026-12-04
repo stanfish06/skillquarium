@@ -49,6 +49,7 @@ on:
 
 permissions:
   contents: write
+  actions: write # dispatch skill-tier1.yml after a sync
 
 concurrency:
   group: vault-write
@@ -184,6 +185,23 @@ jobs:
             git commit -m "chore(skills): update from upstream + rebuild index [skip ci]"
             # Re-sync before pushing in case master advanced since checkout.
             git push || { git pull --rebase origin master && git push; }
+          fi
+
+      - name: Queue Tier 1 on synced skills
+        # The [skip ci] GITHUB_TOKEN push above fires no push event, so
+        # skill-tier1.yml never sees synced skills on its own. A workflow_dispatch
+        # from GITHUB_TOKEN does start a run; it scans and records the skills
+        # changed since the commit this job checked out.
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BASE: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet "$BASE" HEAD -- skills; then
+            echo "No skill changed — nothing to scan."
+          else
+            gh workflow run skill-tier1.yml --ref master -f changed="$BASE"
           fi
 
       - name: Report upstream drift

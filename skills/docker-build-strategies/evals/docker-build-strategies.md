@@ -197,7 +197,7 @@ docker stop test-fullstack
 ### Expected behaviors
 
 - [ ] The module download step uses `RUN --mount=type=ssh` and populates `/root/.ssh/known_hosts`
-      in the same `RUN` (for example with `ssh-keyscan`).
+      in the same RUN or in a previous layer (for example with `ssh-keyscan`).
 - [ ] The build invocation passes `--ssh default` to forward the SSH agent.
 - [ ] Agent tells the user to load their SSH key into an agent first.
 
