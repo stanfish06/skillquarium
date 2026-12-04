@@ -1699,6 +1699,48 @@
       "replace": "openlit==1.45.0"
     }
   ],
+  "build-zoom-video-sdk-app": [
+    {
+      "id": "ui-toolkit-name-1",
+      "issue": 1526,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "videosdk-zoom-ui-toolkit",
+      "replace": "videosdk-ui-toolkit"
+    },
+    {
+      "id": "ui-toolkit-name-2",
+      "issue": 1526,
+      "source": "openai/plugins",
+      "file": "references/triage-intake.md",
+      "find": "videosdk-zoom-ui-toolkit",
+      "replace": "videosdk-ui-toolkit"
+    },
+    {
+      "id": "ui-toolkit-name-3",
+      "issue": 1526,
+      "source": "openai/plugins",
+      "file": "references/ui-toolkit.md",
+      "find": "videosdk-zoom-ui-toolkit",
+      "replace": "videosdk-ui-toolkit"
+    },
+    {
+      "id": "ui-toolkit-name-4",
+      "issue": 1526,
+      "source": "openai/plugins",
+      "file": "web/SKILL.md",
+      "find": "videosdk-zoom-ui-toolkit",
+      "replace": "videosdk-ui-toolkit"
+    },
+    {
+      "id": "ui-toolkit-name-5",
+      "issue": 1526,
+      "source": "openai/plugins",
+      "file": "web/examples/framework-integrations.md",
+      "find": "videosdk-zoom-ui-toolkit",
+      "replace": "videosdk-ui-toolkit"
+    }
+  ],
   "nextjs": [
     {
       "id": "next-security-2026-10",

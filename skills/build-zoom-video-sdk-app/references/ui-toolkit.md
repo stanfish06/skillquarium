@@ -10,8 +10,8 @@ The Video SDK UI Toolkit provides ready-to-use video components so you don't hav
 
 | Platform | UI Toolkit | Package/Repo |
 |----------|-----------|--------------|
-| **Web** | Yes | `@zoom/videosdk-zoom-ui-toolkit` |
-| **iOS** | Yes | [zoom/videosdk-zoom-ui-toolkit-ios](https://github.com/zoom/videosdk-zoom-ui-toolkit-ios) |
+| **Web** | Yes | `@zoom/videosdk-ui-toolkit` |
+| **iOS** | Yes | [zoom/videosdk-ui-toolkit-ios](https://github.com/zoom/videosdk-ui-toolkit-ios) |
 | **Android** | Yes | [zoom/videosdk-uitoolkit-android-sample](https://github.com/zoom/videosdk-uitoolkit-android-sample) |
 | React Native | No | Use SDK + custom UI |
 | Flutter | No | Use SDK + custom UI |
@@ -21,19 +21,19 @@ The Video SDK UI Toolkit provides ready-to-use video components so you don't hav
 ### npm
 
 ```bash
-npm install @zoom/videosdk-zoom-ui-toolkit --save
+npm install @zoom/videosdk-ui-toolkit --save
 ```
 
 ```javascript
-import uitoolkit from "@zoom/videosdk-zoom-ui-toolkit";
-import "@zoom/videosdk-ui-toolkit/dist/videosdk-zoom-ui-toolkit.css";
+import uitoolkit from "@zoom/videosdk-ui-toolkit";
+import "@zoom/videosdk-ui-toolkit/dist/videosdk-ui-toolkit.css";
 ```
 
 ### CDN
 
 ```html
-<link rel="stylesheet" href="https://source.zoom.us/uitoolkit/2.3.5/videosdk-zoom-ui-toolkit.css" />
-<script src="https://source.zoom.us/uitoolkit/2.3.5/videosdk-zoom-ui-toolkit.min.umd.js"></script>
+<link rel="stylesheet" href="https://source.zoom.us/uitoolkit/2.3.5/videosdk-ui-toolkit.css" />
+<script src="https://source.zoom.us/uitoolkit/2.3.5/videosdk-ui-toolkit.min.umd.js"></script>
 <script>
   const uitoolkit = window.UIToolkit;
 </script>
@@ -44,7 +44,7 @@ import "@zoom/videosdk-ui-toolkit/dist/videosdk-zoom-ui-toolkit.css";
 Add CSS to `angular.json`:
 ```json
 "styles": [
-  "node_modules/@zoom/videosdk-ui-toolkit/dist/videosdk-zoom-ui-toolkit.css"
+  "node_modules/@zoom/videosdk-ui-toolkit/dist/videosdk-ui-toolkit.css"
 ]
 ```
 
@@ -55,8 +55,8 @@ Add CSS to `angular.json`:
 ```
 
 ```javascript
-import uitoolkit from "@zoom/videosdk-zoom-ui-toolkit";
-import "@zoom/videosdk-ui-toolkit/dist/videosdk-zoom-ui-toolkit.css";
+import uitoolkit from "@zoom/videosdk-ui-toolkit";
+import "@zoom/videosdk-ui-toolkit/dist/videosdk-ui-toolkit.css";
 
 const config = {
   videoSDKJWT: "your-jwt-token",
@@ -107,8 +107,8 @@ Toggle components on/off via `featuresOptions`:
 ## React Example
 
 ```jsx
-import uitoolkit from "@zoom/videosdk-zoom-ui-toolkit";
-import "@zoom/videosdk-ui-toolkit/dist/videosdk-zoom-ui-toolkit.css";
+import uitoolkit from "@zoom/videosdk-ui-toolkit";
+import "@zoom/videosdk-ui-toolkit/dist/videosdk-ui-toolkit.css";
 import { useEffect, useRef } from "react";
 
 function VideoSession({ jwt, sessionName, userName }) {
@@ -196,13 +196,13 @@ uitoolkit.closeSession(sessionContainer);
 
 | Framework | Repository |
 |-----------|------------|
-| React | [zoom/videosdk-zoom-ui-toolkit-react-sample](https://github.com/zoom/videosdk-zoom-ui-toolkit-react-sample) |
-| Angular | [zoom/videosdk-zoom-ui-toolkit-angular-sample](https://github.com/zoom/videosdk-zoom-ui-toolkit-angular-sample) |
-| Vue.js | [zoom/videosdk-zoom-ui-toolkit-vuejs-sample](https://github.com/zoom/videosdk-zoom-ui-toolkit-vuejs-sample) |
-| Vanilla JS | [zoom/videosdk-zoom-ui-toolkit-javascript-sample](https://github.com/zoom/videosdk-zoom-ui-toolkit-javascript-sample) |
+| React | [zoom/videosdk-ui-toolkit-react-sample](https://github.com/zoom/videosdk-ui-toolkit-react-sample) |
+| Angular | [zoom/videosdk-ui-toolkit-angular-sample](https://github.com/zoom/videosdk-ui-toolkit-angular-sample) |
+| Vue.js | [zoom/videosdk-ui-toolkit-vuejs-sample](https://github.com/zoom/videosdk-ui-toolkit-vuejs-sample) |
+| Vanilla JS | [zoom/videosdk-ui-toolkit-javascript-sample](https://github.com/zoom/videosdk-ui-toolkit-javascript-sample) |
 
 ## Resources
 
 - **Official docs**: https://developers.zoom.us/docs/video-sdk/web/ui-toolkit/
-- **npm package**: https://www.npmjs.com/package/@zoom/videosdk-zoom-ui-toolkit
-- **GitHub**: https://github.com/zoom/videosdk-zoom-ui-toolkit-web
+- **npm package**: https://www.npmjs.com/package/@zoom/videosdk-ui-toolkit
+- **GitHub**: https://github.com/zoom/videosdk-ui-toolkit-web
