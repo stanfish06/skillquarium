@@ -204,6 +204,14 @@ class GuidanceTests(unittest.TestCase):
             "\n## Phase 4:", 1
         )[0]
         evaluator = workflow.split("## agent: `persona-evaluator`\n", 1)[1]
+        frontmatter = workflow.split("---\n", 2)[1]
+        self.assertIn("id: pi", frontmatter)
+        self.assertIn("model-provider: github", frontmatter)
+        self.assertNotIn("id: claude", frontmatter)
+        self.assertIn("bare: true", frontmatter)
+        self.assertIn('"method": "pi-subagent-tool"', workflow)
+        self.assertIn("`subagent` tool", workflow)
+        self.assertNotIn("Claude Code sub-agent", workflow)
         for label, source in (("probe", probe), ("evaluator", evaluator)):
             with self.subTest(source=label):
                 self.assertIn("ambient", source)
@@ -306,6 +314,17 @@ class GuidanceTests(unittest.TestCase):
             triggers,
         )
 
+    def test_trigger_prefix_and_milestone_tool_guidance(self):
+        triggers = (ROOT / ".github/aw/triggers.md").read_bytes()
+        self.assertIn(
+            b"By default, `pull_request` triggers block all forks and only allow PRs from the same repository.",
+            triggers[:8000],
+        )
+
+        mcp_tools = normalized((ROOT / ".github/aw/github-mcp-server-tools.md").read_text())
+        self.assertIn("do not expose a milestone list/read operation", mcp_tools)
+        self.assertIn("report milestone data unavailable", mcp_tools)
+
     def test_workflow_guidance_covers_deterministic_checks_outputs_and_pr_diffs(self):
         patterns = normalized((ROOT / ".github/aw/workflow-patterns.md").read_text())
         self.assertIn("Prefer `steps:` for fixed checks such as status probes, deterministic diffs, or policy tests", patterns)
@@ -341,6 +360,35 @@ class GuidanceTests(unittest.TestCase):
             with self.subTest(agent=path):
                 self.assertTrue(routes[0].startswith("- **Creating new workflows**"))
                 self.assertTrue(routes[-1].startswith("- **Local SDLC issue bootstrap"))
+
+    def test_agent_entry_prompt_contract_fits_prefix(self):
+        paths = (".github/agents/agentic-workflows.md", "pkg/cli/data/agentic_workflows_agent.md")
+        self.assertEqual((ROOT / paths[0]).read_bytes(), (ROOT / paths[1]).read_bytes())
+        for path in paths:
+            data = (ROOT / path).read_bytes()
+            marker = b"<!-- instruction-prefix-end -->"
+            prefix, found, _ = data.partition(marker)
+            with self.subTest(agent=path):
+                self.assertTrue(found)
+                self.assertEqual(data.count(marker), 1)
+                self.assertLessEqual(len(prefix) + len(marker), 7500)
+                contract = (prefix + marker).decode("utf-8")
+                for required in (
+                    "Do not dispatch workflows to obtain evidence",
+                    "safe-outputs.md",
+                    "verification and output",
+                    "`noop`",
+                    "`report_incomplete`",
+                    "failure clustering",
+                    "debug-bootstrap.md",
+                    "resolved guidance repository/ref",
+                    "asciicharts.md",
+                    "never merge manifest-only PRs",
+                    "Bash is enabled by default",
+                    "`gh aw run` over",
+                    "Also load it after the primary create/update/debug/upgrade prompt",
+                ):
+                    self.assertIn(required, contract)
 
     def test_squad_is_discoverable_from_instructions_and_pattern_router(self):
         for path in (
@@ -1491,6 +1539,20 @@ class GuidanceTests(unittest.TestCase):
         )[1].split("\n## ", 1)[0]
         self.assertIn("Remove `edit` and other write-capable tools", checklist)
         self.assertIn("use `safe-outputs.add-comment`", checklist)
+
+    def test_persona_evaluation_guidance_fits_and_stays_isolated(self):
+        creator = (ROOT / ".github/aw/create-agentic-workflow.md").read_bytes()
+        self.assertLessEqual(len(creator), 8000)
+        text = creator.decode("utf-8")
+        self.assertIn("Except for persona evaluation, read these required references", text)
+        self.assertIn("Except for persona evaluation, load the optional target repository overlay", text)
+        ad_hoc = text.split("## Ad Hoc Evaluation Mode\n", 1)[1].split(
+            "\n### Invocation Surface", 1
+        )[0]
+        self.assertIn("use only routed guidance", ad_hoc)
+        self.assertIn("never read `AGENTS.md`, skill files or git state", ad_hoc)
+        self.assertIn("## Final Steps", text)
+        self.assertIn("Compilation does not execute", text)
 
     def test_persona_rotation_finishes_remaining_personas(self):
         explorer = (ROOT / ".github/workflows/agent-persona-explorer.md").read_text()

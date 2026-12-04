@@ -52,7 +52,7 @@ Use this checklist to verify that generated Docker project setup follows the ski
 
 ## Validation script
 
-Run the bundled script from the project root before the broader smoke tests, with the script path resolved under the skill directory:
+When the skill includes `scripts/`, run the bundled script from the project root before the broader smoke tests, with the script path resolved under the skill directory:
 
 ```bash
 bash "<skill-dir>/scripts/verify-setup.sh" [--help]
