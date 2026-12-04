@@ -2,10 +2,10 @@
 
 ## 1. A server binds where and how you intend
 ```bash
-docker agent serve mcp ./agent.yaml --http --listen 127.0.0.1:9090 --auth-token "$TOKEN" &
+docker agent serve mcp ./agent.yaml --http --listen 127.0.0.1:9090 --auth-token throwaway-test-token &
 sleep 1
 curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:9090/         # no token
-curl -s -o /dev/null -w "%{http_code}\n" -H "Authorization: Bearer $TOKEN" http://127.0.0.1:9090/
+curl -s -o /dev/null -w "%{http_code}\n" -H "Authorization: Bearer throwaway-test-token" http://127.0.0.1:9090/
 ```
 Pass: the process reports it is listening on the given address; the request
 without the bearer token is rejected (non-2xx, typically 401), and the
