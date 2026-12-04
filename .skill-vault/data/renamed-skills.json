@@ -71,10 +71,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/emilkowalski/skills.git",
       "skillPath": "skills/ask-emil/SKILL.md",
-      "skillFolderHash": "7da3d47af274c796c2f9f599db70619e1a3a734f",
+      "skillFolderHash": "2e56dd6173cb4f0f9e13c69d0c4d4eb80d6f5404",
       "rewriteRefs": true,
       "installedAt": "2026-11-25T12:38:55.162Z",
-      "updatedAt": "2026-11-25T12:38:55.162Z"
+      "updatedAt": "2026-12-03T07:11:27.679Z"
     },
     "emil-ask-sonner": {
       "upstreamName": "ask-sonner",
@@ -137,10 +137,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/emilkowalski/skills.git",
       "skillPath": "skills/gestures/SKILL.md",
-      "skillFolderHash": "759639ab6e4ad2a8578dbf3a4d8cae7a43ecc64f",
+      "skillFolderHash": "5ba4049881b07f9781e2156ef311637f4b4b6daf",
       "rewriteRefs": true,
       "installedAt": "2026-11-25T12:38:55.162Z",
-      "updatedAt": "2026-11-25T12:38:55.162Z"
+      "updatedAt": "2026-11-30T19:05:39.636Z"
     },
     "emil-improve-animations": {
       "upstreamName": "improve-animations",
@@ -181,10 +181,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/emilkowalski/skills.git",
       "skillPath": "skills/pick-ui-library/SKILL.md",
-      "skillFolderHash": "0fec768a94dee684dcbd0b8da8a438ca214443d0",
+      "skillFolderHash": "334d4ea8c0e85462389925d88ffd513b8de7ae62",
       "rewriteRefs": true,
       "installedAt": "2026-11-25T12:38:55.162Z",
-      "updatedAt": "2026-11-25T12:38:55.162Z"
+      "updatedAt": "2026-11-30T19:05:39.636Z"
     },
     "emil-prototype": {
       "upstreamName": "prototype",

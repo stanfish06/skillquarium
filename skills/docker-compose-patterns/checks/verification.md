@@ -4,7 +4,7 @@ Run these checks against every generated `compose.yaml` before considering it co
 
 ## 1. Syntax and schema validation
 
-Run the bundled script from the project root (the directory that contains `compose.yaml`), with the script path resolved under the skill directory:
+When the skill includes `scripts/`, run the bundled script from the project root (the directory that contains `compose.yaml`), with the script path resolved under the skill directory:
 
 ```bash
 bash "<skill-dir>/scripts/verify-compose.sh" [--help]

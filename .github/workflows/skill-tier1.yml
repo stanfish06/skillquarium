@@ -10,10 +10,15 @@ name: Skill Tier 1
 # job fails only when the evaluator produces no report for a skill.
 #
 # pull_request       scans the skills the PR changes. Read-only.
-# workflow_dispatch  sweeps every skill in 16 shards, merges the shards, and on
-#                    master commits eval/tier1/results.jsonl, which the TUI's
-#                    Tier 1 column reads. Shares vault-write with the other
-#                    committing workflows.
+# push to master     scans the skills the push changed and records them.
+# workflow_dispatch  with `changed`, the same for skills changed since that
+#                    commit; update-skills.yml dispatches it after each sync,
+#                    because its [skip ci] GITHUB_TOKEN push fires no push event.
+#                    Without `changed`, sweeps every skill in 16 shards.
+#
+# The record job merges results into eval/tier1/results.jsonl, which the TUI's
+# Tier 1 column reads, and commits it on master. It alone shares vault-write
+# with the other committing workflows, so a long scan never holds up a sync.
 
 on:
   pull_request:
@@ -21,7 +26,16 @@ on:
       - "skills/**"
       - ".skill-vault/src/eval/**"
       - ".github/workflows/skill-tier1.yml"
+  push:
+    branches: [master]
+    paths:
+      - "skills/**"
   workflow_dispatch:
+    inputs:
+      changed:
+        description: "Scan and record only skills changed since this commit; empty sweeps every skill"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -67,8 +81,52 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+  incremental:
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.changed != '')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.2"
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: .skill-vault/src/eval/tier1.ts
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.local/share/skillevaluator/runtimes
+          key: skillevaluator-runtimes-${{ runner.os }}-${{ hashFiles('.skill-vault/src/eval/tier1.ts') }}
+
+      - run: bun install --frozen-lockfile --cwd .skill-vault
+
+      - name: Tier 1 on skills changed since ${{ github.event.before || inputs.changed }}
+        env:
+          BASE: ${{ github.event_name == 'push' && github.event.before || inputs.changed }}
+        run: |
+          # a push that creates the branch has no before commit
+          if [ "$BASE" = "0000000000000000000000000000000000000000" ]; then BASE=HEAD~1; fi
+          ./skillquarium eval tier1 --changed "$BASE" --no-record --out tier1-reports
+
+      # named like the sweep shards so the record job's pattern picks it up
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tier1-shard-changed
+          path: |
+            tier1-reports
+            !tier1-reports/**/*.html
+          if-no-files-found: ignore
+          retention-days: 30
+
   sweep:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && inputs.changed == ''
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
@@ -109,9 +167,10 @@ jobs:
           retention-days: 30
 
   record:
-    needs: sweep
-    # merge whatever shards produced; a shard with evaluator errors still uploads its results
-    if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' }}
+    needs: [sweep, incremental]
+    # merge whatever shards produced; a shard with evaluator errors still uploads its results.
+    # One of the two needs is always skipped, and !cancelled() runs past that.
+    if: ${{ !cancelled() && github.event_name != 'pull_request' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -137,7 +196,11 @@ jobs:
           path: shards
 
       - name: Merge shards into eval/tier1/results.jsonl
-        run: ./skillquarium eval tier1 --merge shards/*/results.jsonl
+        run: |
+          shopt -s nullglob
+          files=(shards/*/results.jsonl)
+          if [ ${#files[@]} -eq 0 ]; then echo "No results uploaded — nothing to merge."; exit 0; fi
+          ./skillquarium eval tier1 --merge "${files[@]}"
 
       - name: Commit results
         if: github.ref == 'refs/heads/master'

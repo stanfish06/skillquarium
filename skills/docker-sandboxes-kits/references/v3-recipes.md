@@ -191,8 +191,11 @@ passes, because it is staying out of the home entirely. The same run warns
 under `overlay-links-resolve` for every symlink the overlay's own layers do
 not resolve; see the composition shortcut below for why that is a warning.
 
-What it does not judge is **every other owner**. Use the bundled audit,
-resolving `SKILL_DIR` to this installed skill's directory (Python 3.11+):
+What it does not judge is **every other owner**. When the skill includes
+`scripts/`, use the bundled audit, resolving `SKILL_DIR` to this installed
+skill's directory (Python 3.11+); some distributions, such as the Claude
+plugin, omit it, so report that the owner inventory was not run instead of
+claiming the overlay passed:
 
 ```sh
 python3 "$SKILL_DIR/scripts/audit-layer-owners.py" /tmp/layout <version>

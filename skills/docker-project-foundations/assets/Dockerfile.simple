@@ -4,7 +4,7 @@
 FROM node:22-slim AS deps
 WORKDIR /app
 COPY --link package.json package-lock.json ./
-# Private registries: docker buildx build --secret id=npmrc,src="$HOME/.npmrc" .
+# Private registries: docker buildx build --secret id=npmrc,src=<path-to-.npmrc> .
 RUN --mount=type=secret,id=npmrc,target=/root/.npmrc,required=false \
     npm ci
 

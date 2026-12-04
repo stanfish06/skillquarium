@@ -4,7 +4,7 @@ Use these checks to verify a generated Dockerfile meets quality standards.
 
 ## Scripted verification
 
-Run the bundled script from the project root (the directory that contains the `Dockerfile`), with the script path resolved under the skill directory:
+When the skill includes `scripts/`, run the bundled script from the project root (the directory that contains the `Dockerfile`), with the script path resolved under the skill directory:
 
 ```bash
 bash "<skill-dir>/scripts/verify-build.sh" [--help] [IMAGE_NAME]
