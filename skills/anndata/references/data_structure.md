@@ -321,4 +321,4 @@ if adata.is_view:
 
 ## Verified upstream contract
 
-Reviewed against AnnData 0.13.4 source and the official [object API](https://anndata.readthedocs.io/en/stable/generated/anndata.AnnData.html), [raw semantics](https://anndata.readthedocs.io/en/stable/generated/anndata.AnnData.raw.html), [on-disk encodings](https://anndata.readthedocs.io/en/stable/fileformat-prose.html), and [0.13 release changes](https://anndata.readthedocs.io/en/stable/release-notes/). Examples with invented metadata and random arrays illustrate structure, not validated biological embeddings or graphs.
+Reviewed against AnnData 0.13.4 source and the official [object API](https://anndata.readthedocs.io/en/latest/generated/anndata.AnnData.html), [raw semantics](https://anndata.readthedocs.io/en/latest/generated/anndata.AnnData.raw.html), [on-disk encodings](https://anndata.readthedocs.io/en/latest/fileformat-prose.html), and [0.13 release changes](https://anndata.readthedocs.io/en/latest/release-notes/). Examples with invented metadata and random arrays illustrate structure, not validated biological embeddings or graphs.

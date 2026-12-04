@@ -488,10 +488,10 @@ categoricals, named layers, raw feature names, and relevant `uns` provenance.
 Native formats use versioned AnnData encodings; a root-level arbitrary dataset
 is not a named layer.
 
-Sources: [I/O API](https://anndata.readthedocs.io/en/stable/api.html),
-[read_h5ad](https://anndata.readthedocs.io/en/stable/generated/anndata.io.read_h5ad.html),
-[read_mtx](https://anndata.readthedocs.io/en/stable/generated/anndata.io.read_mtx.html),
-[read_lazy](https://anndata.readthedocs.io/en/stable/generated/anndata.experimental.read_lazy.html),
-[write_csvs](https://anndata.readthedocs.io/en/stable/generated/anndata.AnnData.write_csvs.html),
-[on-disk specification](https://anndata.readthedocs.io/en/stable/fileformat-prose.html),
+Sources: [I/O API](https://anndata.readthedocs.io/en/latest/api.html),
+[read_h5ad](https://anndata.readthedocs.io/en/latest/generated/anndata.io.read_h5ad.html),
+[read_mtx](https://anndata.readthedocs.io/en/latest/generated/anndata.io.read_mtx.html),
+[read_lazy](https://anndata.readthedocs.io/en/latest/generated/anndata.experimental.read_lazy.html),
+[write_csvs](https://anndata.readthedocs.io/en/latest/generated/anndata.AnnData.write_csvs.html),
+[on-disk specification](https://anndata.readthedocs.io/en/latest/fileformat-prose.html),
 and installed AnnData 0.13.4 I/O source.

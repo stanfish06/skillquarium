@@ -51,7 +51,7 @@ Current API notes:
 - Zarr v3 and automatic sharding are the defaults; the Python dependency is Zarr >=3. Dense H5AD `X` remains writable with `backed="r+"`, but backed sparse item assignment is unsupported in 0.13.
 - `AnnLoader` and Loom reading/writing are deprecated. `AnnCollection` and other experimental APIs need the caveats in the references.
 
-These changes are documented in the [official release notes](https://anndata.readthedocs.io/en/stable/release-notes/). The live docs header still displayed 0.13.3.post0 at review; behavior below was also checked against installed 0.13.4 source.
+These changes are documented in the [official release notes](https://anndata.readthedocs.io/en/latest/release-notes/). The live docs header still displayed 0.13.3.post0 at review; behavior below was also checked against installed 0.13.4 source.
 
 ## Quick Start
 
@@ -321,7 +321,7 @@ mdata = mu.MuData({'rna': adata_rna, 'protein': adata_protein})
 ### PyTorch integration
 
 `anndata.experimental.AnnLoader` is deprecated since 0.12.17. Follow the official
-[annbatch migration tutorial](https://anndata.readthedocs.io/en/stable/tutorials/notebooks/annbatch.html)
+[annbatch migration tutorial](https://anndata.readthedocs.io/en/latest/tutorials/notebooks/annbatch.html)
 for `annbatch.Loader`; no training run or GPU compatibility is claimed here.
 
 ### Third-party storage compatibility
@@ -391,7 +391,7 @@ assert adata.obs['batch'].notna().all()
 In H5AD backed mode, `r+` supports in-place dense `X` updates, not sparse `X`
 item assignment in 0.13, nor arbitrary edits to `obs`, `var`, or `uns`. Write those edits to a new file and reopen it to verify they
 survived. Close the source with `adata.file.close()` when finished; materialize
-any needed subsets before closing. See the [backed I/O contract](https://anndata.readthedocs.io/en/stable/generated/anndata.io.read_h5ad.html).
+any needed subsets before closing. See the [backed I/O contract](https://anndata.readthedocs.io/en/latest/generated/anndata.io.read_h5ad.html).
 
 ```python
 # Open in backed mode
