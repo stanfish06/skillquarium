@@ -4,9 +4,9 @@
   "skills": 2272,
   "expert_profiles": 503,
   "nodes": 2345,
-  "edges": 17042,
+  "edges": 17038,
   "generic_names_blocked": 32,
-  "tier1_edges": 5059,
+  "tier1_edges": 5057,
   "tier2_edges": 805,
   "alias_edges": 4736,
   "discipline_edges": 599,
@@ -20,13 +20,13 @@
   "orphan_count": 123,
   "orphan_rate": 0.0541,
   "by_provenance": {
-   "EXTRACTED": 16256,
+   "EXTRACTED": 16252,
    "ASSERTED": 668,
    "INFERRED": 118
   },
   "by_relation": {
    "in_domain": 2272,
-   "references": 13440,
+   "references": 13436,
    "in_discipline": 599,
    "touches": 544,
    "has_step": 69,
@@ -7364,7 +7364,7 @@
    "id": "databricks-ml-training",
    "type": "Skill",
    "label": "databricks-ml-training",
-   "description": "Train ML models on Databricks. Use for: classification/regression/deep-learning (XGBoost, scikit-learn, LightGBM, PyTorch) with Optuna, @prod/@challenger aliases, batch scoring (spark_udf for plain models, fe.score_batch for Feature Views-backed), custom PyFunc, custom ResponsesAgent (LangGraph + UC Function/Vector Search); feature engineering with Feature Views (Feature, create_feature, DeltaTableSource/SdpSource/StreamSource/RequestSource, RollingWindow/SawtoothWindow/SlidingWindow/TumblingWindow, compute_features, point-in-time create_training_set, materialize_features to offline Delta + Lakebase online store, streaming features, Feature Serving). NOT for: endpoint ops (databricks-model-serving), MLflow evaluation (databricks-mlflow-evaluation).",
+   "description": "Train ML models on Databricks, and build real-time ML end to end. Use for: real-time / online predictions served from an endpoint (Feature Views -> online feature store -> Model Serving with automatic feature lookup; see references/realtime-serving.md); classification/regression/deep-learning (XGBoost, scikit-learn, LightGBM, PyTorch) with Optuna, @prod/@challenger aliases, batch scoring (spark_udf for plain models, fe.score_batch for Feature Views-backed), custom PyFunc, custom ResponsesAgent (LangGraph + UC Function/Vector Search); Databricks Feature Store work: feature engineering with Feature Views (Feature, create_feature, DeltaTableSource/SdpSource/StreamSource/RequestSource, RollingWindow/SawtoothWindow/SlidingWindow/TumblingWindow, compute_features, point-in-time create_training_set, materialize_features to offline Delta + Lakebase online store, streaming features, Feature Serving). NOT for: endpoint ops (databricks-model-serving), MLflow evaluation (databricks-mlflow-evaluation).",
    "source": "skills/databricks-ml-training/SKILL.md",
    "aliases": [
     "databricks ml training"
@@ -7394,7 +7394,7 @@
    "id": "databricks-model-serving",
    "type": "Skill",
    "label": "databricks-model-serving",
-   "description": "Databricks Model Serving endpoint lifecycle and ops. Use when asked to: CRUD serving endpoints (CLI or MLflow Deployments client); configure traffic routing for A/B / canary deploys and zero-downtime version swaps; retrieve OpenAPI schemas; inspect logs, metrics, or permissions; manage legacy AI Gateway rate limits (not Unity Gateway); discover Foundation Model API endpoints at runtime; integrate endpoints into Databricks Apps; or stream from off-platform clients (Vercel AI SDK v6, standalone Node.js). NOT for: Unity Gateway CRUD and management (databricks-unity-gateway), training, MLflow autologging, UC registration, custom PyFunc/ResponsesAgent authoring (databricks-ml-training); no-code document / data agents incl. legacy Knowledge Assistants & Supervisor Agents (databricks-genie-agents); MLflow evaluation (databricks-mlflow-evaluation).",
+   "description": "Databricks Model Serving endpoint lifecycle and ops. Use when asked to: serve a Feature Views model with automatic online feature lookup (see the databricks-ml-training real-time predictions section); CRUD serving endpoints (CLI or MLflow Deployments client); configure traffic routing for A/B / canary deploys and zero-downtime version swaps; retrieve OpenAPI schemas; inspect logs, metrics, or permissions; manage legacy AI Gateway rate limits (not Unity Gateway); discover Foundation Model API endpoints at runtime; integrate endpoints into Databricks Apps; or stream from off-platform clients (Vercel AI SDK v6, standalone Node.js). NOT for: Unity Gateway CRUD and management (databricks-unity-gateway), training, MLflow autologging, UC registration, custom PyFunc/ResponsesAgent authoring (databricks-ml-training); no-code document / data agents incl. legacy Knowledge Assistants & Supervisor Agents (databricks-genie-agents); MLflow evaluation (databricks-mlflow-evaluation).",
    "source": "skills/databricks-model-serving/SKILL.md",
    "aliases": [
     "databricks model serving"
@@ -65587,15 +65587,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "scikit-learn named in databricks-ml-training/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "databricks-ml-training",
-   "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in databricks-ml-training/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -134712,15 +134703,6 @@
   {
    "src": "pnpm",
    "rel": "references",
-   "dst": "setup-matt-pocock-skills",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "pnpm named in setup-matt-pocock-skills/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "pnpm",
-   "rel": "references",
    "dst": "setup-pre-commit",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -160407,15 +160389,6 @@
   {
    "src": "setup-matt-pocock-skills",
    "rel": "references",
-   "dst": "pnpm",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "pnpm named in setup-matt-pocock-skills/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "setup-matt-pocock-skills",
-   "rel": "references",
    "dst": "search-company-knowledge",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -169564,15 +169537,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "telemetry named in cost-management/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "databricks-ml-training",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in databricks-ml-training/SKILL.md body",
    "status": "accepted"
   },
   {
