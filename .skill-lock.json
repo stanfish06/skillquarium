@@ -1275,9 +1275,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/agent-browser.git",
       "skillPath": "skill-data/core/SKILL.md",
-      "skillFolderHash": "71c5d165efc55ee6bd7efa394ab3eea159187d84",
+      "skillFolderHash": "e18e1dd8ee91cd184dc075c33ce44366fe30cec2",
       "installedAt": "2026-06-09T19:25:40.383Z",
-      "updatedAt": "2026-12-05T15:35:12.953Z"
+      "updatedAt": "2026-12-06T15:37:59.609Z"
     },
     "dogfood": {
       "source": "vercel-labs/agent-browser",
@@ -8792,9 +8792,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/max-sixty/worktrunk.git",
       "skillPath": "skills/worktrunk/SKILL.md",
-      "skillFolderHash": "e71da57e4f6b1efd93cdf795c8006ab07d3208c1",
+      "skillFolderHash": "4d96357a6ecb801aaa3a9fd58469c410a488ba77",
       "installedAt": "2026-08-13T09:15:09.693Z",
-      "updatedAt": "2026-12-04T14:47:24.039Z"
+      "updatedAt": "2026-12-06T15:38:22.023Z"
     },
     "ast-grep": {
       "source": "ast-grep/agent-skill",
@@ -8819,9 +8819,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/github/gh-aw.git",
       "skillPath": ".github/skills/agentic-workflows/SKILL.md",
-      "skillFolderHash": "41f51c4b6a74c7a58b0b72d05062fe1ef6af66d7",
+      "skillFolderHash": "993aafae3f2fe8e1d7698ff0d1a868b88db1a517",
       "installedAt": "2026-08-17T03:21:27.911Z",
-      "updatedAt": "2026-12-05T15:35:41.867Z"
+      "updatedAt": "2026-12-06T15:38:36.723Z"
     },
     "reverse-skill-router": {
       "source": "zhaoxuya520/reverse-skill",
@@ -9527,9 +9527,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/Imbad0202/academic-research-skills.git",
       "skillPath": "academic-paper/SKILL.md",
-      "skillFolderHash": "2d7981c6652df2f329e1e7a9e43775cee0c37fd3",
+      "skillFolderHash": "72440917d406547452dbc7fed0b3caefc359bc7b",
       "installedAt": "2026-08-21T01:50:31.544Z",
-      "updatedAt": "2026-11-28T15:29:29.539Z"
+      "updatedAt": "2026-12-06T15:38:41.289Z"
     },
     "academic-paper-reviewer": {
       "source": "Imbad0202/academic-research-skills",
@@ -10624,9 +10624,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-pipelines/SKILL.md",
-      "skillFolderHash": "24395206f1b9ffb61fb15067a0c28d79186d52ae",
+      "skillFolderHash": "41314a9b2627ea1919437469c87ee447b7ec1069",
       "installedAt": "2026-08-23T17:20:36.191Z",
-      "updatedAt": "2026-12-05T15:36:03.736Z"
+      "updatedAt": "2026-12-06T15:38:47.640Z"
     },
     "databricks-python-sdk": {
       "source": "databricks/databricks-agent-skills",
