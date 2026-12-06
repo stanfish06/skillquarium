@@ -2,7 +2,7 @@
 name: research-lookup
 description: "Compiles current scholarly evidence for a scientific manuscript or research brief when the user explicitly asks to gather literature, references, background evidence, competing findings, or a manuscript research packet. Uses Parallel Search by default, Parallel Extract for source retrieval, Parallel Research for explicitly deep/exhaustive work, optional explicit Parallel Chat, and optional Perplexity only when requested or allowed as a failure fallback."
 license: MIT license
-compatibility: Requires Python 3.10+ and network access; targets parallel-web-tools CLI 0.9.3 for Search, Extract, and Research. Explicit Chat requires requests and PARALLEL_API_KEY; optional Perplexity through openrouter.ai requires requests and OPENROUTER_API_KEY.
+compatibility: Requires Python 3.10+ and network access; targets parallel-web-tools CLI 1.1.0 for Search, Extract, and Research. Explicit Chat requires requests and PARALLEL_API_KEY; optional Perplexity through openrouter.ai requires requests and OPENROUTER_API_KEY.
 metadata:
   version: "1.7"
   last-reviewed: "2026-09-30"
@@ -321,7 +321,7 @@ parallel-cli auth
 If the CLI is missing, install the reviewed version in an isolated environment:
 
 ```bash
-uv tool install "parallel-web-tools[cli]==0.9.3"
+uv tool install "parallel-web-tools[cli]==1.1.0"
 parallel-cli login
 ```
 
@@ -334,7 +334,7 @@ Existing CLI installations can differ: confirm `parallel-cli --version` and loca
 `--help` before use; the upstream CLI guide still contains the removed `--device` flag.
 
 The examples that contact services are illustrative. The 2026-09-30 review checked
-official schemas, CLI 0.9.3 help/source, public model metadata, and mocked integration
+official schemas, CLI 1.1.0 help/source, public model metadata, and mocked integration
 tests; it did not submit authenticated Search, Extract, Research, Chat, or Perplexity
 requests. See [reviewed API contracts](references/api-contracts.md) for endpoint,
 auth, response, and compatibility details.

@@ -2,7 +2,7 @@
 name: parallel-web
 description: "Uses Parallel CLI for web search, URL extraction, deep research, structured data enrichment, entity discovery, and recurring web monitoring. Best for requests that explicitly need current web evidence, academic-source discovery, repeated entity lookups, exhaustive reports, or ongoing change tracking."
 license: MIT
-compatibility: Requires parallel-cli 0.9.3, internet access, and a Parallel API key or CLI login. Python package installation requires Python 3.10+.
+compatibility: Requires parallel-cli 1.1.0, internet access, and a Parallel API key or CLI login. Python package installation requires Python 3.10+.
 metadata:
   version: "1.5"
   last-reviewed: "2026-09-30"
@@ -19,7 +19,7 @@ metadata:
 
 A unified skill for Parallel's web-intelligence workflows. For scientific topics, prefer primary literature and authoritative institutional sources.
 
-Reviewed against official API documentation and `parallel-web-tools` 0.9.3. Commands were checked locally, including offline dry runs; networked examples are illustrative and were not submitted as paid jobs or monitor mutations. See [API contracts and sources](references/api-contracts.md) for version boundaries and CLI response differences.
+Reviewed against official API documentation and `parallel-web-tools` 1.1.0. Commands were checked locally, including offline dry runs; networked examples are illustrative and were not submitted as paid jobs or monitor mutations. See [API contracts and sources](references/api-contracts.md) for version boundaries and CLI response differences.
 
 ## Routing — pick the right capability
 
@@ -93,7 +93,7 @@ For a standalone binary, `parallel-cli update --check` checks for updates. For a
 If missing, install the reviewed release in an isolated uv tool environment:
 
 ```bash
-uv tool install "parallel-web-tools[cli]==0.9.3"
+uv tool install "parallel-web-tools[cli]==1.1.0"
 ```
 
 Upgrade an existing uv installation when the user asks for the latest release:

@@ -184,7 +184,7 @@
       "source": "neo4j-contrib/neo4j-skills",
       "file": "README.md",
       "find": "# Or download directly\ncurl -L https://github.com/neo4j/neo4j-kafka-connector/releases/latest/download/neo4j-kafka-connector.zip \\\n     -o neo4j-kafka-connector.zip\n",
-      "replace": "# Or download directly. The release asset is named neo4j-kafka-connect-neo4j-<version>\n# and carries the version, so there is no static latest/download name \u2014 resolve it first.\nVERSION=$(curl -fsSL https://api.github.com/repos/neo4j/neo4j-kafka-connector/releases/latest \\\n  | sed -n 's/.*\"tag_name\": *\"\\([^\"]*\\)\".*/\\1/p')\ncurl -fL \"https://github.com/neo4j/neo4j-kafka-connector/releases/latest/download/neo4j-kafka-connect-neo4j-${VERSION}.zip\" \\\n     -o \"neo4j-kafka-connect-neo4j-${VERSION}.zip\"\n"
+      "replace": "# Or download directly. The release asset is named neo4j-kafka-connect-neo4j-<version>\n# and carries the version, so there is no static latest/download name — resolve it first.\nVERSION=$(curl -fsSL https://api.github.com/repos/neo4j/neo4j-kafka-connector/releases/latest \\\n  | sed -n 's/.*\"tag_name\": *\"\\([^\"]*\\)\".*/\\1/p')\ncurl -fL \"https://github.com/neo4j/neo4j-kafka-connector/releases/latest/download/neo4j-kafka-connect-neo4j-${VERSION}.zip\" \\\n     -o \"neo4j-kafka-connect-neo4j-${VERSION}.zip\"\n"
     }
   ],
   "ui-toolkit": [
@@ -5752,6 +5752,61 @@
       "source": "grafana/skills",
       "find": "- [Helm chart `mimir-distributed`](https://github.com/grafana/mimir/tree/main/operations/helm/charts/mimir-distributed)\n",
       "replace": "- [Helm chart `mimir-distributed`](https://github.com/grafana/mimir/tree/main/operations/helm/charts/mimir-distributed) (deprecation notice: [grafana/mimir#17112](https://github.com/grafana/mimir/issues/17112))\n"
+    }
+  ],
+  "parallel-web": [
+    {
+      "id": "parallel-cli-oauth-pin-stale",
+      "issue": 1539,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "compatibility: Requires parallel-cli 0.9.3, internet access, and a Parallel API key or CLI login. Python package installation requires Python 3.10+.",
+      "replace": "compatibility: Requires parallel-cli 1.1.0, internet access, and a Parallel API key or CLI login. Python package installation requires Python 3.10+."
+    },
+    {
+      "id": "parallel-cli-oauth-pin-stale-reviewed-line",
+      "issue": 1539,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "Reviewed against official API documentation and `parallel-web-tools` 0.9.3. Commands were checked locally,",
+      "replace": "Reviewed against official API documentation and `parallel-web-tools` 1.1.0. Commands were checked locally,"
+    },
+    {
+      "id": "parallel-cli-oauth-pin-stale-install-cmd",
+      "issue": 1539,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "uv tool install \"parallel-web-tools[cli]==0.9.3\"",
+      "replace": "uv tool install \"parallel-web-tools[cli]==1.1.0\""
+    }
+  ],
+  "literature-review": [
+    {
+      "id": "parallel-cli-oauth-pin-stale",
+      "issue": 1539,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "# CLI syntax checked with parallel-cli 0.9.3\nuv tool install \"parallel-web-tools[cli]==0.9.3\"",
+      "replace": "# CLI syntax checked with parallel-cli 1.1.0\nuv tool install \"parallel-web-tools[cli]==1.1.0\""
+    }
+  ],
+  "research-lookup": [
+    {
+      "id": "parallel-cli-oauth-pin-stale",
+      "issue": 1539,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "compatibility: Requires Python 3.10+ and network access; targets parallel-web-tools CLI 0.9.3 for Search, Extract, and Research. Explicit Chat requires requests and PARALLEL_API_KEY; optional Perplexity through openrouter.ai requires requests and OPENROUTER_API_KEY.",
+      "replace": "compatibility: Requires Python 3.10+ and network access; targets parallel-web-tools CLI 1.1.0 for Search, Extract, and Research. Explicit Chat requires requests and PARALLEL_API_KEY; optional Perplexity through openrouter.ai requires requests and OPENROUTER_API_KEY."
+    },
+    {
+      "id": "parallel-cli-oauth-pin-stale-install-cmd",
+      "issue": 1539,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "uv tool install \"parallel-web-tools[cli]==0.9.3\"",
+      "replace": "uv tool install \"parallel-web-tools[cli]==1.1.0\""
+    },
+    {
+      "id": "parallel-cli-oauth-pin-stale-review-note",
+      "issue": 1539,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "official schemas, CLI 0.9.3 help/source, public model metadata, and mocked integration",
+      "replace": "official schemas, CLI 1.1.0 help/source, public model metadata, and mocked integration"
     }
   ]
 }

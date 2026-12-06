@@ -175,8 +175,8 @@ review is in [references/example_workflow.md](references/example_workflow.md).
 
 ### Optional search CLI
 ```bash
-# CLI syntax checked with parallel-cli 0.9.3
-uv tool install "parallel-web-tools[cli]==0.9.3"
+# CLI syntax checked with parallel-cli 1.1.0
+uv tool install "parallel-web-tools[cli]==1.1.0"
 # Authenticate: parallel-cli auth (or set PARALLEL_API_KEY)
 ```
 
