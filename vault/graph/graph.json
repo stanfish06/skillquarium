@@ -4,11 +4,11 @@
   "skills": 2286,
   "expert_profiles": 503,
   "nodes": 2359,
-  "edges": 17138,
+  "edges": 17136,
   "generic_names_blocked": 32,
-  "tier1_edges": 5107,
+  "tier1_edges": 5106,
   "tier2_edges": 805,
-  "alias_edges": 4772,
+  "alias_edges": 4771,
   "discipline_edges": 599,
   "ambiguous_aliases": 36,
   "artifact_edges": 544,
@@ -20,13 +20,13 @@
   "orphan_count": 125,
   "orphan_rate": 0.0547,
   "by_provenance": {
-   "EXTRACTED": 16352,
+   "EXTRACTED": 16350,
    "ASSERTED": 668,
    "INFERRED": 118
   },
   "by_relation": {
    "in_domain": 2286,
-   "references": 13522,
+   "references": 13520,
    "in_discipline": 599,
    "touches": 544,
    "has_step": 69,
@@ -56313,7 +56313,7 @@
    "dst": "vcf-annotator",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "clinvar-database named in vcf-annotator/SKILL.md body",
+   "justification": "curated alias of clinvar-database appears in vcf-annotator/SKILL.md",
    "status": "accepted"
   },
   {
@@ -116551,15 +116551,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "curated alias of synthetic-biologist appears in ncbi-datasets/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "ncbi-datasets",
-   "rel": "references",
-   "dst": "vcf-annotator",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of ncbi-datasets appears in vcf-annotator/SKILL.md",
    "status": "accepted"
   },
   {
@@ -182232,7 +182223,7 @@
    "dst": "clinvar-database",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "clinvar-database named in vcf-annotator/SKILL.md body",
+   "justification": "curated alias of clinvar-database appears in vcf-annotator/SKILL.md",
    "status": "accepted"
   },
   {
@@ -182260,15 +182251,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "vcf-annotator named in lit-synthesizer/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "vcf-annotator",
-   "rel": "references",
-   "dst": "ncbi-datasets",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of ncbi-datasets appears in vcf-annotator/SKILL.md",
    "status": "accepted"
   },
   {
