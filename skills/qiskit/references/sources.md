@@ -2,22 +2,22 @@
 
 ## Verification Snapshot
 
-Reviewed **2026-10-01** using current official IBM Quantum documentation, tagged Qiskit source, released installed packages, and PyPI metadata. All skill and supporting files were reviewed. Hardware, account setup, and optional application workflows remain illustrative where stated.
+Reviewed **2026-12-07** (core pins; previous full review 2026-10-01) using current official IBM Quantum documentation, tagged Qiskit source, released installed packages, and PyPI metadata. All skill and supporting files were reviewed. Hardware, account setup, and optional application workflows remain illustrative where stated.
 
 PyPI versions observed:
 
 | Distribution | Version | PyPI |
 |---|---:|---|
-| Qiskit SDK | 2.5.2 | [qiskit](https://pypi.org/project/qiskit/) |
-| Qiskit IBM Runtime | 0.50.0 | [qiskit-ibm-runtime](https://pypi.org/project/qiskit-ibm-runtime/) |
-| Qiskit Aer | 0.17.2 | [qiskit-aer](https://pypi.org/project/qiskit-aer/) |
+| Qiskit SDK | 2.6.3 | [qiskit](https://pypi.org/project/qiskit/) |
+| Qiskit IBM Runtime | 0.52.1 | [qiskit-ibm-runtime](https://pypi.org/project/qiskit-ibm-runtime/) |
+| Qiskit Aer | 0.18.4 | [qiskit-aer](https://pypi.org/project/qiskit-aer/) |
 | Qiskit Algorithms | 0.4.0 | [qiskit-algorithms](https://pypi.org/project/qiskit-algorithms/) |
 | Qiskit Nature | 0.8.0 | [qiskit-nature](https://pypi.org/project/qiskit-nature/) |
 | Qiskit Nature PySCF | 0.4.0 | [qiskit-nature-pyscf](https://pypi.org/project/qiskit-nature-pyscf/) |
 | Qiskit Machine Learning | 0.9.1 | [qiskit-machine-learning](https://pypi.org/project/qiskit-machine-learning/) |
 | Qiskit Optimization | 0.7.0 | [qiskit-optimization](https://pypi.org/project/qiskit-optimization/) |
 
-The executable core baseline is Qiskit 2.5.2, Runtime 0.50.0, Aer 0.17.2, and Algorithms 0.4.0 on Python 3.13. The table also lists documentation-reviewed optional packages; it does not claim they were all installed together.
+The executable core baseline is Qiskit 2.6.3, Runtime 0.52.1, Aer 0.18.4, Algorithms 0.4.0, and Optimization 0.7.0 on Python 3.11. The previous 2026-10-01 baseline (Qiskit 2.5.2, Runtime 0.50.0, Aer 0.17.2) ran on Python 3.13. The table also lists documentation-reviewed optional packages; it does not claim they were all installed together.
 
 ## Canonical Qiskit SDK Sources
 
@@ -26,7 +26,7 @@ The executable core baseline is Qiskit 2.5.2, Runtime 0.50.0, Aer 0.17.2, and Al
 - [Install Qiskit](https://quantum.cloud.ibm.com/docs/guides/install-qiskit)
 - [Qiskit SDK API reference](https://quantum.cloud.ibm.com/docs/api/qiskit)
 - [Qiskit SDK release notes](https://quantum.cloud.ibm.com/docs/api/qiskit/release-notes)
-- [Qiskit 2.5 release notes](https://quantum.cloud.ibm.com/docs/api/qiskit/release-notes/2.5)
+- [Qiskit 2.6 release notes](https://quantum.cloud.ibm.com/docs/api/qiskit/release-notes/2.6)
 - [Qiskit GitHub repository](https://github.com/Qiskit/qiskit)
 - [Qiskit GitHub releases](https://github.com/Qiskit/qiskit/releases)
 
@@ -90,7 +90,7 @@ Qiskit 2.0 removed `qiskit.pulse`, legacy instruction conditions, V1 reference p
 - [Estimator options](https://quantum.cloud.ibm.com/docs/guides/estimator-options)
 - [Error mitigation and suppression](https://quantum.cloud.ibm.com/docs/guides/error-mitigation-and-suppression-techniques)
 
-Runtime 0.50 deprecates top-level `SamplerV2`/`EstimatorV2` in favor of the client-side modules above. V2 PUBs, `mode=...`, and explicit target compilation remain relevant. Options moved to Pydantic `options_models` in 0.49; use `model_dump()`.
+Runtime 0.50 deprecated the server-side `SamplerV2`/`EstimatorV2` in favor of the client-side modules above; since 0.52 the top-level `Sampler`/`Estimator` imports resolve to the client-side classes and the server-side ones live in `qiskit_ibm_runtime.server_side` ([0.52.0 release notes](https://github.com/Qiskit/qiskit-ibm-runtime/blob/0.52.1/release-notes/0.52.0.rst)). V2 PUBs, `mode=...`, and explicit target compilation remain relevant. Options moved to Pydantic `options_models` in 0.49; use `model_dump()`.
 
 ## Simulation
 
@@ -98,7 +98,7 @@ Runtime 0.50 deprecates top-level `SamplerV2`/`EstimatorV2` in favor of the clie
 - [Aer simulator API](https://qiskit.github.io/qiskit-aer/stubs/qiskit_aer.AerSimulator.html)
 - [Aer primitives API](https://qiskit.github.io/qiskit-aer/apidocs/aer_primitives.html)
 
-The Aer documentation landing page can lag the newest patch label. Use PyPI and GitHub releases for the install pin, then use versioned API behavior from the installed package.
+Aer 0.18 requires Python 3.11+, and its [README](https://github.com/Qiskit/qiskit-aer/blob/0.18.4/README.md) states that it is in reduced maintenance mode (critical bug fixes only). The Aer documentation landing page can lag the newest patch label. Use PyPI and GitHub releases for the install pin, then use versioned API behavior from the installed package.
 
 ## Application-Package Documentation
 
@@ -121,7 +121,7 @@ Application packages release independently. Check their requirements before chan
 - [Qiskit addon: AQC-Tensor](https://qiskit.github.io/qiskit-addon-aqc-tensor/)
 - [IBM guide to Qiskit addons](https://quantum.cloud.ibm.com/docs/guides/addons)
 
-Addon versions observed on PyPI:
+Addon versions observed on PyPI on 2026-10-01 (not rechecked for the 2026-12-07 core refresh, by which time `qiskit-addon-cutting` 0.10.1 and `qiskit-addon-sqd` 0.14.2 had been released):
 
 | Distribution | Version |
 |---|---:|
@@ -133,23 +133,25 @@ Addon versions observed on PyPI:
 
 ## Executed coverage and discrepancies
 
-The repository suite executes the three script CLIs, package inspection, analytic two-qubit sampling/expectations, fake Manila inspection, multi-register correlations and order, parameter broadcasting, measurement permutations, forced nontrivial observable layout, QPY round trips, and positive-precision synthetic noise. It also executes the Runtime 0.50 client-side Sampler/Estimator on Aer, a deterministic readout-noise model, option finalization, rejected unequal shots/input boxes, tiny VQE against dense diagonalization, and text/Matplotlib/Bloch/histogram exports. A separate isolated Optimization 0.7.0 smoke run executed the corrected two-variable QAOA example and returned `[0, 1]`, objective `1`, SUCCESS.
+The 2026-12-07 refresh used Qiskit 2.6.3, Runtime 0.52.1, and Aer 0.18.4 on Python 3.11. It ran the three script CLIs. Without saved credentials, `inspect_runtime.py` exits 2 as designed. It ran every Python snippet in `SKILL.md` and the references against a fake-backend prelude, with pass/fail results identical to a Qiskit 2.5.2, Runtime 0.50.0, and Aer 0.17.2 control environment; failures were fragment context, credentials, or optional tools. It also ran targeted checks of multi-register join order, `StatevectorEstimator` precision noise, client-side Sampler/Estimator on Aer, rejected unequal shots/precision and input boxes, option finalization, the `asdict` removal, QPY v18 round trips, and the VQE and Optimization 0.7.0 QAOA examples (`[0, 1]`, objective `1`, SUCCESS).
 
-- [SamplerPubResult source, 2.5.2](https://github.com/Qiskit/qiskit/blob/2.5.2/qiskit/primitives/containers/sampler_pub_result.py) delegates to [BitArray source](https://github.com/Qiskit/qiskit/blob/2.5.2/qiskit/primitives/containers/bit_array.py). Runtime confirms the first named register occupies the least-significant bits. Its docstring incorrectly describes left-to-right displayed concatenation.
-- [StatevectorEstimator API](https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.primitives.StatevectorEstimator) and [released implementation](https://github.com/Qiskit/qiskit/blob/2.5.2/qiskit/primitives/statevector_estimator.py): unitary zero-precision results are exact, positive precision adds Gaussian noise, and `stds` stay zero.
-- [Runtime Sampler preparation source](https://github.com/Qiskit/qiskit-ibm-runtime/blob/0.50.0/qiskit_ibm_runtime/executor_sampler/prepare.py) rejects input boxes even when twirling is enabled; the current API page documents a weaker restriction. Executed both branches.
+On 2026-10-01, the repository suite executed the three script CLIs, package inspection, analytic two-qubit sampling/expectations, fake Manila inspection, multi-register correlations and order, parameter broadcasting, measurement permutations, forced nontrivial observable layout, QPY round trips, and positive-precision synthetic noise. It also executes the Runtime 0.50 client-side Sampler/Estimator on Aer, a deterministic readout-noise model, option finalization, rejected unequal shots/input boxes, tiny VQE against dense diagonalization, and text/Matplotlib/Bloch/histogram exports. A separate isolated Optimization 0.7.0 smoke run executed the corrected two-variable QAOA example and returned `[0, 1]`, objective `1`, SUCCESS.
+
+- [SamplerPubResult source, 2.6.3](https://github.com/Qiskit/qiskit/blob/2.6.3/qiskit/primitives/containers/sampler_pub_result.py) (unchanged since 2.5.2) delegates to [BitArray source](https://github.com/Qiskit/qiskit/blob/2.6.3/qiskit/primitives/containers/bit_array.py), whose `concatenate_bits` is also unchanged. Execution on 2.5.2 and 2.6.3 confirms the first named register occupies the least-significant bits. Its docstring incorrectly describes left-to-right displayed concatenation.
+- [StatevectorEstimator API](https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.primitives.StatevectorEstimator) and [released implementation](https://github.com/Qiskit/qiskit/blob/2.6.3/qiskit/primitives/statevector_estimator.py): unitary zero-precision results are exact, positive precision adds Gaussian noise, and `stds` stay zero.
+- [Runtime Sampler preparation source](https://github.com/Qiskit/qiskit-ibm-runtime/blob/0.52.1/qiskit_ibm_runtime/executor_sampler/prepare.py) (unchanged since 0.50.0) rejects input boxes even when twirling is enabled; its docstring and the API page document a weaker restriction. Executed both branches on 0.50.0 and 0.52.1.
 - [Fractional-gate guide](https://quantum.cloud.ibm.com/docs/en/guides/fractional-gates) contains a `least_busy(fractional_gates=True)` typo. The [service API](https://quantum.cloud.ibm.com/docs/en/api/qiskit-ibm-runtime/qiskit-runtime-service) and released signature use `use_fractional_gates`.
 - [Optimization 0.7 migration](https://qiskit-community.github.io/qiskit-optimization/migration/03_migration_guide_to_v0.7.html) requires its own QAOA/optimizer/result types for `MinimumEigenOptimizer`; the corrected example was run separately.
 - [Qiskit Dynamics](https://github.com/qiskit-community/qiskit-dynamics) was archived October 31, 2025 and is no longer maintained; removed its unqualified recommendation as a current pulse replacement.
-- `Statevector.to_bloch()` does not exist in 2.5.2. Pauli X/Y/Z expectations give the validated single-qubit Bloch vector.
+- `Statevector.to_bloch()` does not exist in 2.5.2 or 2.6.3. Pauli X/Y/Z expectations give the validated single-qubit Bloch vector.
 
 No cloud credentials were loaded or saved, no account/backend queries authenticated, and no remote jobs (including server dry runs), cancellations, sessions, or batches were executed. Local Aer does not validate IBM scheduling, cost, access, or hardware mitigation. Optional Nature/PySCF, Machine Learning, addons, QASM3 import, TeX, notebook, and backend-map examples are documentation-checked and illustrative.
 
 ## IBM HTTP contract behind the SDK
 
-Use the SDK for request serialization and result decoding. These contracts were reviewed against [REST introduction](https://quantum.cloud.ibm.com/docs/en/api/qiskit-runtime-rest), [OpenAPI](https://quantum.cloud.ibm.com/api/openapi.json), and [Runtime 0.50 source](https://github.com/Qiskit/qiskit-ibm-runtime/tree/0.50.0/qiskit_ibm_runtime/api). They were not authenticated end-to-end tests. A direct unauthenticated Python OpenAPI download returned HTTP 403; the browser research tool could read the schema. HTTP status alone was not used to infer a contract.
+Use the SDK for request serialization and result decoding. These contracts were reviewed against [REST introduction](https://quantum.cloud.ibm.com/docs/en/api/qiskit-runtime-rest), [OpenAPI](https://quantum.cloud.ibm.com/api/openapi.json), and [Runtime 0.52.1 source](https://github.com/Qiskit/qiskit-ibm-runtime/tree/0.52.1/qiskit_ibm_runtime/api). They were not authenticated end-to-end tests. Between 0.50.0 and 0.52.1, the `api/rest` adapters changed only by adding an optional `include_mocks` flag to backend, job, and workload listing (Runtime 0.51); the OpenAPI schema was not re-read in the 2026-12-07 refresh. A direct unauthenticated Python OpenAPI download returned HTTP 403; the browser research tool could read the schema. HTTP status alone was not used to infer a contract.
 
-The standard public base is `https://quantum.cloud.ibm.com/api/v1` for us-east, or `https://eu-de.quantum.cloud.ibm.com/api/v1` for eu-de. The instance CRN drives region selection. Runtime 0.50 sends `IBM-API-Version: 2026-04-15`; some REST page snippets still show an older header. IBM IAM exchanges the API key at `POST https://iam.cloud.ibm.com/identity/token` using a form body (`grant_type=urn:ibm:params:oauth:grant-type:apikey`, `apikey`). Quantum requests use `Authorization: Bearer ...` and `Service-CRN`, plus the version header. Let the SDK manage expiry; never log headers.
+The standard public base is `https://quantum.cloud.ibm.com/api/v1` for us-east, or `https://eu-de.quantum.cloud.ibm.com/api/v1` for eu-de. The instance CRN drives region selection. Runtime 0.50.0 through 0.52.1 send `IBM-API-Version: 2026-04-15`; some REST page snippets still show an older header. IBM IAM exchanges the API key at `POST https://iam.cloud.ibm.com/identity/token` using a form body (`grant_type=urn:ibm:params:oauth:grant-type:apikey`, `apikey`). Quantum requests use `Authorization: Bearer ...` and `Service-CRN`, plus the version header. Let the SDK manage expiry; never log headers.
 
 | SDK behavior | HTTP contract checked in schema/released adapter |
 |---|---|

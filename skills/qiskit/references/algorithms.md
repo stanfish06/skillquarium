@@ -4,7 +4,7 @@ The core `qiskit` distribution provides circuits, operators, primitives, synthes
 
 ## Reviewed Package Matrix
 
-Release metadata and official API documentation checked on **2026-10-01**. The VQE example was executed against a dense exact reference, and the two-variable Optimization/QAOA example returned the known optimum. Nature, Machine Learning, and addon workflows are illustrative and were not rerun in this refresh:
+Core and application-package release metadata checked on **2026-12-07**; addon versions and official API documentation were last checked on 2026-10-01. With Qiskit 2.6.3, the VQE example was executed against a dense exact reference, and the two-variable Optimization/QAOA example returned the known optimum. Nature, Machine Learning, and addon workflows are illustrative and were not rerun in this refresh:
 
 | Package | Version | Primary role |
 |---|---:|---|
@@ -23,7 +23,7 @@ Install exact pins together in a fresh environment:
 
 ```bash
 uv pip install \
-  "qiskit==2.5.2" \
+  "qiskit==2.6.3" \
   "qiskit-algorithms==0.4.0" \
   "qiskit-optimization==0.7.0"
 ```
@@ -32,7 +32,7 @@ For chemistry:
 
 ```bash
 uv pip install \
-  "qiskit==2.5.2" \
+  "qiskit==2.6.3" \
   "qiskit-algorithms==0.4.0" \
   "qiskit-nature[pyscf]==0.8.0"
 ```

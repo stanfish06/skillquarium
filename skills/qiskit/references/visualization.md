@@ -5,7 +5,7 @@ Qiskit visualizes circuits, sampled counts, ideal states, and backend layouts. T
 ## Install Plotting Dependencies
 
 ```bash
-uv pip install "qiskit[visualization]==2.5.2"
+uv pip install "qiskit[visualization]==2.6.3"
 ```
 
 The text circuit drawer works with the core package. Matplotlib, Pillow, LaTeX helpers, and notebook integrations depend on the selected output.
@@ -83,7 +83,7 @@ style = {
 figure = circuit.draw(output="mpl", style=style)
 ```
 
-Built-in style names can change. `iqp` and `bw` are useful starting points in Qiskit 2.5.
+Built-in style names can change. `iqp` and `bw` are useful starting points in Qiskit 2.6.
 
 Use color plus labels or structure; do not make color the only way to distinguish operations.
 
@@ -281,7 +281,7 @@ Prefer vector formats for circuit diagrams and line art:
 figure.savefig(
     "figure.svg",
     bbox_inches="tight",
-    metadata={"Creator": "Qiskit 2.5 workflow"},
+    metadata={"Creator": "Qiskit 2.6 workflow"},
 )
 figure.savefig(
     "figure.pdf",
@@ -326,7 +326,7 @@ Do not use:
 Install the pinned visualization extra and verify the active interpreter:
 
 ```bash
-uv pip install "qiskit[visualization]==2.5.2"
+uv pip install "qiskit[visualization]==2.6.3"
 python -c "import sys, matplotlib; print(sys.executable, matplotlib.__version__)"
 ```
 

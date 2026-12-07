@@ -30,6 +30,8 @@ The pass manager can be reused for circuits targeting the same backend snapshot:
 isa_circuits = pass_manager.run(circuits)
 ```
 
+Since Qiskit 2.6, compiling a list of circuits no longer uses Python multiprocessing by default on Linux. Opt in with `QISKIT_PARALLEL=TRUE` or a `fork`/`forkserver` start method only when profiling shows a benefit.
+
 `qiskit.transpile()` remains a convenient wrapper, but a pass manager is easier to reuse, inspect, and customize.
 
 ## The BackendV2 Target
@@ -204,7 +206,7 @@ pass_manager = generate_preset_pass_manager(
 )
 ```
 
-Qiskit 2.5 also supports `QISKIT_TRANSPILER_SEED`, but an explicit argument is clearer in reproducible code.
+Qiskit 2.6 also supports `QISKIT_TRANSPILER_SEED`, but an explicit argument is clearer in reproducible code.
 
 Record:
 

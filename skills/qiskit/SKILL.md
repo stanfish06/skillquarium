@@ -2,10 +2,10 @@
 name: qiskit
 description: Builds, simulates, transpiles, and executes quantum circuits with Qiskit and IBM Quantum Runtime. Use for Qiskit 2.x circuits and operators, V2 Sampler or Estimator primitives, target-aware transpilation, local or noisy simulation, IBM QPU execution, Runtime sessions or batches, error mitigation, and Qiskit ecosystem packages.
 license: Apache-2.0
-compatibility: Python 3.10+ on a supported 64-bit platform. Local SDK workflows need qiskit; noisy simulation needs qiskit-aer; IBM QPU access needs qiskit-ibm-runtime, network access, an IBM Quantum Platform account, and an API key.
+compatibility: Python 3.10+ (3.11+ for qiskit-aer 0.18) on a supported 64-bit platform. Local SDK workflows need qiskit; noisy simulation needs qiskit-aer; IBM QPU access needs qiskit-ibm-runtime, network access, an IBM Quantum Platform account, and an API key.
 metadata:
-  version: "2.3"
-  last-reviewed: "2026-10-01"
+  version: "2.4"
+  last-reviewed: "2026-12-07"
   skill-author: K-Dense Inc.
 ---
 
@@ -13,9 +13,9 @@ metadata:
 
 Use current Qiskit 2.x APIs to build circuits, prepare hardware-compatible instruction set architecture (ISA) circuits, and execute them through V2 primitives.
 
-Reviewed **2026-10-01** with local tests on `qiskit==2.5.2`, `qiskit-ibm-runtime==0.50.0`, and `qiskit-aer==0.17.2`. IBM account, QPU, session, and batch examples are illustrative and documentation/source-checked; no remote workloads were submitted. See [references/sources.md](references/sources.md) for the verification boundary.
+Reviewed **2026-12-07** with local tests on `qiskit==2.6.3`, `qiskit-ibm-runtime==0.52.1`, and `qiskit-aer==0.18.4` (Python 3.11). IBM account, QPU, session, and batch examples are illustrative and documentation/source-checked; no remote workloads were submitted. See [references/sources.md](references/sources.md) for the verification boundary.
 
-Runtime 0.50 deprecates the top-level `SamplerV2`/`EstimatorV2` implementations. New code imports `Sampler` from `qiskit_ibm_runtime.executor_sampler` and `Estimator` from `qiskit_ibm_runtime.executor_estimator`. These still implement the V2 PUB interface, using client-side processing and `Executor`. Use option models from `qiskit_ibm_runtime.options_models`.
+Runtime 0.50 added client-side `Sampler` and `Estimator` implementations and deprecated the server-side `SamplerV2`/`EstimatorV2`. Since Runtime 0.52, top-level `qiskit_ibm_runtime.Sampler`/`Estimator`, their `V2` aliases, and `SamplerOptions`/`EstimatorOptions` resolve to the client-side classes; the deprecated server-side classes moved to `qiskit_ibm_runtime.server_side`. This skill imports `Sampler` from `qiskit_ibm_runtime.executor_sampler` and `Estimator` from `qiskit_ibm_runtime.executor_estimator`, which name the same classes and also work on 0.50 and 0.51. They implement the V2 PUB interface, using client-side processing and `Executor`. Use option models from `qiskit_ibm_runtime.options_models`.
 
 ## Choose the Right Path
 
@@ -39,11 +39,11 @@ uv venv --python 3.13
 source .venv/bin/activate
 
 # Core SDK plus plotting support
-uv pip install "qiskit[visualization]==2.5.2"
+uv pip install "qiskit[visualization]==2.6.3"
 
 # Add only when needed
-uv pip install "qiskit-ibm-runtime==0.50.0"
-uv pip install "qiskit-aer==0.17.2"
+uv pip install "qiskit-ibm-runtime==0.52.1"
+uv pip install "qiskit-aer==0.18.4"
 ```
 
 Do not install `qiskit-terra`; it was superseded by the `qiskit` distribution. Qiskit Runtime, Aer, Nature, Machine Learning, Optimization, and Algorithms are separate distributions.
@@ -81,7 +81,7 @@ print(counts)
 
 Sampler V2 preserves shots and classical-register structure. Access the register by its actual name; `measure_all()` uses `meas`.
 
-For circuits with multiple classical registers, each register’s counts are a marginal distribution. Preserve shot alignment when computing cross-register correlations; multiplying marginal frequencies destroys those correlations. Use `SamplerPubResult.join_data` with an explicit register order for joint bitstrings and record that order in the result labels. Qiskit 2.5.2 puts the first joined `BitArray` register in the least-significant bits, contrary to the current docstring; verify with an asymmetric state. See [references/primitives.md](references/primitives.md).
+For circuits with multiple classical registers, each register’s counts are a marginal distribution. Preserve shot alignment when computing cross-register correlations; multiplying marginal frequencies destroys those correlations. Use `SamplerPubResult.join_data` with an explicit register order for joint bitstrings and record that order in the result labels. Qiskit 2.5.2 and 2.6.3 put the first joined `BitArray` register in the least-significant bits, contrary to the current docstring; verify with an asymmetric state. See [references/primitives.md](references/primitives.md).
 
 ## Quick Local Estimation
 

@@ -2,13 +2,13 @@
 
 ## Reviewed Version Baseline
 
-Checked against PyPI and official release notes on **2026-10-01**:
+Checked against PyPI and official release notes on **2026-12-07**:
 
 | Distribution | Reviewed version | Purpose | Python requirement |
 |---|---:|---|---|
-| `qiskit` | 2.5.2 | Core circuits, operators, transpiler, local statevector primitives | Python 3.10+ |
-| `qiskit-ibm-runtime` | 0.50.0 | IBM Quantum Platform service and Runtime primitives | Python 3.10+ |
-| `qiskit-aer` | 0.17.2 | High-performance and noisy simulation | See its PyPI metadata |
+| `qiskit` | 2.6.3 | Core circuits, operators, transpiler, local statevector primitives | Python 3.10+ |
+| `qiskit-ibm-runtime` | 0.52.1 | IBM Quantum Platform service and Runtime primitives | Python 3.10+ |
+| `qiskit-aer` | 0.18.4 | High-performance and noisy simulation | Python 3.11+ |
 | `qiskit-algorithms` | 0.4.0 | VQE, QAOA, Grover, phase estimation, optimizers | Python 3.9+ |
 | `qiskit-nature` | 0.8.0 | Quantum chemistry and second-quantized problems | Python 3.10+ |
 | `qiskit-nature-pyscf` | 0.4.0 | PySCF integration for Qiskit Nature | Python 3.8+ |
@@ -19,7 +19,7 @@ Local core, Runtime/Aer, Algorithms, Optimization, and visualization checks used
 
 ## Create an Environment
 
-The repository recommends Python 3.13. Qiskit 2.5 supports CPython 3.10 and newer on supported 64-bit platforms.
+The repository recommends Python 3.13. Qiskit 2.6 supports CPython 3.10 and newer on supported 64-bit platforms. Aer 0.18 dropped Python 3.10: it needs Python 3.11+ and, on Linux, glibc 2.28+.
 
 ```bash
 uv venv --python 3.13
@@ -37,24 +37,24 @@ Install the smallest useful set:
 
 ```bash
 # Core SDK
-uv pip install "qiskit==2.5.2"
+uv pip install "qiskit==2.6.3"
 
 # Core plus Matplotlib/LaTeX visualization dependencies
-uv pip install "qiskit[visualization]==2.5.2"
+uv pip install "qiskit[visualization]==2.6.3"
 
 # IBM QPUs and Runtime primitives
-uv pip install "qiskit-ibm-runtime==0.50.0"
+uv pip install "qiskit-ibm-runtime==0.52.1"
 
 # High-performance and noisy simulation
-uv pip install "qiskit-aer==0.17.2"
+uv pip install "qiskit-aer==0.18.4"
 ```
 
 For a project, declare the same exact pins with `uv add`:
 
 ```bash
-uv add "qiskit[visualization]==2.5.2"
-uv add "qiskit-ibm-runtime==0.50.0"
-uv add "qiskit-aer==0.17.2"
+uv add "qiskit[visualization]==2.6.3"
+uv add "qiskit-ibm-runtime==0.52.1"
+uv add "qiskit-aer==0.18.4"
 ```
 
 Do not install `qiskit-terra`. Since Qiskit 1.0, the `qiskit` distribution owns the complete `qiskit` package namespace. Aer and application packages remain separate distributions.
@@ -229,7 +229,7 @@ The reliable repair is a new environment:
 deactivate 2>/dev/null || true
 uv venv --python 3.13 .venv-qiskit
 source .venv-qiskit/bin/activate
-uv pip install "qiskit[visualization]==2.5.2"
+uv pip install "qiskit[visualization]==2.6.3"
 ```
 
 Avoid trying to repair a mixed pre-1.0 environment by repeatedly uninstalling individual packages; stale namespace files can remain.
