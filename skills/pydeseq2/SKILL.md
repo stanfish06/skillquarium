@@ -19,11 +19,24 @@ measurements from the same donor are not independent biological replicates.
 Donor-level pseudobulk can be appropriate when its aggregation and design match
 the scientific question; this is not a single-cell per-cell testing workflow.
 
-Current [PyDESeq2 0.5.4](https://github.com/scverse/PyDESeq2/releases/tag/v0.5.4)
+Pinned [PyDESeq2 0.5.4](https://github.com/scverse/PyDESeq2/releases/tag/v0.5.4)
 provides Wald tests and apeGLM-style coefficient shrinkage. Do not assume every
 feature or numerical result of current R DESeq2 is implemented identically.
 See [API and tested versions](references/api_reference.md) for supported calls,
 AnnData storage, and source/runtime verification limits.
+
+**Version scope:** the examples, driver and contracts here are verified only for
+0.5.4; keep the `==0.5.4` pin or re-verify before using a later release.
+[PyDESeq2 0.6.0](https://github.com/scverse/PyDESeq2/releases/tag/v0.6.0) and
+[0.7.0](https://github.com/scverse/PyDESeq2/releases/tag/v0.7.0) require Python >=3.12,
+remove `pydeseq2.utils` (`load_example_data` moves to `pydeseq2.datasets`), store
+`uns['trend_coeffs']` and `uns['vst_trend_coeffs']` as dicts with keys `a0`/`a1`
+instead of pandas Series, and send status messages to the scverse logger. 0.7.0
+also lets `lfc_shrink()` omit `coeff` (raising `ValueError` unless the contrast is
+one coefficient with weight 1), rejects duplicated gene names when building a
+`DeseqDataSet`, changes p-values, LFCs and Cook filtering for genes with diverging
+coefficients, and adds `DeseqStats(reduced=...)` likelihood-ratio tests and
+`fit_type='local'`.
 
 ## Analysis contract
 

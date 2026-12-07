@@ -180,5 +180,5 @@ as part of this skill's refresh.
 
 Sources: [released normalization source](https://github.com/scverse/PyDESeq2/blob/v0.5.4/pydeseq2/preprocessing.py),
 [released dataset source](https://github.com/scverse/PyDESeq2/blob/v0.5.4/pydeseq2/dds.py),
-[step-by-step tutorial](https://pydeseq2.readthedocs.io/en/stable/auto_examples/plot_step_by_step.html),
+[step-by-step tutorial](https://pydeseq2.readthedocs.io/en/v0.5.4/auto_examples/plot_step_by_step.html),
 [DESeq2 statistical guidance](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html).
