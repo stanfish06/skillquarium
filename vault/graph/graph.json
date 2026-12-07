@@ -1,14 +1,14 @@
 {
  "schema_version": 1,
  "metrics": {
-  "skills": 2280,
+  "skills": 2284,
   "expert_profiles": 503,
-  "nodes": 2353,
-  "edges": 17102,
+  "nodes": 2357,
+  "edges": 17128,
   "generic_names_blocked": 32,
-  "tier1_edges": 5093,
+  "tier1_edges": 5103,
   "tier2_edges": 805,
-  "alias_edges": 4764,
+  "alias_edges": 4769,
   "discipline_edges": 599,
   "ambiguous_aliases": 36,
   "artifact_edges": 544,
@@ -17,16 +17,16 @@
   "observations": 0,
   "mean_skill_degree": 5.95,
   "median_skill_degree": 4,
-  "orphan_count": 123,
-  "orphan_rate": 0.0539,
+  "orphan_count": 124,
+  "orphan_rate": 0.0543,
   "by_provenance": {
-   "EXTRACTED": 16316,
+   "EXTRACTED": 16342,
    "ASSERTED": 668,
    "INFERRED": 118
   },
   "by_relation": {
-   "in_domain": 2280,
-   "references": 13492,
+   "in_domain": 2284,
+   "references": 13514,
    "in_discipline": 599,
    "touches": 544,
    "has_step": 69,
@@ -6862,6 +6862,21 @@
    "source": "skills/cutadapt/SKILL.md",
    "aliases": [
     "fastq"
+   ],
+   "uses": 0,
+   "successes": 0,
+   "success_rate": null,
+   "last_used": null,
+   "deprecated": false
+  },
+  {
+   "id": "cypress-author",
+   "type": "Skill",
+   "label": "cypress-author",
+   "description": "Creates, updates, and fixes Cypress tests (E2E/end-to-end and component tests). Use when the user asks to create tests, add tests, write tests, update tests, test this file/component, new spec, or fix a failing or flaky test. Apply even when the user does not say 'Cypress' (e.g. 'create tests for this file'). Prefer cypress-explain when the user only wants to explain or review tests without changing code.",
+   "source": "skills/cypress-author/SKILL.md",
+   "aliases": [
+    "cypress author"
    ],
    "uses": 0,
    "successes": 0,
@@ -21458,6 +21473,21 @@
    "deprecated": false
   },
   {
+   "id": "nx-workspace",
+   "type": "Skill",
+   "label": "nx-workspace",
+   "description": "Explore and understand Nx workspaces. USE WHEN answering questions about the workspace, projects, or tasks. ALSO USE WHEN an nx command fails or you need to check available targets/configuration before running a task. EXAMPLES: 'What projects are in this workspace?', 'How is project X configured?', 'What depends on library Y?', 'What targets can I run?', 'Cannot find configuration for task', 'debug nx task failure'.",
+   "source": "skills/nx-workspace/SKILL.md",
+   "aliases": [
+    "nx workspace"
+   ],
+   "uses": 0,
+   "successes": 0,
+   "success_rate": null,
+   "last_used": null,
+   "deprecated": false
+  },
+  {
    "id": "observability",
    "type": "Skill",
    "label": "observability",
@@ -32527,6 +32557,36 @@
    "deprecated": false
   },
   {
+   "id": "upstash-qstash-js",
+   "type": "Skill",
+   "label": "upstash-qstash-js",
+   "description": "Work with the @upstash/qstash TypeScript/JavaScript SDK, an HTTP-based message queue, task scheduler, and background job system for serverless and edge runtimes (Next.js, Vercel, Cloudflare Workers, Deno, Node.js). Use when publishing messages to HTTP endpoints or URL groups, running background jobs without a long-running worker process, scheduling with cron expressions, delaying messages, building FIFO queues with parallelism and flow control, configuring retries and callbacks, handling a dead letter queue (DLQ), deduplicating messages, fanning out to multiple endpoints, verifying QStash webhook signatures (Next.js App Router, Pages Router, and Edge Runtime), running a local QStash dev server, or migrating regions. Also use when the user asks for a serverless cron job, async task queue, job scheduler, delayed delivery, webhook delivery with retries, or event-driven messaging between services.",
+   "source": "skills/upstash-qstash-js/SKILL.md",
+   "aliases": [
+    "upstash qstash js"
+   ],
+   "uses": 0,
+   "successes": 0,
+   "success_rate": null,
+   "last_used": null,
+   "deprecated": false
+  },
+  {
+   "id": "upstash-redis-js",
+   "type": "Skill",
+   "label": "upstash-redis-js",
+   "description": "Work with the @upstash/redis TypeScript/JavaScript SDK, a serverless HTTP-based Redis client for Next.js, Vercel, Cloudflare Workers, edge runtimes, and Node.js. Use when adding a cache (cache-aside, TTL strategies), session storage, a key-value store, leaderboards with sorted sets, counters, distributed locks, queues, streams and consumer groups, ring buffers and sparse arrays (ARSET, ARRING), vector search inside Redis (redis.vector), JSON documents, pipelines and transactions, Lua scripting, read replicas, or full-text and hybrid search, facets and aggregations with Upstash Redis Search (not FT.SEARCH; TCP clients use @upstash/search-redis or @upstash/search-ioredis). Also use when migrating from ioredis or node-redis, connecting from serverless without pooling, building AI agents with Upstash AgentKit (agent memory, chat history, RAG tools, resumable streams) for the Vercel AI SDK, TanStack AI, or Vercel Eve, or when the user says Redis cache, KV store, session store, serverless Redis, or Upstash Redis.",
+   "source": "skills/upstash-redis-js/SKILL.md",
+   "aliases": [
+    "upstash redis js"
+   ],
+   "uses": 0,
+   "successes": 0,
+   "success_rate": null,
+   "last_used": null,
+   "deprecated": false
+  },
+  {
    "id": "urban-infrastructure-planner",
    "type": "ExpertProfile",
    "label": "urban-infrastructure-planner",
@@ -36919,6 +36979,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "pnpm named in ai-sdk/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "ai-sdk",
+   "rel": "references",
+   "dst": "upstash-redis-js",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "ai-sdk named in upstash-redis-js/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -56832,6 +56901,24 @@
   {
    "src": "cloudflare",
    "rel": "references",
+   "dst": "upstash-qstash-js",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "cloudflare named in upstash-qstash-js/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "cloudflare",
+   "rel": "references",
+   "dst": "upstash-redis-js",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "cloudflare named in upstash-redis-js/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "cloudflare",
+   "rel": "references",
    "dst": "wind-engineering-specialist",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -63355,6 +63442,15 @@
    "status": "accepted"
   },
   {
+   "src": "cypress-author",
+   "rel": "in_domain",
+   "dst": "domain:web-automation-frontend",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
    "src": "cytogeneticist",
    "rel": "in_discipline",
    "dst": "discipline:biology-life-sciences",
@@ -68284,6 +68380,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "pnpm named in deno/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "deno",
+   "rel": "references",
+   "dst": "upstash-qstash-js",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "deno named in upstash-qstash-js/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -90055,6 +90160,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "tempo named in grafana-oss/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "grafana-oss",
+   "rel": "references",
+   "dst": "upstash-qstash-js",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of grafana-oss appears in upstash-qstash-js/SKILL.md",
    "status": "accepted"
   },
   {
@@ -121576,6 +121690,15 @@
    "status": "accepted"
   },
   {
+   "src": "nextjs",
+   "rel": "references",
+   "dst": "upstash-qstash-js",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "nextjs named in upstash-qstash-js/SKILL.md body",
+   "status": "accepted"
+  },
+  {
    "src": "nfcore-rnaseq-wrapper",
    "rel": "in_domain",
    "dst": "domain:single-cell-rnaseq",
@@ -124723,6 +124846,33 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "uv referenced in code/link context in nvmolkit-usage/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "nx-workspace",
+   "rel": "in_domain",
+   "dst": "domain:web-automation-frontend",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "nx-workspace",
+   "rel": "references",
+   "dst": "vite",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "vite named in nx-workspace/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "nx-workspace",
+   "rel": "references",
+   "dst": "vitest",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "vitest named in nx-workspace/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -131748,6 +131898,15 @@
   {
    "src": "performance-optimization",
    "rel": "references",
+   "dst": "upstash-redis-js",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "performance-optimization named in upstash-redis-js/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "performance-optimization",
+   "rel": "references",
    "dst": "using-agent-skills",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -137746,6 +137905,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "telemetry named in prometheus/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "prometheus",
+   "rel": "references",
+   "dst": "upstash-qstash-js",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "prometheus named in upstash-qstash-js/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -145999,6 +146167,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "transformers named in redis-search/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "redis-search",
+   "rel": "references",
+   "dst": "upstash-redis-js",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "redis-search named in upstash-redis-js/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -179806,6 +179983,105 @@
    "status": "accepted"
   },
   {
+   "src": "upstash-qstash-js",
+   "rel": "in_domain",
+   "dst": "domain:hosting-edge-platforms",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "upstash-qstash-js",
+   "rel": "references",
+   "dst": "cloudflare",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "cloudflare named in upstash-qstash-js/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "upstash-qstash-js",
+   "rel": "references",
+   "dst": "deno",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "deno named in upstash-qstash-js/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "upstash-qstash-js",
+   "rel": "references",
+   "dst": "grafana-oss",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of grafana-oss appears in upstash-qstash-js/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "upstash-qstash-js",
+   "rel": "references",
+   "dst": "nextjs",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "nextjs named in upstash-qstash-js/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "upstash-qstash-js",
+   "rel": "references",
+   "dst": "prometheus",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "prometheus named in upstash-qstash-js/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "upstash-redis-js",
+   "rel": "in_domain",
+   "dst": "domain:hosting-edge-platforms",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "upstash-redis-js",
+   "rel": "references",
+   "dst": "ai-sdk",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "ai-sdk named in upstash-redis-js/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "upstash-redis-js",
+   "rel": "references",
+   "dst": "cloudflare",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "cloudflare named in upstash-redis-js/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "upstash-redis-js",
+   "rel": "references",
+   "dst": "performance-optimization",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "performance-optimization named in upstash-redis-js/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "upstash-redis-js",
+   "rel": "references",
+   "dst": "redis-search",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "redis-search named in upstash-redis-js/SKILL.md body",
+   "status": "accepted"
+  },
+  {
    "src": "urban-infrastructure-planner",
    "rel": "in_discipline",
    "dst": "discipline:engineering-technology",
@@ -183633,6 +183909,15 @@
   {
    "src": "vite",
    "rel": "references",
+   "dst": "nx-workspace",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "vite named in nx-workspace/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "vite",
+   "rel": "references",
    "dst": "openai-ads-conversions-setup",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -183799,6 +184084,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "vitest named in jest/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "vitest",
+   "rel": "references",
+   "dst": "nx-workspace",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "vitest named in nx-workspace/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -188656,6 +188950,7 @@
   "convert-blazor-server-to-webapp",
   "creating-mermaid-dbt-dag",
   "csharp-scripts",
+  "cypress-author",
   "dashboard-expert",
   "defuddle",
   "dhdna-profiler",
