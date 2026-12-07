@@ -222,6 +222,99 @@
       "replace": "references/id_mapping_databases.md"
     }
   ],
+  "vercel-api": [
+    {
+      "id": "rest-auth-curl-v10-projects",
+      "issue": 1197,
+      "source": "openai/plugins",
+      "find": "curl -H \"Authorization: Bearer $VERCEL_TOKEN\" https://api.vercel.com/v9/projects\n",
+      "replace": "curl -H \"Authorization: Bearer $VERCEL_TOKEN\" https://api.vercel.com/v10/projects\n"
+    },
+    {
+      "id": "endpoint-table-list-projects-v10",
+      "issue": 1197,
+      "source": "openai/plugins",
+      "find": "| `/v9/projects` | GET | List all projects |",
+      "replace": "| `/v10/projects` | GET | List all projects |"
+    },
+    {
+      "id": "endpoint-table-list-deployments-v7",
+      "issue": 1197,
+      "source": "openai/plugins",
+      "find": "| `/v13/deployments` | GET | List deployments |",
+      "replace": "| `/v7/deployments` | GET | List deployments |"
+    },
+    {
+      "id": "endpoint-table-project-env-v10",
+      "issue": 1197,
+      "source": "openai/plugins",
+      "find": "| `/v9/projects/:id/env` | GET | List environment variables |\n| `/v9/projects/:id/env` | POST | Create environment variable |",
+      "replace": "| `/v10/projects/:id/env` | GET | List environment variables |\n| `/v10/projects/:id/env` | POST | Create environment variable |"
+    },
+    {
+      "id": "endpoint-table-domains-v5-v7",
+      "issue": 1197,
+      "source": "openai/plugins",
+      "find": "| `/v6/domains` | GET | List domains |\n| `/v6/domains` | POST | Add a domain |",
+      "replace": "| `/v5/domains` | GET | List domains |\n| `/v7/domains` | POST | Add a domain |"
+    },
+    {
+      "id": "endpoint-table-global-config",
+      "issue": 1197,
+      "source": "openai/plugins",
+      "find": "| `/v1/edge-config` | GET | List Edge Configs |",
+      "replace": "| `/v1/global-config` | GET | List Global Configs (formerly Edge Config) |"
+    },
+    {
+      "id": "endpoint-table-firewall-config",
+      "issue": 1197,
+      "source": "openai/plugins",
+      "find": "| `/v1/firewall` | GET | List firewall rules |",
+      "replace": "| `/v1/security/firewall/config` | GET | Get the active firewall (WAF) config |"
+    },
+    {
+      "id": "endpoint-table-drains-test",
+      "issue": 1197,
+      "source": "openai/plugins",
+      "find": "| `/v1/drains/:id/test` | POST | Test a drain |",
+      "replace": "| `/v1/drains/test` | POST | Validate a drain delivery configuration |"
+    },
+    {
+      "id": "sdk-get-deployments",
+      "issue": 1197,
+      "source": "openai/plugins",
+      "find": "await vercel.deployments.list({",
+      "replace": "await vercel.deployments.getDeployments({"
+    },
+    {
+      "id": "sdk-filter-project-envs",
+      "issue": 1197,
+      "source": "openai/plugins",
+      "find": "// List env vars\nconst { envs } = await vercel.projects.getProjectEnv({\n  idOrName: 'my-project',\n});\n",
+      "replace": "// List env vars (the response type is a union; list responses carry `envs`)\nconst result = await vercel.projects.filterProjectEnvs({\n  idOrName: 'my-project',\n});\nconst envs = 'envs' in result ? result.envs : [result];\n"
+    },
+    {
+      "id": "drains-cli-exists",
+      "issue": 1197,
+      "source": "openai/plugins",
+      "find": "All drain management is REST API or Dashboard (`https://vercel.com/dashboard/{team}/~/settings/log-drains`) only — no CLI commands exist.",
+      "replace": "Manage drains with the REST API, the Dashboard (`https://vercel.com/dashboard/{team}/~/settings/log-drains`), or `vercel drains` (`list`, `inspect`, `create`, `update`, ...)."
+    },
+    {
+      "id": "sdk-drains-namespace",
+      "issue": 1197,
+      "source": "openai/plugins",
+      "find": "// List all drains\nconst drains = await vercel.logDrains.getLogDrains({ teamId: 'team_xxxxx' });\n\n// Create a drain\nawait vercel.logDrains.createLogDrain({\n  teamId: 'team_xxxxx',\n  requestBody: {\n    url: 'https://your-endpoint.example.com/logs',\n    type: 'json',\n    sources: ['lambda', 'edge', 'static'],\n    environments: ['production'],\n  },\n});\n",
+      "replace": "// List all drains\nconst { drains } = await vercel.drains.getDrains({ teamId: 'team_xxxxx' });\n\n// Create a logs drain\nawait vercel.drains.createDrain({\n  teamId: 'team_xxxxx',\n  requestBody: {\n    name: 'my-logs-drain',\n    projects: 'all',\n    schemas: { log: { version: 'v1' } },\n    delivery: {\n      type: 'http',\n      endpoint: 'https://your-endpoint.example.com/logs',\n      encoding: 'json',\n      headers: {},\n    },\n    filter: {\n      version: 'v2',\n      filter: {\n        type: 'basic',\n        log: { sources: ['lambda', 'edge', 'static'] },\n        deployment: { environments: ['production'] },\n      },\n    },\n  },\n});\n"
+    },
+    {
+      "id": "vercel-api-cli-syntax",
+      "issue": 1197,
+      "source": "openai/plugins",
+      "find": "vercel api GET /v9/projects\nvercel api GET /v13/deployments\nvercel api POST /v9/projects/:id/env --body '{\"key\":\"MY_VAR\",\"value\":\"val\",\"target\":[\"production\"]}'\n",
+      "replace": "vercel api /v10/projects\nvercel api /v7/deployments\nvercel api /v10/projects/my-project/env -X POST -f key=MY_VAR -f value=val -f type=encrypted -F 'target=[\"production\"]'\n"
+    }
+  ],
   "docker-expert": [
     {
       "id": "compose-v2-cli",

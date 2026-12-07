@@ -105,7 +105,7 @@ When the MCP server doesn't cover a use case (or for write operations), use the 
 
 ```bash
 # Bearer token auth (personal token or team token)
-curl -H "Authorization: Bearer $VERCEL_TOKEN" https://api.vercel.com/v9/projects
+curl -H "Authorization: Bearer $VERCEL_TOKEN" https://api.vercel.com/v10/projects
 ```
 
 ```typescript
@@ -119,20 +119,20 @@ const vercel = new Vercel({ bearerToken: process.env.VERCEL_TOKEN });
 
 | Endpoint | Method | Purpose |
 |----------|--------|---------|
-| `/v9/projects` | GET | List all projects |
+| `/v10/projects` | GET | List all projects |
 | `/v9/projects/:id` | GET | Get project details |
-| `/v13/deployments` | GET | List deployments |
+| `/v7/deployments` | GET | List deployments |
 | `/v13/deployments` | POST | Create a deployment |
 | `/v13/deployments/:id` | GET | Get deployment details |
-| `/v9/projects/:id/env` | GET | List environment variables |
-| `/v9/projects/:id/env` | POST | Create environment variable |
-| `/v6/domains` | GET | List domains |
-| `/v6/domains` | POST | Add a domain |
-| `/v1/edge-config` | GET | List Edge Configs |
-| `/v1/firewall` | GET | List firewall rules |
+| `/v10/projects/:id/env` | GET | List environment variables |
+| `/v10/projects/:id/env` | POST | Create environment variable |
+| `/v5/domains` | GET | List domains |
+| `/v7/domains` | POST | Add a domain |
+| `/v1/global-config` | GET | List Global Configs (formerly Edge Config) |
+| `/v1/security/firewall/config` | GET | Get the active firewall (WAF) config |
 | `/v1/drains` | GET | List all drains |
 | `/v1/drains` | POST | Create a drain |
-| `/v1/drains/:id/test` | POST | Test a drain |
+| `/v1/drains/test` | POST | Validate a drain delivery configuration |
 | `/v1/drains/:id` | PATCH | Update a drain |
 | `/v1/drains/:id` | DELETE | Delete a drain |
 | `/v3/deployments/:id/events` | GET | Stream runtime logs |
@@ -146,7 +146,7 @@ import { Vercel } from '@vercel/sdk';
 
 const vercel = new Vercel({ bearerToken: process.env.VERCEL_TOKEN });
 
-const { deployments } = await vercel.deployments.list({
+const { deployments } = await vercel.deployments.getDeployments({
   projectId: 'prj_xxxxx',
   limit: 10,
 });
@@ -159,10 +159,11 @@ for (const d of deployments) {
 #### Manage environment variables
 
 ```typescript
-// List env vars
-const { envs } = await vercel.projects.getProjectEnv({
+// List env vars (the response type is a union; list responses carry `envs`)
+const result = await vercel.projects.filterProjectEnvs({
   idOrName: 'my-project',
 });
+const envs = 'envs' in result ? result.envs : [result];
 
 // Create env var
 await vercel.projects.createProjectEnv({
@@ -192,7 +193,7 @@ for (const d of domains) {
 
 ### Drains (`/v1/drains`)
 
-Drains forward logs, traces, speed insights, and web analytics data to external endpoints. All drain management is REST API or Dashboard (`https://vercel.com/dashboard/{team}/~/settings/log-drains`) only — no CLI commands exist.
+Drains forward logs, traces, speed insights, and web analytics data to external endpoints. Manage drains with the REST API, the Dashboard (`https://vercel.com/dashboard/{team}/~/settings/log-drains`), or `vercel drains` (`list`, `inspect`, `create`, `update`, ...).
 
 ```typescript
 import { Vercel } from '@vercel/sdk';
@@ -200,16 +201,29 @@ import { Vercel } from '@vercel/sdk';
 const vercel = new Vercel({ bearerToken: process.env.VERCEL_TOKEN });
 
 // List all drains
-const drains = await vercel.logDrains.getLogDrains({ teamId: 'team_xxxxx' });
+const { drains } = await vercel.drains.getDrains({ teamId: 'team_xxxxx' });
 
-// Create a drain
-await vercel.logDrains.createLogDrain({
+// Create a logs drain
+await vercel.drains.createDrain({
   teamId: 'team_xxxxx',
   requestBody: {
-    url: 'https://your-endpoint.example.com/logs',
-    type: 'json',
-    sources: ['lambda', 'edge', 'static'],
-    environments: ['production'],
+    name: 'my-logs-drain',
+    projects: 'all',
+    schemas: { log: { version: 'v1' } },
+    delivery: {
+      type: 'http',
+      endpoint: 'https://your-endpoint.example.com/logs',
+      encoding: 'json',
+      headers: {},
+    },
+    filter: {
+      version: 'v2',
+      filter: {
+        type: 'basic',
+        log: { sources: ['lambda', 'edge', 'static'] },
+        deployment: { environments: ['production'] },
+      },
+    },
   },
 });
 ```
@@ -238,9 +252,9 @@ The `vercel api` command gives agents direct access to the full Vercel REST API 
 
 ```bash
 # Call any REST endpoint directly
-vercel api GET /v9/projects
-vercel api GET /v13/deployments
-vercel api POST /v9/projects/:id/env --body '{"key":"MY_VAR","value":"val","target":["production"]}'
+vercel api /v10/projects
+vercel api /v7/deployments
+vercel api /v10/projects/my-project/env -X POST -f key=MY_VAR -f value=val -f type=encrypted -F 'target=["production"]'
 ```
 
 This bridges the gap between the read-only MCP server and the full REST API — agents can perform write operations without needing `@vercel/sdk` or manual `curl` with tokens.
