@@ -21,7 +21,7 @@ created: 2026-06-09
 
 ## Related skills
 
-- [modern-typescript](../../notes/software-dev/modern-typescript.md) — Modern TypeScript 5.x idioms — strict tsconfig (strict, noUncheckedIndexedAccess), the type system (unions/intersections, generics + constraints, narrowing, discriminated unions...
+- [modern-typescript](../../notes/software-dev/modern-typescript.md) — Modern TypeScript (7.0 / 6.0) idioms — strict tsconfig (strict, noUncheckedIndexedAccess), the type system (unions/intersections, generics + constraints, narrowing, discriminated...
 
 %% ---8<--- personal notes below are preserved on re-run ---8<--- %%
 

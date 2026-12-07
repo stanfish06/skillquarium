@@ -13654,7 +13654,7 @@
   {
    "key": "modern-typescript",
    "name": "modern-typescript",
-   "description": "Modern TypeScript 5.x idioms \u2014 strict tsconfig (strict, noUncheckedIndexedAccess), the type system (unions/intersections, generics + constraints, narrowing, discriminated unions, unknown vs any, utility types, satisfies, as const, template-literal types), ESM & moduleResolution, and type-safe patterns (branded types, exhaustiveness). Use when configuring a tsconfig, writing or reviewing type-safe TypeScript, designing generics or a discriminated union, or decoding a tsc error.",
+   "description": "Modern TypeScript (7.0 / 6.0) idioms \u2014 strict tsconfig (strict, noUncheckedIndexedAccess), the type system (unions/intersections, generics + constraints, narrowing, discriminated unions, unknown vs any, utility types, satisfies, as const, template-literal types), ESM & moduleResolution, and type-safe patterns (branded types, exhaustiveness). Use when configuring a tsconfig, writing or reviewing type-safe TypeScript, designing generics or a discriminated union, or decoding a tsc error.",
    "directory": "skills/modern-typescript",
    "category": "software-dev",
    "claude_enabled": null,
