@@ -1167,9 +1167,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/K-Dense-AI/scientific-agent-skills.git",
       "skillPath": "skills/transformers/SKILL.md",
-      "skillFolderHash": "8c037c7905b798849f246596c856e8766877155f",
+      "skillFolderHash": "5d20c4c3519dfd14d390c87535362e861c06a56b",
       "installedAt": "2026-05-20T16:00:52.639Z",
-      "updatedAt": "2026-05-20T16:00:52.639Z"
+      "updatedAt": "2026-12-07T14:52:09.000Z"
     },
     "treatment-plans": {
       "source": "K-Dense-AI/scientific-agent-skills",

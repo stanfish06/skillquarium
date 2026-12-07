@@ -2747,11 +2747,211 @@
   ],
   "transformers": [
     {
-      "id": "pillow-1230-1",
-      "issue": 1015,
+      "id": "tf526-compatibility",
+      "issue": 1232,
       "source": "K-Dense-AI/scientific-agent-skills",
-      "find": "uv pip install timm==1.0.27 pillow==12.2.0",
-      "replace": "uv pip install timm==1.0.27 pillow==12.3.0"
+      "find": "compatibility: Requires Python 3.10+, PyTorch 2.5+, and transformers 5.18.0; optional librosa 1.0 requires Python 3.12+.",
+      "replace": "compatibility: Requires Python 3.11+, PyTorch 2.6+, and transformers 5.26.0; optional librosa 1.0 requires Python 3.12+."
+    },
+    {
+      "id": "tf526-metadata",
+      "issue": 1232,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "metadata:\n  version: \"1.5\"\n  last-reviewed: \"2026-10-01\"",
+      "replace": "metadata:\n  version: \"1.6\"\n  last-reviewed: \"2026-12-07\""
+    },
+    {
+      "id": "tf526-install-target",
+      "issue": 1232,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "Targets **Transformers 5.18.0**, verified against its released source on 2026-10-01. Native CPU checks use Python 3.11, Torch 2.14.1, Datasets 5.0.1, Accelerate 1.15.0, PEFT 0.21.2, and Hub 1.33.0. The Torch extra requires Torch >=2.5. Install in a dedicated environment:",
+      "replace": "Targets **Transformers 5.26.0** (released 2026-12-04), re-checked on 2026-12-07 after review of the 5.19-5.26 release notes. Native CPU checks use Python 3.11, Torch 2.15.0, Hub 2.6.0, Datasets 5.2.0, Accelerate 1.16.0, and PEFT 0.22.0. Transformers 5.26.0 requires Python >=3.11 and Hub >=2.4,<3, and installs `kernels` >=0.19.1,<0.20 as a base dependency; its Torch extra requires Torch >=2.6. Install in a dedicated environment:"
+    },
+    {
+      "id": "tf526-install-command",
+      "issue": 1232,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "```bash\nuv venv --python 3.11 .venv-transformers\nuv pip install --python .venv-transformers/bin/python \"transformers[torch]==5.18.0\" \"torch==2.14.1\" \"huggingface-hub==1.33.0\" \"datasets==5.0.1\" \"accelerate==1.15.0\" \"peft==0.21.2\"\n```",
+      "replace": "```bash\nuv venv --python 3.11 .venv-transformers\nuv pip install --python .venv-transformers/bin/python \"transformers[torch]==5.26.0\" \"torch==2.15.0\" \"huggingface-hub==2.6.0\" \"datasets==5.2.0\" \"accelerate==1.16.0\" \"peft==0.22.0\"\n```"
+    },
+    {
+      "id": "tf526-install-hub-note",
+      "issue": 1232,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "Use `.venv-transformers/Scripts/python.exe` on Windows. Select an appropriate Torch build for the target hardware before installation. Hub 2.1.1 is newer, but Datasets 5.0.1 requires Hub <2; upgrading every package independently makes this training stack unsatisfiable. The separate `esm` SDK currently requires Transformers <5 and belongs in another environment.",
+      "replace": "Use `.venv-transformers/Scripts/python.exe` on Windows. Select an appropriate Torch build for the target hardware before installation. Because Transformers 5.26.0 needs Hub 2.x, Datasets must accept it: Datasets 5.0.x requires Hub <2, while Datasets 5.1.0 and 5.2.0 accept Hub >=1.31,<3. Transformers 5.24 and later also require PEFT >=0.22.0. Upgrade these packages together, not independently. EvolutionaryScale's `esm` SDK 3.5.1 requires Python >=3.12 (and releases before 3.4.3 required Transformers <5), so keep it in a separate environment."
+    },
+    {
+      "id": "tf526-install-optional",
+      "issue": 1232,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "Optional dependencies (install only for the selected workflow): Pillow 12.3.0 for images; torchvision matched to Torch and timm 1.0.30 for models that require them; librosa 1.0.0 and soundfile 0.14.0 for audio preprocessing (librosa requires Python >=3.12);",
+      "replace": "Optional dependencies (install only for the selected workflow): Pillow 13.0.0 for images; torchvision built for the same Torch release and variant (CPU or CUDA) and timm 1.0.31 for models that require them; librosa 1.0.1 and soundfile 0.14.0 for your own audio preprocessing (librosa requires Python >=3.12; since 5.23 the Transformers `[audio]` extra installs torchaudio, soundfile, and soxr instead of librosa);"
+    },
+    {
+      "id": "tf526-v5-section",
+      "issue": 1232,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "For upgrades from v4, see the [v5 migration guide](https://github.com/huggingface/transformers/blob/v5.18.0/MIGRATION_GUIDE_V5.md). Transformers 5.18.0 accepts Hub >=1.31,<3; preserve the tighter constraint of Datasets when training.",
+      "replace": "For upgrades from v4, see the [v5 migration guide](https://github.com/huggingface/transformers/blob/v5.26.0/MIGRATION_GUIDE_V5.md). Transformers 5.26.0 requires Hub >=2.4,<3; keep Datasets on a release that accepts Hub 2.x when training."
+    },
+    {
+      "id": "tf526-hub-kernels",
+      "issue": 1232,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "Use `HF_HUB_OFFLINE=1` only after required model snapshots are already cached.\n\n## Quick Start",
+      "replace": "Use `HF_HUB_OFFLINE=1` only after required model snapshots are already cached.\n\n**Hub kernels:** since 5.25, `from_pretrained` defaults to `use_kernels=True`. On supported accelerators (CUDA, ROCm, XPU) this can fetch compiled kernels for layers such as RMSNorm, RoPE, and activations from `kernels-community` Hub repositories at load time; CPU-only loads fetched nothing in the 5.26.0 checks. For offline, air-gapped, or reproducibility-sensitive runs, pass `use_kernels=False` or set `USE_HUB_KERNELS=NO`, and record the setting with the other run metadata.\n\n## Quick Start"
+    },
+    {
+      "id": "tf526-removed-pipelines",
+      "issue": 1232,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "In v5, `question-answering`, `summarization`, `translation*`, `text2text-generation`, `image-to-text`, and `visual-question-answering` pipelines are removed.",
+      "replace": "In v5, `question-answering`, `summarization`, `translation*`, `text2text-generation`, and `visual-question-answering` pipelines are removed (requesting them raises `KeyError`); `image-to-text` is redirected to `image-text-to-text` with a warning."
+    },
+    {
+      "id": "tf526-pipelines-target",
+      "issue": 1232,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/pipelines.md",
+      "find": "Targets Transformers 5.18.0. Pretrained examples below are illustrative;",
+      "replace": "Targets Transformers 5.26.0. Pretrained examples below are illustrative;"
+    },
+    {
+      "id": "tf526-audio-problem-type",
+      "issue": 1232,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/pipelines.md",
+      "find": "AudioSet AST predicts potentially simultaneous events: use independent sigmoid scores. The audio-classification pipeline otherwise defaults to softmax, which forces competition between labels.",
+      "replace": "AudioSet AST predicts potentially simultaneous events: use independent sigmoid scores. Since 5.23 the audio-classification pipeline's default follows `config.problem_type` (sigmoid only for `multi_label_classification`), but this checkpoint's config leaves `problem_type` unset, so without `function_to_apply` it applies softmax, which forces competition between labels."
+    },
+    {
+      "id": "tf526-image-to-text",
+      "issue": 1232,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/pipelines.md",
+      "find": "The former `visual-question-answering` and `image-to-text` pipelines are removed.",
+      "replace": "The former `visual-question-answering` pipeline is removed; `image-to-text` now redirects to this task with a warning, so request `image-text-to-text` directly."
+    },
+    {
+      "id": "tf526-generation-target",
+      "issue": 1232,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/generation.md",
+      "find": "Targets Transformers 5.18.0. Hub examples are illustrative;",
+      "replace": "Targets Transformers 5.26.0. Hub examples are illustrative;"
+    },
+    {
+      "id": "tf526-static-cache-kwarg",
+      "issue": 1232,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/generation.md",
+      "find": "    max_new_tokens=100,\n    past_key_values=cache\n)",
+      "replace": "    max_new_tokens=100,\n    cache=cache  # named past_key_values before 5.24; the old name is deprecated\n)"
+    },
+    {
+      "id": "tf526-models-target",
+      "issue": 1232,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/models.md",
+      "find": "Targets Transformers 5.18.0. Hub/accelerator/export examples are illustrative;",
+      "replace": "Targets Transformers 5.26.0. Hub/accelerator/export examples are illustrative;"
+    },
+    {
+      "id": "tf526-models-hub-kernels",
+      "issue": 1232,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/models.md",
+      "find": "model = AutoModel.from_pretrained(\"model-id\", attn_implementation=\"eager\")\n```\n\n### Memory Optimization",
+      "replace": "model = AutoModel.from_pretrained(\"model-id\", attn_implementation=\"eager\")\n```\n\n### Hub Kernels\n\nSince 5.25, `use_kernels` defaults to `True`: on supported accelerators (CUDA, ROCm, XPU), layers such as RMSNorm, RoPE, and activations may be replaced by compiled kernels downloaded from `kernels-community` Hub repositories. Disable this for offline, air-gapped, or reproducibility-sensitive loads:\n\n```python\nmodel = AutoModel.from_pretrained(\"model-id\", use_kernels=False)\n# or set USE_HUB_KERNELS=NO in the environment before loading\n```\n\n### Memory Optimization"
+    },
+    {
+      "id": "tf526-tokenizers-target",
+      "issue": 1232,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/tokenizers.md",
+      "find": "Targets Transformers 5.18.0. Tokenizer behavior was exercised",
+      "replace": "Targets Transformers 5.26.0. Tokenizer behavior was exercised"
+    },
+    {
+      "id": "tf526-use-fast",
+      "issue": 1232,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/tokenizers.md",
+      "find": "In 5.18.0 its old `use_fast` argument is ignored;",
+      "replace": "In 5.26.0 (as in 5.18.0) its old `use_fast` argument is ignored;"
+    },
+    {
+      "id": "tf526-training-target",
+      "issue": 1232,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/training.md",
+      "find": "Targets Transformers 5.18.0 / Datasets 5.0.1 / Accelerate 1.15.0 / PEFT 0.21.2.",
+      "replace": "Targets Transformers 5.26.0 / Datasets 5.2.0 / Accelerate 1.16.0 / PEFT 0.22.0."
+    },
+    {
+      "id": "tf526-activation-checkpointing-arg",
+      "issue": 1232,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/training.md",
+      "find": "**gradient_checkpointing**: Trade compute for memory\n```python\ngradient_checkpointing=True  # Slower but uses less memory",
+      "replace": "**activation_checkpointing**: Trade compute for memory (`gradient_checkpointing` is a deprecated alias since 5.23 and is removed in v6)\n```python\nactivation_checkpointing=True  # Slower but uses less memory"
+    },
+    {
+      "id": "tf526-activation-checkpointing-example",
+      "issue": 1232,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/training.md",
+      "find": "### Gradient Checkpointing\n\nReduce memory at cost of speed:\n\n```python\nmodel.gradient_checkpointing_enable()\n\ntraining_args = TrainingArguments(\n    output_dir=\"./checkpointed-results\",\n    gradient_checkpointing=True,",
+      "replace": "### Activation (Gradient) Checkpointing\n\nReduce memory at cost of speed. Since 5.23 the `gradient_checkpointing*` names are deprecated aliases of `activation_checkpointing*`:\n\n```python\nmodel.activation_checkpointing_enable()\n\ntraining_args = TrainingArguments(\n    output_dir=\"./checkpointed-results\",\n    activation_checkpointing=True,"
+    },
+    {
+      "id": "tf526-review-intro",
+      "issue": 1232,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/review.md",
+      "find": "Reviewed 2026-10-01 against Transformers **5.18.0**.",
+      "replace": "Re-checked 2026-12-07 against Transformers **5.26.0**; see [5.26.0 re-check](#5260-re-check-2026-12-07). The sections marked 5.18.0 record the original review: their links stay pinned to that tag, and their claims were re-executed or re-read on 5.26.0 only where the re-check says so.\n\nOriginal review: 2026-10-01 against Transformers **5.18.0**."
+    },
+    {
+      "id": "tf526-review-headings-deps",
+      "issue": 1232,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/review.md",
+      "find": "## Dependency boundaries\n",
+      "replace": "## Dependency boundaries (5.18.0 review)\n"
+    },
+    {
+      "id": "tf526-review-headings-contracts",
+      "issue": 1232,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/review.md",
+      "find": "## Verified contracts\n",
+      "replace": "## Verified contracts (5.18.0 review)\n"
+    },
+    {
+      "id": "tf526-review-headings-checks",
+      "issue": 1232,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/review.md",
+      "find": "## Executed checks and limits\n",
+      "replace": "## Executed checks and limits (5.18.0 review)\n"
+    },
+    {
+      "id": "tf526-review-recheck",
+      "issue": 1232,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/review.md",
+      "find": "and external trackers were not executed. SHAP wrapper compatibility remains outside this suite and must be checked against actual model outputs.",
+      "replace": "and external trackers were not executed in that review. SHAP wrapper compatibility remains outside this suite and must be checked against actual model outputs.\n\n## 5.26.0 re-check (2026-12-07)\n\nRelease notes for every release from [v5.19.0](https://github.com/huggingface/transformers/releases/tag/v5.19.0) through [v5.26.0](https://github.com/huggingface/transformers/releases/tag/v5.26.0), including patch releases, were read for changes that affect this skill. These were folded in:\n\n| Change | Release | Skill update and evidence |\n| --- | --- | --- |\n| Python >=3.11, Torch extra >=2.6, Hub >=2.4,<3, `kernels` >=0.19.1,<0.20 as a base dependency | 5.26.0 | Install pins moved to Hub 2.6.0 and Datasets 5.2.0; Datasets 5.0.x requires Hub <2, while 5.1.0 and 5.2.0 accept Hub <3 ([Transformers](https://pypi.org/pypi/transformers/5.26.0/json), [Datasets](https://pypi.org/pypi/datasets/5.2.0/json) metadata). |\n| `past_key_values` / `cache_params` renamed to `cache` | 5.24.0 | The static-cache example passes `cache=`. Executed: greedy output with `cache=StaticCache(...)` equals dynamic-cache output without a deprecation warning; `past_key_values=` still works with a FutureWarning (removal in v6 for `generate`). |\n| PEFT >=0.22.0 required | 5.24.0 | PEFT pinned to 0.22.0 (`MIN_PEFT_VERSION` in [integrations/peft.py](https://github.com/huggingface/transformers/blob/v5.26.0/src/transformers/integrations/peft.py)). |\n| `gradient_checkpointing*` became deprecated aliases of `activation_checkpointing*` | 5.23.0 | Training examples use `activation_checkpointing_enable()` and `activation_checkpointing=True`. Executed: no warning, finite gradients after backward; the old names emit FutureWarning (removal in v6). |\n| Audio-classification default postprocessing follows `config.problem_type` | 5.23.0 | Executed with a tiny AST: unset gives softmax (scores sum to 1), `multi_label_classification` gives sigmoid. The AudioSet AST config at revision `f826b80` leaves `problem_type` unset, so the example keeps `function_to_apply=\"sigmoid\"`. |\n| `[audio]` extra is torchaudio + soundfile + soxr (librosa dropped) | 5.23.0 | librosa is listed only for user preprocessing, pinned to 1.0.1 ([PyPI](https://pypi.org/pypi/librosa/1.0.1/json), Python >=3.12); not installed in this check. |\n| `use_kernels` defaults to `True` in `from_pretrained` | 5.25.0 | Documented with opt-outs. Executed on CPU: the default is `True`; `use_kernels=False` and `USE_HUB_KERNELS=NO` disable it; CPU load and generate fetched nothing into the Hub cache. Accelerator downloads from `kernels-community` repositories are source-checked in [hub_kernels.py](https://github.com/huggingface/transformers/blob/v5.26.0/src/transformers/integrations/hub_kernels.py), not executed. |\n| Removed pipelines raise; `image-to-text` redirects | 5.19.0 | Executed `check_task`: `question-answering`, `summarization`, `translation_*`, `text2text-generation`, and `visual-question-answering` raise `KeyError`; `image-to-text` resolves to `image-text-to-text` with a warning. |\n\nNative CPU stack: Python 3.11.2, Torch 2.15.0 (CPU wheel), Transformers 5.26.0, Hub 2.6.0, Datasets 5.2.0, Accelerate 1.16.0, PEFT 0.22.0, kernels 0.19.1, Pillow 13.0.0, bitsandbytes 0.50.2. The upstream suite `tests/transformers/test_workflows.py` (21 cases, run against this skill text) passed 20 cases on this stack and on the 5.18.0 stack, both on Linux x86_64. The CPU NF4 round-trip case failed identically on both stacks (mean squared error 0.046 against a 0.01 threshold), so it reflects the bitsandbytes 0.50.2 Linux x86_64 CPU path rather than Transformers; validate CPU 4-bit results on Linux before relying on them. A timm 1.0.31 `TimmWrapperForImageClassification` forward ran with Pillow 13.0.0 and the CPU torchvision 0.29.2 build; the default PyPI torchvision wheel failed to load its operators against the CPU Torch wheel.\n\nNot re-verified on 5.26.0: the per-file source comparison and the 169-fence parse / 57-signature resolution of the 5.18.0 review, the 19 Hub metadata/config probes (only the AST config was re-read), and every optional workflow listed above as illustrative."
+    },
+    {
+      "id": "tf526-review-stale-current",
+      "issue": 1232,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/review.md",
+      "find": "- Current librosa 1.0.0 needs Python >=3.12; use a separate compatible audio environment. EvolutionaryScale's `esm` SDK has a Transformers <5 constraint and must also remain separate.",
+      "replace": "- librosa 1.0.0, the release current at that review, needs Python >=3.12; use a separate compatible audio environment. EvolutionaryScale's `esm` SDK then had a Transformers <5 constraint (esm 3.4.3 and later declare Transformers >=5.16 but require Python >=3.12) and must also remain separate."
     }
   ],
   "transformers-js": [
