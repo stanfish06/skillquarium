@@ -818,8 +818,8 @@ int main() {
 ## Resources
 
 - **Meeting SDK Linux**: https://developers.zoom.us/docs/meeting-sdk/linux/
-- **Raw Data Guide**: https://developers.zoom.us/docs/meeting-sdk/linux/add-features/raw-data/
-- **OBF FAQ**: https://developers.zoom.us/docs/meeting-sdk/obf-faq/
+- **Raw Data Guide**: https://developers.zoom.us/docs/meeting-sdk/linux/custom-ui/advanced-features/raw-data/
+- **OBF Token Guide**: https://developers.zoom.us/docs/meeting-sdk/auth/obf/
 - **REST API - Get Meeting**: https://developers.zoom.us/docs/api/rest/reference/zoom-api/methods/#operation/meeting
 - **REST API - Get OBF Token**: https://developers.zoom.us/docs/api/rest/reference/zoom-api/methods/#operation/userToken
 - **RTMS Bot Alternative**: [../zoom-rtms/examples/rtms-bot.md](../zoom-rtms/examples/rtms-bot.md)

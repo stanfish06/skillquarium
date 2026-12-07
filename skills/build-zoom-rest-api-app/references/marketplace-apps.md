@@ -4,7 +4,7 @@ Authoritative endpoint inventory for Marketplace. This file mirrors the official
 
 ## Canonical Source
 
-- OpenAPI JSON: https://developers.zoom.us/api-hub/marketplace/methods/endpoints.json
+- OpenAPI JSON: https://developers.zoom.us/api/zoap/marketplace/methods/
 - Base URL: `https://api.zoom.us/v2`
 - Authentication details: [authentication.md](authentication.md)
 

@@ -343,5 +343,5 @@ For Quality of Service data, use QSS (push-based) instead of polling Reports API
 
 ## Resources
 
-- **Rate Limits Documentation**: https://developers.zoom.us/docs/api/rest/rate-limits/
+- **Rate Limits Documentation**: https://developers.zoom.us/docs/api/rate-limits/
 - **Detailed Reference**: [references/rate-limits.md](../references/rate-limits.md)

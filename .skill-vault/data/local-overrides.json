@@ -3964,6 +3964,452 @@
       "replace": "                self.assertEqual(graph.main([\"--db\", str(db_path), \"--check\"]), 1)\n            self.assertIn(\"generated dashboard is stale\", output.getvalue())\n\n    def test_cli_reports_dangling_targets_without_a_traceback(self) -> None:\n        with tempfile.TemporaryDirectory() as directory:\n            db_path = Path(directory) / \"DEPGRAPH.md\"\n            db_path.write_text(\"\\n\\n\".join((header(), node(\"root\", deps=\"missing\", routes=\"missing-route\"))), encoding=\"utf-8\")\n            output = io.StringIO()\n            with contextlib.redirect_stderr(output):\n                self.assertEqual(graph.main([\"--db\", str(db_path), \"--report\"]), 1)\n            self.assertIn(\"dangling dependency 'missing'\", output.getvalue())\n            self.assertIn(\"dangling route 'missing-route'\", output.getvalue())\n            self.assertNotIn(\"Traceback\", output.getvalue())\n\n    def test_failed_dashboard_replace_preserves_database_and_cleans_temporary(self) -> None:\n        with tempfile.TemporaryDirectory() as directory:\n            db_path = Path(directory) / \"DEPGRAPH.md\"\n            original = self._db().encode(\"utf-8\")\n            db_path.write_bytes(original)\n            output = io.StringIO()\n            with mock.patch(\"os.replace\", side_effect=OSError(\"simulated replacement failure\")), \\\n                    contextlib.redirect_stderr(output), contextlib.redirect_stdout(io.StringIO()):\n                self.assertEqual(graph.main([\"--db\", str(db_path), \"--write-dashboard\"]), 1)\n            self.assertEqual(db_path.read_bytes(), original)\n            self.assertEqual(list(Path(directory).iterdir()), [db_path])\n            self.assertIn(\"cannot write dashboard\", output.getvalue())\n\n    def test_failed_dashboard_flush_preserves_database_and_cleans_temporary(self) -> None:\n        with tempfile.TemporaryDirectory() as directory:\n            db_path = Path(directory) / \"DEPGRAPH.md\"\n            original = self._db().encode(\"utf-8\")\n            db_path.write_bytes(original)\n            with mock.patch(\"os.fsync\", side_effect=OSError(\"simulated disk full\")), \\\n                    contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):\n                self.assertEqual(graph.main([\"--db\", str(db_path), \"--write-dashboard\"]), 1)\n            self.assertEqual(db_path.read_bytes(), original)\n            self.assertEqual(list(Path(directory).iterdir()), [db_path])\n\n    def test_dashboard_replace_preserves_mode_and_uses_same_directory(self) -> None:\n        with tempfile.TemporaryDirectory() as directory:\n            db_path = Path(directory) / \"DEPGRAPH.md\"\n            db_path.write_text(self._db(), encoding=\"utf-8\")\n            db_path.chmod(0o640)\n            replace = os.replace\n            with mock.patch(\"os.replace\", wraps=replace) as replaced, contextlib.redirect_stdout(io.StringIO()):\n                self.assertEqual(graph.main([\"--db\", str(db_path), \"--write-dashboard\"]), 0)\n            replaced.assert_called_once()\n            temporary, target = replaced.call_args.args\n            self.assertEqual(Path(temporary).parent, db_path.parent)\n            self.assertEqual(Path(target), db_path)\n            self.assertEqual(db_path.stat().st_mode & 0o777, 0o640)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
     }
   ],
+  "build-zoom-meeting-sdk-app": [
+    {
+      "id": "skill-health-1528-obf-guide-web-troubleshooting-error-codes",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "web/troubleshooting/error-codes.md",
+      "find": "[OBF FAQ](https://developers.zoom.us/docs/meeting-sdk/obf-faq/)",
+      "replace": "[OBF token guide](https://developers.zoom.us/docs/meeting-sdk/auth/obf/)"
+    },
+    {
+      "id": "skill-health-1528-obf-guide-linux-meeting-sdk-bot",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "linux/meeting-sdk-bot.md",
+      "find": "**OBF FAQ**: https://developers.zoom.us/docs/meeting-sdk/obf-faq/",
+      "replace": "**OBF Token Guide**: https://developers.zoom.us/docs/meeting-sdk/auth/obf/"
+    },
+    {
+      "id": "skill-health-1528-linux-raw-data",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "linux/meeting-sdk-bot.md",
+      "find": "https://developers.zoom.us/docs/meeting-sdk/linux/add-features/raw-data/",
+      "replace": "https://developers.zoom.us/docs/meeting-sdk/linux/custom-ui/advanced-features/raw-data/"
+    },
+    {
+      "id": "skill-health-1528-local-recording-token-linux-skill",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "linux/SKILL.md",
+      "find": "https://developers.zoom.us/docs/meeting-sdk/apis/#operation/meetingLocalRecordingJoinToken",
+      "replace": "https://developers.zoom.us/docs/api/meetings/"
+    },
+    {
+      "id": "skill-health-1528-local-recording-token-linux-references-linux-reference",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "linux/references/linux-reference.md",
+      "find": "https://developers.zoom.us/docs/meeting-sdk/apis/#operation/meetingLocalRecordingJoinToken",
+      "replace": "https://developers.zoom.us/docs/api/meetings/"
+    },
+    {
+      "id": "skill-health-1528-web-webinars",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/webinars.md",
+      "find": "https://developers.zoom.us/docs/meeting-sdk/web/webinar/",
+      "replace": "https://developers.zoom.us/docs/meeting-sdk/web/component-view/meetings-webinars/"
+    }
+  ],
+  "build-zoom-rest-api-app": [
+    {
+      "id": "skill-health-1528-openapi-accounts",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/accounts.md",
+      "find": "- OpenAPI JSON: https://developers.zoom.us/api-hub/accounts/methods/endpoints.json",
+      "replace": "- OpenAPI JSON: https://developers.zoom.us/api/zoap/accounts/methods/"
+    },
+    {
+      "id": "skill-health-1528-openapi-ai-companion",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/ai-companion.md",
+      "find": "- OpenAPI JSON: https://developers.zoom.us/api-hub/ai-companion/methods/endpoints.json",
+      "replace": "- OpenAPI JSON: https://developers.zoom.us/api/zoap/ai-companion/methods/"
+    },
+    {
+      "id": "skill-health-1528-openapi-ai-services",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/ai-services.md",
+      "find": "- OpenAPI JSON: https://developers.zoom.us/api-hub/ai-services/methods/endpoints.json",
+      "replace": "- OpenAPI JSON: https://developers.zoom.us/api/zoap/ai-services/methods/"
+    },
+    {
+      "id": "skill-health-1528-openapi-auto-dialer",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/auto-dialer.md",
+      "find": "- OpenAPI JSON: https://developers.zoom.us/api-hub/auto-dialer/methods/endpoints.json",
+      "replace": "- OpenAPI JSON: https://developers.zoom.us/api/zoap/auto-dialer/methods/"
+    },
+    {
+      "id": "skill-health-1528-openapi-calendar",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/calendar.md",
+      "find": "- OpenAPI JSON: https://developers.zoom.us/api-hub/calendar/methods/endpoints.json",
+      "replace": "- OpenAPI JSON: https://developers.zoom.us/api/zoap/calendar/methods/"
+    },
+    {
+      "id": "skill-health-1528-openapi-chatbot",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/chatbot.md",
+      "find": "- OpenAPI JSON: https://developers.zoom.us/api-hub/chatbot/methods/endpoints.json",
+      "replace": "- OpenAPI JSON: https://developers.zoom.us/api/zoap/chatbot/methods/"
+    },
+    {
+      "id": "skill-health-1528-openapi-clips",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/clips.md",
+      "find": "- OpenAPI JSON: https://developers.zoom.us/api-hub/clips/methods/endpoints.json",
+      "replace": "- OpenAPI JSON: https://developers.zoom.us/api/zoap/clips/methods/"
+    },
+    {
+      "id": "skill-health-1528-openapi-cobrowse-sdk",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/cobrowse-sdk-api.md",
+      "find": "- OpenAPI JSON: https://developers.zoom.us/api-hub/cobrowse-sdk/methods/endpoints.json",
+      "replace": "- OpenAPI JSON: https://developers.zoom.us/api/zoap/cobrowse-sdk/methods/"
+    },
+    {
+      "id": "skill-health-1528-openapi-commerce",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/commerce.md",
+      "find": "- OpenAPI JSON: https://developers.zoom.us/api-hub/commerce/methods/endpoints.json",
+      "replace": "- OpenAPI JSON: https://developers.zoom.us/api/zoap/commerce/methods/"
+    },
+    {
+      "id": "skill-health-1528-openapi-contact-center",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/contact-center.md",
+      "find": "- OpenAPI JSON: https://developers.zoom.us/api-hub/contact-center/methods/endpoints.json",
+      "replace": "- OpenAPI JSON: https://developers.zoom.us/api/zoap/contact-center/methods/"
+    },
+    {
+      "id": "skill-health-1528-openapi-crc",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/crc.md",
+      "find": "- OpenAPI JSON: https://developers.zoom.us/api-hub/crc/methods/endpoints.json",
+      "replace": "- OpenAPI JSON: https://developers.zoom.us/api/zoap/crc/methods/"
+    },
+    {
+      "id": "skill-health-1528-openapi-events",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/events.md",
+      "find": "- OpenAPI JSON: https://developers.zoom.us/api-hub/events/methods/endpoints.json",
+      "replace": "- OpenAPI JSON: https://developers.zoom.us/api/zoap/events/methods/"
+    },
+    {
+      "id": "skill-health-1528-openapi-healthcare",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/healthcare.md",
+      "find": "- OpenAPI JSON: https://developers.zoom.us/api-hub/healthcare/methods/endpoints.json",
+      "replace": "- OpenAPI JSON: https://developers.zoom.us/api/zoap/healthcare/methods/"
+    },
+    {
+      "id": "skill-health-1528-openapi-mail",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/mail.md",
+      "find": "- OpenAPI JSON: https://developers.zoom.us/api-hub/mail/methods/endpoints.json",
+      "replace": "- OpenAPI JSON: https://developers.zoom.us/api/zoap/mail/methods/"
+    },
+    {
+      "id": "skill-health-1528-openapi-marketplace",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/marketplace-apps.md",
+      "find": "- OpenAPI JSON: https://developers.zoom.us/api-hub/marketplace/methods/endpoints.json",
+      "replace": "- OpenAPI JSON: https://developers.zoom.us/api/zoap/marketplace/methods/"
+    },
+    {
+      "id": "skill-health-1528-openapi-meetings",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/meetings.md",
+      "find": "- OpenAPI JSON: https://developers.zoom.us/api-hub/meetings/methods/endpoints.json",
+      "replace": "- OpenAPI JSON: https://developers.zoom.us/api/zoap/meetings/methods/"
+    },
+    {
+      "id": "skill-health-1528-openapi-number-management",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/number-management.md",
+      "find": "- OpenAPI JSON: https://developers.zoom.us/api-hub/number-management/methods/endpoints.json",
+      "replace": "- OpenAPI JSON: https://developers.zoom.us/api/zoap/number-management/methods/"
+    },
+    {
+      "id": "skill-health-1528-openapi-phone",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/phone.md",
+      "find": "- OpenAPI JSON: https://developers.zoom.us/api-hub/phone/methods/endpoints.json",
+      "replace": "- OpenAPI JSON: https://developers.zoom.us/api/zoap/phone/methods/"
+    },
+    {
+      "id": "skill-health-1528-openapi-qss",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/qss.md",
+      "find": "- OpenAPI JSON: https://developers.zoom.us/api-hub/qss/methods/endpoints.json",
+      "replace": "- OpenAPI JSON: https://developers.zoom.us/api/zoap/qss/methods/"
+    },
+    {
+      "id": "skill-health-1528-openapi-quality-management",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/quality-management.md",
+      "find": "- OpenAPI JSON: https://developers.zoom.us/api-hub/quality-management/methods/endpoints.json",
+      "replace": "- OpenAPI JSON: https://developers.zoom.us/api/zoap/quality-management/methods/"
+    },
+    {
+      "id": "skill-health-1528-openapi-iq",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/revenue-accelerator.md",
+      "find": "- OpenAPI JSON: https://developers.zoom.us/api-hub/iq/methods/endpoints.json",
+      "replace": "- OpenAPI JSON: https://developers.zoom.us/api/zoap/iq/methods/"
+    },
+    {
+      "id": "skill-health-1528-openapi-rooms",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/rooms.md",
+      "find": "- OpenAPI JSON: https://developers.zoom.us/api-hub/rooms/methods/endpoints.json",
+      "replace": "- OpenAPI JSON: https://developers.zoom.us/api/zoap/rooms/methods/"
+    },
+    {
+      "id": "skill-health-1528-openapi-scheduler",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/scheduler.md",
+      "find": "- OpenAPI JSON: https://developers.zoom.us/api-hub/scheduler/methods/endpoints.json",
+      "replace": "- OpenAPI JSON: https://developers.zoom.us/api/zoap/scheduler/methods/"
+    },
+    {
+      "id": "skill-health-1528-openapi-scim2",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/scim2.md",
+      "find": "- OpenAPI JSON: https://developers.zoom.us/api-hub/scim2/methods/endpoints.json",
+      "replace": "- OpenAPI JSON: https://developers.zoom.us/api/zoap/scim2/methods/"
+    },
+    {
+      "id": "skill-health-1528-openapi-tasks",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/tasks.md",
+      "find": "- OpenAPI JSON: https://developers.zoom.us/api-hub/tasks/methods/endpoints.json",
+      "replace": "- OpenAPI JSON: https://developers.zoom.us/api/zoap/tasks/methods/"
+    },
+    {
+      "id": "skill-health-1528-openapi-team-chat",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/team-chat.md",
+      "find": "- OpenAPI JSON: https://developers.zoom.us/api-hub/team-chat/methods/endpoints.json",
+      "replace": "- OpenAPI JSON: https://developers.zoom.us/api/zoap/chat/methods/"
+    },
+    {
+      "id": "skill-health-1528-openapi-users",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/users.md",
+      "find": "- OpenAPI JSON: https://developers.zoom.us/api-hub/users/methods/endpoints.json",
+      "replace": "- OpenAPI JSON: https://developers.zoom.us/api/zoap/users/methods/"
+    },
+    {
+      "id": "skill-health-1528-openapi-video-management",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/video-management.md",
+      "find": "- OpenAPI JSON: https://developers.zoom.us/api-hub/video-management/methods/endpoints.json",
+      "replace": "- OpenAPI JSON: https://developers.zoom.us/api/zoap/video-management/methods/"
+    },
+    {
+      "id": "skill-health-1528-openapi-video-sdk",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/video-sdk-api.md",
+      "find": "- OpenAPI JSON: https://developers.zoom.us/api-hub/video-sdk/methods/endpoints.json",
+      "replace": "- OpenAPI JSON: https://developers.zoom.us/api/zoap/video-sdk/methods/"
+    },
+    {
+      "id": "skill-health-1528-openapi-virtual-agent",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/virtual-agent.md",
+      "find": "- OpenAPI JSON: https://developers.zoom.us/api-hub/virtual-agent/methods/endpoints.json",
+      "replace": "- OpenAPI JSON: https://developers.zoom.us/api/zoap/virtual-agent/methods/"
+    },
+    {
+      "id": "skill-health-1528-openapi-whiteboard",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/whiteboard.md",
+      "find": "- OpenAPI JSON: https://developers.zoom.us/api-hub/whiteboard/methods/endpoints.json",
+      "replace": "- OpenAPI JSON: https://developers.zoom.us/api/zoap/whiteboard/methods/"
+    },
+    {
+      "id": "skill-health-1528-openapi-workforce-management",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/workforce-management.md",
+      "find": "- OpenAPI JSON: https://developers.zoom.us/api-hub/workforce-management/methods/endpoints.json",
+      "replace": "- OpenAPI JSON: https://developers.zoom.us/api/zoap/workforce-management/methods/"
+    },
+    {
+      "id": "skill-health-1528-openapi-zoom-docs",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/zoom-docs.md",
+      "find": "- OpenAPI JSON: https://developers.zoom.us/api-hub/zoom-docs/methods/endpoints.json",
+      "replace": "- OpenAPI JSON: https://developers.zoom.us/api/zoap/canvas/methods/ (the Zoom Docs endpoints are published in the Canvas API spec)"
+    },
+    {
+      "id": "skill-health-1528-full-guide-docs",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "**Official Documentation**: https://developers.zoom.us/api-hub/\n",
+      "replace": "**Official Documentation**: https://developers.zoom.us/docs/api/\n"
+    },
+    {
+      "id": "skill-health-1528-full-guide-meetings",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "**API Hub Reference**: https://developers.zoom.us/api-hub/meetings/\n",
+      "replace": "**Meetings API Reference**: https://developers.zoom.us/docs/api/meetings/\n"
+    },
+    {
+      "id": "skill-health-1528-full-guide-openapi",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "**OpenAPI Inventories**: `https://developers.zoom.us/api-hub/<domain>/methods/endpoints.json`",
+      "replace": "**OpenAPI Inventories**: `https://developers.zoom.us/api/zoap/<domain>/methods/` (all domains: https://developers.zoom.us/.well-known/api-catalog)"
+    },
+    {
+      "id": "skill-health-1528-full-guide-api-reference",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "- **API Reference**: https://developers.zoom.us/api-hub/\n",
+      "replace": "- **API Reference**: https://developers.zoom.us/docs/api/\n"
+    },
+    {
+      "id": "skill-health-1528-rate-limits-concepts-rate-limiting-strategy",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "concepts/rate-limiting-strategy.md",
+      "find": "https://developers.zoom.us/docs/api/rest/rate-limits/",
+      "replace": "https://developers.zoom.us/docs/api/rate-limits/"
+    },
+    {
+      "id": "skill-health-1528-rate-limits-references-rate-limits",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/rate-limits.md",
+      "find": "https://developers.zoom.us/docs/api/rest/rate-limits/",
+      "replace": "https://developers.zoom.us/docs/api/rate-limits/"
+    },
+    {
+      "id": "skill-health-1528-webhooks-references-rate-limits",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/rate-limits.md",
+      "find": "https://developers.zoom.us/docs/api/rest/webhook-reference/",
+      "replace": "https://developers.zoom.us/docs/api/webhooks/"
+    },
+    {
+      "id": "skill-health-1528-webhooks-examples-webhook-server",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "examples/webhook-server.md",
+      "find": "https://developers.zoom.us/docs/api/rest/webhook-reference/",
+      "replace": "https://developers.zoom.us/docs/api/webhooks/"
+    },
+    {
+      "id": "skill-health-1528-jwt-migration",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/authentication.md",
+      "find": "https://developers.zoom.us/docs/internal-apps/jwt-app-migration/",
+      "replace": "https://developers.zoom.us/blog/jwt-deprecation-guide/"
+    }
+  ],
+  "build-zoom-team-chat-app": [
+    {
+      "id": "skill-health-1528-chat-api",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "concepts/api-selection.md",
+      "find": "https://developers.zoom.us/docs/api/rest/reference/chat/",
+      "replace": "https://developers.zoom.us/docs/api/chat/"
+    },
+    {
+      "id": "skill-health-1528-chatbot-api-concepts-api-selection",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "concepts/api-selection.md",
+      "find": "https://developers.zoom.us/docs/api/rest/reference/chatbot/",
+      "replace": "https://developers.zoom.us/docs/api/chatbot/"
+    },
+    {
+      "id": "skill-health-1528-chatbot-api-references-full-guide",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "https://developers.zoom.us/docs/api/rest/reference/chatbot/",
+      "replace": "https://developers.zoom.us/docs/api/chatbot/"
+    },
+    {
+      "id": "skill-health-1528-chat-docs-concepts-environment-setup",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "concepts/environment-setup.md",
+      "find": "https://developers.zoom.us/docs/team-chat/",
+      "replace": "https://developers.zoom.us/docs/chat/"
+    },
+    {
+      "id": "skill-health-1528-chat-docs-references-samples",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/samples.md",
+      "find": "https://developers.zoom.us/docs/team-chat/",
+      "replace": "https://developers.zoom.us/docs/chat/"
+    },
+    {
+      "id": "skill-health-1528-chat-docs-references-message-cards",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/message-cards.md",
+      "find": "https://developers.zoom.us/docs/team-chat/",
+      "replace": "https://developers.zoom.us/docs/chat/"
+    },
+    {
+      "id": "skill-health-1528-chat-docs-references-full-guide",
+      "issue": 1528,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "https://developers.zoom.us/docs/team-chat/",
+      "replace": "https://developers.zoom.us/docs/chat/"
+    }
+  ],
   "build-zoom-video-sdk-app": [
     {
       "id": "ui-toolkit-name-1",

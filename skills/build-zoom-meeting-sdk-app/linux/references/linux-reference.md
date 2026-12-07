@@ -496,7 +496,7 @@ echo -e "[General]\nsystem.audio.type=default" > ~/.config/zoomus.conf
 
 **Fix**: Either:
 1. Wait for host to grant recording permission
-2. Use `recording_token` in config (get from [Recording Token API](https://developers.zoom.us/docs/meeting-sdk/apis/#operation/meetingLocalRecordingJoinToken))
+2. Use `recording_token` in config (get from [Recording Token API](https://developers.zoom.us/docs/api/meetings/))
 3. Join as host using `onBehalfOf_Token`
 
 ## Cleanup

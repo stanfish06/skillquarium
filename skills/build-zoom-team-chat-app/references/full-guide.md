@@ -18,9 +18,9 @@ There are two different integration types and they are not interchangeable:
 
 If you choose the wrong type early, auth/scopes/endpoints all mismatch and implementation fails.
 
-**Official Documentation**: https://developers.zoom.us/docs/team-chat/
-**Chatbot Documentation**: https://developers.zoom.us/docs/team-chat/chatbot/extend/
-**API Reference**: https://developers.zoom.us/docs/api/rest/reference/chatbot/
+**Official Documentation**: https://developers.zoom.us/docs/chat/
+**Chatbot Documentation**: https://developers.zoom.us/docs/chat/chatbot/extend/
+**API Reference**: https://developers.zoom.us/docs/api/chatbot/
 
 ## Quick Links
 
@@ -414,8 +414,8 @@ ngrok http 4000
 
 ## Resources
 
-- **Official Docs**: https://developers.zoom.us/docs/team-chat/
-- **API Reference**: https://developers.zoom.us/docs/api/rest/reference/chatbot/
+- **Official Docs**: https://developers.zoom.us/docs/chat/
+- **API Reference**: https://developers.zoom.us/docs/api/chatbot/
 - **Dev Forum**: https://devforum.zoom.us/
 - **App Marketplace**: https://marketplace.zoom.us/
 
@@ -584,9 +584,9 @@ Request → Send card with buttons → User clicks → Update status → Notify
 ## Resource Links
 
 ### Official Documentation
-- **[Team Chat Docs](https://developers.zoom.us/docs/team-chat/)** - Official overview
-- **[Chatbot Docs](https://developers.zoom.us/docs/team-chat/chatbot/extend/)** - Chatbot guide
-- **[API Reference](https://developers.zoom.us/docs/api/rest/reference/chatbot/)** - REST API docs
+- **[Team Chat Docs](https://developers.zoom.us/docs/chat/)** - Official overview
+- **[Chatbot Docs](https://developers.zoom.us/docs/chat/chatbot/extend/)** - Chatbot guide
+- **[API Reference](https://developers.zoom.us/docs/api/chatbot/)** - REST API docs
 - **[App Marketplace](https://marketplace.zoom.us/)** - Create and manage apps
 
 ### Sample Code
