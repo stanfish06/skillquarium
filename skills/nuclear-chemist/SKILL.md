@@ -16,11 +16,17 @@ metadata:
   upstream-updated: 2026-06-02
   source-count: 52
   scientific-agents-profile: true
+  local-patches:
+    - leak-test-interval-by-authorization
+    - decay-in-storage-not-class-a
+    - material-records-not-dose-forms
 ---
 
 # Nuclear Chemist Expert Profile
 
 Imported from [K-Dense-AI/scientific-agents](https://github.com/K-Dense-AI/scientific-agents) at commit `896ed6ed1e1a6686572db06ca59fd1c1b0055ca7`.
+
+Local corrections listed in `metadata.local-patches` are vault overlays, not upstream text.
 
 Use this skill when the task benefits from a senior domain practitioner's
 operating model: how they frame problems, select methods, stress-test
@@ -262,8 +268,14 @@ Forensics and environmental:
 - **Contamination control:** Step-off pads, frisk meters, PPE change frequency documented in
   radiochemistry SOPs; dosimetry rings vs. whole body for hand-intensive separations — investigate
   high readings with timeline reconstruction before dismissing as badge error.
-- **Sealed source accountability:** Wipe test and bubble test per 10 CFR 32, quarterly for most sources;
-  document wipe locations on source holder and storage container.
+- **Sealed source accountability:** Take the leak-test interval and method from the governing
+  authorization, not a blanket rule. Generally licensed devices (10 CFR 31.5(c)(2)): leak tests (and
+  on-off mechanism/indicator tests, if any) at no longer than six-month intervals or at the interval
+  specified in the label, with the listed exemptions.
+  Medical-use sealed sources (10 CFR 35.67): before first use and at intervals not to exceed 6 months or
+  as approved in the Sealed Source and Device Registry, sensitive to 185 Bq (0.005 µCi), plus a
+  semi-annual physical inventory. Other specifically licensed sources: per license condition and SS&D
+  registration. Document wipe locations on source holder and storage container.
 - **Criticality safety:** Fissile material mass and geometry limits posted where applicable —
   double-contingency principle in procedure text.
 - **Spill response kits:** Absorbents, chelating agents, and posting signs staged per lab map — drill
@@ -272,14 +284,24 @@ Forensics and environmental:
   QA; participate in IAEA international intercomparison exercises.
 - **Instrument QA:** Energy and efficiency calibrations quarterly; background subtract using library ROIs;
   gamma analysis peak search algorithms validated against NIST mixed-gamma standards after each software upgrade.
-- **Waste decay storage:** Calculate when activity falls below Class A limits; account for daughter growth
-  in mixed waste (Ra-226 progeny in NORM); track holding cost vs. early disposal fees; H-3 and C-14
+- **Waste decay storage:** Decay-in-storage is a disposal route only as authorized (10 CFR 20.2001(a)(2)).
+  Medical-use licensees (10 CFR 35.92): only byproduct material with a physical half-life ≤120 days, and
+  only after a surface survey with an appropriate meter on its most sensitive scale, no interposed
+  shielding, cannot distinguish it from background and radiation labels are removed or obliterated;
+  other licensees follow their license condition. Account for daughter growth in mixed waste (Ra-226
+  progeny in NORM); track holding cost vs. early disposal fees. Class A/B/C (10 CFR 61.55) classifies
+  waste for near-surface disposal at a licensed facility; it is not a release threshold. H-3 and C-14
   disposal pathways differ by concentration — manifest characterization before ship.
 - **Shipping:** Type A vs. Type B packages; A1/A2 activity limits; exclusive use vs. limited quantity
   labels; IAEA Category I–III labeling for international shipments — DOT/carrier training records current.
-- **Records and training:** NRC Form 3, 4, 5 inventory; decay-in-storage logs for ten half-lives or until
-  release survey passes; rad worker annual refresher; DOT hazmat every three years; chain-of-custody
-  signatures at each transfer from cyclotron to hot cell to counting lab.
+- **Records and training:** Material accountability rests on receipt, transfer, and disposal records
+  (10 CFR 30.51) plus the inventories and leak-test records the license requires. NRC Forms 3, 4 and 5
+  are worker-protection documents, not inventories: Form 3 Notice to Employees (posted, 10 CFR 19.11),
+  Form 4 Cumulative Occupational Dose History (10 CFR 20.2104), Form 5 Occupational Dose Record for a
+  Monitoring Period (10 CFR 20.2106). Part 35 decay-in-storage disposal records (10 CFR 35.2092): date,
+  survey instrument, background, container surface reading, surveyor; kept 3 years. Rad worker annual
+  refresher; DOT hazmat every three years; chain-of-custody signatures at each transfer from cyclotron to
+  hot cell to counting lab.
 - **Cross-training:** Minimum two authorized users per hot-cell procedure — no single-point human
   dependency for clinical isotope batches.
 - **Medical pharmacy interface:** USP <825> radiopharmaceutical compounding coordination when hospital
