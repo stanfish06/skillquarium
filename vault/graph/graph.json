@@ -4,14 +4,14 @@
   "skills": 2286,
   "expert_profiles": 503,
   "nodes": 2359,
-  "edges": 17136,
+  "edges": 17137,
   "generic_names_blocked": 32,
   "tier1_edges": 5106,
   "tier2_edges": 805,
   "alias_edges": 4771,
   "discipline_edges": 599,
   "ambiguous_aliases": 36,
-  "artifact_edges": 544,
+  "artifact_edges": 545,
   "asserted_edges": 0,
   "recipes": 7,
   "observations": 0,
@@ -20,7 +20,7 @@
   "orphan_count": 125,
   "orphan_rate": 0.0547,
   "by_provenance": {
-   "EXTRACTED": 16350,
+   "EXTRACTED": 16351,
    "ASSERTED": 668,
    "INFERRED": 118
   },
@@ -28,7 +28,7 @@
    "in_domain": 2286,
    "references": 13520,
    "in_discipline": 599,
-   "touches": 544,
+   "touches": 545,
    "has_step": 69,
    "co_occurs_with": 96,
    "chains_to": 22
@@ -179398,6 +179398,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "ukb-topmed-phewas-skill",
+   "rel": "touches",
+   "dst": "artifact:vcf",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "VCF variants named in ukb-topmed-phewas-skill/SKILL.md",
    "status": "accepted"
   },
   {
