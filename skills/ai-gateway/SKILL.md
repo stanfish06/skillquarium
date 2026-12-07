@@ -31,8 +31,8 @@ AI Gateway provides a single API endpoint to access 100+ models from all major p
 
 ## Packages
 
-- `ai@^6.0.0` (required; plain `"provider/model"` strings route through the gateway automatically)
-- `@ai-sdk/gateway@^3.0.0` (optional direct install for explicit gateway package usage)
+- `ai@^7.0.0` (required; plain `"provider/model"` strings route through the gateway automatically)
+- `@ai-sdk/gateway@^4.0.0` (optional direct install for explicit gateway package usage)
 
 ## Setup
 
@@ -507,8 +507,8 @@ const result = await generateText({
 })
 const images = result.files.filter((f) => f.mediaType?.startsWith('image/'))
 
-// Image-only models — through gateway with experimental_generateImage
-import { experimental_generateImage as generateImage } from 'ai'
+// Image-only models — through gateway with generateImage
+import { generateImage } from 'ai'
 const { images: generated } = await generateImage({
   model: 'google/imagen-4.0-generate-001',
   prompt: 'A sunset',

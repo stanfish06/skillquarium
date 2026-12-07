@@ -6428,6 +6428,20 @@
       "source": "openai/plugins",
       "find": "'anthropic/claude-sonnet-4.6'",
       "replace": "'anthropic/claude-sonnet-5.5'"
+    },
+    {
+      "id": "ai-sdk-v7-major",
+      "issue": 1498,
+      "source": "openai/plugins",
+      "find": "- `ai@^6.0.0` (required; plain `\"provider/model\"` strings route through the gateway automatically)\n- `@ai-sdk/gateway@^3.0.0` (optional direct install for explicit gateway package usage)",
+      "replace": "- `ai@^7.0.0` (required; plain `\"provider/model\"` strings route through the gateway automatically)\n- `@ai-sdk/gateway@^4.0.0` (optional direct install for explicit gateway package usage)"
+    },
+    {
+      "id": "ai-sdk-v7-generate-image",
+      "issue": 1498,
+      "source": "openai/plugins",
+      "find": "// Image-only models — through gateway with experimental_generateImage\nimport { experimental_generateImage as generateImage } from 'ai'",
+      "replace": "// Image-only models — through gateway with generateImage\nimport { generateImage } from 'ai'"
     }
   ],
   "promptfoo-evals": [
