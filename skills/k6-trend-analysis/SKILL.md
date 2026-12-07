@@ -284,6 +284,18 @@ lower-bound operators pass when it stays above it:
 headroom_pct = margin / abs(bound) * 100    # bound == 0: report margin only
 ```
 
+For a lower bound on a Rate metric (`rate>` or `rate>=`; a rate cannot exceed 1),
+measure against the remaining failure budget instead:
+
+```
+headroom_pct = margin / (1 - bound) * 100    # bound == 1: report margin only
+```
+
+Dividing by `bound` would cap headroom at `(1 - bound) / bound`, so `rate>0.9`
+could never exceed 11% and would read as Thin even at a 100% pass rate.
+Upper-bound rates such as `rate<=0.01` already measure against the failure
+budget with the general formula.
+
 Decide **Breached** from the comparison itself, not from the sign of `margin`.
 A negative margin always fails, and a zero margin fails a strict bound but passes
 an inclusive one (`count<10` fails at 10; `count<=10` passes). `==`, `===`, and
@@ -293,7 +305,7 @@ projection.
 Examples:
 - Trend `http_req_duration: ['p(95)<500']`, current 380 -> margin 120 ms, 24% (Adequate)
 - Rate `http_req_failed: ['rate<=0.01']`, current 0.004 -> margin 0.006, 60% (Comfortable)
-- Rate `checks: ['rate>0.9']`, current 0.95 -> margin 0.05, 5.6% (Thin, still passing)
+- Rate `checks: ['rate>0.9']`, current 0.95 -> margin 0.05, 50% of the 0.1 failure budget (Adequate)
 - Counter `iterations: ['count>=1000']`, current 1200 -> margin 200, 20% (Adequate)
 - Counter `errors: ['count<10']`, current 10 -> margin 0, `10 < 10` is false (Breached)
 
