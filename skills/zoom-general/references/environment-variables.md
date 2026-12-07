@@ -18,20 +18,20 @@ Use this file as a normalization map. Product-specific details are maintained in
 
 ## Product references
 
-- [../zoom-apps-sdk/references/environment-variables.md](../zoom-apps-sdk/references/environment-variables.md)
-- [../zoom-cobrowse-sdk/references/environment-variables.md](../zoom-cobrowse-sdk/references/environment-variables.md)
-- [../build-zoom-meeting-sdk-app/references/environment-variables.md](../build-zoom-meeting-sdk-app/references/environment-variables.md)
-- [../zoom-oauth/references/environment-variables.md](../zoom-oauth/references/environment-variables.md)
-- [../build-zoom-rest-api-app/references/environment-variables.md](../build-zoom-rest-api-app/references/environment-variables.md)
-- [../zoom-rtms/references/environment-variables.md](../zoom-rtms/references/environment-variables.md)
-- [../build-zoom-team-chat-app/references/environment-variables.md](../build-zoom-team-chat-app/references/environment-variables.md)
-- [../ui-toolkit/references/environment-variables.md](../ui-toolkit/references/environment-variables.md)
-- [../build-zoom-video-sdk-app/references/environment-variables.md](../build-zoom-video-sdk-app/references/environment-variables.md)
-- [../setup-zoom-webhooks/references/environment-variables.md](../setup-zoom-webhooks/references/environment-variables.md)
-- [../setup-zoom-websockets/references/environment-variables.md](../setup-zoom-websockets/references/environment-variables.md)
-- [../build-zoom-contact-center-app/references/environment-variables.md](../build-zoom-contact-center-app/references/environment-variables.md)
-- [../build-zoom-phone-integration/references/environment-variables.md](../build-zoom-phone-integration/references/environment-variables.md)
-- [../probe-sdk/references/environment-variables.md](../probe-sdk/references/environment-variables.md)
+- [../../zoom-apps-sdk/references/environment-variables.md](../../zoom-apps-sdk/references/environment-variables.md)
+- [../../zoom-cobrowse-sdk/references/environment-variables.md](../../zoom-cobrowse-sdk/references/environment-variables.md)
+- [../../build-zoom-meeting-sdk-app/references/environment-variables.md](../../build-zoom-meeting-sdk-app/references/environment-variables.md)
+- [../../zoom-oauth/references/environment-variables.md](../../zoom-oauth/references/environment-variables.md)
+- [../../build-zoom-rest-api-app/references/environment-variables.md](../../build-zoom-rest-api-app/references/environment-variables.md)
+- [../../zoom-rtms/references/environment-variables.md](../../zoom-rtms/references/environment-variables.md)
+- [../../build-zoom-team-chat-app/references/environment-variables.md](../../build-zoom-team-chat-app/references/environment-variables.md)
+- [../../ui-toolkit/references/environment-variables.md](../../ui-toolkit/references/environment-variables.md)
+- [../../build-zoom-video-sdk-app/references/environment-variables.md](../../build-zoom-video-sdk-app/references/environment-variables.md)
+- [../../setup-zoom-webhooks/references/environment-variables.md](../../setup-zoom-webhooks/references/environment-variables.md)
+- [../../setup-zoom-websockets/references/environment-variables.md](../../setup-zoom-websockets/references/environment-variables.md)
+- [../../build-zoom-contact-center-app/references/environment-variables.md](../../build-zoom-contact-center-app/references/environment-variables.md)
+- [../../build-zoom-phone-integration/references/environment-variables.md](../../build-zoom-phone-integration/references/environment-variables.md)
+- [../../probe-sdk/references/environment-variables.md](../../probe-sdk/references/environment-variables.md)
 
 ## Probe SDK note
 

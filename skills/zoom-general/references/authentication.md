@@ -65,8 +65,8 @@ curl -X POST "https://zoom.us/oauth/token?grant_type=account_credentials&account
 ## SDK JWT Signatures
 
 For Meeting SDK and Video SDK authentication. See:
-- [Meeting SDK Authorization](../build-zoom-meeting-sdk-app/references/authorization.md)
-- [Video SDK Authorization](../build-zoom-video-sdk-app/references/authorization.md)
+- [Meeting SDK Authorization](../../build-zoom-meeting-sdk-app/references/authorization.md)
+- [Video SDK Authorization](../../build-zoom-video-sdk-app/references/authorization.md)
 
 ### Best Practices
 

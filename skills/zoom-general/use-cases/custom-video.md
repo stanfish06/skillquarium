@@ -23,8 +23,8 @@ Use the Zoom Video SDK to create custom video applications with your own UI, bra
 
 | Platform | Use Case | Guide |
 |----------|----------|-------|
-| Web | Browser-based custom video | [video-sdk/SKILL.md](../build-zoom-video-sdk-app/SKILL.md) |
-| Linux | Headless bots, raw media capture/injection | [video-sdk/linux/linux.md](../build-zoom-video-sdk-app/linux/linux.md) |
+| Web | Browser-based custom video | [video-sdk/SKILL.md](../../build-zoom-video-sdk-app/SKILL.md) |
+| Linux | Headless bots, raw media capture/injection | [video-sdk/linux/linux.md](../../build-zoom-video-sdk-app/linux/linux.md) |
 | iOS | Custom video on iPhone/iPad | - |
 | Android | Custom video on Android | - |
 | Desktop | Custom desktop video apps | - |

@@ -6,19 +6,19 @@ Access live audio, video, transcripts, chat, and screen share from Zoom meetings
 
 Zoom RTMS (Realtime Media Streams) provides WebSocket-based access to live meeting media for real-time AI processing, transcription, analysis, and recording - **without meeting bots**.
 
-> **See the comprehensive RTMS skill**: [rtms/SKILL.md](../zoom-rtms/SKILL.md)
+> **See the comprehensive RTMS skill**: [rtms/SKILL.md](../../zoom-rtms/SKILL.md)
 
 ## Skills Needed
 
-- **[zoom-rtms](../zoom-rtms/SKILL.md)** - Primary (comprehensive documentation)
+- **[zoom-rtms](../../zoom-rtms/SKILL.md)** - Primary (comprehensive documentation)
 - **webhooks** - Receive RTMS start/stop events
 
 ## Two Approaches
 
 | Approach | Best For | Documentation |
 |----------|----------|---------------|
-| **SDK** (`@zoom/rtms`) | Most use cases | [SDK Quickstart](../zoom-rtms/examples/sdk-quickstart.md) |
-| **Manual WebSocket** | Full protocol control | [Manual WebSocket](../zoom-rtms/examples/manual-websocket.md) |
+| **SDK** (`@zoom/rtms`) | Most use cases | [SDK Quickstart](../../zoom-rtms/examples/sdk-quickstart.md) |
+| **Manual WebSocket** | Full protocol control | [Manual WebSocket](../../zoom-rtms/examples/manual-websocket.md) |
 
 ## How It Works
 

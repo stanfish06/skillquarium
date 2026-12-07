@@ -250,15 +250,15 @@ app.post('/meeting-webhook', (req, res) => {
 
 ## Resources
 
-- [zoom-team-chat skill](../build-zoom-team-chat-app/SKILL.md)
-- [zoom-rest-api skill](../build-zoom-rest-api-app/SKILL.md)
-- [oauth skill](../zoom-oauth/SKILL.md)
-- [Chatbot Setup Example](../build-zoom-team-chat-app/examples/chatbot-setup.md)
-- [LLM Integration Example](../build-zoom-team-chat-app/examples/llm-integration.md)
+- [zoom-team-chat skill](../../build-zoom-team-chat-app/SKILL.md)
+- [zoom-rest-api skill](../../build-zoom-rest-api-app/SKILL.md)
+- [oauth skill](../../zoom-oauth/SKILL.md)
+- [Chatbot Setup Example](../../build-zoom-team-chat-app/examples/chatbot-setup.md)
+- [LLM Integration Example](../../build-zoom-team-chat-app/examples/llm-integration.md)
 
 ## Next Steps
 
-1. Build basic chatbot using [Chatbot Setup](../build-zoom-team-chat-app/examples/chatbot-setup.md)
+1. Build basic chatbot using [Chatbot Setup](../../build-zoom-team-chat-app/examples/chatbot-setup.md)
 2. Add LLM integration
 3. Implement intent parsing
 4. Add REST API calls for meetings

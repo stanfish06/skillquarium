@@ -10,8 +10,8 @@ Use this flow when you need Zoom meetings embedded inside a desktop Electron app
 
 ## Skill Chain
 
-1. [meeting-sdk/electron](../build-zoom-meeting-sdk-app/SKILL.md)
-2. [zoom-oauth](../zoom-oauth/SKILL.md)
+1. [meeting-sdk/electron](../../build-zoom-meeting-sdk-app/SKILL.md)
+2. [zoom-oauth](../../zoom-oauth/SKILL.md)
 
 ## Typical Flow
 
@@ -23,6 +23,6 @@ Use this flow when you need Zoom meetings embedded inside a desktop Electron app
 
 ## References
 
-- [Electron Meeting SDK Skill](../build-zoom-meeting-sdk-app/SKILL.md)
-- [Lifecycle Workflow](../build-zoom-meeting-sdk-app/electron/concepts/lifecycle-workflow.md)
-- [Deprecated and Contradictions](../build-zoom-meeting-sdk-app/electron/troubleshooting/deprecated-and-contradictions.md)
+- [Electron Meeting SDK Skill](../../build-zoom-meeting-sdk-app/SKILL.md)
+- [Lifecycle Workflow](../../build-zoom-meeting-sdk-app/electron/concepts/lifecycle-workflow.md)
+- [Deprecated and Contradictions](../../build-zoom-meeting-sdk-app/electron/troubleshooting/deprecated-and-contradictions.md)

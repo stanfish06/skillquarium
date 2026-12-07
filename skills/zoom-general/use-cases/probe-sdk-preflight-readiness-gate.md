@@ -10,8 +10,8 @@ Use Probe SDK before user join/start flows to detect device, browser, and networ
 
 ## Skill Chain
 
-- [probe-sdk](../probe-sdk/SKILL.md)
-- [zoom-meeting-sdk/web](../build-zoom-meeting-sdk-app/SKILL.md) or [zoom-video-sdk/web](../build-zoom-video-sdk-app/SKILL.md)
+- [probe-sdk](../../probe-sdk/SKILL.md)
+- [zoom-meeting-sdk/web](../../build-zoom-meeting-sdk-app/SKILL.md) or [zoom-video-sdk/web](../../build-zoom-video-sdk-app/SKILL.md)
 - [zoom-general](../SKILL.md)
 
 ## High-Level Flow
@@ -30,5 +30,5 @@ Use Probe SDK before user join/start flows to detect device, browser, and networ
 
 ## See Also
 
-- [probe-sdk runbook](../probe-sdk/RUNBOOK.md)
-- [probe-sdk troubleshooting](../probe-sdk/troubleshooting/common-issues.md)
+- [probe-sdk runbook](../../probe-sdk/RUNBOOK.md)
+- [probe-sdk troubleshooting](../../probe-sdk/troubleshooting/common-issues.md)

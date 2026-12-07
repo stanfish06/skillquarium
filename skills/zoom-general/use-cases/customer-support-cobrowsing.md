@@ -9,7 +9,7 @@ Enable real-time collaborative browsing between support agents and customers for
 **Solution**: Implement Zoom Cobrowse SDK to allow support agents to view and assist customers' browsers in real-time, with privacy controls for sensitive data.
 
 **Related Skills**:
-- [Zoom Cobrowse SDK](../zoom-cobrowse-sdk/SKILL.md)
+- [Zoom Cobrowse SDK](../../zoom-cobrowse-sdk/SKILL.md)
 - [Contact Center Integration](contact-center-integration.md)
 
 ## Architecture
@@ -427,10 +427,10 @@ await zendesk.tickets.addComment(ticketId, {
 
 ## Related Resources
 
-- [Zoom Cobrowse SDK Documentation](../zoom-cobrowse-sdk/SKILL.md)
-- [Get Started Guide](../zoom-cobrowse-sdk/get-started.md)
-- [Session Events Reference](../zoom-cobrowse-sdk/references/session-events.md)
-- [Privacy Masking Example](../zoom-cobrowse-sdk/examples/privacy-masking.md)
+- [Zoom Cobrowse SDK Documentation](../../zoom-cobrowse-sdk/SKILL.md)
+- [Get Started Guide](../../zoom-cobrowse-sdk/get-started.md)
+- [Session Events Reference](../../zoom-cobrowse-sdk/references/session-events.md)
+- [Privacy Masking Example](../../zoom-cobrowse-sdk/examples/privacy-masking.md)
 - [Contact Center Integration](contact-center-integration.md)
 
 ## Common Issues
@@ -442,12 +442,12 @@ await zendesk.tickets.addComment(ticketId, {
 **Solution**: Verify `.pii-mask` class applied to sensitive fields
 
 **Issue**: Session disconnects on page refresh
-**Solution**: Implement auto-reconnection pattern (see [Auto-Reconnection](../zoom-cobrowse-sdk/examples/auto-reconnection.md))
+**Solution**: Implement auto-reconnection pattern (see [Auto-Reconnection](../../zoom-cobrowse-sdk/examples/auto-reconnection.md))
 
 ## Next Steps
 
-1. Review [Get Started Guide](../zoom-cobrowse-sdk/get-started.md)
-2. Set up auth server using [JWT Authentication](../zoom-cobrowse-sdk/concepts/jwt-authentication.md)
-3. Integrate customer page with [Customer Integration](../zoom-cobrowse-sdk/examples/customer-integration.md)
-4. Deploy agent portal with [Agent Integration](../zoom-cobrowse-sdk/examples/agent-integration.md)
-5. Test privacy masking with [Privacy Masking Example](../zoom-cobrowse-sdk/examples/privacy-masking.md)
+1. Review [Get Started Guide](../../zoom-cobrowse-sdk/get-started.md)
+2. Set up auth server using [JWT Authentication](../../zoom-cobrowse-sdk/concepts/jwt-authentication.md)
+3. Integrate customer page with [Customer Integration](../../zoom-cobrowse-sdk/examples/customer-integration.md)
+4. Deploy agent portal with [Agent Integration](../../zoom-cobrowse-sdk/examples/agent-integration.md)
+5. Test privacy masking with [Privacy Masking Example](../../zoom-cobrowse-sdk/examples/privacy-masking.md)

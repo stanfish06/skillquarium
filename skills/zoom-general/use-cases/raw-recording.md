@@ -163,8 +163,8 @@ There is no native SDK support for raw recording on Web. For browser-based recor
 
 ## Detailed Platform Guides
 
-- **[Video SDK Linux Guide](../build-zoom-video-sdk-app/linux/linux.md)** - Complete C++ implementation for headless bots
-- **[Meeting SDK Linux Guide](../build-zoom-meeting-sdk-app/linux/linux.md)** - Meeting SDK raw data capture
+- **[Video SDK Linux Guide](../../build-zoom-video-sdk-app/linux/linux.md)** - Complete C++ implementation for headless bots
+- **[Meeting SDK Linux Guide](../../build-zoom-meeting-sdk-app/linux/linux.md)** - Meeting SDK raw data capture
 
 ## Resources
 

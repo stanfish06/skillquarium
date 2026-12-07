@@ -238,8 +238,8 @@ uitoolkit.showUsersComponent(usersContainer);
 
 ## Related Skills
 
-- **[zoom-ui-toolkit](../ui-toolkit/SKILL.md)** - Complete UI Toolkit documentation
-- **[zoom-video-sdk](../build-zoom-video-sdk-app/SKILL.md)** - Raw Video SDK (when UI Toolkit isn't enough)
+- **[zoom-ui-toolkit](../../ui-toolkit/SKILL.md)** - Complete UI Toolkit documentation
+- **[zoom-video-sdk](../../build-zoom-video-sdk-app/SKILL.md)** - Raw Video SDK (when UI Toolkit isn't enough)
 - **[zoom-general](../SKILL.md)** - General Zoom platform knowledge
 
 ## Security Best Practices
@@ -285,7 +285,7 @@ If you need more customization than UI Toolkit provides:
    - Keep your JWT generation
    - Replace UI Toolkit with custom UI
    - Use same session/token architecture
-   - See [zoom-video-sdk](../build-zoom-video-sdk-app/SKILL.md) for migration guide
+   - See [zoom-video-sdk](../../build-zoom-video-sdk-app/SKILL.md) for migration guide
 
 ## Common Gotchas
 
@@ -296,7 +296,7 @@ If you need more customization than UI Toolkit provides:
 
 ## Resources
 
-- **Skill**: [zoom-ui-toolkit](../ui-toolkit/SKILL.md)
+- **Skill**: [zoom-ui-toolkit](../../ui-toolkit/SKILL.md)
 - **Live Demo**: https://sdk.zoom.com/videosdk-uitoolkit
 - **Official Docs**: https://developers.zoom.us/docs/video-sdk/web/ui-toolkit/
 - **NPM Package**: https://www.npmjs.com/package/@zoom/videosdk-zoom-ui-toolkit

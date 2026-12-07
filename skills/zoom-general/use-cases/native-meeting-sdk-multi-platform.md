@@ -10,12 +10,12 @@ Use this flow when you need the same embedded meeting product capability across 
 
 ## Skill Chain
 
-1. [meeting-sdk](../build-zoom-meeting-sdk-app/SKILL.md)
-2. [meeting-sdk/android](../build-zoom-meeting-sdk-app/SKILL.md)
-3. [meeting-sdk/ios](../build-zoom-meeting-sdk-app/SKILL.md)
-4. [meeting-sdk/macos](../build-zoom-meeting-sdk-app/SKILL.md)
-5. [meeting-sdk/unreal](../build-zoom-meeting-sdk-app/SKILL.md)
-6. [oauth](../zoom-oauth/SKILL.md)
+1. [meeting-sdk](../../build-zoom-meeting-sdk-app/SKILL.md)
+2. [meeting-sdk/android](../../build-zoom-meeting-sdk-app/SKILL.md)
+3. [meeting-sdk/ios](../../build-zoom-meeting-sdk-app/SKILL.md)
+4. [meeting-sdk/macos](../../build-zoom-meeting-sdk-app/SKILL.md)
+5. [meeting-sdk/unreal](../../build-zoom-meeting-sdk-app/SKILL.md)
+6. [oauth](../../zoom-oauth/SKILL.md)
 
 ## Typical Flow
 
@@ -27,8 +27,8 @@ Use this flow when you need the same embedded meeting product capability across 
 
 ## References
 
-- [Meeting SDK Root Skill](../build-zoom-meeting-sdk-app/SKILL.md)
-- [Android Reference Map](../build-zoom-meeting-sdk-app/android/references/android-reference-map.md)
-- [iOS Reference Map](../build-zoom-meeting-sdk-app/ios/references/ios-reference-map.md)
-- [macOS Reference Map](../build-zoom-meeting-sdk-app/macos/references/macos-reference-map.md)
-- [Unreal Reference Map](../build-zoom-meeting-sdk-app/unreal/references/unreal-reference-map.md)
+- [Meeting SDK Root Skill](../../build-zoom-meeting-sdk-app/SKILL.md)
+- [Android Reference Map](../../build-zoom-meeting-sdk-app/android/references/android-reference-map.md)
+- [iOS Reference Map](../../build-zoom-meeting-sdk-app/ios/references/ios-reference-map.md)
+- [macOS Reference Map](../../build-zoom-meeting-sdk-app/macos/references/macos-reference-map.md)
+- [Unreal Reference Map](../../build-zoom-meeting-sdk-app/unreal/references/unreal-reference-map.md)

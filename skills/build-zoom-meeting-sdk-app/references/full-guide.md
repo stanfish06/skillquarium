@@ -18,9 +18,9 @@ Embed the full Zoom meeting experience into web, mobile, desktop, and headless i
 - SDK Key and Secret from Marketplace
 - Platform-specific development environment (Web, Android, iOS, macOS, Unreal, Electron, Linux, or Windows)
 
-> **Need help with OAuth or signatures?** See the **[zoom-oauth](../zoom-oauth/SKILL.md)** skill for authentication flows.
+> **Need help with OAuth or signatures?** See the **[zoom-oauth](../../zoom-oauth/SKILL.md)** skill for authentication flows.
 
-> **Need pre-join diagnostics on web?** Use **[probe-sdk](../probe-sdk/SKILL.md)** before Meeting SDK init/join to gate low-readiness devices/networks.
+> **Need pre-join diagnostics on web?** Use **[probe-sdk](../../probe-sdk/SKILL.md)** before Meeting SDK init/join to gate low-readiness devices/networks.
 
 > **Start troubleshooting fast:** Use the **[5-Minute Runbook](../RUNBOOK.md)** before deep debugging.
 
@@ -222,7 +222,7 @@ Meeting SDK provides **Zoom's UI with customization options**:
 | Angular | [meetingsdk-angular-sample](https://github.com/zoom/meetingsdk-angular-sample) | 60 |
 | Vue.js | [meetingsdk-vuejs-sample](https://github.com/zoom/meetingsdk-vuejs-sample) | 42 |
 
-**Full list**: See [general/references/community-repos.md](../zoom-general/references/community-repos.md)
+**Full list**: See [general/references/community-repos.md](../../zoom-general/references/community-repos.md)
 
 ## Resources
 

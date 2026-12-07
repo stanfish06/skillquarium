@@ -34,9 +34,9 @@ Video SDK gives you **full control over the UI**:
 - SDK Key and Secret
 - Web development environment
 
-> **Need help with OAuth or signatures?** See the **[zoom-oauth](../zoom-oauth/SKILL.md)** skill for authentication flows.
+> **Need help with OAuth or signatures?** See the **[zoom-oauth](../../zoom-oauth/SKILL.md)** skill for authentication flows.
 
-> **Need pre-join diagnostics on web?** Use **[probe-sdk](../probe-sdk/SKILL.md)** before Video SDK `join()` to reduce first-minute failures.
+> **Need pre-join diagnostics on web?** Use **[probe-sdk](../../probe-sdk/SKILL.md)** before Video SDK `join()` to reduce first-minute failures.
 
 > **Start troubleshooting fast:** Use the **[5-Minute Runbook](../RUNBOOK.md)** before deep debugging.
 
@@ -258,7 +258,7 @@ app.use(cors({
 
 | Use Case | Description |
 |----------|-------------|
-| [Video SDK BYOS (Bring Your Own Storage)](../zoom-general/use-cases/video-sdk-bring-your-own-storage.md) | Save recordings directly to your S3 bucket |
+| [Video SDK BYOS (Bring Your Own Storage)](../../zoom-general/use-cases/video-sdk-bring-your-own-storage.md) | Save recordings directly to your S3 bucket |
 
 ## BYOS (Bring Your Own Storage)
 
@@ -286,7 +286,7 @@ Buckets/{bucketName}/cmr/byos/{YYYY}/{MM}/{DD}/{GUID}/cmr_byos/
 
 **Setup location:** Developer Portal → Account Settings → General → Communications Content Storage Location
 
-See **[../zoom-general/use-cases/video-sdk-bring-your-own-storage.md](../zoom-general/use-cases/video-sdk-bring-your-own-storage.md)** for complete setup guide.
+See **[../../zoom-general/use-cases/video-sdk-bring-your-own-storage.md](../../zoom-general/use-cases/video-sdk-bring-your-own-storage.md)** for complete setup guide.
 
 ## Detailed References
 
@@ -336,7 +336,7 @@ See **[../zoom-general/use-cases/video-sdk-bring-your-own-storage.md](../zoom-ge
 | Telehealth | [VideoSDK-Web-Telehealth](https://github.com/zoom/VideoSDK-Web-Telehealth) | 11 |
 | Linux | [videosdk-linux-raw-recording-sample](https://github.com/zoom/videosdk-linux-raw-recording-sample) | - |
 
-**Full list**: See [general/references/community-repos.md](../zoom-general/references/community-repos.md)
+**Full list**: See [general/references/community-repos.md](../../zoom-general/references/community-repos.md)
 
 ## Resources
 

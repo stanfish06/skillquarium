@@ -53,8 +53,8 @@ See: **[Wrapper API](references/wrapper-api.md)**
 ## Related Skills
 
 - **[zoom-meeting-sdk](../SKILL.md)** - parent Meeting SDK hub
-- **[zoom-oauth](../zoom-oauth/SKILL.md)** - auth flow and token management
-- **[zoom-general](../zoom-general/SKILL.md)** - cross-product architecture decisions
+- **[zoom-oauth](../../zoom-oauth/SKILL.md)** - auth flow and token management
+- **[zoom-general](../../zoom-general/SKILL.md)** - cross-product architecture decisions
 
 ## Documentation Index
 

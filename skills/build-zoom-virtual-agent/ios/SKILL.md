@@ -31,4 +31,4 @@ Official docs:
 ## Chaining
 
 - Product-level patterns: [../SKILL.md](../SKILL.md)
-- Contact Center mobile scope: [../zoom-contact-center-ios/SKILL.md](../zoom-contact-center-ios/SKILL.md)
+- Contact Center mobile scope: [../../zoom-contact-center-ios/SKILL.md](../../zoom-contact-center-ios/SKILL.md)

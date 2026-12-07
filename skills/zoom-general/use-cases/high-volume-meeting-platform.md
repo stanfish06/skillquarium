@@ -4,9 +4,9 @@ Design a distributed system that creates large numbers of meetings and keeps mee
 
 ## Skills Needed
 
-- Primary: [../build-zoom-rest-api-app/SKILL.md](../build-zoom-rest-api-app/SKILL.md)
-- Events: [../setup-zoom-webhooks/SKILL.md](../setup-zoom-webhooks/SKILL.md)
-- Auth/token broker: [../zoom-oauth/SKILL.md](../zoom-oauth/SKILL.md)
+- Primary: [../../build-zoom-rest-api-app/SKILL.md](../../build-zoom-rest-api-app/SKILL.md)
+- Events: [../../setup-zoom-webhooks/SKILL.md](../../setup-zoom-webhooks/SKILL.md)
+- Auth/token broker: [../../zoom-oauth/SKILL.md](../../zoom-oauth/SKILL.md)
 - Deep implementation reference: [../references/distributed-meeting-fallback-architecture.md](../references/distributed-meeting-fallback-architecture.md)
 
 ## Architecture Summary

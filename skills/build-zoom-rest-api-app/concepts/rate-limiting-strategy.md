@@ -295,7 +295,7 @@ app.post('/webhook', (req, res) => {
 });
 ```
 
-> See **[zoom-webhooks](../setup-zoom-webhooks/SKILL.md)** for webhook implementation.
+> See **[zoom-webhooks](../../setup-zoom-webhooks/SKILL.md)** for webhook implementation.
 
 ### 3. Use List Endpoints with Pagination
 

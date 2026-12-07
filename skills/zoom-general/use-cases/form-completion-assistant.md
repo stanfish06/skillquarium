@@ -9,7 +9,7 @@ Guide customers through complex forms in real-time using visual assistance and p
 **Solution**: Implement Zoom Cobrowse SDK to provide real-time visual guidance while protecting sensitive customer data through privacy masking.
 
 **Related Skills**:
-- [Zoom Cobrowse SDK](../zoom-cobrowse-sdk/SKILL.md)
+- [Zoom Cobrowse SDK](../../zoom-cobrowse-sdk/SKILL.md)
 - [Customer Support Co-Browsing](customer-support-cobrowsing.md)
 
 ## Target Scenarios
@@ -469,7 +469,7 @@ Train agents on:
 ## Common Challenges & Solutions
 
 **Challenge**: Customer refreshes page during assistance
-**Solution**: Implement auto-reconnection (see [Auto-Reconnection Guide](../zoom-cobrowse-sdk/examples/auto-reconnection.md))
+**Solution**: Implement auto-reconnection (see [Auto-Reconnection Guide](../../zoom-cobrowse-sdk/examples/auto-reconnection.md))
 
 **Challenge**: Agent can't see validation errors
 **Solution**: Add visual indicators that aren't masked:
@@ -511,17 +511,17 @@ const settings = {
 
 ## Related Resources
 
-- [Zoom Cobrowse SDK](../zoom-cobrowse-sdk/SKILL.md)
+- [Zoom Cobrowse SDK](../../zoom-cobrowse-sdk/SKILL.md)
 - [Customer Support Co-Browsing](customer-support-cobrowsing.md)
-- [Privacy Masking Example](../zoom-cobrowse-sdk/examples/privacy-masking.md)
-- [Session Events Reference](../zoom-cobrowse-sdk/references/session-events.md)
-- [Get Started Guide](../zoom-cobrowse-sdk/get-started.md)
+- [Privacy Masking Example](../../zoom-cobrowse-sdk/examples/privacy-masking.md)
+- [Session Events Reference](../../zoom-cobrowse-sdk/references/session-events.md)
+- [Get Started Guide](../../zoom-cobrowse-sdk/get-started.md)
 
 ## Next Steps
 
 1. **Identify high-abandon forms** in your application
 2. **Review privacy requirements** for your industry
-3. **Set up auth server** using [JWT Authentication](../zoom-cobrowse-sdk/concepts/jwt-authentication.md)
-4. **Integrate customer SDK** using [Customer Integration](../zoom-cobrowse-sdk/examples/customer-integration.md)
+3. **Set up auth server** using [JWT Authentication](../../zoom-cobrowse-sdk/concepts/jwt-authentication.md)
+4. **Integrate customer SDK** using [Customer Integration](../../zoom-cobrowse-sdk/examples/customer-integration.md)
 5. **Train support agents** on co-browsing and privacy controls
 6. **Measure results** and iterate based on analytics

@@ -10,8 +10,8 @@ Use this flow when you need Zoom meetings inside a mobile app built with React N
 
 ## Skill Chain
 
-1. **[meeting-sdk/react-native](../build-zoom-meeting-sdk-app/SKILL.md)** for wrapper APIs and platform setup
-2. **[zoom-oauth](../zoom-oauth/SKILL.md)** for backend token handling (SDK JWT and ZAK)
+1. **[meeting-sdk/react-native](../../build-zoom-meeting-sdk-app/SKILL.md)** for wrapper APIs and platform setup
+2. **[zoom-oauth](../../zoom-oauth/SKILL.md)** for backend token handling (SDK JWT and ZAK)
 
 ## Typical Flow
 
@@ -22,6 +22,6 @@ Use this flow when you need Zoom meetings inside a mobile app built with React N
 
 ## References
 
-- [Meeting SDK React Native Skill](../build-zoom-meeting-sdk-app/SKILL.md)
-- [Auth and Token Model](../build-zoom-meeting-sdk-app/react-native/concepts/auth-and-token-model.md)
-- [Join Meeting Pattern](../build-zoom-meeting-sdk-app/react-native/examples/join-meeting-pattern.md)
+- [Meeting SDK React Native Skill](../../build-zoom-meeting-sdk-app/SKILL.md)
+- [Auth and Token Model](../../build-zoom-meeting-sdk-app/react-native/concepts/auth-and-token-model.md)
+- [Join Meeting Pattern](../../build-zoom-meeting-sdk-app/react-native/examples/join-meeting-pattern.md)

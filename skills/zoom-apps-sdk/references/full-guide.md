@@ -41,7 +41,7 @@ Build web apps that run inside the Zoom client - meetings, webinars, main client
 - [Layers Immersive Mode](../examples/layers-immersive.md) - Custom video layouts
 - [Camera Mode](../examples/layers-camera.md) - Virtual camera overlays
 
-> **Need help with OAuth?** See the **[zoom-oauth](../zoom-oauth/SKILL.md)** skill for authentication flows.
+> **Need help with OAuth?** See the **[zoom-oauth](../../zoom-oauth/SKILL.md)** skill for authentication flows.
 
 ## SDK Overview
 
@@ -372,7 +372,7 @@ See **[Layers Immersive](../examples/layers-immersive.md)** and **[Camera Mode](
 |------|------------|-------------|
 | Library | [harvard-edtech/zaccl](https://github.com/harvard-edtech/zaccl) | Zoom App Complete Connection Library |
 
-**Full list**: See [general/references/community-repos.md](../zoom-general/references/community-repos.md)
+**Full list**: See [general/references/community-repos.md](../../zoom-general/references/community-repos.md)
 
 ### Learning Path
 

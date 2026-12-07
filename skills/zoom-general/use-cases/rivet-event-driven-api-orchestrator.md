@@ -10,10 +10,10 @@ Use Rivet to build a Node.js backend that combines webhook event handling with Z
 
 ## Skill Chain
 
-- [rivet-sdk](../rivet-sdk/SKILL.md)
-- [oauth](../zoom-oauth/SKILL.md)
-- [rest-api](../build-zoom-rest-api-app/SKILL.md)
-- [team-chat](../build-zoom-team-chat-app/SKILL.md)
+- [rivet-sdk](../../rivet-sdk/SKILL.md)
+- [oauth](../../zoom-oauth/SKILL.md)
+- [rest-api](../../build-zoom-rest-api-app/SKILL.md)
+- [team-chat](../../build-zoom-team-chat-app/SKILL.md)
 
 ## Architecture
 
@@ -38,6 +38,6 @@ Zoom Events -> Rivet webEventConsumer -> business logic -> Rivet endpoints.* -> 
 
 ## See Also
 
-- [rivet-sdk examples](../rivet-sdk/examples/getting-started-pattern.md)
-- [rivet-sdk multi-client pattern](../rivet-sdk/examples/multi-client-pattern.md)
-- [rivet-sdk runbook](../rivet-sdk/RUNBOOK.md)
+- [rivet-sdk examples](../../rivet-sdk/examples/getting-started-pattern.md)
+- [rivet-sdk multi-client pattern](../../rivet-sdk/examples/multi-client-pattern.md)
+- [rivet-sdk runbook](../../rivet-sdk/RUNBOOK.md)

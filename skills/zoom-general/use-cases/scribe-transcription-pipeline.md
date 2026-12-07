@@ -4,9 +4,9 @@ Use AI Services Scribe when the input is already a file or storage object and th
 
 ## Skill Chain
 
-- Primary: [../scribe/SKILL.md](../scribe/SKILL.md)
-- Optional storage/download source: [../build-zoom-rest-api-app/SKILL.md](../build-zoom-rest-api-app/SKILL.md)
-- Optional webhook hardening: [../setup-zoom-webhooks/SKILL.md](../setup-zoom-webhooks/SKILL.md)
+- Primary: [../../scribe/SKILL.md](../../scribe/SKILL.md)
+- Optional storage/download source: [../../build-zoom-rest-api-app/SKILL.md](../../build-zoom-rest-api-app/SKILL.md)
+- Optional webhook hardening: [../../setup-zoom-webhooks/SKILL.md](../../setup-zoom-webhooks/SKILL.md)
 
 ## When to Use Scribe
 
@@ -20,8 +20,8 @@ Do not use `scribe` for:
 - bot-style participant join and raw recording
 
 For those, use:
-- [../zoom-rtms/SKILL.md](../zoom-rtms/SKILL.md) for live media streams
-- [../build-zoom-meeting-sdk-app/SKILL.md](../build-zoom-meeting-sdk-app/SKILL.md) for visible meeting bots
+- [../../zoom-rtms/SKILL.md](../../zoom-rtms/SKILL.md) for live media streams
+- [../../build-zoom-meeting-sdk-app/SKILL.md](../../build-zoom-meeting-sdk-app/SKILL.md) for visible meeting bots
 
 ## Minimal Flow
 
