@@ -64,7 +64,7 @@ Produce:
 - reference manifest with genome and GTF release
 - MultiQC or equivalent processing summary
 - Salmon `quant.sf` outputs, TPM/NumReads/effective-length matrices, and carried-forward sample metadata
-- Gene-level expected-count and TPM matrices derived from transcript-level Salmon outputs, plus a `tx2gene` provenance table
+- Gene-level expected-count and TPM matrices derived from transcript-level Salmon outputs, plus a `tx2gene` provenance table. The expected counts are summed transcript `NumReads`: fractional and without a transcript-length offset. For differential expression, hand over the `quant.sf` files and `tx2gene` for `tximport`; do not treat the summed matrix as normalized expression or as raw integer counts
 - Compact QC verdict JSON covering mapping rate, duplication, library-type agreement, and outlier samples
 - Browser-safe MultiQC helper HTML pages and a localhost launch hint for reliable in-app review
 - Run-local reference readiness artifacts under `resources/`, including the resource plan, manifest, environment exports, and Markdown readiness summary

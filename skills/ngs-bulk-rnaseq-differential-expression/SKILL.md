@@ -44,7 +44,9 @@ python plugins/ngs-analysis/scripts/run_bulk_rnaseq_de.py \
   --execute
 ```
 
-Use `--method auto` unless the user or lab standard specifies `DESeq2`, `edgeR`, or `limma_log2`. Auto mode uses DESeq2 when integer-like counts and the package are available, falls back to edgeR for integer-like counts, and uses `limma_log2` for non-integer expression matrices.
+Use `--method auto` unless the user or lab standard specifies `DESeq2`, `edgeR`, or `limma_log2`. Auto mode uses DESeq2 when integer-like counts and the package are available, falls back to edgeR for integer-like counts, and uses `limma_log2` for any non-integer matrix, which is only appropriate for already-normalized expression.
+
+Salmon estimated counts are not normalized expression. Gene-level sums of transcript `NumReads` (such as the expected-count matrix from `ngs-bulk-rnaseq-counts-qc`) are fractional, so `--input-mode auto` labels them `normalized_expression` and auto mode fits `limma_log2` on `log2(x + 1)` with no library-size normalization and no transcript-length offset; `--method DESeq2`/`edgeR` reject them as non-integer. Do not route Salmon-derived matrices through this runner. In R, import the per-sample `quant.sf` files with `tximport` and the `tx2gene` table, then either pass `txi` to `DESeq2::DESeqDataSetFromTximport` or `edgeR::DGEListFromTximport` (original counts plus offset), or import with `countsFromAbundance = "lengthScaledTPM"` and use `txi$counts` as a regular count matrix without an offset (the limma-voom route). The tximport vignette warns not to pass the original gene-level counts downstream without an offset.
 
 Use `--input-mode` to declare whether the matrix is `raw_counts`, `normalized_expression`, or `log_expression`. When `--input-mode auto` is used, the runner infers the mode and records a warning if normalization is skipped because the matrix is already transformed.
 
