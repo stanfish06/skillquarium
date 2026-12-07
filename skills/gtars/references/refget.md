@@ -1,7 +1,8 @@
 # Refget, sequence digests, stores, and BEDbase
 
-Local synthetic FASTA/store tests on **2026-10-01** used Python `gtars==0.10.0`,
-with bundled refget 0.10.0. CLI 0.10.0 and direct Rust refget 0.11.0
+Local synthetic FASTA/store tests on **2026-12-07** used Python `gtars==0.12.0`
+(bundled refget 0.12.0) on Python 3.11; the batch-import, pagination, and digest
+checks below also passed on 0.10.0. CLI 0.11.0 and direct Rust refget 0.12.0
 were source reviewed, not compiled or executed.
 
 ## Digest terminology
@@ -55,7 +56,7 @@ Verified constructors:
 
 ```text
 RefgetStore.in_memory()
-RefgetStore.on_disk(cache_path)
+RefgetStore.on_disk(cache_path, packed=False)
 RefgetStore.open_local(path)
 RefgetStore.open_remote(cache_path, remote_url)
 RefgetStore.store_exists(path)
@@ -82,6 +83,8 @@ Side effects:
 
 - `in_memory()` does not write.
 - `on_disk(path)` opens an existing store or creates a new disk-backed store.
+  `packed=True` (0.12.0, alpha; the format may change) writes sequences into
+  size-capped pack files instead of one `.seq` file per sequence.
 - `open_local(path)` reads store metadata/indexes and lazy-loads local sequence
   data.
 - `write_store_to_dir` and `enable_persistence` create/write files.
@@ -102,7 +105,7 @@ report = store.add_sequence_collections_from_fastas(
 )
 ```
 
-In 0.10.0 the return is `ImportReport`: iterate `report.collections` for
+In 0.10.0 and 0.12.0 the return is `ImportReport`: iterate `report.collections` for
 `(metadata, was_new)` results. `report.n_collections_new`,
 `report.n_sequences_written`, and `report.n_sequences_deduped` describe this
 import run. `len(report)` is the number of file results. The report itself is
@@ -116,8 +119,14 @@ old `*_loaded` names are removed. Logical sequence bytes are encoded data volume
 not a measured cache-directory size.
 
 `collection_alias="namespace:alias"` applies to the single-FASTA method. An
-invalid syntax raises `ValueError`; alias conflicts require explicit resolution.
-Do not silently overwrite a reference assembly alias.
+invalid syntax raises `ValueError`. In 0.12.0, pointing an existing alias at a
+different collection raises an error (`OSError` in the local test) unless
+`force=True`. Do not silently overwrite a reference assembly alias.
+
+Since 0.12.0 both import methods accept `standalone_file_limit`: an import that
+would leave more than 500,000 `.seq` files in a standalone store is refused
+before anything is written, and `force=True` does not lift the limit. Use the
+packed layout or raise the limit deliberately for genome-scale stores.
 
 `fastas` can also accept globs or directories and `jobs=0` means automatic
 concurrency. For controlled runs, enumerate reviewed files explicitly and set a
@@ -160,7 +169,7 @@ Substring ranges are 0-based half-open. Validate `0 <= start <= end <= length`.
 `stream_sequence` bounds peak result memory, but downstream accumulation can
 still defeat streaming.
 
-The 0.10.0 runtime also exposes `load_sequence`, `load_collection`,
+The 0.12.0 runtime (like 0.10.0) also exposes `load_sequence`, `load_collection`,
 `load_all_sequences`, and `load_all_collections`. These materialize more data;
 do not call an all-load method without an explicit byte/RAM budget.
 
@@ -175,7 +184,12 @@ remote = RefgetStore.open_remote(
 ```
 
 `open_remote` takes only a cache path and base URL. It fetches remote metadata,
-creates/uses local cache state, and enables persistence by default. In 0.10.0:
+creates/uses local cache state, and enables persistence by default. The 0.12.0
+docstring says it first reads `rgstore.json` and `collections.rgci`, fetches
+`sequences.rgsi` on the first sequence access, and fetches sequence data on
+demand; it also lists `s3://` base URLs. Per the 0.12.0 release notes, the wheel
+releases the GIL during remote loading. The following points come from the 0.10.0
+source review and were not re-exercised against 0.12.0:
 
 - `get_substring` can issue remote byte-range reads without downloading the
   whole sequence;
@@ -210,6 +224,42 @@ Before `open_remote`:
 Custom/patient-specific assemblies and requested ranges can be sensitive even
 when a public reference genome is not.
 
+## Export, verification, and encoding fixes (0.12.0)
+
+```python
+store.export_fasta(
+    "approved-output.fa",
+    collections=[collection_digest],
+    names=["chr1"],
+    label="{name}",
+    line_width=80,
+)
+report = store.verify(collection=collection_digest, jobs=1)
+assert report.ok, report.to_dict()["failures"]
+```
+
+- `export_fasta(output_path, collections=None, names=None, seq_digests=None,
+  all=False, label="{seq}", molecule=None, line_width=80)` replaces the 0.10.0
+  `export_fasta` and `export_fasta_by_digests`, which no longer exists. It
+  streams one sequence at a time. The default label is the sequence digest
+  (`SQ.…`); pass `label="{name}"` to keep chromosome names. Other fields are
+  `{seq:NS}`, `{col}`, `{col:NS}`. FASTA descriptions are no longer written.
+- In the local test, `export_fasta` overwrote an existing output file without an
+  error; check for output collisions first.
+- `export_fasta_from_regions(collection_digest, bed_file_path,
+  output_file_path, label="{name}")` keeps name headers such as `>chr1:0-10`.
+- `verify(digests=None, collection=None, jobs=0, check_md5=True)` rehashes stored
+  sequences and returns a `VerifyReport` (`ok`, `n_checked`, `n_failed`,
+  `failures`, `to_dict()`).
+- Encoding fixes: Python 0.11.2 fixed stores that returned `H` for `D` and `V`
+  for `H`; those stores now read correctly without re-import. It also fixed `U`
+  (nucleotides) and `U`/`B` (proteins) being stored as other letters; stores with
+  those letters must be re-imported. Rust `gtars-refget` first carries these
+  fixes in 0.12.0 (CLI 0.11.0). Run `verify()` (or `gtars refget verify`) on any
+  store built with Python 0.10.0-0.11.1 or CLI 0.10.x before scientific use.
+- `gtars.refget.compare_seqcols(a, b, digest_a=None, digest_b=None)` compares
+  two collections without a store. Its argument types were not exercised here.
+
 ## Read-only concurrent stores
 
 `into_readonly()` converts a mutable store into `ReadonlyRefgetStore` for
@@ -219,8 +269,9 @@ conversion; do not use `load_all_*` reflexively.
 
 ## CLI store build
 
-CLI 0.10.0 supports local store construction, export, and writer-lock status.
-The following templates were checked against source, not executed:
+CLI 0.11.0 supports local store construction, export, verification, packed-store
+compaction, and writer-lock status. The following templates were checked against
+the published crate source, not executed:
 
 ```bash
 gtars refget build reference.fa reference-alt.fa.gz \
@@ -234,26 +285,35 @@ Options:
 - `--output/-o DIR`: required;
 - `--jobs/-j N`: concurrent FASTA files, default `0` (auto);
 - `--raw`: raw instead of default alphabet-dependent encoded storage;
-- `--force`: overwrite existing entries;
+- `--force`: overwrite existing entries (does not lift the file limit);
+- `--standalone-file-limit N`: most `.seq` files a standalone store may hold
+  (default 500000);
+- `--packed` and `--pack-cap BYTES`: alpha packed layout for a new store;
 - `--collection-alias NAMESPACE:ALIAS`: name one input FASTA's collection;
 - `--lock-timeout SECONDS`: bounded wait for writer contention (default 1800).
 
 ```bash
 gtars refget lock-status approved-store
 gtars refget export --store approved-store --collection local:reference \
-  --names chr1 --output chr1.fa.gz --line-width 80
+  --names chr1 --label '{name}' --output chr1.fa.gz --line-width 80
+gtars refget verify approved-store --collection local:reference --jobs 1 --json \
+  --output verify-report.json
 ```
 
 Export defaults to the sole collection when `--collection` is omitted and
-otherwise accepts a digest or alias. It loads selected sequences into RAM;
-restrict `--names`, account for sequence bytes, and refuse an existing output.
-The output extension `.gz` enables gzip. `--force-unlock` can break an active
-writer's protection; inspect lock status and confirm the holder is gone before
-using the recovery operation. `--force-alias` replaces conflicting aliases.
+otherwise accepts a digest or alias; `--collection` is repeatable and `--all`
+exports every sequence. Without `--output` it writes to stdout. The default label
+is `{seq}` (the digest), so pass `--label '{name}'` (`-l`) to keep chromosome
+names. `--molecule dna|protein` filters records. Restrict `--names`, account for
+sequence bytes, and refuse an existing output. The output extension `.gz` enables
+gzip. `--force-unlock` can break an active writer's protection; inspect lock
+status and confirm the holder is gone before using the recovery operation.
+`--force-alias` replaces conflicting aliases. `gtars refget compact STORE
+[--prune-unreferenced]` rewrites a packed store; use pruning only when no other
+process writes to the store.
 
-There is no current `gtars refget digest` or `verify` CLI matching the old skill.
-Use the Python digest functions, direct Rust API, or a local store build after
-preflight.
+There is no `gtars refget digest` CLI. Use the Python digest functions, direct
+Rust API, or a local store build after preflight.
 
 ## Offline metadata/digest plan
 
@@ -292,7 +352,8 @@ Use Gtars' pinned collection implementation for final seqcol verification.
 
 ## BEDbase and `bbcache`
 
-BEDbase caching is separate from refget. In CLI 0.10.0:
+BEDbase caching is separate from refget. In CLI 0.11.0 (`gtars-bbcache` 0.5.4,
+unchanged since CLI 0.10.0):
 
 ```text
 gtars bbcache cache-bed
@@ -317,12 +378,13 @@ BEDbase identifier; `cache-bedset` accepts a local directory/list or intended
 BEDbase ID. `rm` deletes files and cache records and can remove member BEDs for a
 BED set.
 
-Important source finding: the 0.10.0 release's `BBClient.load_bed(id)` delegates a bare ID
-to `RegionSet::try_from`, while the core source has the bare-BEDbase-ID fallback
-commented out. Therefore, ID-only `cache-bed`/BED-set downloads may fail in this
-release even though the public docs claim support. Do not work around this with
-guessed URLs. Verify the installed help/behavior on a non-sensitive approved
-test, or resolve an explicit official file URL through reviewed BEDbase metadata.
+Important source finding: in CLI 0.10.0 and 0.11.0, `BBClient.load_bed(id)`
+delegates a bare ID to `RegionSet::try_from`, while the core source (through
+`gtars-core` 0.5.8) has the bare-BEDbase-ID fallback commented out. Therefore,
+ID-only `cache-bed`/BED-set downloads may fail in these releases even though
+the public docs claim support. Do not work around this with guessed URLs.
+Verify the installed help/behavior on a non-sensitive approved test, or resolve
+an explicit official file URL through reviewed BEDbase metadata.
 
 The `gtars-bbcache 0.5.4` source requests
 `GET /v1/bedset/{bedset_id}/bedfiles`, without authentication headers, query
@@ -346,36 +408,39 @@ downloads as untrusted:
 
 ## Rust pin
 
-For the newer direct Rust component (source-reviewed; not compiled here):
+For the direct component (source-reviewed; not compiled here):
 
 ```toml
 [dependencies]
-gtars-refget = "=0.11.0"
+gtars-refget = "=0.12.0"
 ```
 
-For the 0.10.0 wrapper release set:
+For the 0.11.0 wrapper release set, which depends on `gtars-refget` 0.12:
 
 ```toml
 [dependencies]
-gtars = { version = "=0.10.0", default-features = false, features = ["refget"] }
+gtars = { version = "=0.11.0", default-features = false, features = ["refget"] }
 ```
 
-These are different minor versions. In direct refget 0.11.0,
-`list_sequences()` returns `Result<Vec<_>>`; handle its error. It also adds Zstd
-storage and changes loading behavior. Do not substitute the direct 0.11 API for
-the Python 0.10 wheel contract. The wrapper uses compatible dependency ranges;
-retain Cargo.lock to record actual component versions.
+In refget 0.12.0, `RefgetStore::list_sequences()` returns `Result<Vec<_>>`
+(since 0.11.0); handle its error. Release 0.12.0 also replaces `export_fasta` and
+`export_fasta_by_digests` with `export_fasta(selection, output, opts)`, removes
+`SequenceCollectionRecord`, makes `get_sequence` and related getters return owned
+values, and adds `force` to alias `add_*`/`load_*_tsv` calls. The wrapper uses
+compatible dependency ranges; retain Cargo.lock to record actual component
+versions.
 
-## Official sources (accessed 2026-10-01)
+## Official sources (accessed 2026-12-07)
 
-- [Direct refget 0.11.0 release](https://github.com/databio/gtars/releases/tag/gtars-refget-v0.11.0)
-- [Python refget 0.10.0 stubs](https://github.com/databio/gtars/blob/gtars-python-v0.10.0/gtars-python/py_src/gtars/refget/__init__.pyi)
-- [Python 0.10.0 release](https://github.com/databio/gtars/releases/tag/gtars-python-v0.10.0)
-- [gtars-refget 0.11.0 crate](https://crates.io/crates/gtars-refget)
+- [Refget 0.12.0 / Python 0.12.0 release notes](https://github.com/databio/gtars/releases/tag/gtars-refget-v0.12.0)
+- [Python 0.11.2 release notes (encoding fixes)](https://github.com/databio/gtars/releases/tag/gtars-python-v0.11.2)
+- [Python 0.11.1 release notes](https://github.com/databio/gtars/releases/tag/gtars-python-v0.11.1)
+- [Python refget 0.12.0 stubs](https://github.com/databio/gtars/blob/gtars-python-v0.12.0/gtars-python/py_src/gtars/refget/__init__.pyi)
+- [gtars-refget 0.12.0 crate](https://crates.io/crates/gtars-refget/0.12.0)
 - [Gtars refget module guide](https://docs.bedbase.org/gtars/refget/)
 - [Gtars Python refget API](https://docs.bedbase.org/gtars/python/refget-api/)
-- [CLI refget parser](https://github.com/databio/gtars/blob/gtars-v0.10.0/gtars-cli/src/refget/cli.rs)
-- [BEDbase cache source](https://github.com/databio/gtars/tree/gtars-v0.10.0/gtars-bbcache)
+- [CLI refget parser](https://github.com/databio/gtars/blob/gtars-cli-v0.11.0/gtars-cli/src/refget/cli.rs)
+- [BEDbase cache source](https://github.com/databio/gtars/tree/gtars-cli-v0.11.0/gtars-bbcache)
 - [BEDbase caching guide](https://docs.bedbase.org/gtars/bbcache/)
 - [GA4GH refget sequences v2](https://ga4gh.github.io/refget/sequences)
 - [GA4GH refget sequence collections](https://ga4gh.github.io/refget/seqcols/)

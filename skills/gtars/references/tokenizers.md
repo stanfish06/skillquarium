@@ -1,7 +1,8 @@
 # Genomic tokenizers and fragment tokenization
 
-Local synthetic examples tested with Python `gtars==0.10.0`, wrapper crate `gtars==0.10.0`, and
-component `gtars-tokenizers==0.5.3` on **2026-10-01**.
+Local synthetic examples tested with Python `gtars==0.12.0` (and 0.10.0) on
+**2026-12-07**. The wrapper crate `gtars==0.11.0` still uses component
+`gtars-tokenizers==0.5.3`, unchanged since the 0.10.0 review.
 
 ## Current class and constructors
 
@@ -81,7 +82,7 @@ there is no one-ID-per-input-row alignment and no unknown placeholder for each
 miss. The returned batch does not automatically add BOS/EOS/CLS tokens; record
 any model-specific insertion separately.
 
-The verified 0.10.0 wheel rejected a list of strings such as
+The verified 0.10.0 and 0.12.0 wheels rejected a list of strings such as
 `["chr1:100-200"]` because the native extractor expected region objects.
 Older documentation showing string-list input is not reliable for this pin.
 Pass a `RegionSet` or `Region` objects.
@@ -114,7 +115,7 @@ Record this manifest before training or inference:
   "schema_version": "1.0",
   "assembly": "GRCh38.p14",
   "coordinate_system": "0-based-half-open",
-  "gtars_python_version": "0.10.0",
+  "gtars_python_version": "0.12.0",
   "universe": {
     "sha256": "<64 lowercase hex>",
     "records": 100000,
@@ -231,7 +232,7 @@ allows.
 
 ```toml
 [dependencies]
-gtars = { version = "=0.10.0", default-features = false, features = ["tokenizers"] }
+gtars = { version = "=0.11.0", default-features = false, features = ["tokenizers"] }
 ```
 
 The wrapper exposes this source-reviewed, uncompiled Rust template:
@@ -252,13 +253,13 @@ revision/checksum gate.
 
 The current API does not provide `TreeTokenizer.from_bed_file`,
 `from_region_string`, YAML tokenizer config, token objects with `.metadata`, or
-the old CLI `tokenize` command in `gtars-cli 0.10.0`.
+the old CLI `tokenize` command in `gtars-cli` 0.10.0 or 0.11.0.
 
-## Official sources (accessed 2026-10-01)
+## Official sources (accessed 2026-12-07)
 
 - [Gtars tokenizer guide](https://docs.bedbase.org/gtars/tokenizers/)
-- [Python 0.10.0 tokenizer stubs](https://github.com/databio/gtars/blob/gtars-python-v0.10.0/gtars-python/py_src/gtars/tokenizers/__init__.pyi)
-- [Python 0.10.0 tokenizer binding](https://github.com/databio/gtars/blob/gtars-python-v0.10.0/gtars-python/src/tokenizers/py_tokenizers/mod.rs)
-- [Tokenizer implementation at v0.10.0](https://github.com/databio/gtars/blob/gtars-v0.10.0/gtars-tokenizers/src/tokenizer.rs)
-- [Tokenizer TOML schema at v0.10.0](https://github.com/databio/gtars/blob/gtars-v0.10.0/gtars-tokenizers/src/config.rs)
-- [Fragment tokenizer source at v0.10.0](https://github.com/databio/gtars/blob/gtars-v0.10.0/gtars-tokenizers/src/utils/fragments.rs)
+- [Python 0.12.0 tokenizer stubs](https://github.com/databio/gtars/blob/gtars-python-v0.12.0/gtars-python/py_src/gtars/tokenizers/__init__.pyi)
+- [Python 0.12.0 tokenizer binding](https://github.com/databio/gtars/blob/gtars-python-v0.12.0/gtars-python/src/tokenizers/py_tokenizers/mod.rs)
+- [Tokenizer implementation at v0.11.0](https://github.com/databio/gtars/blob/gtars-v0.11.0/gtars-tokenizers/src/tokenizer.rs)
+- [Tokenizer TOML schema at v0.11.0](https://github.com/databio/gtars/blob/gtars-v0.11.0/gtars-tokenizers/src/config.rs)
+- [Fragment tokenizer source at v0.11.0](https://github.com/databio/gtars/blob/gtars-v0.11.0/gtars-tokenizers/src/utils/fragments.rs)

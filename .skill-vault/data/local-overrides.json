@@ -6478,6 +6478,596 @@
       "replace": "3. Reconcile against a short script that applies the program's specification\n   to the same record layout."
     }
   ],
+  "gtars": [
+    {
+      "id": "v012-skill-1",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "compatibility: Python bindings require Python 3.10+ and gtars 0.10.0. The Rust meta-crate and gtars-cli are 0.10.0 and require a Rust toolchain supporting Edition 2024; upstream declares no rust-version. Bundled audit CLIs use only Python 3.10+ standard library and are local/network-free. Remote constructors, pretrained tokenizers, refget, and BEDbase caching require explicit network and storage approval.\nallowed-tools: Read Write Edit Bash Glob\nmetadata:\n  version: \"1.5\"\n  last-reviewed: \"2026-10-01\"\n",
+      "replace": "compatibility: Python bindings require Python 3.10+ and gtars 0.12.0. The Rust meta-crate and gtars-cli are 0.11.0 and require a Rust toolchain supporting Edition 2024; upstream declares no rust-version. Bundled audit CLIs use only Python 3.10+ standard library and are local/network-free. Remote constructors, pretrained tokenizers, refget, and BEDbase caching require explicit network and storage approval.\nallowed-tools: Read Write Edit Bash Glob\nmetadata:\n  version: \"1.6\"\n  last-reviewed: \"2026-12-07\"\n"
+    },
+    {
+      "id": "v012-skill-2",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "## Verified snapshot (2026-10-01)\n\n- Published Python wheel: [`gtars==0.10.0`](https://pypi.org/project/gtars/0.10.0/),\n  released 2026-09-05, `Requires-Python >=3.10`; local examples were exercised\n  on Python 3.12 with synthetic intervals, fragments, and FASTA.\n- Rust meta-crate and CLI: [`gtars=0.10.0`](https://crates.io/crates/gtars/0.10.0)\n  and [`gtars-cli=0.10.0`](https://crates.io/crates/gtars-cli/0.10.0), released\n  2026-09-05. The binary is `gtars`; the wrapper's default feature set is empty.\n  Rust/CLI examples are source-reviewed templates, not compiled executions.\n- Direct [`gtars-refget=0.11.0`](https://crates.io/crates/gtars-refget/0.11.0)\n  was released 2026-09-22. Its Rust `list_sequences()` now returns a `Result`.\n  The wrapper requests refget 0.10.x; keep Cargo.lock because component\n  dependencies use compatible ranges, not exact pins.\n- A [`gtars-python-v0.11.0` Git tag](https://github.com/databio/gtars/releases/tag/gtars-python-v0.11.0)\n  exists, but PyPI still publishes 0.10.0. Do not assume that Git tags, Python\n  packages, components, or CLI versions coincide.\n- Published guides contain older examples. This review used the PyPI 0.10.0\n  source distribution/runtime, published CLI crate source, and current releases.\n",
+      "replace": "## Verified snapshot (2026-12-07)\n\n- Published Python wheel: [`gtars==0.12.0`](https://pypi.org/project/gtars/0.12.0/),\n  released 2026-11-20, `Requires-Python >=3.10`; local examples were exercised\n  on Python 3.11 with synthetic intervals, fragments, and FASTA. PyPI went\n  0.10.0 -> 0.11.1 -> 0.11.2 -> 0.12.0; `gtars-python-v0.11.0` was tagged but\n  never published because its build failed.\n- Rust meta-crate and CLI: [`gtars=0.11.0`](https://crates.io/crates/gtars/0.11.0)\n  and [`gtars-cli=0.11.0`](https://crates.io/crates/gtars-cli/0.11.0), released\n  2026-11-20 from the same commit as Python 0.12.0. The binary is `gtars`; the\n  wrapper's default feature set is empty. Rust/CLI examples are source-reviewed\n  templates, not compiled executions.\n- The 0.11.0 wrapper and CLI depend on `gtars-refget` 0.12 and `gtars-uniwig`\n  0.10; the Python 0.12.0 wheel bundles refget 0.12.0. Keep Cargo.lock because\n  component dependencies use compatible ranges, not exact pins.\n- The Python, Rust, CLI, and component version numbers differ within one release\n  ([release notes](https://github.com/databio/gtars/releases/tag/gtars-python-v0.12.0)).\n  Do not assume that Git tags, Python packages, components, or CLI versions\n  coincide.\n- Changes since 0.10.0 that affect this skill: refget `export_fasta` was\n  rewritten and now labels FASTA records by digest (`SQ.…`) by default; refget\n  stores gained `verify`, an alpha packed layout, and a 500,000-file limit for\n  standalone stores; CLI `uniwig bamqc` no longer drops reads with MAPQ below 30\n  unless `--min-mapq 30` is passed. Python 0.11.2 fixed refget stores that\n  returned or stored some IUPAC letters incorrectly; see `references/refget.md`.\n- Published guides contain older examples. This review used the PyPI 0.12.0\n  wheel/runtime, published CLI 0.11.0 crate source, and release notes from\n  0.10.0 through 0.12.0.\n"
+    },
+    {
+      "id": "v012-skill-3",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "uv pip install --dry-run --python .venv-gtars/bin/python \"gtars==0.10.0\"\nuv pip install --python .venv-gtars/bin/python \"gtars==0.10.0\"\n.venv-gtars/bin/python -c \\\n  \"import gtars; assert gtars.__version__ == '0.10.0'; print(gtars.__version__)\"\n",
+      "replace": "uv pip install --dry-run --python .venv-gtars/bin/python \"gtars==0.12.0\"\nuv pip install --python .venv-gtars/bin/python \"gtars==0.12.0\"\n.venv-gtars/bin/python -c \\\n  \"import gtars; assert gtars.__version__ == '0.12.0'; print(gtars.__version__)\"\n"
+    },
+    {
+      "id": "v012-skill-4",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "cargo install gtars-cli --version 0.10.0 --locked\n",
+      "replace": "cargo install gtars-cli --version 0.11.0 --locked\n"
+    },
+    {
+      "id": "v012-skill-5",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "gtars = { version = \"=0.10.0\", default-features = false, features = [\n",
+      "replace": "gtars = { version = \"=0.11.0\", default-features = false, features = [\n"
+    },
+    {
+      "id": "v012-skill-6",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "Use `gtars-refget = \"=0.11.0\"` directly only when the newer direct component API is\nrequired and compatibility has been tested. Do not replace these pins with a Git\nbranch or an unreviewed release.\n",
+      "replace": "Add `gtars-refget = \"=0.12.0\"` directly only when you need the component API\nitself; it is the same refget minor the 0.11.0 wrapper uses. Do not replace these\npins with a Git branch or an unreviewed release.\n"
+    },
+    {
+      "id": "v012-skill-7",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "The [consensus algorithm in the 0.10.0 release](https://github.com/databio/gtars/blob/gtars-v0.10.0/gtars-genomicdist/src/consensus.rs)\ncounts input sets touching a merged union component, not support at every base.\nFor example, `[0,10)` and `[5,15)` yield `[0,15)` with count 2, although its\nedges have one-set support. Do not describe a count-filtered consensus as\nbasewise replicate agreement; use a support-segmenting method when that is the\nscientific requirement.\n\nSignal-track generation is **not** exposed as `gtars.uniwig` in Python 0.10.0;\nuse the reviewed CLI or Rust API. `RegionSet.coverage()` is a base-pair set metric,\nnot a WIG/bigWig generator.\n",
+      "replace": "The [consensus algorithm in the 0.11.0 release](https://github.com/databio/gtars/blob/gtars-v0.11.0/gtars-genomicdist/src/consensus.rs)\n(unchanged since 0.10.0) counts input sets touching a merged union component,\nnot support at every base. For example, `[0,10)` and `[5,15)` yield `[0,15)`\nwith count 2, although its edges have one-set support (rechecked on Python\n0.12.0). Do not describe a count-filtered consensus as basewise replicate\nagreement; use a support-segmenting method when that is the scientific\nrequirement.\n\nSignal-track generation is **not** exposed as `gtars.uniwig` in Python 0.12.0\n(or 0.10.0); use the reviewed CLI or Rust API. `RegionSet.coverage()` is a\nbase-pair set metric, not a WIG/bigWig generator.\n"
+    },
+    {
+      "id": "v012-skill-8",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "Python 0.10.0 refget batch imports return `ImportReport`, not a list; read\n`report.collections` and its per-run counters. The CLI adds `refget export` and\n`refget lock-status`; see `references/refget.md`.\n",
+      "replace": "Python refget batch imports return `ImportReport`, not a list (checked on 0.10.0\nand 0.12.0); read `report.collections` and its per-run counters. The CLI has\n`refget build`, `export`, and `lock-status`; CLI 0.11.0 adds `verify` and `compact`.\nSince 0.12.0, `export_fasta` labels records by digest unless you pass\n`label=\"{name}\"` (CLI: `-l '{name}'`); see `references/refget.md`.\n"
+    },
+    {
+      "id": "v012-skill-9",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "in the CLI 0.10.0 default ATAC mode; see `references/cli.md` before choosing\n",
+      "replace": "in the CLI 0.11.0 default ATAC mode (`gtars-scoring` 0.5.2, unchanged\nsince CLI 0.10.0); see `references/cli.md` before choosing\n"
+    },
+    {
+      "id": "v012-skill-10",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "`fragsplit cluster-split` are also stale for 0.10.0.\n\nUpstream's published docs and stubs have some drift (for example the older\n`GlobalRefgetStore` tutorial and incomplete 0.10.0 stubs). Prefer installed\n",
+      "replace": "`fragsplit cluster-split` are also stale for CLI 0.11.0 (and 0.10.0).\n\nUpstream's published docs and stubs have some drift (for example older tutorials\nusing `GlobalRefgetStore`, and 0.12.0 stubs that still omit `from_vectors`,\n`disjoin`, and `strands`). Prefer installed\n"
+    },
+    {
+      "id": "v012-skill-11",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "- `references/python-api.md` — exact Python 0.10.0 imports and behavior\n",
+      "replace": "- `references/python-api.md` — exact Python 0.12.0 imports and behavior\n"
+    },
+    {
+      "id": "v012-skill-12",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "- `references/cli.md` — CLI 0.10.0 commands, features, and migrations\n",
+      "replace": "- `references/cli.md` — CLI 0.11.0 commands, features, and migrations\n"
+    },
+    {
+      "id": "v012-python-api-1",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "# Python API (`gtars==0.10.0`)\n\nResearch and runtime verification date: **2026-10-01**. The PyPI package requires\n",
+      "replace": "# Python API (`gtars==0.12.0`)\n\nResearch and runtime verification date: **2026-12-07** (Python 3.11). Behavior\nnoted as unchanged was also run against 0.10.0. The PyPI package requires\n",
+      "file": "references/python-api.md"
+    },
+    {
+      "id": "v012-python-api-2",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "`gtars.__version__` is `0.10.0`. `Region`, `RegionSet`, `Tokenizer`, and\n`RefgetStore` are not documented as top-level classes. Python 0.10.0 does not\nexport Python `uniwig`, `igd`, `scoring`, `fragsplit`, or `bbcache` submodules.\n",
+      "replace": "`gtars.__version__` is `0.12.0`. `Region`, `RegionSet`, `Tokenizer`, and\n`RefgetStore` are not documented as top-level classes. Python 0.12.0 (like\n0.10.0) does not export Python `uniwig`, `igd`, `scoring`, `fragsplit`, or\n`bbcache` submodules.\n",
+      "file": "references/python-api.md"
+    },
+    {
+      "id": "v012-python-api-3",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "The installed 0.10.0 wheel reported:\n",
+      "replace": "The installed 0.12.0 wheel reported (unchanged from 0.10.0):\n",
+      "file": "references/python-api.md"
+    },
+    {
+      "id": "v012-python-api-4",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "The shipped `.pyi` stubs omit some runtime methods (`from_vectors`, `disjoin`,\n`strands`, and several refget load methods). The tagged PyO3 source and the\n",
+      "replace": "The shipped 0.12.0 `.pyi` stubs omit some runtime methods (`from_vectors`,\n`disjoin`, `strands`, and refget `load_sequence`, `load_collection`,\n`load_all_sequences`, `load_all_collections`). The tagged PyO3 source and the\n",
+      "file": "references/python-api.md"
+    },
+    {
+      "id": "v012-python-api-5",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "- accepts tab-separated BED-like input and `.gz`;\n",
+      "replace": "- accepts tab-separated BED-like input, gzip-compressed or not; in 0.12.0\n  (`gtars-core` 0.5.7 and later) gzip is detected from the file's magic bytes,\n  not a `.gz` extension;\n",
+      "file": "references/python-api.md"
+    },
+    {
+      "id": "v012-python-api-6",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "regions.to_bigbed(\"out.bb\", \"assembly.chrom.sizes\")\n",
+      "replace": "regions.to_bigbed(\"out.bb\", \"assembly.chrom.sizes\")  # or {\"chr1\": 248956422}\n",
+      "file": "references/python-api.md"
+    },
+    {
+      "id": "v012-python-api-7",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "  in 0.10.0. Sort `(region, strand)` pairs before construction, or maintain the\n  association externally; otherwise strand-dependent annotations can be silently\n  reassigned. File loading already sets this vector to `\"*\"`.\n- Writers overwrite/create the specified output; check output policy first.\n- `to_bigbed` needs chromosome sizes matching every contig and bound.\n",
+      "replace": "  in 0.10.0 or 0.12.0. Sort `(region, strand)` pairs before construction, or\n  maintain the association externally; otherwise strand-dependent annotations\n  can be silently reassigned. File loading already sets this vector to `\"*\"`.\n- Writers overwrite/create the specified output; check output policy first.\n- `to_bigbed` needs chromosome sizes matching every contig and bound. Since\n  0.12.0 it takes a chrom.sizes path (`str` or path-like) or a\n  `{name: length}` dict, and raises `ValueError` for an unreadable sizes file.\n",
+      "file": "references/python-api.md"
+    },
+    {
+      "id": "v012-python-api-8",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "The 0.10.0 Python surface does not provide:\n",
+      "replace": "The 0.12.0 Python surface (like 0.10.0) does not provide:\n",
+      "file": "references/python-api.md"
+    },
+    {
+      "id": "v012-python-api-9",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "## Official sources (accessed 2026-10-01)\n\n- [PyPI gtars 0.10.0](https://pypi.org/project/gtars/)\n- [Python 0.10.0 model stubs](https://github.com/databio/gtars/blob/gtars-python-v0.10.0/gtars-python/py_src/gtars/models/__init__.pyi)\n- [Python 0.10.0 Region binding](https://github.com/databio/gtars/blob/gtars-python-v0.10.0/gtars-python/src/models/region.rs)\n- [Python 0.10.0 RegionSet binding](https://github.com/databio/gtars/blob/gtars-python-v0.10.0/gtars-python/src/models/region_set.rs)\n- [Python 0.10.0 genomic-distribution stubs](https://github.com/databio/gtars/blob/gtars-python-v0.10.0/gtars-python/py_src/gtars/genomic_distributions/__init__.pyi)\n",
+      "replace": "## Official sources (accessed 2026-12-07)\n\n- [PyPI gtars 0.12.0](https://pypi.org/project/gtars/0.12.0/)\n- [Python 0.12.0 release notes](https://github.com/databio/gtars/releases/tag/gtars-python-v0.12.0)\n- [Python 0.12.0 model stubs](https://github.com/databio/gtars/blob/gtars-python-v0.12.0/gtars-python/py_src/gtars/models/__init__.pyi)\n- [Python 0.12.0 Region binding](https://github.com/databio/gtars/blob/gtars-python-v0.12.0/gtars-python/src/models/region.rs)\n- [Python 0.12.0 RegionSet binding](https://github.com/databio/gtars/blob/gtars-python-v0.12.0/gtars-python/src/models/region_set.rs)\n- [Python 0.12.0 genomic-distribution stubs](https://github.com/databio/gtars/blob/gtars-python-v0.12.0/gtars-python/py_src/gtars/genomic_distributions/__init__.pyi)\n",
+      "file": "references/python-api.md"
+    },
+    {
+      "id": "v012-overlap-1",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "Locally tested with Python 0.10.0; Rust/CLI 0.10.0 source reviewed on **2026-10-01**.\n",
+      "replace": "Locally tested with Python 0.12.0 (and 0.10.0); Rust/CLI 0.11.0 source reviewed\non **2026-12-07**.\n",
+      "file": "references/overlap.md"
+    },
+    {
+      "id": "v012-overlap-2",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "gtars = { version = \"=0.10.0\", default-features = false, features = [\n",
+      "replace": "gtars = { version = \"=0.11.0\", default-features = false, features = [\n",
+      "file": "references/overlap.md"
+    },
+    {
+      "id": "v012-overlap-3",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "The optional second argument is a region filter in the component API; `None`\nqueries all regions. Consult the exact\n[`gtars-overlaprs 0.6.0` docs](https://docs.rs/gtars-overlaprs/0.6.0/gtars_overlaprs/)\ncompatible with the 0.10.0 wrapper (0.6.1 removes an unused error type).\n",
+      "replace": "The optional second argument is `min_overlap: Option<i32>`, a minimum overlap in\nbase pairs (inclusive); `None` or a non-positive value means any overlap. It is\nnot a region filter. Consult the exact\n[`gtars-overlaprs 0.6.0` docs](https://docs.rs/gtars-overlaprs/0.6.0/gtars_overlaprs/)\ncompatible with the 0.11.0 wrapper (0.6.1 removes an unused error type; it is\nthe version locked by CLI 0.11.0).\n",
+      "file": "references/overlap.md"
+    },
+    {
+      "id": "v012-overlap-4",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "a `--streaming` flag in 0.10.0, but the tagged handler does not read it; do not\nclaim lower memory from that flag.\n",
+      "replace": "a `--streaming` flag in 0.10.0 and 0.11.0, but the tagged handler does not read\nit; do not claim lower memory from that flag.\n",
+      "file": "references/overlap.md"
+    },
+    {
+      "id": "v012-overlap-5",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "## Official sources (accessed 2026-10-01)\n\n- [Python RegionSet 0.10.0 binding](https://github.com/databio/gtars/blob/gtars-python-v0.10.0/gtars-python/src/models/region_set.rs)\n- [Rust overlaprs source at v0.10.0](https://github.com/databio/gtars/tree/gtars-v0.10.0/gtars-overlaprs)\n- [CLI overlap parser](https://github.com/databio/gtars/blob/gtars-v0.10.0/gtars-cli/src/overlaprs/cli.rs)\n- [CLI overlap handler/output](https://github.com/databio/gtars/blob/gtars-v0.10.0/gtars-cli/src/overlaprs/handlers.rs)\n- [Consensus implementation](https://github.com/databio/gtars/blob/gtars-v0.10.0/gtars-genomicdist/src/consensus.rs)\n",
+      "replace": "## Official sources (accessed 2026-12-07)\n\n- [Python RegionSet 0.12.0 binding](https://github.com/databio/gtars/blob/gtars-python-v0.12.0/gtars-python/src/models/region_set.rs)\n- [Rust overlaprs source at v0.11.0](https://github.com/databio/gtars/tree/gtars-v0.11.0/gtars-overlaprs)\n- [CLI overlap parser](https://github.com/databio/gtars/blob/gtars-cli-v0.11.0/gtars-cli/src/overlaprs/cli.rs)\n- [CLI overlap handler/output](https://github.com/databio/gtars/blob/gtars-cli-v0.11.0/gtars-cli/src/overlaprs/handlers.rs)\n- [Consensus implementation](https://github.com/databio/gtars/blob/gtars-v0.11.0/gtars-genomicdist/src/consensus.rs)\n",
+      "file": "references/overlap.md"
+    },
+    {
+      "id": "v012-coverage-1",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "Source-reviewed against `gtars-cli==0.10.0` / `gtars-uniwig==0.9.0` on\n**2026-10-01**; CLI/Rust templates were not executed in this audit. Published\n",
+      "replace": "Source-reviewed against `gtars-cli==0.11.0` / `gtars-uniwig==0.10.0` on\n**2026-12-07**; CLI/Rust templates were not executed in this audit. Between\nuniwig 0.9.0 and 0.10.0 only BAM QC changed (see below). Published\n",
+      "file": "references/coverage.md"
+    },
+    {
+      "id": "v012-coverage-2",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "Python 0.10.0 does not export `gtars.uniwig`. Old examples using\n",
+      "replace": "Python 0.12.0 (like 0.10.0) does not export `gtars.uniwig`. Old examples using\n",
+      "file": "references/coverage.md"
+    },
+    {
+      "id": "v012-coverage-3",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "For large **BED** input, CLI 0.10.0 exposes a streaming processor. Memory still\n",
+      "replace": "For large **BED** input, CLI 0.11.0 exposes a streaming processor. Memory still\n",
+      "file": "references/coverage.md"
+    },
+    {
+      "id": "v012-coverage-4",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "  --threads 1\n```\n",
+      "replace": "  --threads 1 \\\n  --min-mapq 30\n```\n\nCLI 0.11.0 (`gtars-uniwig` 0.10.0) adds `--min-mapq`, default 0, which counts\nevery read as PEPATAC's `bamQC.py` does. CLI 0.10.0 always excluded reads with\nMAPQ below 30 (ENCODE's `samtools view -q 30` prefilter). Reads with MAPQ 255\n(not available) always pass. NRF/PBC1/PBC2 values from the two defaults are not\ncomparable; record the threshold. In Rust, `compute_bam_qc`,\n`compute_bam_qc_parallel`, and `run_bam_qc` gained a `min_mapq: u8` argument.\n",
+      "file": "references/coverage.md"
+    },
+    {
+      "id": "v012-coverage-5",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "gtars = { version = \"=0.10.0\", default-features = false, features = [\"uniwig\"] }\n",
+      "replace": "gtars = { version = \"=0.11.0\", default-features = false, features = [\"uniwig\"] }\n",
+      "file": "references/coverage.md"
+    },
+    {
+      "id": "v012-coverage-6",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "## Official sources (accessed 2026-10-01)\n\n- [Gtars uniwig module guide](https://docs.bedbase.org/gtars/uniwig/)\n- [CLI uniwig parser at gtars-v0.10.0](https://github.com/databio/gtars/blob/gtars-v0.10.0/gtars-cli/src/uniwig/cli.rs)\n- [CLI uniwig handler at gtars-v0.10.0](https://github.com/databio/gtars/blob/gtars-v0.10.0/gtars-cli/src/uniwig/handlers.rs)\n- [Rust uniwig 0.9.0 source](https://github.com/databio/gtars/tree/gtars-v0.10.0/gtars-uniwig)\n",
+      "replace": "## Official sources (accessed 2026-12-07)\n\n- [Gtars uniwig module guide](https://docs.bedbase.org/gtars/uniwig/)\n- [CLI uniwig parser at gtars-cli-v0.11.0](https://github.com/databio/gtars/blob/gtars-cli-v0.11.0/gtars-cli/src/uniwig/cli.rs)\n- [CLI uniwig handler at gtars-cli-v0.11.0](https://github.com/databio/gtars/blob/gtars-cli-v0.11.0/gtars-cli/src/uniwig/handlers.rs)\n- [Rust uniwig 0.10.0 source](https://github.com/databio/gtars/tree/gtars-uniwig-v0.10.0/gtars-uniwig)\n- [gtars-uniwig v0.10.0 release notes](https://github.com/databio/gtars/releases/tag/gtars-uniwig-v0.10.0)\n",
+      "file": "references/coverage.md"
+    },
+    {
+      "id": "v012-tokenizers-1",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "Local synthetic examples tested with Python `gtars==0.10.0`, wrapper crate `gtars==0.10.0`, and\ncomponent `gtars-tokenizers==0.5.3` on **2026-10-01**.\n",
+      "replace": "Local synthetic examples tested with Python `gtars==0.12.0` (and 0.10.0) on\n**2026-12-07**. The wrapper crate `gtars==0.11.0` still uses component\n`gtars-tokenizers==0.5.3`, unchanged since the 0.10.0 review.\n",
+      "file": "references/tokenizers.md"
+    },
+    {
+      "id": "v012-tokenizers-2",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "The verified 0.10.0 wheel rejected a list of strings such as\n",
+      "replace": "The verified 0.10.0 and 0.12.0 wheels rejected a list of strings such as\n",
+      "file": "references/tokenizers.md"
+    },
+    {
+      "id": "v012-tokenizers-3",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "  \"gtars_python_version\": \"0.10.0\",\n",
+      "replace": "  \"gtars_python_version\": \"0.12.0\",\n",
+      "file": "references/tokenizers.md"
+    },
+    {
+      "id": "v012-tokenizers-4",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "gtars = { version = \"=0.10.0\", default-features = false, features = [\"tokenizers\"] }\n",
+      "replace": "gtars = { version = \"=0.11.0\", default-features = false, features = [\"tokenizers\"] }\n",
+      "file": "references/tokenizers.md"
+    },
+    {
+      "id": "v012-tokenizers-5",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "the old CLI `tokenize` command in `gtars-cli 0.10.0`.\n\n## Official sources (accessed 2026-10-01)\n\n- [Gtars tokenizer guide](https://docs.bedbase.org/gtars/tokenizers/)\n- [Python 0.10.0 tokenizer stubs](https://github.com/databio/gtars/blob/gtars-python-v0.10.0/gtars-python/py_src/gtars/tokenizers/__init__.pyi)\n- [Python 0.10.0 tokenizer binding](https://github.com/databio/gtars/blob/gtars-python-v0.10.0/gtars-python/src/tokenizers/py_tokenizers/mod.rs)\n- [Tokenizer implementation at v0.10.0](https://github.com/databio/gtars/blob/gtars-v0.10.0/gtars-tokenizers/src/tokenizer.rs)\n- [Tokenizer TOML schema at v0.10.0](https://github.com/databio/gtars/blob/gtars-v0.10.0/gtars-tokenizers/src/config.rs)\n- [Fragment tokenizer source at v0.10.0](https://github.com/databio/gtars/blob/gtars-v0.10.0/gtars-tokenizers/src/utils/fragments.rs)\n",
+      "replace": "the old CLI `tokenize` command in `gtars-cli` 0.10.0 or 0.11.0.\n\n## Official sources (accessed 2026-12-07)\n\n- [Gtars tokenizer guide](https://docs.bedbase.org/gtars/tokenizers/)\n- [Python 0.12.0 tokenizer stubs](https://github.com/databio/gtars/blob/gtars-python-v0.12.0/gtars-python/py_src/gtars/tokenizers/__init__.pyi)\n- [Python 0.12.0 tokenizer binding](https://github.com/databio/gtars/blob/gtars-python-v0.12.0/gtars-python/src/tokenizers/py_tokenizers/mod.rs)\n- [Tokenizer implementation at v0.11.0](https://github.com/databio/gtars/blob/gtars-v0.11.0/gtars-tokenizers/src/tokenizer.rs)\n- [Tokenizer TOML schema at v0.11.0](https://github.com/databio/gtars/blob/gtars-v0.11.0/gtars-tokenizers/src/config.rs)\n- [Fragment tokenizer source at v0.11.0](https://github.com/databio/gtars/blob/gtars-v0.11.0/gtars-tokenizers/src/utils/fragments.rs)\n",
+      "file": "references/tokenizers.md"
+    },
+    {
+      "id": "v012-refget-1",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "Local synthetic FASTA/store tests on **2026-10-01** used Python `gtars==0.10.0`,\nwith bundled refget 0.10.0. CLI 0.10.0 and direct Rust refget 0.11.0\n",
+      "replace": "Local synthetic FASTA/store tests on **2026-12-07** used Python `gtars==0.12.0`\n(bundled refget 0.12.0) on Python 3.11; the batch-import, pagination, and digest\nchecks below also passed on 0.10.0. CLI 0.11.0 and direct Rust refget 0.12.0\n",
+      "file": "references/refget.md"
+    },
+    {
+      "id": "v012-refget-2",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "RefgetStore.on_disk(cache_path)\n",
+      "replace": "RefgetStore.on_disk(cache_path, packed=False)\n",
+      "file": "references/refget.md"
+    },
+    {
+      "id": "v012-refget-3",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "- `on_disk(path)` opens an existing store or creates a new disk-backed store.\n- `open_local(path)` reads store metadata/indexes and lazy-loads local sequence\n",
+      "replace": "- `on_disk(path)` opens an existing store or creates a new disk-backed store.\n  `packed=True` (0.12.0, alpha; the format may change) writes sequences into\n  size-capped pack files instead of one `.seq` file per sequence.\n- `open_local(path)` reads store metadata/indexes and lazy-loads local sequence\n",
+      "file": "references/refget.md"
+    },
+    {
+      "id": "v012-refget-4",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "In 0.10.0 the return is `ImportReport`: iterate `report.collections` for\n",
+      "replace": "In 0.10.0 and 0.12.0 the return is `ImportReport`: iterate `report.collections` for\n",
+      "file": "references/refget.md"
+    },
+    {
+      "id": "v012-refget-5",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "invalid syntax raises `ValueError`; alias conflicts require explicit resolution.\nDo not silently overwrite a reference assembly alias.\n",
+      "replace": "invalid syntax raises `ValueError`. In 0.12.0, pointing an existing alias at a\ndifferent collection raises an error (`OSError` in the local test) unless\n`force=True`. Do not silently overwrite a reference assembly alias.\n\nSince 0.12.0 both import methods accept `standalone_file_limit`: an import that\nwould leave more than 500,000 `.seq` files in a standalone store is refused\nbefore anything is written, and `force=True` does not lift the limit. Use the\npacked layout or raise the limit deliberately for genome-scale stores.\n",
+      "file": "references/refget.md"
+    },
+    {
+      "id": "v012-refget-6",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "The 0.10.0 runtime also exposes `load_sequence`, `load_collection`,\n",
+      "replace": "The 0.12.0 runtime (like 0.10.0) also exposes `load_sequence`, `load_collection`,\n",
+      "file": "references/refget.md"
+    },
+    {
+      "id": "v012-refget-7",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "creates/uses local cache state, and enables persistence by default. In 0.10.0:\n",
+      "replace": "creates/uses local cache state, and enables persistence by default. The 0.12.0\ndocstring says it first reads `rgstore.json` and `collections.rgci`, fetches\n`sequences.rgsi` on the first sequence access, and fetches sequence data on\ndemand; it also lists `s3://` base URLs. Per the 0.12.0 release notes, the wheel\nreleases the GIL during remote loading. The following points come from the 0.10.0\nsource review and were not re-exercised against 0.12.0:\n",
+      "file": "references/refget.md"
+    },
+    {
+      "id": "v012-refget-8",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "when a public reference genome is not.\n\n## Read-only concurrent stores\n",
+      "replace": "when a public reference genome is not.\n\n## Export, verification, and encoding fixes (0.12.0)\n\n```python\nstore.export_fasta(\n    \"approved-output.fa\",\n    collections=[collection_digest],\n    names=[\"chr1\"],\n    label=\"{name}\",\n    line_width=80,\n)\nreport = store.verify(collection=collection_digest, jobs=1)\nassert report.ok, report.to_dict()[\"failures\"]\n```\n\n- `export_fasta(output_path, collections=None, names=None, seq_digests=None,\n  all=False, label=\"{seq}\", molecule=None, line_width=80)` replaces the 0.10.0\n  `export_fasta` and `export_fasta_by_digests`, which no longer exists. It\n  streams one sequence at a time. The default label is the sequence digest\n  (`SQ.…`); pass `label=\"{name}\"` to keep chromosome names. Other fields are\n  `{seq:NS}`, `{col}`, `{col:NS}`. FASTA descriptions are no longer written.\n- In the local test, `export_fasta` overwrote an existing output file without an\n  error; check for output collisions first.\n- `export_fasta_from_regions(collection_digest, bed_file_path,\n  output_file_path, label=\"{name}\")` keeps name headers such as `>chr1:0-10`.\n- `verify(digests=None, collection=None, jobs=0, check_md5=True)` rehashes stored\n  sequences and returns a `VerifyReport` (`ok`, `n_checked`, `n_failed`,\n  `failures`, `to_dict()`).\n- Encoding fixes: Python 0.11.2 fixed stores that returned `H` for `D` and `V`\n  for `H`; those stores now read correctly without re-import. It also fixed `U`\n  (nucleotides) and `U`/`B` (proteins) being stored as other letters; stores with\n  those letters must be re-imported. Rust `gtars-refget` first carries these\n  fixes in 0.12.0 (CLI 0.11.0). Run `verify()` (or `gtars refget verify`) on any\n  store built with Python 0.10.0-0.11.1 or CLI 0.10.x before scientific use.\n- `gtars.refget.compare_seqcols(a, b, digest_a=None, digest_b=None)` compares\n  two collections without a store. Its argument types were not exercised here.\n\n## Read-only concurrent stores\n",
+      "file": "references/refget.md"
+    },
+    {
+      "id": "v012-refget-9",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "CLI 0.10.0 supports local store construction, export, and writer-lock status.\nThe following templates were checked against source, not executed:\n",
+      "replace": "CLI 0.11.0 supports local store construction, export, verification, packed-store\ncompaction, and writer-lock status. The following templates were checked against\nthe published crate source, not executed:\n",
+      "file": "references/refget.md"
+    },
+    {
+      "id": "v012-refget-10",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "- `--force`: overwrite existing entries;\n",
+      "replace": "- `--force`: overwrite existing entries (does not lift the file limit);\n- `--standalone-file-limit N`: most `.seq` files a standalone store may hold\n  (default 500000);\n- `--packed` and `--pack-cap BYTES`: alpha packed layout for a new store;\n",
+      "file": "references/refget.md"
+    },
+    {
+      "id": "v012-refget-11",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "  --names chr1 --output chr1.fa.gz --line-width 80\n",
+      "replace": "  --names chr1 --label '{name}' --output chr1.fa.gz --line-width 80\ngtars refget verify approved-store --collection local:reference --jobs 1 --json \\\n  --output verify-report.json\n",
+      "file": "references/refget.md"
+    },
+    {
+      "id": "v012-refget-12",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "otherwise accepts a digest or alias. It loads selected sequences into RAM;\nrestrict `--names`, account for sequence bytes, and refuse an existing output.\nThe output extension `.gz` enables gzip. `--force-unlock` can break an active\nwriter's protection; inspect lock status and confirm the holder is gone before\nusing the recovery operation. `--force-alias` replaces conflicting aliases.\n\nThere is no current `gtars refget digest` or `verify` CLI matching the old skill.\nUse the Python digest functions, direct Rust API, or a local store build after\npreflight.\n",
+      "replace": "otherwise accepts a digest or alias; `--collection` is repeatable and `--all`\nexports every sequence. Without `--output` it writes to stdout. The default label\nis `{seq}` (the digest), so pass `--label '{name}'` (`-l`) to keep chromosome\nnames. `--molecule dna|protein` filters records. Restrict `--names`, account for\nsequence bytes, and refuse an existing output. The output extension `.gz` enables\ngzip. `--force-unlock` can break an active writer's protection; inspect lock\nstatus and confirm the holder is gone before using the recovery operation.\n`--force-alias` replaces conflicting aliases. `gtars refget compact STORE\n[--prune-unreferenced]` rewrites a packed store; use pruning only when no other\nprocess writes to the store.\n\nThere is no `gtars refget digest` CLI. Use the Python digest functions, direct\nRust API, or a local store build after preflight.\n",
+      "file": "references/refget.md"
+    },
+    {
+      "id": "v012-refget-13",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "BEDbase caching is separate from refget. In CLI 0.10.0:\n",
+      "replace": "BEDbase caching is separate from refget. In CLI 0.11.0 (`gtars-bbcache` 0.5.4,\nunchanged since CLI 0.10.0):\n",
+      "file": "references/refget.md"
+    },
+    {
+      "id": "v012-refget-14",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "Important source finding: the 0.10.0 release's `BBClient.load_bed(id)` delegates a bare ID\nto `RegionSet::try_from`, while the core source has the bare-BEDbase-ID fallback\ncommented out. Therefore, ID-only `cache-bed`/BED-set downloads may fail in this\nrelease even though the public docs claim support. Do not work around this with\nguessed URLs. Verify the installed help/behavior on a non-sensitive approved\ntest, or resolve an explicit official file URL through reviewed BEDbase metadata.\n",
+      "replace": "Important source finding: in CLI 0.10.0 and 0.11.0, `BBClient.load_bed(id)`\ndelegates a bare ID to `RegionSet::try_from`, while the core source (through\n`gtars-core` 0.5.8) has the bare-BEDbase-ID fallback commented out. Therefore,\nID-only `cache-bed`/BED-set downloads may fail in these releases even though\nthe public docs claim support. Do not work around this with guessed URLs.\nVerify the installed help/behavior on a non-sensitive approved test, or resolve\nan explicit official file URL through reviewed BEDbase metadata.\n",
+      "file": "references/refget.md"
+    },
+    {
+      "id": "v012-refget-15",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "For the newer direct Rust component (source-reviewed; not compiled here):\n",
+      "replace": "For the direct component (source-reviewed; not compiled here):\n",
+      "file": "references/refget.md"
+    },
+    {
+      "id": "v012-refget-16",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "gtars-refget = \"=0.11.0\"\n```\n\nFor the 0.10.0 wrapper release set:\n",
+      "replace": "gtars-refget = \"=0.12.0\"\n```\n\nFor the 0.11.0 wrapper release set, which depends on `gtars-refget` 0.12:\n",
+      "file": "references/refget.md"
+    },
+    {
+      "id": "v012-refget-17",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "gtars = { version = \"=0.10.0\", default-features = false, features = [\"refget\"] }\n```\n\nThese are different minor versions. In direct refget 0.11.0,\n`list_sequences()` returns `Result<Vec<_>>`; handle its error. It also adds Zstd\nstorage and changes loading behavior. Do not substitute the direct 0.11 API for\nthe Python 0.10 wheel contract. The wrapper uses compatible dependency ranges;\nretain Cargo.lock to record actual component versions.\n\n## Official sources (accessed 2026-10-01)\n\n- [Direct refget 0.11.0 release](https://github.com/databio/gtars/releases/tag/gtars-refget-v0.11.0)\n- [Python refget 0.10.0 stubs](https://github.com/databio/gtars/blob/gtars-python-v0.10.0/gtars-python/py_src/gtars/refget/__init__.pyi)\n- [Python 0.10.0 release](https://github.com/databio/gtars/releases/tag/gtars-python-v0.10.0)\n- [gtars-refget 0.11.0 crate](https://crates.io/crates/gtars-refget)\n- [Gtars refget module guide](https://docs.bedbase.org/gtars/refget/)\n- [Gtars Python refget API](https://docs.bedbase.org/gtars/python/refget-api/)\n- [CLI refget parser](https://github.com/databio/gtars/blob/gtars-v0.10.0/gtars-cli/src/refget/cli.rs)\n- [BEDbase cache source](https://github.com/databio/gtars/tree/gtars-v0.10.0/gtars-bbcache)\n",
+      "replace": "gtars = { version = \"=0.11.0\", default-features = false, features = [\"refget\"] }\n```\n\nIn refget 0.12.0, `RefgetStore::list_sequences()` returns `Result<Vec<_>>`\n(since 0.11.0); handle its error. Release 0.12.0 also replaces `export_fasta` and\n`export_fasta_by_digests` with `export_fasta(selection, output, opts)`, removes\n`SequenceCollectionRecord`, makes `get_sequence` and related getters return owned\nvalues, and adds `force` to alias `add_*`/`load_*_tsv` calls. The wrapper uses\ncompatible dependency ranges; retain Cargo.lock to record actual component\nversions.\n\n## Official sources (accessed 2026-12-07)\n\n- [Refget 0.12.0 / Python 0.12.0 release notes](https://github.com/databio/gtars/releases/tag/gtars-refget-v0.12.0)\n- [Python 0.11.2 release notes (encoding fixes)](https://github.com/databio/gtars/releases/tag/gtars-python-v0.11.2)\n- [Python 0.11.1 release notes](https://github.com/databio/gtars/releases/tag/gtars-python-v0.11.1)\n- [Python refget 0.12.0 stubs](https://github.com/databio/gtars/blob/gtars-python-v0.12.0/gtars-python/py_src/gtars/refget/__init__.pyi)\n- [gtars-refget 0.12.0 crate](https://crates.io/crates/gtars-refget/0.12.0)\n- [Gtars refget module guide](https://docs.bedbase.org/gtars/refget/)\n- [Gtars Python refget API](https://docs.bedbase.org/gtars/python/refget-api/)\n- [CLI refget parser](https://github.com/databio/gtars/blob/gtars-cli-v0.11.0/gtars-cli/src/refget/cli.rs)\n- [BEDbase cache source](https://github.com/databio/gtars/tree/gtars-cli-v0.11.0/gtars-bbcache)\n",
+      "file": "references/refget.md"
+    },
+    {
+      "id": "v012-cli-1",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "# Command-line interface (`gtars-cli==0.10.0`)\n\nSource-reviewed from the published 0.10.0 crate (commit `90141b6`) on **2026-10-01**.\n",
+      "replace": "# Command-line interface (`gtars-cli==0.11.0`)\n\nSource-reviewed from the published 0.11.0 crate (commit `ab6e58b`) on\n**2026-12-07**. Against 0.10.0, the CLI's own source changed only for `refget`\nand `uniwig bamqc`. The file reader in its locked `gtars-core` 0.5.8 detects gzip\nby magic bytes instead of the `.gz` extension.\n",
+      "file": "references/cli.md"
+    },
+    {
+      "id": "v012-cli-2",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "cargo install gtars-cli --version 0.10.0 --locked\n",
+      "replace": "cargo install gtars-cli --version 0.11.0 --locked\n",
+      "file": "references/cli.md"
+    },
+    {
+      "id": "v012-cli-3",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "cargo install gtars-cli --version 0.10.0 --locked \\\n",
+      "replace": "cargo install gtars-cli --version 0.11.0 --locked \\\n",
+      "file": "references/cli.md"
+    },
+    {
+      "id": "v012-cli-4",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "Feature availability controls subcommand availability. There is no 0.10.0 CLI\n`tokenizers` feature/subcommand. Do not copy an old `--all-features` binary's\ncommand assumptions into a reduced binary.\n",
+      "replace": "Feature availability controls subcommand availability. There is no 0.11.0 (or\n0.10.0) CLI `tokenizers` feature/subcommand. Do not copy an old\n`--all-features` binary's command assumptions into a reduced binary.\n",
+      "file": "references/cli.md"
+    },
+    {
+      "id": "v012-cli-5",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "pinned to 0.10.0; unversioned web documentation can drift.\n",
+      "replace": "pinned to 0.11.0; unversioned web documentation can drift.\n",
+      "file": "references/cli.md"
+    },
+    {
+      "id": "v012-cli-6",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "- `--streaming` is parsed but ignored by the v0.10.0 handler.\n",
+      "replace": "- `--streaming` is parsed but ignored by the 0.10.0 and 0.11.0 handlers.\n",
+      "file": "references/cli.md"
+    },
+    {
+      "id": "v012-cli-7",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "  --threads 1\n```\n",
+      "replace": "  --threads 1 \\\n  --min-mapq 30\n```\n\nSince CLI 0.11.0, `--min-mapq` defaults to 0 (count every read); 0.10.0 always\ndropped reads with MAPQ below 30. Pass `--min-mapq 30` to reproduce 0.10.0 /\nENCODE-style metrics, and record the value.\n",
+      "file": "references/cli.md"
+    },
+    {
+      "id": "v012-cli-8",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "artifacts as versioned native data: hash inputs/outputs, record 0.10.0, reject\n",
+      "replace": "artifacts as versioned native data: hash inputs/outputs, record 0.11.0, reject\n",
+      "file": "references/cli.md"
+    },
+    {
+      "id": "v012-cli-9",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "`--collection-alias NAMESPACE:ALIAS` (one FASTA only), and\n`--lock-timeout SECONDS` (default 1800; 0 waits indefinitely).\n`--jobs 0` means automatic concurrency. Version 0.10.0 also provides:\n",
+      "replace": "`--collection-alias NAMESPACE:ALIAS` (one FASTA only),\n`--standalone-file-limit N` (default 500000; `--force` does not lift it),\n`--packed`/`--pack-cap BYTES` (alpha packed layout), and\n`--lock-timeout SECONDS` (default 1800; 0 waits indefinitely).\n`--jobs 0` means automatic concurrency. Version 0.11.0 also provides:\n",
+      "file": "references/cli.md"
+    },
+    {
+      "id": "v012-cli-10",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "  --names chr1 --output chr1.fa.gz --line-width 80\n```\n\nExport accepts a digest or collection alias; without `--collection` the store\nmust contain exactly one collection. It loads the selected sequence bytes into\nRAM and overwrites the output path; bound selection and check output collisions.\n`.gz` enables gzip and line width 0 disables wrapping. `--force-alias` overwrites\nconflicting aliases; `--force-unlock` bypasses a writer lock and must never be\nused to solve normal contention from a live process. There are no `digest`,\n`verify`, or remote-query subcommands. See `refget.md`.\n",
+      "replace": "  --names chr1 --label '{name}' --output chr1.fa.gz --line-width 80\ngtars refget verify refget-store --jobs 1 --json --output verify-report.json\n```\n\nExport accepts a digest or collection alias (repeatable) or `--all`; without\n`--collection` or `--all` the store must contain exactly one collection. Without\n`--output` it streams to stdout. The default record label is the sequence digest\n(`{seq}`), unlike 0.10.0, so pass `--label '{name}'` to keep chromosome names. It\noverwrites an output path; bound selection and check output collisions. `.gz`\nenables gzip and line width 0 disables wrapping. `--force-alias` overwrites\nconflicting aliases; `--force-unlock` bypasses a writer lock and must never be\nused to solve normal contention from a live process. `verify` rehashes stored\nsequences (`--collection` or `--digest`, `--no-md5`, `--json`). `compact STORE`\nrewrites a packed (`--packed`) store; `--prune-unreferenced` is safe only with no\nother writer. There are no `digest` or remote-query subcommands. See `refget.md`.\n",
+      "file": "references/cli.md"
+    },
+    {
+      "id": "v012-cli-11",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "- `refget build --jobs/-j` defaults to 0 (auto);\n",
+      "replace": "- `refget build --jobs/-j` and `refget verify --jobs/-j` default to 0 (auto);\n",
+      "file": "references/cli.md"
+    },
+    {
+      "id": "v012-cli-12",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "gtars refget digest/verify\n",
+      "replace": "gtars refget digest\n",
+      "file": "references/cli.md"
+    },
+    {
+      "id": "v012-cli-13",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "## Official sources (accessed 2026-10-01)\n\n- [gtars-cli 0.10.0 crate](https://crates.io/crates/gtars-cli)\n- [Gtars v0.10.0 release](https://github.com/databio/gtars/releases/tag/gtars-v0.10.0)\n- [CLI main parser at v0.10.0](https://github.com/databio/gtars/blob/gtars-v0.10.0/gtars-cli/src/main.rs)\n- [Locked scoring implementation](https://github.com/databio/gtars/blob/gtars-v0.10.0/gtars-scoring/src/fragment_scoring.rs)\n- [CLI feature manifest at v0.10.0](https://github.com/databio/gtars/blob/gtars-v0.10.0/gtars-cli/Cargo.toml)\n",
+      "replace": "## Official sources (accessed 2026-12-07)\n\n- [gtars-cli 0.11.0 crate](https://crates.io/crates/gtars-cli/0.11.0)\n- [gtars-cli v0.11.0 release notes](https://github.com/databio/gtars/releases/tag/gtars-cli-v0.11.0)\n- [CLI main parser at v0.11.0](https://github.com/databio/gtars/blob/gtars-cli-v0.11.0/gtars-cli/src/main.rs)\n- [Locked scoring implementation](https://github.com/databio/gtars/blob/gtars-cli-v0.11.0/gtars-scoring/src/fragment_scoring.rs)\n- [CLI feature manifest at v0.11.0](https://github.com/databio/gtars/blob/gtars-cli-v0.11.0/gtars-cli/Cargo.toml)\n",
+      "file": "references/cli.md"
+    },
+    {
+      "id": "v012-execution-plan-1",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "GTARS_CLI_VERSION = \"0.10.0\"\nGTARS_PYTHON_VERSION = \"0.10.0\"\n",
+      "replace": "GTARS_CLI_VERSION = \"0.11.0\"\nGTARS_PYTHON_VERSION = \"0.12.0\"\n",
+      "file": "scripts/execution_plan.py"
+    },
+    {
+      "id": "v012-execution-plan-2",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "            \"Validate local inputs and emit a fixed Gtars 0.10 execution plan. \"\n",
+      "replace": "            \"Validate local inputs and emit a fixed Gtars CLI 0.11 execution plan. \"\n",
+      "file": "scripts/execution_plan.py"
+    },
+    {
+      "id": "v012-execution-plan-3",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "            # gtars-scoring 0.5.2 in the CLI 0.10.0 lockfile constructs its\n            # right-cut query with end < start. Do not green-light those counts.\n",
+      "replace": "            # gtars-scoring 0.5.2 in the CLI 0.10.0 and 0.11.0 lockfiles constructs\n            # its right-cut query with end < start. Do not green-light those counts.\n",
+      "file": "scripts/execution_plan.py"
+    },
+    {
+      "id": "v012-artifact-inspector-1",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "    parser.add_argument(\"--expected-python-version\", default=\"0.10.0\")\n    parser.add_argument(\"--expected-rust-version\", default=\"0.10.0\")\n    parser.add_argument(\"--expected-cli-version\", default=\"0.10.0\")\n",
+      "replace": "    parser.add_argument(\"--expected-python-version\", default=\"0.12.0\")\n    parser.add_argument(\"--expected-rust-version\", default=\"0.11.0\")\n    parser.add_argument(\"--expected-cli-version\", default=\"0.11.0\")\n",
+      "file": "scripts/artifact_inspector.py"
+    },
+    {
+      "id": "v012-tokenizer-manifest-1",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "DEFAULT_GTARS_PYTHON_VERSION = \"0.10.0\"\n",
+      "replace": "DEFAULT_GTARS_PYTHON_VERSION = \"0.12.0\"\n",
+      "file": "scripts/tokenizer_manifest.py"
+    },
+    {
+      "id": "v012-tokenizer-manifest-2",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "            \"verify a small fixed set of token IDs with gtars==0.10.0\",\n",
+      "replace": "            \"verify a small fixed set of token IDs with gtars==0.12.0\",\n",
+      "file": "scripts/tokenizer_manifest.py"
+    },
+    {
+      "id": "v012-coverage-preflight-1",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "            \"and output budget for gtars uniwig 0.10.0. Nothing is generated.\"\n",
+      "replace": "            \"and output budget for gtars-cli 0.11.0 uniwig. Nothing is generated.\"\n",
+      "file": "scripts/coverage_preflight.py"
+    },
+    {
+      "id": "v012-coverage-preflight-2",
+      "issue": 1255,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "            \"gtars_cli_version\": \"0.10.0\",\n",
+      "replace": "            \"gtars_cli_version\": \"0.11.0\",\n",
+      "file": "scripts/coverage_preflight.py"
+    }
+  ],
   "transaction-concurrency-control-foundations": [
     {
       "id": "basic-to-thomas-write-rule",

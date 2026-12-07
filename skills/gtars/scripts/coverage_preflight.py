@@ -32,7 +32,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description=(
             "Check a sorted local BED/narrowPeak input, chromosome sizes, bounds, "
-            "and output budget for gtars uniwig 0.10.0. Nothing is generated."
+            "and output budget for gtars-cli 0.11.0 uniwig. Nothing is generated."
         )
     )
     parser.add_argument("--input", required=True)
@@ -201,7 +201,7 @@ def preflight(args: argparse.Namespace) -> tuple[dict, int]:
         "contract": {
             "assembly": assembly,
             "coordinate_system": "0-based-half-open",
-            "gtars_cli_version": "0.10.0",
+            "gtars_cli_version": "0.11.0",
             "commands_executed": False,
             "files_written": False,
             "network_used": False,
