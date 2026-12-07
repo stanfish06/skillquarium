@@ -276,6 +276,22 @@
       "replace": "# tidy_scores emits `gene_name`, not `gene_symbol` — inspect df.columns before filtering\nprint(df[['gene_name', 'raw_score', 'quantile_score']])"
     }
   ],
+  "apollo-client": [
+    {
+      "id": "cra-deprecated-client-integration",
+      "issue": 1492,
+      "source": "apollographql/skills",
+      "find": "For client-side React applications without SSR (Vite, Create React App, etc.)",
+      "replace": "For client-side React applications without SSR (Vite, etc.; avoid Create React App — deprecated by the React team since Feb 2025)"
+    },
+    {
+      "id": "cra-deprecated-compatibility",
+      "issue": 1492,
+      "source": "apollographql/skills",
+      "find": "Works with Next.js, Vite, CRA, and other React frameworks.",
+      "replace": "Works with Next.js, Vite, and other React frameworks (Create React App is deprecated since Feb 2025)."
+    }
+  ],
   "atheris": [
     {
       "id": "ld-preload-atheris-path",
@@ -1945,6 +1961,23 @@
       "file": "references/instance-types.md",
       "find": "> **Note:** Monthly figures are **approximate** and may not match your invoice (usage, proration, and promotions differ). Always use [render.com/pricing](https://render.com/pricing) for authoritative rates.",
       "replace": "Plan IDs are what the dashboard, API, and docs show; the six legacy names are still\naccepted in `render.yaml` and the API. `starter_plus` and `standard_plus` are not —\nthey were removed from the lineup and a blueprint that sets either is rejected.\nMonthly prices are per-plan on [Render pricing](https://render.com/pricing); read\nthem there rather than from a table that goes stale.\n\n> **Note:** CPU and RAM above are the documented plan specs. Billing depends on usage, proration, and promotions, so use [render.com/pricing](https://render.com/pricing) for rates."
+    }
+  ],
+  "render-static-sites": [
+    {
+      "id": "cra-deprecated-framework-table",
+      "issue": 1492,
+      "source": "openai/plugins",
+      "find": "| Create React App | `npm ci && npm run build` | `build` |",
+      "replace": "| Create React App (deprecated since Feb 2025; prefer Vite) | `npm ci && npm run build` | `build` |"
+    },
+    {
+      "id": "cra-deprecated-framework-configs",
+      "issue": 1492,
+      "source": "openai/plugins",
+      "file": "references/framework-configs.md",
+      "find": "### React (Create React App)\n",
+      "replace": "### React (Create React App — deprecated since Feb 2025; prefer Vite)\n"
     }
   ],
   "render-workflows": [
@@ -5874,6 +5907,15 @@
       "source": "dotnet/skills",
       "find": "ACTIONLINT_VERSION=1.7.7\nACTIONLINT_SHA256=023070a287cd8cccd71515fedc843f1985bf96c436b7effaecce67290e7e0757",
       "replace": "ACTIONLINT_VERSION=1.7.12\nACTIONLINT_SHA256=8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8"
+    }
+  ],
+  "base44-cli": [
+    {
+      "id": "cra-deprecated-overview",
+      "issue": 1492,
+      "source": "openai/plugins",
+      "find": "It is framework-agnostic and works with popular frontend frameworks like Vite, Next.js, and Create React App, Svelte, Vue, and more.",
+      "replace": "It is framework-agnostic and works with popular frontend frameworks like Vite, Next.js, Svelte, Vue, and more (avoid Create React App — deprecated by the React team since Feb 2025)."
     }
   ],
   "inspiration": [
