@@ -187,6 +187,15 @@
       "replace": "# Or download directly. The release asset is named neo4j-kafka-connect-neo4j-<version>\n# and carries the version, so there is no static latest/download name \u2014 resolve it first.\nVERSION=$(curl -fsSL https://api.github.com/repos/neo4j/neo4j-kafka-connector/releases/latest \\\n  | sed -n 's/.*\"tag_name\": *\"\\([^\"]*\\)\".*/\\1/p')\ncurl -fL \"https://github.com/neo4j/neo4j-kafka-connector/releases/latest/download/neo4j-kafka-connect-neo4j-${VERSION}.zip\" \\\n     -o \"neo4j-kafka-connect-neo4j-${VERSION}.zip\"\n"
     }
   ],
+  "netlify-ai-gateway": [
+    {
+      "id": "stale-claude-sonnet-model-id",
+      "issue": 1514,
+      "source": "openai/plugins",
+      "find": "model: \"claude-sonnet-4-5-20250929\",",
+      "replace": "model: \"claude-sonnet-5-5\","
+    }
+  ],
   "ui-toolkit": [
     {
       "id": "videosdk-ui-toolkit-rename-guide",
