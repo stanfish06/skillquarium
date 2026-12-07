@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate a validated SHAP 0.52 tabular report from a built-in dataset.
+"""Generate a validated SHAP (0.52.0+) tabular report from a built-in dataset.
 
 The script is intentionally self-contained: it downloads no data and loads no
 serialized model. Use it as a modern template for Explanation slicing,

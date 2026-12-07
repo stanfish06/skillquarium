@@ -1,6 +1,6 @@
 # SHAP Plotting
 
-This reference uses the SHAP 0.52 plotting API. Prefer `shap.plots.*` functions that consume `shap.Explanation` objects. Legacy functions such as `summary_plot`, `dependence_plot`, and top-level `force_plot` remain relevant to old code but lose metadata and should not anchor a new workflow.
+This reference uses the SHAP 0.54.1 plotting API. Prefer `shap.plots.*` functions that consume `shap.Explanation` objects. Legacy functions such as `summary_plot`, `dependence_plot`, and top-level `force_plot` remain relevant to old code but lose metadata and should not anchor a new workflow.
 
 ## Validate Before Plotting
 
@@ -22,7 +22,7 @@ class_exp = explanation[..., class_index]
 class_exp = explanation[..., list(explanation.output_names).index("class_name")]
 ```
 
-Verify output names against the model first; 0.52.0 can discard names in permutation dispatch. Use integer output selection to avoid the ellipsis/string slicing bug.
+Verify output names against the model first; 0.52.0-0.54.1 can discard names in permutation dispatch. Use integer output selection to avoid the ellipsis/string slicing bug.
 
 Most tabular plots expect either:
 
@@ -115,7 +115,7 @@ ax.figure.savefig("shap-beeswarm.png", dpi=200, bbox_inches="tight")
 plt.close(ax.figure)
 ```
 
-Current 0.52 controls include:
+Current 0.54.1 controls include:
 
 - `order`: default `explanation.abs.mean(0)`;
 - `clustering` and `cluster_threshold`;
@@ -250,7 +250,7 @@ shap.plots.violin(
 )
 ```
 
-The violin API retains array-oriented parameters. Prefer beeswarm for the richest modern `Explanation` workflow; use violin when density is more important than individual points.
+The violin API retains array-oriented parameters. Since 0.54.0 it accepts `ax=` and returns the axes; with an existing axis it ignores `plot_size`, so pass `show=False` and size the figure yourself before saving or composing subplots. Prefer beeswarm for the richest modern `Explanation` workflow; use violin when density is more important than individual points.
 
 ## Force Plot
 

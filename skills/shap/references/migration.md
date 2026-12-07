@@ -1,12 +1,14 @@
 # SHAP Migration and Compatibility
 
-This guide covers migration to SHAP 0.52.0 and the modern `shap.Explanation` API.
+This guide covers migration to SHAP 0.54.1 and the modern `shap.Explanation` API.
 
 ## Version Baseline
 
 | SHAP release | Python requirement | Important compatibility note |
 |---|---|---|
-| 0.52.0 | `>=3.12` | Current release; NumPy `>=2`; native bindings moved to nanobind/scikit-build-core |
+| 0.54.1 | `>=3.12` | Current release; `GPUTreeExplainer` backend moved to `shap-cuda` (`shap[cuda]`); 0.54.0 differed only in release CI |
+| 0.53.0 | `>=3.12` | Numba/llvmlite dropped; `plots` extra became a dependency group; Kernel DataFrame columns matched by name |
+| 0.52.0 | `>=3.12` | NumPy `>=2`; native bindings moved to nanobind/scikit-build-core |
 | 0.51.0 | `>=3.11` | Latest release suitable for Python 3.11 |
 | 0.50.0 | `>=3.11` | First release after Python 3.9/3.10 support ended |
 | 0.49.1 | `>=3.9` | Last release line supporting Python 3.9 and 3.10; fixes the broken 0.49.0 publication |
@@ -16,7 +18,7 @@ For a new environment:
 ```bash
 uv venv --python 3.12
 source .venv/bin/activate
-uv pip install "shap[plots]==0.52.0"
+uv pip install "shap==0.54.1" matplotlib ipython
 ```
 
 For a project that cannot move off Python 3.11:
@@ -31,7 +33,7 @@ For Python 3.9 or 3.10, upgrade Python if possible. If temporarily constrained:
 uv pip install "shap[plots]==0.49.1"
 ```
 
-Do not claim 0.49.1 behavior is identical to 0.52. Read the release notes and test model-library compatibility.
+Do not claim 0.49.1 behavior is identical to 0.54.1. Releases 0.49.1 to 0.52.0 still ship the `plots` extra used above; from 0.53.0 install matplotlib and IPython explicitly. Read the release notes and test model-library compatibility.
 
 ## Major Changes Affecting Existing Code
 
@@ -74,7 +76,22 @@ Do not claim 0.49.1 behavior is identical to 0.52. Read the release notes and te
 - `TreeExplainer` gained a pandas nullable-dtype fix.
 - Plot and documentation examples continued moving to the modern API.
 
-### Verified 0.52.0 traps
+### 0.53.0
+
+- Breaking: `KernelExplainer` aligns a DataFrame `X` to a DataFrame background by column name; missing, extra, or duplicated column names raise `ValueError`.
+- Numba and llvmlite are no longer dependencies; core utilities moved to nanobind/C++. Python 3.15, free-threaded Python, Windows ARM64, and Emscripten builds were added.
+- Optional dependencies moved to dependency groups: `shap[plots]` no longer installs matplotlib or IPython.
+- With XGBoost 3.3+, interventional `TreeExplainer` no longer rejects a booster merely because `enable_categorical` defaulted to true; boosters with categorical feature types still raise.
+- Independent (interventional) Tree SHAP no longer overflows int16 node indices, which could segfault on trees with more than 32,767 nodes.
+- LightGBM categorical GPU TreeSHAP was added, and DeepExplainer's outdated TensorFlow-version warnings were removed.
+
+### 0.54.0-0.54.1
+
+- `GPUTreeExplainer` moved to the separate `shap-cuda` package; install `shap[cuda]`. Without a backend, accessing `shap.GPUTreeExplainer` raises `ImportError`.
+- `shap.plots.violin` accepts `ax=` and returns the axes.
+- 0.54.0 and 0.54.1 were published the same day; 0.54.1 changed only release CI.
+
+### Verified 0.52.0 traps (code paths unchanged in 0.54.1 source)
 
 - Tabular backgrounds are capped at 100 by default; set the masker's `max_samples` explicitly for larger experiments.
 - `Explainer(algorithm="deep")` fails through unsupported dispatch keywords; use `DeepExplainer` directly.
@@ -418,7 +435,9 @@ Attach this output to reproducible bug reports, without environment variables or
 
 - SHAP release notes: https://shap.readthedocs.io/en/latest/release_notes.html
 - SHAP 0.52.0 release: https://github.com/shap/shap/releases/tag/v0.52.0
-- PyPI metadata: https://pypi.org/project/shap/0.52.0/
+- SHAP 0.53.0 release: https://github.com/shap/shap/releases/tag/v0.53.0
+- SHAP 0.54.1 release: https://github.com/shap/shap/releases/tag/v0.54.1
+- PyPI metadata: https://pypi.org/project/shap/0.54.1/
 - Explanation migration guide: https://shap.readthedocs.io/en/latest/example_notebooks/api_examples/migrating-to-new-api.html
 - TreeExplainer API: https://shap.readthedocs.io/en/latest/generated/shap.TreeExplainer.html
 - Plot API: https://shap.readthedocs.io/en/latest/api.html#plots

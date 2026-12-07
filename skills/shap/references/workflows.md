@@ -1,6 +1,6 @@
 # SHAP Workflows
 
-These workflows target SHAP 0.52.0 and the `shap.Explanation` API. Adapt model-specific code, but preserve the decisions about output, background, masking, validation, and reporting.
+These workflows target SHAP 0.54.1 and the `shap.Explanation` API. Adapt model-specific code, but preserve the decisions about output, background, masking, validation, and reporting.
 
 ## Workflow 1: Reproducible Tabular Audit
 
@@ -269,7 +269,7 @@ Include group sizes. Different attribution magnitudes do not identify the cause 
 
 ### Decompose a defined classification loss
 
-Do not assume `TreeExplainer(model_output="log_loss")` computes scikit-learn's cross entropy for every classifier. In 0.52.0, sklearn 1.9.1 gradient-boosting classifiers can have an unrecognized objective, and random forests can feed class probabilities into a logistic-margin loss transform. Test the actual per-row loss numerically; successful construction is insufficient.
+Do not assume `TreeExplainer(model_output="log_loss")` computes scikit-learn's cross entropy for every classifier. In 0.52.0 (the loss/objective code is unchanged in 0.54.1), sklearn 1.9.1 gradient-boosting classifiers can have an unrecognized objective, and random forests can feed class probabilities into a logistic-margin loss transform. Test the actual per-row loss numerically; successful construction is insufficient.
 
 For numeric tabular inputs, a model-agnostic callable gives an explicit alternative. Explain each true-label cohort with that label held fixed; labels are not players in the feature game:
 
@@ -297,7 +297,7 @@ for class_index, label in enumerate(model.classes_):
     loss_explanations[str(label)] = loss_exp
 ```
 
-The following specialized path passed a tiny native binary XGBoost 3.4.1 fixture. For that numeric-only fixture the model was constructed with `enable_categorical=False`; XGBoost 3.4.1 defaults this flag to true, which SHAP 0.52.0 rejects on the interventional path even for purely numeric inputs. Preserve actual categorical semantics rather than disabling the flag on a model that uses categorical features:
+The following specialized path passed a tiny native binary XGBoost 3.4.1 fixture on SHAP 0.52.0. For that numeric-only fixture the model was constructed with `enable_categorical=False`; XGBoost 3.4.1 defaults this flag to true, which SHAP 0.52.0 rejected on the interventional path even for purely numeric inputs (0.53.0+ with XGBoost 3.3+ rejects only boosters with categorical feature types). Preserve actual categorical semantics rather than disabling the flag on a model that uses categorical features:
 
 ```python
 loss_explainer = shap.TreeExplainer(
@@ -305,7 +305,7 @@ loss_explainer = shap.TreeExplainer(
     feature_perturbation="interventional", model_output="log_loss",
 )
 loss_exp = loss_explainer(X_eval, y_encoded)  # Labels encoded as 0/1.
-# 0.52.0 can return callable base_values. Materialize each label's baseline.
+# 0.52.0-0.54.1 can return callable base_values. Materialize each label's baseline.
 loss_exp.base_values = np.asarray([
     loss_explainer.expected_value(int(label)) for label in y_encoded
 ])
