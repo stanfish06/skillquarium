@@ -43,7 +43,10 @@ describe.skipIf(!existsSync(COMMITTED))("the committed graph against validate.py
   }
 
   test("no check is dropped and the SHACL rows are gone", () => {
-    expect(report.rows.map((r) => r.id)).toEqual([
+    // P9 reads skills/, not the graph, so validate.py never had it; it sits after P8.
+    const ids = report.rows.map((r) => r.id);
+    expect(ids[ids.indexOf("P8 recipe steps") + 1]).toBe("P9 relative links");
+    expect(ids.filter((id) => id !== "P9 relative links")).toEqual([
       ...golden.map((r) => r.id),
       "CQ8 cross-domain",
       "stale vectors",
@@ -95,6 +98,36 @@ describe("shape violations on a fixture graph", () => {
     justification: "test fixture",
     status: "accepted",
     ...extra,
+  });
+
+  test("P9 passes with no broken links, and warns with counts and examples, never failing", () => {
+    const ok = validateGraph(clone(), { ...deps, links: { checked: 4, broken: [] } });
+    expect(rowOf(ok, "P9 relative links").status).toBe("PASS");
+
+    const broken = [
+      { file: "skills/a/SKILL.md", line: 3, target: "x.md" },
+      { file: "skills/a/ref/r.md", line: 9, target: "../y.md" },
+      { file: "skills/b/SKILL.md", line: 1, target: "z.md" },
+    ];
+    const warned = validateGraph(clone(), { ...deps, links: { checked: 10, broken } });
+    const row = rowOf(warned, "P9 relative links");
+    expect(row.status).toBe("WARN");
+    expect(row.detail).toContain("3/10 relative links in 2 skills resolve nowhere");
+    expect(row.detail).toContain("most in a (2), b (1)");
+    expect(row.detail).toContain("skills/a/SKILL.md:3 -> x.md");
+
+    const many = Array.from({ length: 5000 }, (_, i) => ({
+      file: "skills/a/SKILL.md",
+      line: i,
+      target: "x.md",
+    }));
+    const above = rowOf(
+      validateGraph(clone(), { ...deps, links: { checked: 6000, broken: many } }),
+      "P9 relative links",
+    );
+    expect(above.status).toBe("WARN");
+    expect(above.detail).toContain("above the baseline");
+    expect(failed(validateGraph(clone(), { ...deps, links: { checked: 6000, broken: many } }))).toEqual([]);
   });
 
   test("the unmodified fixture has no violation", () => {
@@ -253,6 +286,7 @@ describe("the validate command", () => {
         "P6 alt symmetric",
         "P7 term ambiguity",
         "P8 recipe steps",
+        "P9 relative links",
         "CQ1 fastq->pathway",
         "CQ2 alternatives",
         "CQ3 prerequisites",
