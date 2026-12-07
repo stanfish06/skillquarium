@@ -38,7 +38,7 @@ const ORPHAN_GATE = 0.05;
  * fixed. P9 stays a WARN even above it: validate runs in the upstream sync, and a broken link an
  * upstream adds should be reported, not block the sync.
  */
-const LINK_BASELINE = 1213;
+const LINK_BASELINE = 1197;
 /** How many skills and example links the P9 row names. */
 const LINK_SHOWN = 3;
 
