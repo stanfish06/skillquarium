@@ -9630,6 +9630,101 @@
       "replace": "// Port-based keepalive from popup/side panel: message well inside the 30 s idle timeout\nconst port = chrome.runtime.connect({ name: 'keepalive' });\nconst ping = setInterval(() => port.postMessage({ type: 'ping' }), 20_000);\n// Clear the interval (or disconnect) as soon as the long-running work is done\nport.onDisconnect.addListener(() => clearInterval(ping));\n"
     }
   ],
+  "chunk": [
+    {
+      "id": "description-command-list",
+      "issue": 824,
+      "source": "openai/plugins",
+      "find": "use chunk-cli commands such as init, validate, build-prompt, auth, sandbox, task, and skill install.",
+      "replace": "use chunk-cli commands such as init, validate, auth, sidecar, task, factory, and skill install."
+    },
+    {
+      "id": "workflow-sidecar-operations",
+      "issue": 824,
+      "source": "openai/plugins",
+      "find": "prompt/context generation, sandbox operations, or scripted task execution.",
+      "replace": "sidecar operations, or scripted task execution."
+    },
+    {
+      "id": "guardrail-sidecar-availability",
+      "issue": 824,
+      "source": "openai/plugins",
+      "find": "- If sandbox features are requested, call out private preview status and any access gate.",
+      "replace": "- If sidecar features are requested, confirm CircleCI auth and the organization ID first; sidecars are available to all CircleCI customers, including free plans."
+    },
+    {
+      "id": "purpose-list",
+      "issue": 824,
+      "source": "openai/plugins",
+      "find": "- Generate AI review context from GitHub PR comments.\n- Manage Chunk authentication, sandbox workflows, and task execution from CLI.",
+      "replace": "- Plan changes and have them built through to a pull request with `chunk factory`.\n- Manage Chunk authentication, sidecar environments (cloud microVMs for remote validation), and task execution from CLI.",
+      "file": "references/chunk-cli.md"
+    },
+    {
+      "id": "requirements",
+      "issue": 824,
+      "source": "openai/plugins",
+      "find": "- macOS or Linux (arm64/x86_64).\n- GitHub CLI (`gh`) installed and authenticated for prompt/context generation.\n- CircleCI personal API token available for cloud task and sandbox commands.",
+      "replace": "- macOS, Linux, or Windows (arm64/x86_64).\n- CircleCI personal API token available for cloud task and sidecar commands.",
+      "file": "references/chunk-cli.md"
+    },
+    {
+      "id": "auth-step-no-gh",
+      "issue": 824,
+      "source": "openai/plugins",
+      "find": "4. Authenticate dependencies you plan to use:\n```bash\ngh auth status\nchunk auth login\n```",
+      "replace": "4. Authenticate:\n```bash\nchunk auth login\nchunk auth status\n```",
+      "file": "references/chunk-cli.md"
+    },
+    {
+      "id": "windows-install",
+      "issue": 824,
+      "source": "openai/plugins",
+      "find": "1. Install with Homebrew:\n```bash\nbrew install CircleCI-Public/circleci/chunk\n```\n",
+      "replace": "1. Install with Homebrew (macOS/Linux):\n```bash\nbrew install CircleCI-Public/circleci/chunk\n```\nOn Windows, download `chunk-cli_Windows_x86_64.zip` or `chunk-cli_Windows_arm64.zip` from [GitHub Releases](https://github.com/CircleCI-Public/chunk-cli/releases), extract it, and put `chunk.exe` on your `PATH`.\n",
+      "file": "references/chunk-cli.md"
+    },
+    {
+      "id": "quick-start",
+      "issue": 824,
+      "source": "openai/plugins",
+      "find": "chunk validate --list\nchunk build-prompt\nchunk build-prompt --org myorg --repos api,backend --top 10\nchunk skill install\n",
+      "replace": "chunk validate --list\nchunk skill install\nchunk sidecar create --name my-sidecar\nchunk sidecar sync\nchunk validate --remote\n",
+      "file": "references/chunk-cli.md"
+    },
+    {
+      "id": "command-families",
+      "issue": 824,
+      "source": "openai/plugins",
+      "find": "- `chunk auth login|status|logout`\n- `chunk sandbox list|create|exec|ssh|sync|env|build`\n- `chunk sandbox env setup`\n- `chunk sandbox template create`\n- `chunk init`\n- `chunk validate [name]`\n- `chunk skill install|list`\n- `chunk task config|run`\n- `chunk build-prompt`\n",
+      "replace": "- `chunk auth login|signup|set|status|remove`\n- `chunk config show|set`\n- `chunk sidecar list|create|use|current|forget|exec|logs|add-ssh-key|ssh|sync|env|build|setup`\n- `chunk sidecar snapshot create|get|list`\n- `chunk init`\n- `chunk validate [name]` (`--remote` runs on the active sidecar)\n- `chunk skill install|list`\n- `chunk task config|run`\n- `chunk factory plan|bootstrap`\n",
+      "file": "references/chunk-cli.md"
+    },
+    {
+      "id": "environment-variables",
+      "issue": 824,
+      "source": "openai/plugins",
+      "find": "- `ANTHROPIC_API_KEY`: required for `build-prompt`; optional for `init`.\n- `GITHUB_TOKEN`: GitHub PAT (`repo` scope) for `build-prompt`.\n- `CIRCLE_TOKEN`: CircleCI personal API token for `sandbox` and `task`.\n- `CHUNK_HOOK_ENABLE`: toggle hook automation (`0`/`1`).\n",
+      "replace": "- `ANTHROPIC_API_KEY`: optional for `init`; used by `factory` (or set `CLAUDE_CODE_OAUTH_TOKEN`).\n- `GITHUB_TOKEN`: GitHub PAT (`repo` scope), optional; lets the chunk daemon follow your branches' pull requests.\n- `CIRCLECI_TOKEN` (or `CIRCLE_TOKEN`): CircleCI personal API token for `sidecar` and `task`.\n- `CIRCLECI_ORG_ID`: CircleCI organization ID, used instead of `--org-id`.\n",
+      "file": "references/chunk-cli.md"
+    },
+    {
+      "id": "sidecar-notes",
+      "issue": 824,
+      "source": "openai/plugins",
+      "find": "## Sandbox Notes\n\n- Sandbox environments and related setup flows may be private preview.\n- When using sandbox commands, confirm auth and required tokens before execution.\n- Prefer read-first commands (`list`, `status`) before mutating actions (`create`, task runs).\n",
+      "replace": "## Sidecar Notes\n\n- Sidecars (formerly `chunk sandbox`) are available to all CircleCI customers, including free plans.\n- When using sidecar commands, confirm auth and required tokens before execution.\n- Prefer read-first commands (`list`, `current`, `auth status`) before mutating actions (`create`, `snapshot create`, task runs). `sidecar snapshot create` deletes the source sidecar after snapshotting it.\n",
+      "file": "references/chunk-cli.md"
+    },
+    {
+      "id": "sources",
+      "issue": 824,
+      "source": "openai/plugins",
+      "find": "- [Chunk CLI README](https://github.com/CircleCI-Public/chunk-cli/)\n",
+      "replace": "- [Chunk CLI README](https://github.com/CircleCI-Public/chunk-cli/blob/main/README.md)\n- [Chunk CLI command tree](https://github.com/CircleCI-Public/chunk-cli/blob/main/docs/CLI.md)\n",
+      "file": "references/chunk-cli.md"
+    }
+  ],
   "officecli": [
     {
       "id": "vault-audit-note-1",
