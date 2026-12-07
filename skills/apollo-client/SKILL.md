@@ -8,7 +8,7 @@ description: >
   (4) managing local state with reactive variables,
   (5) troubleshooting Apollo Client errors or performance issues.
 license: MIT
-compatibility: React 18+, React 19 (Suspense/RSC). Works with Next.js, Vite, CRA, and other React frameworks.
+compatibility: React 18+, React 19 (Suspense/RSC). Works with Next.js, Vite, and other React frameworks (Create React App is deprecated since Feb 2025).
 metadata:
   author: apollographql
   version: "1.0.0"
@@ -23,7 +23,7 @@ Apollo Client is a comprehensive state management library for JavaScript that en
 
 Choose the integration guide that matches your application setup:
 
-- **[Client-Side Apps](references/integration-client.md)** - For client-side React applications without SSR (Vite, Create React App, etc.)
+- **[Client-Side Apps](references/integration-client.md)** - For client-side React applications without SSR (Vite, etc.; avoid Create React App — deprecated by the React team since Feb 2025)
 - **[Next.js App Router](references/integration-nextjs.md)** - For Next.js applications using the App Router with React Server Components
 - **[React Router Framework Mode](references/integration-react-router.md)** - For React Router 7 applications with streaming SSR
 - **[TanStack Start](references/integration-tanstack-start.md)** - For TanStack Start applications with modern routing

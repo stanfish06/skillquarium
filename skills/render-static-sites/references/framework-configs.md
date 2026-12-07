@@ -4,7 +4,7 @@ Build commands and publish paths for common static site generators and frontend 
 
 ## Framework Reference
 
-### React (Create React App)
+### React (Create React App — deprecated since Feb 2025; prefer Vite)
 
 ```yaml
 buildCommand: npm ci && npm run build

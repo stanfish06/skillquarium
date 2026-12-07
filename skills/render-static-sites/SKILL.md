@@ -55,7 +55,7 @@ Render auto-detects and installs dependencies. Set `SKIP_INSTALL_DEPS=true` to h
 
 | Framework | Build command | Publish path |
 |-----------|--------------|--------------|
-| Create React App | `npm ci && npm run build` | `build` |
+| Create React App (deprecated since Feb 2025; prefer Vite) | `npm ci && npm run build` | `build` |
 | Vite (React/Vue/Svelte) | `npm ci && npm run build` | `dist` |
 | Next.js (static export) | `npm ci && next build` | `out` |
 | Nuxt (static) | `npm ci && nuxt generate` | `.output/public` |

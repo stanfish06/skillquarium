@@ -62,7 +62,7 @@ RIGHT: `npx base44 login`
 
 ## Overview
 
-The Base44 CLI provides command-line tools for authentication, creating projects, managing entities, and deploying Base44 applications. It is framework-agnostic and works with popular frontend frameworks like Vite, Next.js, and Create React App, Svelte, Vue, and more.
+The Base44 CLI provides command-line tools for authentication, creating projects, managing entities, and deploying Base44 applications. It is framework-agnostic and works with popular frontend frameworks like Vite, Next.js, Svelte, Vue, and more (avoid Create React App — deprecated by the React team since Feb 2025).
 
 ## When to Use This Skill vs base44-sdk
 
