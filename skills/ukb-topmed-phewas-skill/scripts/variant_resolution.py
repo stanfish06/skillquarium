@@ -279,6 +279,11 @@ def resolve_variant(input_type: str, input_value: str) -> dict[str, Any]:
         ref = resolved.get("ref")
         alts = resolved.get("alts") or []
         alt = alts[0] if alts else None
+        if len(alts) > 1:
+            warnings.append(
+                f"{rsid} is multi-allelic (alts {alts}); every alternate is probed and only a "
+                "single matching variant is reported."
+            )
 
         g37 = None
         if resolved.get("grch37", {}).get("chr") and resolved.get("grch37", {}).get("pos"):
@@ -303,6 +308,7 @@ def resolve_variant(input_type: str, input_value: str) -> dict[str, Any]:
             "rsid": rsid,
             "grch37": g37,
             "grch38": g38,
+            "rsid_alts": list(alts),
             "warnings": warnings,
         }
 
@@ -393,5 +399,6 @@ def resolve_query_variant(
         "rsid": resolved.get("rsid"),
         "grch37": resolved.get("grch37"),
         "grch38": resolved.get("grch38"),
+        "rsid_alts": list(resolved.get("rsid_alts") or []),
         "warnings": list(resolved.get("warnings") or []),
     }
