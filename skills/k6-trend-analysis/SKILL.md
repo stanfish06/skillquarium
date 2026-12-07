@@ -178,7 +178,10 @@ Thresholds define what "passing" means. Fetch the test's current script (via
 k6-manage Section 5) and parse the `export const options = { thresholds: {...} }`
 block. Record each threshold's:
 - Metric name and selector (e.g., `http_req_duration{name:homepage}`)
-- Condition (e.g., `p(95)<500`)
+- Condition (e.g., `p(95)<500`), split into its three parts: aggregation
+  (`p(95)`), operator (`<`), and numeric bound (`500`). k6 accepts `<`, `<=`,
+  `>`, `>=`, `==`, `===`, and `!=`. Keep the operator: it decides whether the
+  bound is an upper or a lower limit in Step 8.
 - Whether `abortOnFail` is set
 
 Also check the most recent run's threshold results from the run data to see
@@ -264,24 +267,57 @@ individually.
 
 ### Step 8: Headroom analysis
 
-For metrics that have thresholds defined (from Step 6), compute headroom:
+For metrics that have thresholds defined (from Step 6), compare the current
+value of the threshold's aggregation (the run's `p(95)` for `p(95)<500`, `rate`
+for `rate>0.9`, `count` for `count>=1000`) with the bound, in the direction the
+operator sets. Upper-bound operators pass when the value stays below the bound;
+lower-bound operators pass when it stays above it:
+
+| Operator | Bound | Passes when | `margin` (metric units) |
+|---|---|---|---|
+| `<` | upper | `current < bound` | `bound - current` |
+| `<=` | upper | `current <= bound` | `bound - current` |
+| `>` | lower | `current > bound` | `current - bound` |
+| `>=` | lower | `current >= bound` | `current - bound` |
 
 ```
-headroom_pct = ((threshold_value - current_value) / threshold_value) * 100
+headroom_pct = margin / abs(bound) * 100    # bound == 0: report margin only
 ```
+
+Decide **Breached** from the comparison itself, not from the sign of `margin`.
+A negative margin always fails, and a zero margin fails a strict bound but passes
+an inclusive one (`count<10` fails at 10; `count<=10` passes). `==`, `===`, and
+`!=` thresholds have no direction: report pass/fail only and skip headroom and
+projection.
+
+Examples:
+- Trend `http_req_duration: ['p(95)<500']`, current 380 -> margin 120 ms, 24% (Adequate)
+- Rate `http_req_failed: ['rate<=0.01']`, current 0.004 -> margin 0.006, 60% (Comfortable)
+- Rate `checks: ['rate>0.9']`, current 0.95 -> margin 0.05, 5.6% (Thin, still passing)
+- Counter `iterations: ['count>=1000']`, current 1200 -> margin 200, 20% (Adequate)
+- Counter `errors: ['count<10']`, current 10 -> margin 0, `10 < 10` is false (Breached)
 
 Classify headroom:
 - **Comfortable** (>50%): well within limits
 - **Adequate** (20-50%): healthy but worth monitoring
-- **Thin** (<20%): at risk of breaching if trends continue
-- **Breached** (<0%): already failing
+- **Thin** (<20%): at risk of breaching if trends continue; includes 0% on an
+  inclusive `<=` or `>=` bound
+- **Breached**: the threshold comparison fails, so the threshold is already failing
 
 For degrading metrics with thin headroom, estimate when the threshold will be
-breached if the current rate of change continues:
+breached if the current trend continues. Use a slope in the metric's own units,
+the same units as `margin`, not the Step 7 percentage rate:
 
 ```
-weeks_until_breach = headroom_absolute / rate_of_change_per_week
+slope_per_week = (recent_mean - baseline_mean) / weeks_in_window
+               # equivalently: rate_of_change_per_week / 100 * baseline_mean
+adverse_slope  = slope_per_week     # upper bound (< or <=)
+adverse_slope  = -slope_per_week    # lower bound (> or >=)
+weeks_until_breach = margin / adverse_slope    # only when adverse_slope > 0
 ```
+
+If `adverse_slope <= 0`, the metric is flat or moving away from its bound: do
+not project a breach date.
 
 This is a rough projection, not a prediction -- present it as "at the current
 rate of degradation, this metric could breach in approximately N weeks."
