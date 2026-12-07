@@ -8010,6 +8010,127 @@
       "replace": "- **Conversations (classic) is not being replaced for chat** — Twilio's newer conversation layer (Conversation Orchestrator, Conversation Memory, Conversation Intelligence, Agent Connect) adds automatic multi-channel capture and AI routing on top of this API; Chat traffic still runs through Conversations (classic) underneath via `conversationsV1Bridge`. For automatic capture/routing across channels, see `twilio-conversation-orchestrator`; for persistent cross-conversation context, see `twilio-customer-memory`. For manual CRUD on classic Conversation Services (this skill), Conversations (classic) remains the current API. Conversation Orchestrator (Conversations v2) has its own endpoints under `/v2/Conversations` for orchestrated conversations; it is a separate product, not a migration target for classic Services — see `twilio-conversation-orchestrator`.\n"
     }
   ],
+  "twilio-customer-memory": [
+    {
+      "id": "store-id-prerequisite",
+      "issue": 989,
+      "source": "openai/plugins",
+      "find": "— the store SID is required in the conversation config",
+      "replace": "— the store ID (`mem_store_...`) is required in the conversation config"
+    },
+    {
+      "id": "create-store-python",
+      "issue": 989,
+      "source": "openai/plugins",
+      "find": "Do this before setting up Conversation Orchestrator/Orchestrator. The Memory Store SID goes into your conversation service config.\n\n**Python**\n```python\nimport os, requests\n\naccount_sid = os.environ[\"TWILIO_ACCOUNT_SID\"]\nauth_token = os.environ[\"TWILIO_AUTH_TOKEN\"]\n\nstore = requests.post(\n    \"https://memory.twilio.com/v1/Services\",\n    auth=(account_sid, auth_token),\n    json={\n        \"uniqueName\": \"my-app-memory\",\n        \"friendlyName\": \"My App Memory Store\"\n    }\n).json()\n\nmemory_store_sid = store[\"sid\"]\nprint(memory_store_sid)\n```",
+      "replace": "Do this before setting up Conversation Orchestrator/Orchestrator. The Memory Store ID goes into your conversation service config.\n\nStores live under `/v1/ControlPlane/Stores`. Creation is async — it returns `202` with a `Location` header pointing at an operation; poll it until `status` is `COMPLETED` and read the store ID from `result.id`.\n\n**Python**\n```python\nimport os, requests, time\n\naccount_sid = os.environ[\"TWILIO_ACCOUNT_SID\"]\nauth_token = os.environ[\"TWILIO_AUTH_TOKEN\"]\n\nres = requests.post(\n    \"https://memory.twilio.com/v1/ControlPlane/Stores\",\n    auth=(account_sid, auth_token),\n    json={\n        \"displayName\": \"my-app-memory\",          # letters, digits, hyphens; unique per account\n        \"description\": \"My App Memory Store\"\n    }\n)\nres.raise_for_status()\noperation_url = res.headers[\"Location\"]\n\n# Poll the operation until the store is provisioned\nwhile True:\n    op = requests.get(operation_url, auth=(account_sid, auth_token)).json()\n    if op[\"status\"] == \"COMPLETED\":\n        memory_store_id = op[\"result\"][\"id\"]    # mem_store_...\n        break\n    if op[\"status\"] in (\"FAILED\", \"CANCELLED\"):\n        raise Exception(f\"Memory Store creation failed: {op.get('error')}\")\n    time.sleep(2)\n\nprint(memory_store_id)\n```"
+    },
+    {
+      "id": "create-store-node",
+      "issue": 989,
+      "source": "openai/plugins",
+      "find": "const store = await fetch(\"https://memory.twilio.com/v1/Services\", {\n    method: \"POST\",\n    headers: {\n        \"Authorization\": \"Basic \" + btoa(`${accountSid}:${authToken}`),\n        \"Content-Type\": \"application/json\",\n    },\n    body: JSON.stringify({\n        uniqueName: \"my-app-memory\",\n        friendlyName: \"My App Memory Store\",\n    }),\n}).then(r => r.json());\n\nconst memoryStoreSid = store.sid;\n```\n\nUse `memory_store_sid` when",
+      "replace": "const authHeader = \"Basic \" + btoa(`${accountSid}:${authToken}`);\n\nconst res = await fetch(\"https://memory.twilio.com/v1/ControlPlane/Stores\", {\n    method: \"POST\",\n    headers: {\n        \"Authorization\": authHeader,\n        \"Content-Type\": \"application/json\",\n    },\n    body: JSON.stringify({\n        displayName: \"my-app-memory\",\n        description: \"My App Memory Store\",\n    }),\n});\nif (!res.ok) throw new Error(`Memory Store creation failed: ${res.status}`);\nconst operationUrl = res.headers.get(\"Location\");\n\nlet memoryStoreId;\nwhile (true) {\n    const op = await fetch(operationUrl, {\n        headers: { \"Authorization\": authHeader },\n    }).then(r => r.json());\n    if (op.status === \"COMPLETED\") { memoryStoreId = op.result.id; break; }\n    if (op.status === \"FAILED\" || op.status === \"CANCELLED\") {\n        throw new Error(`Memory Store creation failed: ${JSON.stringify(op.error)}`);\n    }\n    await new Promise(r => setTimeout(r, 2000));\n}\n```\n\nUse `memory_store_id` when"
+    },
+    {
+      "id": "profiles-path-python",
+      "issue": 989,
+      "source": "openai/plugins",
+      "find": "f\"https://memory.twilio.com/v1/Services/{memory_store_sid}/Profiles\",",
+      "replace": "f\"https://memory.twilio.com/v1/Stores/{memory_store_id}/Profiles\","
+    },
+    {
+      "id": "profiles-path-node",
+      "issue": 989,
+      "source": "openai/plugins",
+      "find": "`https://memory.twilio.com/v1/Services/${memoryStoreSid}/Profiles`,",
+      "replace": "`https://memory.twilio.com/v1/Stores/${memoryStoreId}/Profiles`,"
+    },
+    {
+      "id": "lookup-path-and-response",
+      "issue": 989,
+      "source": "openai/plugins",
+      "find": "    f\"https://memory.twilio.com/v1/Services/{memory_store_sid}/Profiles/Lookup\",\n    auth=(account_sid, auth_token),\n    json={\"idType\": \"phone\", \"value\": \"+15558675310\"}\n).json()\n\nprofile_id = lookup[\"profiles\"][0][\"id\"] if lookup.get(\"profiles\") else None",
+      "replace": "    f\"https://memory.twilio.com/v1/Stores/{memory_store_id}/Profiles/Lookup\",\n    auth=(account_sid, auth_token),\n    json={\"idType\": \"phone\", \"value\": \"+15558675310\"}\n).json()\n\n# `profiles` is a list of profile IDs (mem_profile_...)\nprofile_id = lookup[\"profiles\"][0] if lookup.get(\"profiles\") else None"
+    },
+    {
+      "id": "observations-path-python",
+      "issue": 989,
+      "source": "openai/plugins",
+      "find": "f\"https://memory.twilio.com/v1/Services/{memory_store_sid}/Profiles/{profile_id}/Observations\",",
+      "replace": "f\"https://memory.twilio.com/v1/Stores/{memory_store_id}/Profiles/{profile_id}/Observations\","
+    },
+    {
+      "id": "observations-path-node",
+      "issue": 989,
+      "source": "openai/plugins",
+      "find": "`https://memory.twilio.com/v1/Services/${memoryStoreSid}/Profiles/${profileId}/Observations`,",
+      "replace": "`https://memory.twilio.com/v1/Stores/${memoryStoreId}/Profiles/${profileId}/Observations`,"
+    },
+    {
+      "id": "recall-path-python",
+      "issue": 989,
+      "source": "openai/plugins",
+      "find": "f\"https://memory.twilio.com/v1/Services/{memory_store_sid}/Profiles/{profile_id}/Recall\",",
+      "replace": "f\"https://memory.twilio.com/v1/Stores/{memory_store_id}/Profiles/{profile_id}/Recall\","
+    },
+    {
+      "id": "recall-path-node",
+      "issue": 989,
+      "source": "openai/plugins",
+      "find": "`https://memory.twilio.com/v1/Services/${memoryStoreSid}/Profiles/${profileId}/Recall`,",
+      "replace": "`https://memory.twilio.com/v1/Stores/${memoryStoreId}/Profiles/${profileId}/Recall`,"
+    },
+    {
+      "id": "summaries-batch-body",
+      "issue": 989,
+      "source": "openai/plugins",
+      "find": "    f\"https://memory.twilio.com/v1/Services/{memory_store_sid}/Profiles/{profile_id}/ConversationSummaries\",\n    auth=(account_sid, auth_token),\n    json={\n        \"conversationId\": conversation_sid,\n        \"content\": \"Customer called about order #4521. Resolved: approved expedited upgrade.\",\n        \"source\": \"manual\"\n    }\n)",
+      "replace": "    f\"https://memory.twilio.com/v1/Stores/{memory_store_id}/Profiles/{profile_id}/ConversationSummaries\",\n    auth=(account_sid, auth_token),\n    json={\n        \"summaries\": [  # batch of up to 10\n            {\n                \"conversationId\": conversation_sid,  # conv_conversation_...\n                \"content\": \"Customer called about order #4521. Resolved: approved expedited upgrade.\",\n                \"source\": \"manual\",\n                \"occurredAt\": \"2026-04-20T14:45:00Z\"\n            }\n        ]\n    }\n)"
+    },
+    {
+      "id": "voice-lookup",
+      "issue": 989,
+      "source": "openai/plugins",
+      "find": "        f\"https://memory.twilio.com/v1/Services/{MEMORY_STORE_SID}/Profiles/Lookup\",\n        auth=(ACCOUNT_SID, AUTH_TOKEN),\n        json={\"idType\": \"phone\", \"value\": caller}\n    ).json()\n    profiles = lookup.get(\"profiles\", [])\n    profile_id = profiles[0][\"id\"] if profiles else None",
+      "replace": "        f\"https://memory.twilio.com/v1/Stores/{MEMORY_STORE_ID}/Profiles/Lookup\",\n        auth=(ACCOUNT_SID, AUTH_TOKEN),\n        json={\"idType\": \"phone\", \"value\": caller}\n    ).json()\n    profiles = lookup.get(\"profiles\", [])  # list of profile IDs\n    profile_id = profiles[0] if profiles else None"
+    },
+    {
+      "id": "voice-recall",
+      "issue": 989,
+      "source": "openai/plugins",
+      "find": "f\"https://memory.twilio.com/v1/Services/{MEMORY_STORE_SID}/Profiles/{profile_id}/Recall\",",
+      "replace": "f\"https://memory.twilio.com/v1/Stores/{MEMORY_STORE_ID}/Profiles/{profile_id}/Recall\","
+    },
+    {
+      "id": "voice-observations",
+      "issue": 989,
+      "source": "openai/plugins",
+      "find": "            f\"https://memory.twilio.com/v1/Services/{MEMORY_STORE_SID}/Profiles/{profile_id}/Observations\",\n            auth=(ACCOUNT_SID, AUTH_TOKEN),\n            json={\"observations\": [{\"content\": call_summary, \"source\": \"voice_agent\", \"conversationIds\": [orchestrator_conversation_sid]}]}",
+      "replace": "            f\"https://memory.twilio.com/v1/Stores/{MEMORY_STORE_ID}/Profiles/{profile_id}/Observations\",\n            auth=(ACCOUNT_SID, AUTH_TOKEN),\n            json={\"observations\": [{\n                \"content\": call_summary,\n                \"source\": \"voice_agent\",\n                \"occurredAt\": datetime.now(timezone.utc).isoformat(),  # required\n                \"conversationIds\": [orchestrator_conversation_sid],\n            }]}"
+    },
+    {
+      "id": "isv-create-store",
+      "issue": 989,
+      "source": "openai/plugins",
+      "find": "Use one Memory Store per client. The `uniqueName` doubles as a namespace.\n\n```python\n# At client onboarding\nstore = requests.post(\n    \"https://memory.twilio.com/v1/Services\",\n    auth=(account_sid, auth_token),\n    json={\"uniqueName\": f\"client-{client_id}\", \"friendlyName\": client_name}\n).json()\n# Store store[\"sid\"] in your tenant config — pass it to Conversation Orchestrator conversation service setup\n```",
+      "replace": "Use one Memory Store per client. The `displayName` (unique per account; letters, digits, hyphens) doubles as a namespace.\n\n```python\n# At client onboarding\nres = requests.post(\n    \"https://memory.twilio.com/v1/ControlPlane/Stores\",\n    auth=(account_sid, auth_token),\n    json={\"displayName\": f\"client-{client_id}\", \"description\": client_name}\n)\n# Poll res.headers[\"Location\"] until status == \"COMPLETED\" (see Step 1), then\n# store op[\"result\"][\"id\"] (mem_store_...) in your tenant config — pass it to Conversation Orchestrator conversation service setup\n```"
+    },
+    {
+      "id": "cannot-store-id",
+      "issue": 989,
+      "source": "openai/plugins",
+      "find": "Create Memory Store first. Its SID is required when creating the Conversations Service.",
+      "replace": "Create Memory Store first. Its ID is required when creating the Conversations Service."
+    },
+    {
+      "id": "cannot-recall-limits",
+      "issue": 989,
+      "source": "openai/plugins",
+      "find": "- **Cannot exceed 20 observations per Recall query** — `observationsLimit` max 20, default 5. `summariesLimit` and `communicationsLimit` similar.",
+      "replace": "- **Cannot exceed 100 observations per Recall query** — `observationsLimit` max 100, default 20. `summariesLimit` max 100, default 5; `communicationsLimit` max 100, default 0 (no communications)."
+    }
+  ],
   "create-blazor-project": [
     {
       "id": "skill-health-1200",

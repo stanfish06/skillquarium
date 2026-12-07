@@ -28,7 +28,7 @@ Your App → Recall → relevant context injected into LLM prompt
 - Twilio account with Conversation Memory access (requires enablement)
   — New to Twilio? See `twilio-account-setup`
 - `TWILIO_ACCOUNT_SID` and `TWILIO_AUTH_TOKEN` — see `twilio-iam-auth-setup`
-- **Memory Store must be created before creating a Conversations Service in Conversation Orchestrator/Orchestrator** — the store SID is required in the conversation config
+- **Memory Store must be created before creating a Conversations Service in Conversation Orchestrator/Orchestrator** — the store ID (`mem_store_...`) is required in the conversation config
 - For conversation orchestration: `twilio-conversation-orchestrator`
 
 ---
@@ -37,26 +37,39 @@ Your App → Recall → relevant context injected into LLM prompt
 
 ### Step 1 — Create a Memory Store
 
-Do this before setting up Conversation Orchestrator/Orchestrator. The Memory Store SID goes into your conversation service config.
+Do this before setting up Conversation Orchestrator/Orchestrator. The Memory Store ID goes into your conversation service config.
+
+Stores live under `/v1/ControlPlane/Stores`. Creation is async — it returns `202` with a `Location` header pointing at an operation; poll it until `status` is `COMPLETED` and read the store ID from `result.id`.
 
 **Python**
 ```python
-import os, requests
+import os, requests, time
 
 account_sid = os.environ["TWILIO_ACCOUNT_SID"]
 auth_token = os.environ["TWILIO_AUTH_TOKEN"]
 
-store = requests.post(
-    "https://memory.twilio.com/v1/Services",
+res = requests.post(
+    "https://memory.twilio.com/v1/ControlPlane/Stores",
     auth=(account_sid, auth_token),
     json={
-        "uniqueName": "my-app-memory",
-        "friendlyName": "My App Memory Store"
+        "displayName": "my-app-memory",          # letters, digits, hyphens; unique per account
+        "description": "My App Memory Store"
     }
-).json()
+)
+res.raise_for_status()
+operation_url = res.headers["Location"]
 
-memory_store_sid = store["sid"]
-print(memory_store_sid)
+# Poll the operation until the store is provisioned
+while True:
+    op = requests.get(operation_url, auth=(account_sid, auth_token)).json()
+    if op["status"] == "COMPLETED":
+        memory_store_id = op["result"]["id"]    # mem_store_...
+        break
+    if op["status"] in ("FAILED", "CANCELLED"):
+        raise Exception(f"Memory Store creation failed: {op.get('error')}")
+    time.sleep(2)
+
+print(memory_store_id)
 ```
 
 **Node.js**
@@ -64,22 +77,36 @@ print(memory_store_sid)
 const accountSid = process.env.TWILIO_ACCOUNT_SID;
 const authToken = process.env.TWILIO_AUTH_TOKEN;
 
-const store = await fetch("https://memory.twilio.com/v1/Services", {
+const authHeader = "Basic " + btoa(`${accountSid}:${authToken}`);
+
+const res = await fetch("https://memory.twilio.com/v1/ControlPlane/Stores", {
     method: "POST",
     headers: {
-        "Authorization": "Basic " + btoa(`${accountSid}:${authToken}`),
+        "Authorization": authHeader,
         "Content-Type": "application/json",
     },
     body: JSON.stringify({
-        uniqueName: "my-app-memory",
-        friendlyName: "My App Memory Store",
+        displayName: "my-app-memory",
+        description: "My App Memory Store",
     }),
-}).then(r => r.json());
+});
+if (!res.ok) throw new Error(`Memory Store creation failed: ${res.status}`);
+const operationUrl = res.headers.get("Location");
 
-const memoryStoreSid = store.sid;
+let memoryStoreId;
+while (true) {
+    const op = await fetch(operationUrl, {
+        headers: { "Authorization": authHeader },
+    }).then(r => r.json());
+    if (op.status === "COMPLETED") { memoryStoreId = op.result.id; break; }
+    if (op.status === "FAILED" || op.status === "CANCELLED") {
+        throw new Error(`Memory Store creation failed: ${JSON.stringify(op.error)}`);
+    }
+    await new Promise(r => setTimeout(r, 2000));
+}
 ```
 
-Use `memory_store_sid` when creating your Conversations Service in Conversation Orchestrator/Orchestrator. The two must be linked for automatic observation and summary extraction to work.
+Use `memory_store_id` when creating your Conversations Service in Conversation Orchestrator/Orchestrator. The two must be linked for automatic observation and summary extraction to work.
 
 ### Step 2 — Profiles
 
@@ -90,7 +117,7 @@ Profiles are **created automatically** when conversations flow through Conversat
 **Python**
 ```python
 profile = requests.post(
-    f"https://memory.twilio.com/v1/Services/{memory_store_sid}/Profiles",
+    f"https://memory.twilio.com/v1/Stores/{memory_store_id}/Profiles",
     auth=(account_sid, auth_token),
     json={
         "traits": {
@@ -110,7 +137,7 @@ profile_id = profile["id"]
 **Node.js**
 ```javascript
 const profile = await fetch(
-    `https://memory.twilio.com/v1/Services/${memoryStoreSid}/Profiles`,
+    `https://memory.twilio.com/v1/Stores/${memoryStoreId}/Profiles`,
     {
         method: "POST",
         headers: {
@@ -138,12 +165,13 @@ const profileId = profile.id;
 **Python**
 ```python
 lookup = requests.post(
-    f"https://memory.twilio.com/v1/Services/{memory_store_sid}/Profiles/Lookup",
+    f"https://memory.twilio.com/v1/Stores/{memory_store_id}/Profiles/Lookup",
     auth=(account_sid, auth_token),
     json={"idType": "phone", "value": "+15558675310"}
 ).json()
 
-profile_id = lookup["profiles"][0]["id"] if lookup.get("profiles") else None
+# `profiles` is a list of profile IDs (mem_profile_...)
+profile_id = lookup["profiles"][0] if lookup.get("profiles") else None
 ```
 
 ### Step 3 — Observations
@@ -155,7 +183,7 @@ Observations are **extracted automatically** from conversations when a conversat
 **Python**
 ```python
 requests.post(
-    f"https://memory.twilio.com/v1/Services/{memory_store_sid}/Profiles/{profile_id}/Observations",
+    f"https://memory.twilio.com/v1/Stores/{memory_store_id}/Profiles/{profile_id}/Observations",
     auth=(account_sid, auth_token),
     json={
         "observations": [
@@ -173,7 +201,7 @@ requests.post(
 **Node.js**
 ```javascript
 await fetch(
-    `https://memory.twilio.com/v1/Services/${memoryStoreSid}/Profiles/${profileId}/Observations`,
+    `https://memory.twilio.com/v1/Stores/${memoryStoreId}/Profiles/${profileId}/Observations`,
     {
         method: "POST",
         headers: {
@@ -203,7 +231,7 @@ Recall runs hybrid lexical + semantic search and returns the most relevant obser
 **Python**
 ```python
 recall = requests.post(
-    f"https://memory.twilio.com/v1/Services/{memory_store_sid}/Profiles/{profile_id}/Recall",
+    f"https://memory.twilio.com/v1/Stores/{memory_store_id}/Profiles/{profile_id}/Recall",
     auth=(account_sid, auth_token),
     json={
         "conversationId": orchestrator_conversation_sid,
@@ -227,7 +255,7 @@ Recent summaries:
 **Node.js**
 ```javascript
 const recall = await fetch(
-    `https://memory.twilio.com/v1/Services/${memoryStoreSid}/Profiles/${profileId}/Recall`,
+    `https://memory.twilio.com/v1/Stores/${memoryStoreId}/Profiles/${profileId}/Recall`,
     {
         method: "POST",
         headers: {
@@ -279,12 +307,17 @@ Summaries are written automatically at conversation close or when a conversation
 **Python**
 ```python
 requests.post(
-    f"https://memory.twilio.com/v1/Services/{memory_store_sid}/Profiles/{profile_id}/ConversationSummaries",
+    f"https://memory.twilio.com/v1/Stores/{memory_store_id}/Profiles/{profile_id}/ConversationSummaries",
     auth=(account_sid, auth_token),
     json={
-        "conversationId": conversation_sid,
-        "content": "Customer called about order #4521. Resolved: approved expedited upgrade.",
-        "source": "manual"
+        "summaries": [  # batch of up to 10
+            {
+                "conversationId": conversation_sid,  # conv_conversation_...
+                "content": "Customer called about order #4521. Resolved: approved expedited upgrade.",
+                "source": "manual",
+                "occurredAt": "2026-04-20T14:45:00Z"
+            }
+        ]
     }
 )
 ```
@@ -303,17 +336,17 @@ async def handle_call(websocket):
 
     # Look up profile by caller phone
     lookup = requests.post(
-        f"https://memory.twilio.com/v1/Services/{MEMORY_STORE_SID}/Profiles/Lookup",
+        f"https://memory.twilio.com/v1/Stores/{MEMORY_STORE_ID}/Profiles/Lookup",
         auth=(ACCOUNT_SID, AUTH_TOKEN),
         json={"idType": "phone", "value": caller}
     ).json()
-    profiles = lookup.get("profiles", [])
-    profile_id = profiles[0]["id"] if profiles else None
+    profiles = lookup.get("profiles", [])  # list of profile IDs
+    profile_id = profiles[0] if profiles else None
 
     context = ""
     if profile_id:
         recall = requests.post(
-            f"https://memory.twilio.com/v1/Services/{MEMORY_STORE_SID}/Profiles/{profile_id}/Recall",
+            f"https://memory.twilio.com/v1/Stores/{MEMORY_STORE_ID}/Profiles/{profile_id}/Recall",
             auth=(ACCOUNT_SID, AUTH_TOKEN),
             json={"observationsLimit": 5, "summariesLimit": 2}
         ).json()
@@ -326,37 +359,43 @@ async def handle_call(websocket):
     # Store observation at end if running custom extraction
     if profile_id:
         requests.post(
-            f"https://memory.twilio.com/v1/Services/{MEMORY_STORE_SID}/Profiles/{profile_id}/Observations",
+            f"https://memory.twilio.com/v1/Stores/{MEMORY_STORE_ID}/Profiles/{profile_id}/Observations",
             auth=(ACCOUNT_SID, AUTH_TOKEN),
-            json={"observations": [{"content": call_summary, "source": "voice_agent", "conversationIds": [orchestrator_conversation_sid]}]}
+            json={"observations": [{
+                "content": call_summary,
+                "source": "voice_agent",
+                "occurredAt": datetime.now(timezone.utc).isoformat(),  # required
+                "conversationIds": [orchestrator_conversation_sid],
+            }]}
         )
 ```
 
 ### Multi-Tenant (ISV) Pattern
 
-Use one Memory Store per client. The `uniqueName` doubles as a namespace.
+Use one Memory Store per client. The `displayName` (unique per account; letters, digits, hyphens) doubles as a namespace.
 
 ```python
 # At client onboarding
-store = requests.post(
-    "https://memory.twilio.com/v1/Services",
+res = requests.post(
+    "https://memory.twilio.com/v1/ControlPlane/Stores",
     auth=(account_sid, auth_token),
-    json={"uniqueName": f"client-{client_id}", "friendlyName": client_name}
-).json()
-# Store store["sid"] in your tenant config — pass it to Conversation Orchestrator conversation service setup
+    json={"displayName": f"client-{client_id}", "description": client_name}
+)
+# Poll res.headers["Location"] until status == "COMPLETED" (see Step 1), then
+# store op["result"]["id"] (mem_store_...) in your tenant config — pass it to Conversation Orchestrator conversation service setup
 ```
 
 ---
 
 ## CANNOT
 
-- **Cannot create Conversation Orchestrator before Memory Store** — Create Memory Store first. Its SID is required when creating the Conversations Service. Reversing this order breaks the linkage.
+- **Cannot create Conversation Orchestrator before Memory Store** — Create Memory Store first. Its ID is required when creating the Conversations Service. Reversing this order breaks the linkage.
 - **Cannot extract observations mid-conversation** — Automatic extraction happens on conversation close or inactive. For real-time writing, post directly to the Observations endpoint.
 - **Cannot read observations immediately after write** — Eventual consistency. Allow ~2 seconds after write before querying Recall.
 - **Cannot exceed 15 Memory Stores per account** — ISVs with more than 15 tenants should use sub-accounts
 - **Cannot detect misconfigured linkages** — If Memory Store is not correctly linked in Conversation Orchestrator config, observations are silently not extracted. See `twilio-debugging-observability`.
 - **Cannot recover deleted profiles** — Profile deletion is irreversible, permanent
-- **Cannot exceed 20 observations per Recall query** — `observationsLimit` max 20, default 5. `summariesLimit` and `communicationsLimit` similar.
+- **Cannot exceed 100 observations per Recall query** — `observationsLimit` max 100, default 20. `summariesLimit` max 100, default 5; `communicationsLimit` max 100, default 0 (no communications).
 - **Cannot batch more than 10 observations per request** — Hard limit on batch writes
 
 ---
