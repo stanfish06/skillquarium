@@ -36,6 +36,8 @@ except ImportError:
 # ── Constants ──────────────────────────────────────────────────────────────────
 ENSEMBL_VEP_URL  = "https://rest.ensembl.org/vep/human/hgvs"
 CLINVAR_API_URL  = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
+CLINVAR_ESUMMARY_URL = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi"
+CLINVAR_RETMAX   = 200
 GNOMAD_API_URL   = "https://gnomad.broadinstitute.org/api"
 TOOL_NAME        = "ClawBio-VCFAnnotator"
 TOOL_EMAIL       = os.environ.get("NCBI_TOOL_EMAIL", "clawbio@example.com")
@@ -248,31 +250,149 @@ def annotate_vep(variant: dict) -> dict:
 
 # ── ClinVar ────────────────────────────────────────────────────────────────────
 
-def lookup_clinvar(rsid: str) -> dict:
-    """Look up ClinVar significance for an rsID."""
-    result = {"clinvar_significance": "Not found", "clinvar_condition": ""}
-    if not rsid:
+# GRCh38 RefSeq accessions of the assembled chromosomes (NCBI GCF_000001405.40
+# assembly report). ClinVar's canonical SPDI is expressed on these sequences.
+GRCH38_REFSEQ = {
+    "NC_000001.11": "1", "NC_000002.12": "2", "NC_000003.12": "3",
+    "NC_000004.12": "4", "NC_000005.10": "5", "NC_000006.12": "6",
+    "NC_000007.14": "7", "NC_000008.11": "8", "NC_000009.12": "9",
+    "NC_000010.11": "10", "NC_000011.10": "11", "NC_000012.12": "12",
+    "NC_000013.11": "13", "NC_000014.9": "14", "NC_000015.10": "15",
+    "NC_000016.10": "16", "NC_000017.11": "17", "NC_000018.10": "18",
+    "NC_000019.10": "19", "NC_000020.11": "20", "NC_000021.9": "21",
+    "NC_000022.11": "22", "NC_000023.11": "X", "NC_000024.10": "Y",
+    "NC_012920.1": "MT",
+}
+
+PATHOGENIC_PREFIXES = ("pathogenic", "likely pathogenic")
+
+
+def _normalize_allele(pos0: int, deleted: str, inserted: str) -> tuple[int, str, str]:
+    """Trim the shared suffix, then the shared prefix (left-aligned minimal form)."""
+    deleted, inserted = deleted.upper(), inserted.upper()
+    while deleted and inserted and deleted[-1] == inserted[-1]:
+        deleted, inserted = deleted[:-1], inserted[:-1]
+    while deleted and inserted and deleted[0] == inserted[0]:
+        deleted, inserted, pos0 = deleted[1:], inserted[1:], pos0 + 1
+    return pos0, deleted, inserted
+
+
+def vcf_allele_key(chrom: str, pos: str, ref: str, alt: str) -> tuple | None:
+    """GRCh38 VCF allele -> (chrom, 0-based pos, deleted, inserted), or None."""
+    try:
+        pos0 = int(pos) - 1
+    except (TypeError, ValueError):
+        return None
+    chrom = str(chrom).upper().removeprefix("CHR")
+    chrom = "MT" if chrom == "M" else chrom
+    if not ref or not alt or not ref.isalpha() or not alt.isalpha():
+        return None  # multi-allelic ALT, symbolic allele or missing value
+    return (chrom, *_normalize_allele(pos0, ref, alt))
+
+
+def spdi_allele_key(spdi: str) -> tuple | None:
+    """ClinVar canonical SPDI (GRCh38) -> (chrom, 0-based pos, deleted, inserted)."""
+    parts = (spdi or "").split(":")
+    if len(parts) != 4 or parts[0] not in GRCH38_REFSEQ:
+        return None
+    try:
+        pos0 = int(parts[1])
+    except ValueError:
+        return None
+    return (GRCH38_REFSEQ[parts[0]], *_normalize_allele(pos0, parts[2], parts[3]))
+
+
+def is_pathogenic_classification(significance: str) -> bool:
+    """Pathogenic / Likely pathogenic aggregate calls; not 'Conflicting ... pathogenicity'."""
+    return (significance or "").strip().lower().startswith(PATHOGENIC_PREFIXES)
+
+
+def _eutils_json(url: str, params: dict) -> dict:
+    query = urllib.parse.urlencode({**params, "retmode": "json",
+                                    "tool": TOOL_NAME, "email": TOOL_EMAIL})
+    with urllib.request.urlopen(f"{url}?{query}", timeout=15) as resp:
+        data = json.loads(resp.read().decode())
+    time.sleep(0.34)  # NCBI: max 3 requests/second without an API key
+    return data
+
+
+def match_clinvar_records(summaries: dict, allele_key: tuple | None) -> list[dict]:
+    """ESummary records describing exactly this allele (no haplotypes/compound records)."""
+    matched = []
+    for uid in summaries.get("uids", []):
+        record = summaries.get(uid) or {}
+        variation_set = record.get("variation_set") or []
+        if len(variation_set) != 1:
+            continue
+        if allele_key and spdi_allele_key(variation_set[0].get("canonical_spdi")) == allele_key:
+            matched.append(record)
+    return matched
+
+
+def lookup_clinvar(rsid: str, chrom: str = "", pos: str = "", ref: str = "", alt: str = "") -> dict:
+    """ClinVar germline classification for the VCF allele, via ESearch then ESummary.
+
+    An rsID can carry several ClinVar records (one per alternate allele, plus
+    haplotypes), each with its own classification, so only single-variant records
+    whose GRCh38 canonical SPDI equals this VCF allele are reported.
+    """
+    result = {
+        "clinvar_significance": "Not found",
+        "clinvar_condition": "",
+        "clinvar_review_status": "",
+        "clinvar_accession": "",
+    }
+    if not rsid or not rsid.lower().startswith("rs"):
+        result["clinvar_significance"] = "Not queried (no rsID)"
         return result
 
-    params = urllib.parse.urlencode({
-        "db":      "clinvar",
-        "term":    rsid,
-        "retmax":  1,
-        "retmode": "json",
-        "tool":    TOOL_NAME,
-        "email":   TOOL_EMAIL,
-    })
+    allele_key = vcf_allele_key(chrom, pos, ref, alt)
+    if allele_key is None:
+        # An unsplit multi-allelic, symbolic or missing ALT cannot be compared with
+        # ClinVar's per-allele records; never report that as a negative.
+        result["clinvar_significance"] = (
+            "Not determined (ALT is multi-allelic, symbolic or missing; "
+            "split and left-align with bcftools norm -m- first)"
+        )
+        return result
+
     try:
-        url = f"{CLINVAR_API_URL}?{params}"
-        with urllib.request.urlopen(url, timeout=10) as resp:
-            data = json.loads(resp.read().decode())
-        ids = data.get("esearchresult", {}).get("idlist", [])
-        if ids:
-            result["clinvar_significance"] = "Found in ClinVar"
-        time.sleep(0.34)
+        search = _eutils_json(CLINVAR_API_URL, {"db": "clinvar", "term": rsid,
+                                                "retmax": CLINVAR_RETMAX})
+        ids = search.get("esearchresult", {}).get("idlist", [])
+        total = int(search.get("esearchresult", {}).get("count", len(ids)) or 0)
+        if not ids:
+            return result
+        summary = _eutils_json(CLINVAR_ESUMMARY_URL, {"db": "clinvar", "id": ",".join(ids)})
     except Exception as exc:
         print(f"  [warn] ClinVar lookup failed for {rsid}: {type(exc).__name__}: {exc}", file=sys.stderr)
+        result["clinvar_significance"] = "Lookup failed"
+        return result
 
+    records = summary.get("result", {})
+    matched = match_clinvar_records(records, allele_key)
+    if not matched:
+        unreadable = [uid for uid in records.get("uids", [])
+                      if (records.get(uid) or {}).get("error") or uid not in records]
+        if total > len(ids):
+            status = f"Not determined ({total} ClinVar records for {rsid}; only {len(ids)} checked)"
+        elif unreadable:
+            status = f"Not determined ({len(unreadable)} ClinVar records for {rsid} could not be retrieved)"
+        else:
+            status = "No ClinVar record for this allele"
+        result["clinvar_significance"] = status
+        return result
+
+    def unique(values):
+        return list(dict.fromkeys(v for v in values if v))
+
+    germline = [r.get("germline_classification") or {} for r in matched]
+    result["clinvar_significance"] = " | ".join(unique(g.get("description") for g in germline)) or "Not provided"
+    result["clinvar_review_status"] = " | ".join(unique(g.get("review_status") for g in germline))
+    result["clinvar_condition"] = "; ".join(unique(
+        t.get("trait_name") for g in germline for t in (g.get("trait_set") or [])
+    ))
+    result["clinvar_accession"] = ", ".join(unique(r.get("accession") for r in matched))
     return result
 
 
@@ -330,7 +450,7 @@ def annotate_variants(variants: list[dict]) -> list[dict]:
 
         ann = {**v}
         vep    = annotate_vep(v)
-        clinvar = lookup_clinvar(v.get("id", ""))
+        clinvar = lookup_clinvar(v.get("id", ""), v["chrom"], v["pos"], v["ref"], v["alt"])
         gnomad  = lookup_gnomad(v["chrom"], v["pos"], v["ref"], v["alt"])
 
         ann.update(vep)
@@ -363,7 +483,7 @@ def generate_report(
     low   = sum(1 for v in variants if v.get("impact") == "LOW")
     path_count = sum(
         1 for v in variants
-        if "pathogenic" in v.get("clinvar_significance", "").lower()
+        if is_pathogenic_classification(v.get("clinvar_significance", ""))
     )
 
     # ── report.md ──
@@ -431,7 +551,9 @@ def generate_report(
             f"| **SIFT** | {v.get('sift','N/A')} |",
             f"| **PolyPhen** | {v.get('polyphen','N/A')} |",
             f"| **ClinVar** | {v.get('clinvar_significance','Not found')} |",
-            f"| **ClinVar Condition** | {v.get('clinvar_condition','N/A')} |",
+            f"| **ClinVar Condition** | {v.get('clinvar_condition') or 'N/A'} |",
+            f"| **ClinVar Review Status** | {v.get('clinvar_review_status') or 'N/A'} |",
+            f"| **ClinVar Accession** | {v.get('clinvar_accession') or 'N/A'} |",
             f"| **gnomAD AF (global)** | "
             f"{'%.6f' % af if af is not None else 'N/A'} |",
             f"| **gnomAD AF (AFR)** | "
@@ -454,6 +576,7 @@ def generate_report(
     csv_fields = [
         "chrom","pos","id","ref","alt","gene","consequence","impact",
         "hgvs","sift","polyphen","clinvar_significance","clinvar_condition",
+        "clinvar_review_status","clinvar_accession",
         "gnomad_af","gnomad_af_afr","gnomad_af_eur",
     ]
     csv_path = output_dir / "tables" / "variants.csv"

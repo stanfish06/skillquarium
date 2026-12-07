@@ -41,6 +41,8 @@
 | **PolyPhen** | probably_damaging |
 | **ClinVar** | Pathogenic |
 | **ClinVar Condition** | Familial cancer of breast |
+| **ClinVar Review Status** | N/A |
+| **ClinVar Accession** | N/A |
 | **gnomAD AF (global)** | 0.000004 |
 | **gnomAD AF (AFR)** | 0.000000 |
 | **gnomAD AF (EUR)** | 0.000006 |
@@ -57,6 +59,8 @@
 | **PolyPhen** | N/A |
 | **ClinVar** | Pathogenic |
 | **ClinVar Condition** | Cystic fibrosis |
+| **ClinVar Review Status** | N/A |
+| **ClinVar Accession** | N/A |
 | **gnomAD AF (global)** | 0.021000 |
 | **gnomAD AF (AFR)** | 0.000300 |
 | **gnomAD AF (EUR)** | 0.033000 |
@@ -73,6 +77,8 @@
 | **PolyPhen** | probably_damaging |
 | **ClinVar** | Pathogenic |
 | **ClinVar Condition** | Hereditary breast and ovarian cancer syndrome |
+| **ClinVar Review Status** | N/A |
+| **ClinVar Accession** | N/A |
 | **gnomAD AF (global)** | 0.000008 |
 | **gnomAD AF (AFR)** | 0.000000 |
 | **gnomAD AF (EUR)** | 0.000012 |
@@ -89,6 +95,8 @@
 | **PolyPhen** | benign |
 | **ClinVar** | Risk factor |
 | **ClinVar Condition** | Alzheimer disease |
+| **ClinVar Review Status** | N/A |
+| **ClinVar Accession** | N/A |
 | **gnomAD AF (global)** | 0.147000 |
 | **gnomAD AF (AFR)** | 0.232000 |
 | **gnomAD AF (EUR)** | 0.143000 |
@@ -105,6 +113,8 @@
 | **PolyPhen** | benign |
 | **ClinVar** | Benign/Likely benign |
 | **ClinVar Condition** | Homocystinuria |
+| **ClinVar Review Status** | N/A |
+| **ClinVar Accession** | N/A |
 | **gnomAD AF (global)** | 0.312000 |
 | **gnomAD AF (AFR)** | 0.198000 |
 | **gnomAD AF (EUR)** | 0.367000 |
