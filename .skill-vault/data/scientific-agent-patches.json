@@ -78,6 +78,23 @@
       "replace": "- **Noise and vibration:** onboard noise in work, navigation, accommodation, and service spaces\n  and crew exposure per MSC.337(91) (Code on Noise Levels on Board Ships); underwater radiated\n  noise per IMO MEPC.1/Circ.906/Rev.1 guidelines plus the applicable contract, class, flag, or\n  naval criteria — interfaces with acoustical engineer for machinery mounting."
     }
   ],
+  "nuclear-chemist": [
+    {
+      "id": "leak-test-interval-by-authorization",
+      "find": "- **Sealed source accountability:** Wipe test and bubble test per 10 CFR 32, quarterly for most sources;\n  document wipe locations on source holder and storage container.",
+      "replace": "- **Sealed source accountability:** Take the leak-test interval and method from the governing\n  authorization, not a blanket rule. Generally licensed devices (10 CFR 31.5(c)(2)): leak tests (and\n  on-off mechanism/indicator tests, if any) at no longer than six-month intervals or at the interval\n  specified in the label, with the listed exemptions.\n  Medical-use sealed sources (10 CFR 35.67): before first use and at intervals not to exceed 6 months or\n  as approved in the Sealed Source and Device Registry, sensitive to 185 Bq (0.005 µCi), plus a\n  semi-annual physical inventory. Other specifically licensed sources: per license condition and SS&D\n  registration. Document wipe locations on source holder and storage container."
+    },
+    {
+      "id": "decay-in-storage-not-class-a",
+      "find": "- **Waste decay storage:** Calculate when activity falls below Class A limits; account for daughter growth\n  in mixed waste (Ra-226 progeny in NORM); track holding cost vs. early disposal fees; H-3 and C-14\n  disposal pathways differ by concentration — manifest characterization before ship.",
+      "replace": "- **Waste decay storage:** Decay-in-storage is a disposal route listed in 10 CFR 20.2001(a)(2); use it only as Part 35 or your license condition authorizes.\n  Medical-use licensees (10 CFR 35.92): only byproduct material with a physical half-life ≤120 days, and\n  only after a surface survey (appropriate meter on its most sensitive scale, no interposed shielding)\n  shows radioactivity indistinguishable from background, and after radiation labels are removed or obliterated;\n  other licensees follow their license condition. Account for daughter growth in mixed waste (Ra-226\n  progeny in NORM); track holding cost vs. early disposal fees. Class A/B/C (10 CFR 61.55) classifies\n  waste for near-surface disposal at a licensed facility; it is not a release threshold. H-3 and C-14\n  disposal pathways differ by concentration — manifest characterization before ship."
+    },
+    {
+      "id": "material-records-not-dose-forms",
+      "find": "- **Records and training:** NRC Form 3, 4, 5 inventory; decay-in-storage logs for ten half-lives or until\n  release survey passes; rad worker annual refresher; DOT hazmat every three years; chain-of-custody\n  signatures at each transfer from cyclotron to hot cell to counting lab.",
+      "replace": "- **Records and training:** Material accountability rests on receipt, transfer, and disposal records\n  (10 CFR 30.51; 40.61 for source material) plus the inventories and leak-test records the license requires. NRC Forms 3, 4 and 5\n  are worker-protection documents, not inventories: Form 3 Notice to Employees (posted, 10 CFR 19.11),\n  Form 4 Cumulative Occupational Dose History (10 CFR 20.2104), Form 5 Occupational Dose Record for a\n  Monitoring Period (10 CFR 20.2106). Part 35 decay-in-storage disposal records (10 CFR 35.2092): date,\n  survey instrument, background, container surface reading, surveyor; kept 3 years. Rad worker annual\n  refresher; DOT hazmat every three years; chain-of-custody signatures at each transfer from cyclotron to\n  hot cell to counting lab."
+    }
+  ],
   "microelectronics-engineer": [
     {
       "id": "bga-standard-ipc7095e",
