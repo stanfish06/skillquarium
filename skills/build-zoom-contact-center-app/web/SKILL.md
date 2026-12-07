@@ -37,9 +37,9 @@ Official docs:
 
 ## Chaining
 
-- For in-client app APIs and auth flows: [../zoom-apps-sdk/SKILL.md](../zoom-apps-sdk/SKILL.md)
-- For identity and OAuth: [../zoom-oauth/SKILL.md](../zoom-oauth/SKILL.md)
-- For cobrowse workflow: [../zoom-cobrowse-sdk/SKILL.md](../zoom-cobrowse-sdk/SKILL.md)
+- For in-client app APIs and auth flows: [../../zoom-apps-sdk/SKILL.md](../../zoom-apps-sdk/SKILL.md)
+- For identity and OAuth: [../../zoom-oauth/SKILL.md](../../zoom-oauth/SKILL.md)
+- For cobrowse workflow: [../../zoom-cobrowse-sdk/SKILL.md](../../zoom-cobrowse-sdk/SKILL.md)
 
 ## Operations
 

@@ -3,7 +3,7 @@
 ## Upgrade Strategy
 
 Use the standard upgrade workflow:
-- [../zoom-general/references/sdk-upgrade-workflow.md](../zoom-general/references/sdk-upgrade-workflow.md)
+- [../../zoom-general/references/sdk-upgrade-workflow.md](../../zoom-general/references/sdk-upgrade-workflow.md)
 
 For Rivet, treat upgrades as three parallel checks:
 1. `@zoom/rivet` package release changes

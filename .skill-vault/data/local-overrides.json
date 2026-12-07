@@ -3128,6 +3128,104 @@
       "replace": "- [Official v7 Upgrade Guide](https://www.prisma.io/docs/orm/more/upgrade-guides/upgrading-versions/upgrading-to-prisma-7)"
     }
   ],
+  "probe-sdk": [
+    {
+      "id": "link-depth-references-full-guide-build-zoom-meeting-sdk-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../build-zoom-meeting-sdk-app/",
+      "replace": "](../../build-zoom-meeting-sdk-app/"
+    },
+    {
+      "id": "link-depth-references-full-guide-build-zoom-meeting-sdk-app-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "[../build-zoom-meeting-sdk-app/",
+      "replace": "[../../build-zoom-meeting-sdk-app/"
+    },
+    {
+      "id": "link-depth-references-full-guide-build-zoom-rest-api-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../build-zoom-rest-api-app/",
+      "replace": "](../../build-zoom-rest-api-app/"
+    },
+    {
+      "id": "link-depth-references-full-guide-build-zoom-rest-api-app-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "[../build-zoom-rest-api-app/",
+      "replace": "[../../build-zoom-rest-api-app/"
+    },
+    {
+      "id": "link-depth-references-full-guide-build-zoom-video-sdk-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../build-zoom-video-sdk-app/",
+      "replace": "](../../build-zoom-video-sdk-app/"
+    },
+    {
+      "id": "link-depth-references-full-guide-build-zoom-video-sdk-app-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "[../build-zoom-video-sdk-app/",
+      "replace": "[../../build-zoom-video-sdk-app/"
+    },
+    {
+      "id": "link-depth-references-full-guide-rivet-sdk",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../rivet-sdk/",
+      "replace": "](../../rivet-sdk/"
+    },
+    {
+      "id": "link-depth-references-full-guide-rivet-sdk-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "[../rivet-sdk/",
+      "replace": "[../../rivet-sdk/"
+    },
+    {
+      "id": "link-depth-references-full-guide-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-references-full-guide-zoom-oauth-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "[../zoom-oauth/",
+      "replace": "[../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-references-versioning-and-compatibility-zoom-general",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/versioning-and-compatibility.md",
+      "find": "](../zoom-general/",
+      "replace": "](../../zoom-general/"
+    },
+    {
+      "id": "link-depth-references-versioning-and-compatibility-zoom-general-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/versioning-and-compatibility.md",
+      "find": "[../zoom-general/",
+      "replace": "[../../zoom-general/"
+    }
+  ],
   "building-mcp-server-on-cloudflare": [
     {
       "id": "mcp-docs-url-404",
@@ -4964,6 +5062,42 @@
       "replace": "1. [Rule Syntax](https://docs.semgrep.dev/writing-rules/rule-syntax.md)\n2. [Pattern Syntax](https://docs.semgrep.dev/writing-rules/pattern-syntax.md)\n3. [Testing Rules](https://docs.semgrep.dev/writing-rules/testing-rules.md)\n4. [Taint analysis](https://docs.semgrep.dev/writing-rules/data-flow/taint-mode/overview.md)\n5. [Advanced techniques for taint analysis](https://docs.semgrep.dev/writing-rules/data-flow/taint-mode/advanced.md)\n6. [Constant propagation](https://docs.semgrep.dev/writing-rules/data-flow/constant-propagation.md)"
     }
   ],
+  "setup-zoom-webhooks": [
+    {
+      "id": "link-depth-references-full-guide-zoom-general",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../zoom-general/",
+      "replace": "](../../zoom-general/"
+    },
+    {
+      "id": "link-depth-references-full-guide-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-references-subscriptions-zoom-general",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/subscriptions.md",
+      "find": "](../zoom-general/",
+      "replace": "](../../zoom-general/"
+    }
+  ],
+  "setup-zoom-websockets": [
+    {
+      "id": "link-depth-references-full-guide-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
+    }
+  ],
   "shap": [
     {
       "id": "compat-0541",
@@ -6363,6 +6497,184 @@
       "replace": "                self.assertEqual(graph.main([\"--db\", str(db_path), \"--check\"]), 1)\n            self.assertIn(\"generated dashboard is stale\", output.getvalue())\n\n    def test_cli_reports_dangling_targets_without_a_traceback(self) -> None:\n        with tempfile.TemporaryDirectory() as directory:\n            db_path = Path(directory) / \"DEPGRAPH.md\"\n            db_path.write_text(\"\\n\\n\".join((header(), node(\"root\", deps=\"missing\", routes=\"missing-route\"))), encoding=\"utf-8\")\n            output = io.StringIO()\n            with contextlib.redirect_stderr(output):\n                self.assertEqual(graph.main([\"--db\", str(db_path), \"--report\"]), 1)\n            self.assertIn(\"dangling dependency 'missing'\", output.getvalue())\n            self.assertIn(\"dangling route 'missing-route'\", output.getvalue())\n            self.assertNotIn(\"Traceback\", output.getvalue())\n\n    def test_failed_dashboard_replace_preserves_database_and_cleans_temporary(self) -> None:\n        with tempfile.TemporaryDirectory() as directory:\n            db_path = Path(directory) / \"DEPGRAPH.md\"\n            original = self._db().encode(\"utf-8\")\n            db_path.write_bytes(original)\n            output = io.StringIO()\n            with mock.patch(\"os.replace\", side_effect=OSError(\"simulated replacement failure\")), \\\n                    contextlib.redirect_stderr(output), contextlib.redirect_stdout(io.StringIO()):\n                self.assertEqual(graph.main([\"--db\", str(db_path), \"--write-dashboard\"]), 1)\n            self.assertEqual(db_path.read_bytes(), original)\n            self.assertEqual(list(Path(directory).iterdir()), [db_path])\n            self.assertIn(\"cannot write dashboard\", output.getvalue())\n\n    def test_failed_dashboard_flush_preserves_database_and_cleans_temporary(self) -> None:\n        with tempfile.TemporaryDirectory() as directory:\n            db_path = Path(directory) / \"DEPGRAPH.md\"\n            original = self._db().encode(\"utf-8\")\n            db_path.write_bytes(original)\n            with mock.patch(\"os.fsync\", side_effect=OSError(\"simulated disk full\")), \\\n                    contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):\n                self.assertEqual(graph.main([\"--db\", str(db_path), \"--write-dashboard\"]), 1)\n            self.assertEqual(db_path.read_bytes(), original)\n            self.assertEqual(list(Path(directory).iterdir()), [db_path])\n\n    def test_dashboard_replace_preserves_mode_and_uses_same_directory(self) -> None:\n        with tempfile.TemporaryDirectory() as directory:\n            db_path = Path(directory) / \"DEPGRAPH.md\"\n            db_path.write_text(self._db(), encoding=\"utf-8\")\n            db_path.chmod(0o640)\n            replace = os.replace\n            with mock.patch(\"os.replace\", wraps=replace) as replaced, contextlib.redirect_stdout(io.StringIO()):\n                self.assertEqual(graph.main([\"--db\", str(db_path), \"--write-dashboard\"]), 0)\n            replaced.assert_called_once()\n            temporary, target = replaced.call_args.args\n            self.assertEqual(Path(temporary).parent, db_path.parent)\n            self.assertEqual(Path(target), db_path)\n            self.assertEqual(db_path.stat().st_mode & 0o777, 0o640)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
     }
   ],
+  "build-zoom-contact-center-app": [
+    {
+      "id": "link-depth-android-skill-build-zoom-rest-api-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "android/SKILL.md",
+      "find": "](../build-zoom-rest-api-app/",
+      "replace": "](../../build-zoom-rest-api-app/"
+    },
+    {
+      "id": "link-depth-android-skill-build-zoom-rest-api-app-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "android/SKILL.md",
+      "find": "[../build-zoom-rest-api-app/",
+      "replace": "[../../build-zoom-rest-api-app/"
+    },
+    {
+      "id": "link-depth-android-skill-zoom-apps-sdk",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "android/SKILL.md",
+      "find": "](../zoom-apps-sdk/",
+      "replace": "](../../zoom-apps-sdk/"
+    },
+    {
+      "id": "link-depth-android-skill-zoom-apps-sdk-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "android/SKILL.md",
+      "find": "[../zoom-apps-sdk/",
+      "replace": "[../../zoom-apps-sdk/"
+    },
+    {
+      "id": "link-depth-ios-skill-zoom-apps-sdk",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "ios/SKILL.md",
+      "find": "](../zoom-apps-sdk/",
+      "replace": "](../../zoom-apps-sdk/"
+    },
+    {
+      "id": "link-depth-ios-skill-zoom-apps-sdk-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "ios/SKILL.md",
+      "find": "[../zoom-apps-sdk/",
+      "replace": "[../../zoom-apps-sdk/"
+    },
+    {
+      "id": "link-depth-ios-skill-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "ios/SKILL.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-ios-skill-zoom-oauth-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "ios/SKILL.md",
+      "find": "[../zoom-oauth/",
+      "replace": "[../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-references-full-guide-build-zoom-rest-api-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../build-zoom-rest-api-app/",
+      "replace": "](../../build-zoom-rest-api-app/"
+    },
+    {
+      "id": "link-depth-references-full-guide-build-zoom-rest-api-app-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "[../build-zoom-rest-api-app/",
+      "replace": "[../../build-zoom-rest-api-app/"
+    },
+    {
+      "id": "link-depth-references-full-guide-zoom-apps-sdk",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../zoom-apps-sdk/",
+      "replace": "](../../zoom-apps-sdk/"
+    },
+    {
+      "id": "link-depth-references-full-guide-zoom-apps-sdk-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "[../zoom-apps-sdk/",
+      "replace": "[../../zoom-apps-sdk/"
+    },
+    {
+      "id": "link-depth-references-full-guide-zoom-cobrowse-sdk",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../zoom-cobrowse-sdk/",
+      "replace": "](../../zoom-cobrowse-sdk/"
+    },
+    {
+      "id": "link-depth-references-full-guide-zoom-cobrowse-sdk-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "[../zoom-cobrowse-sdk/",
+      "replace": "[../../zoom-cobrowse-sdk/"
+    },
+    {
+      "id": "link-depth-references-full-guide-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-references-full-guide-zoom-oauth-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "[../zoom-oauth/",
+      "replace": "[../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-web-skill-zoom-apps-sdk",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "web/SKILL.md",
+      "find": "](../zoom-apps-sdk/",
+      "replace": "](../../zoom-apps-sdk/"
+    },
+    {
+      "id": "link-depth-web-skill-zoom-apps-sdk-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "web/SKILL.md",
+      "find": "[../zoom-apps-sdk/",
+      "replace": "[../../zoom-apps-sdk/"
+    },
+    {
+      "id": "link-depth-web-skill-zoom-cobrowse-sdk",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "web/SKILL.md",
+      "find": "](../zoom-cobrowse-sdk/",
+      "replace": "](../../zoom-cobrowse-sdk/"
+    },
+    {
+      "id": "link-depth-web-skill-zoom-cobrowse-sdk-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "web/SKILL.md",
+      "find": "[../zoom-cobrowse-sdk/",
+      "replace": "[../../zoom-cobrowse-sdk/"
+    },
+    {
+      "id": "link-depth-web-skill-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "web/SKILL.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-web-skill-zoom-oauth-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "web/SKILL.md",
+      "find": "[../zoom-oauth/",
+      "replace": "[../../zoom-oauth/"
+    }
+  ],
   "build-zoom-meeting-sdk-app": [
     {
       "id": "skill-health-1528-obf-guide-web-troubleshooting-error-codes",
@@ -6411,6 +6723,232 @@
       "file": "references/webinars.md",
       "find": "https://developers.zoom.us/docs/meeting-sdk/web/webinar/",
       "replace": "https://developers.zoom.us/docs/meeting-sdk/web/component-view/meetings-webinars/"
+    },
+    {
+      "id": "link-depth-android-skill-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "android/SKILL.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-android-skill-zoom-oauth-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "android/SKILL.md",
+      "find": "[../zoom-oauth/",
+      "replace": "[../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-electron-skill-zoom-general",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "electron/SKILL.md",
+      "find": "](../zoom-general/",
+      "replace": "](../../zoom-general/"
+    },
+    {
+      "id": "link-depth-electron-skill-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "electron/SKILL.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-linux-linux-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "linux/linux.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-linux-meeting-sdk-bot-zoom-rtms",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "linux/meeting-sdk-bot.md",
+      "find": "](../zoom-rtms/",
+      "replace": "](../../zoom-rtms/"
+    },
+    {
+      "id": "link-depth-linux-meeting-sdk-bot-zoom-rtms-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "linux/meeting-sdk-bot.md",
+      "find": "[../zoom-rtms/",
+      "replace": "[../../zoom-rtms/"
+    },
+    {
+      "id": "link-depth-react-native-skill-zoom-general",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "react-native/SKILL.md",
+      "find": "](../zoom-general/",
+      "replace": "](../../zoom-general/"
+    },
+    {
+      "id": "link-depth-react-native-skill-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "react-native/SKILL.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-references-ai-companion-zoom-general",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/ai-companion.md",
+      "find": "](../zoom-general/",
+      "replace": "](../../zoom-general/"
+    },
+    {
+      "id": "link-depth-references-full-guide-probe-sdk",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../probe-sdk/",
+      "replace": "](../../probe-sdk/"
+    },
+    {
+      "id": "link-depth-references-full-guide-zoom-general",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../zoom-general/",
+      "replace": "](../../zoom-general/"
+    },
+    {
+      "id": "link-depth-references-full-guide-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-references-troubleshooting-zoom-general",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/troubleshooting.md",
+      "find": "](../zoom-general/",
+      "replace": "](../../zoom-general/"
+    },
+    {
+      "id": "link-depth-web-skill-probe-sdk",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "web/SKILL.md",
+      "find": "](../probe-sdk/",
+      "replace": "](../../probe-sdk/"
+    },
+    {
+      "id": "link-depth-web-skill-probe-sdk-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "web/SKILL.md",
+      "find": "[../probe-sdk/",
+      "replace": "[../../probe-sdk/"
+    },
+    {
+      "id": "link-depth-web-skill-zoom-general",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "web/SKILL.md",
+      "find": "](../zoom-general/",
+      "replace": "](../../zoom-general/"
+    },
+    {
+      "id": "link-depth-web-skill-zoom-general-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "web/SKILL.md",
+      "find": "[../zoom-general/",
+      "replace": "[../../zoom-general/"
+    },
+    {
+      "id": "link-depth-web-skill-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "web/SKILL.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-windows-skill-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "windows/SKILL.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
+    }
+  ],
+  "build-zoom-phone-integration": [
+    {
+      "id": "link-depth-references-full-guide-build-zoom-contact-center-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../build-zoom-contact-center-app/",
+      "replace": "](../../build-zoom-contact-center-app/"
+    },
+    {
+      "id": "link-depth-references-full-guide-build-zoom-contact-center-app-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "[../build-zoom-contact-center-app/",
+      "replace": "[../../build-zoom-contact-center-app/"
+    },
+    {
+      "id": "link-depth-references-full-guide-build-zoom-rest-api-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../build-zoom-rest-api-app/",
+      "replace": "](../../build-zoom-rest-api-app/"
+    },
+    {
+      "id": "link-depth-references-full-guide-build-zoom-rest-api-app-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "[../build-zoom-rest-api-app/",
+      "replace": "[../../build-zoom-rest-api-app/"
+    },
+    {
+      "id": "link-depth-references-full-guide-setup-zoom-webhooks",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../setup-zoom-webhooks/",
+      "replace": "](../../setup-zoom-webhooks/"
+    },
+    {
+      "id": "link-depth-references-full-guide-setup-zoom-webhooks-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "[../setup-zoom-webhooks/",
+      "replace": "[../../setup-zoom-webhooks/"
+    },
+    {
+      "id": "link-depth-references-full-guide-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-references-full-guide-zoom-oauth-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "[../zoom-oauth/",
+      "replace": "[../../zoom-oauth/"
     }
   ],
   "build-zoom-rest-api-app": [
@@ -6749,6 +7287,86 @@
       "file": "references/authentication.md",
       "find": "https://developers.zoom.us/docs/internal-apps/jwt-app-migration/",
       "replace": "https://developers.zoom.us/blog/jwt-deprecation-guide/"
+    },
+    {
+      "id": "link-depth-concepts-api-architecture-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "concepts/api-architecture.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-concepts-authentication-flows-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "concepts/authentication-flows.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-concepts-rate-limiting-strategy-setup-zoom-webhooks",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "concepts/rate-limiting-strategy.md",
+      "find": "](../setup-zoom-webhooks/",
+      "replace": "](../../setup-zoom-webhooks/"
+    },
+    {
+      "id": "link-depth-examples-webhook-server-setup-zoom-webhooks",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "examples/webhook-server.md",
+      "find": "](../setup-zoom-webhooks/",
+      "replace": "](../../setup-zoom-webhooks/"
+    },
+    {
+      "id": "link-depth-references-ai-services-scribe",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/ai-services.md",
+      "find": "](../scribe/",
+      "replace": "](../../scribe/"
+    },
+    {
+      "id": "link-depth-references-ai-services-scribe-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/ai-services.md",
+      "find": "[../scribe/",
+      "replace": "[../../scribe/"
+    },
+    {
+      "id": "link-depth-references-full-guide-setup-zoom-webhooks",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../setup-zoom-webhooks/",
+      "replace": "](../../setup-zoom-webhooks/"
+    },
+    {
+      "id": "link-depth-references-full-guide-setup-zoom-websockets",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../setup-zoom-websockets/",
+      "replace": "](../../setup-zoom-websockets/"
+    },
+    {
+      "id": "link-depth-references-full-guide-zoom-general",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../zoom-general/",
+      "replace": "](../../zoom-general/"
+    },
+    {
+      "id": "link-depth-references-full-guide-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
     }
   ],
   "build-zoom-team-chat-app": [
@@ -6849,6 +7467,272 @@
       "file": "web/examples/framework-integrations.md",
       "find": "videosdk-zoom-ui-toolkit",
       "replace": "videosdk-ui-toolkit"
+    },
+    {
+      "id": "link-depth-flutter-skill-zoom-general",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "flutter/SKILL.md",
+      "find": "](../zoom-general/",
+      "replace": "](../../zoom-general/"
+    },
+    {
+      "id": "link-depth-flutter-skill-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "flutter/SKILL.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-react-native-skill-zoom-general",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "react-native/SKILL.md",
+      "find": "](../zoom-general/",
+      "replace": "](../../zoom-general/"
+    },
+    {
+      "id": "link-depth-react-native-skill-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "react-native/SKILL.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-references-full-guide-probe-sdk",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../probe-sdk/",
+      "replace": "](../../probe-sdk/"
+    },
+    {
+      "id": "link-depth-references-full-guide-zoom-general",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../zoom-general/",
+      "replace": "](../../zoom-general/"
+    },
+    {
+      "id": "link-depth-references-full-guide-zoom-general-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "[../zoom-general/",
+      "replace": "[../../zoom-general/"
+    },
+    {
+      "id": "link-depth-references-full-guide-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-references-troubleshooting-zoom-general",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/troubleshooting.md",
+      "find": "](../zoom-general/",
+      "replace": "](../../zoom-general/"
+    },
+    {
+      "id": "link-depth-web-skill-build-zoom-meeting-sdk-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "web/SKILL.md",
+      "find": "](../build-zoom-meeting-sdk-app/",
+      "replace": "](../../build-zoom-meeting-sdk-app/"
+    },
+    {
+      "id": "link-depth-web-skill-build-zoom-meeting-sdk-app-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "web/SKILL.md",
+      "find": "[../build-zoom-meeting-sdk-app/",
+      "replace": "[../../build-zoom-meeting-sdk-app/"
+    },
+    {
+      "id": "link-depth-web-skill-probe-sdk",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "web/SKILL.md",
+      "find": "](../probe-sdk/",
+      "replace": "](../../probe-sdk/"
+    },
+    {
+      "id": "link-depth-web-skill-probe-sdk-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "web/SKILL.md",
+      "find": "[../probe-sdk/",
+      "replace": "[../../probe-sdk/"
+    },
+    {
+      "id": "link-depth-web-skill-zoom-general",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "web/SKILL.md",
+      "find": "](../zoom-general/",
+      "replace": "](../../zoom-general/"
+    },
+    {
+      "id": "link-depth-web-skill-zoom-general-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "web/SKILL.md",
+      "find": "[../zoom-general/",
+      "replace": "[../../zoom-general/"
+    }
+  ],
+  "build-zoom-virtual-agent": [
+    {
+      "id": "link-depth-android-skill-zoom-contact-center-android",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "android/SKILL.md",
+      "find": "](../zoom-contact-center-android/",
+      "replace": "](../../zoom-contact-center-android/"
+    },
+    {
+      "id": "link-depth-android-skill-zoom-contact-center-android-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "android/SKILL.md",
+      "find": "[../zoom-contact-center-android/",
+      "replace": "[../../zoom-contact-center-android/"
+    },
+    {
+      "id": "link-depth-ios-skill-zoom-contact-center-ios",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "ios/SKILL.md",
+      "find": "](../zoom-contact-center-ios/",
+      "replace": "](../../zoom-contact-center-ios/"
+    },
+    {
+      "id": "link-depth-ios-skill-zoom-contact-center-ios-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "ios/SKILL.md",
+      "find": "[../zoom-contact-center-ios/",
+      "replace": "[../../zoom-contact-center-ios/"
+    },
+    {
+      "id": "link-depth-references-full-guide-build-zoom-contact-center-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../build-zoom-contact-center-app/",
+      "replace": "](../../build-zoom-contact-center-app/"
+    },
+    {
+      "id": "link-depth-references-full-guide-build-zoom-contact-center-app-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "[../build-zoom-contact-center-app/",
+      "replace": "[../../build-zoom-contact-center-app/"
+    },
+    {
+      "id": "link-depth-references-full-guide-build-zoom-rest-api-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../build-zoom-rest-api-app/",
+      "replace": "](../../build-zoom-rest-api-app/"
+    },
+    {
+      "id": "link-depth-references-full-guide-build-zoom-rest-api-app-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "[../build-zoom-rest-api-app/",
+      "replace": "[../../build-zoom-rest-api-app/"
+    },
+    {
+      "id": "link-depth-references-full-guide-setup-zoom-webhooks",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../setup-zoom-webhooks/",
+      "replace": "](../../setup-zoom-webhooks/"
+    },
+    {
+      "id": "link-depth-references-full-guide-setup-zoom-webhooks-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "[../setup-zoom-webhooks/",
+      "replace": "[../../setup-zoom-webhooks/"
+    },
+    {
+      "id": "link-depth-references-full-guide-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-references-full-guide-zoom-oauth-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "[../zoom-oauth/",
+      "replace": "[../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-web-skill-build-zoom-rest-api-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "web/SKILL.md",
+      "find": "](../build-zoom-rest-api-app/",
+      "replace": "](../../build-zoom-rest-api-app/"
+    },
+    {
+      "id": "link-depth-web-skill-build-zoom-rest-api-app-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "web/SKILL.md",
+      "find": "[../build-zoom-rest-api-app/",
+      "replace": "[../../build-zoom-rest-api-app/"
+    },
+    {
+      "id": "link-depth-web-skill-zoom-contact-center-web",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "web/SKILL.md",
+      "find": "](../zoom-contact-center-web/",
+      "replace": "](../../zoom-contact-center-web/"
+    },
+    {
+      "id": "link-depth-web-skill-zoom-contact-center-web-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "web/SKILL.md",
+      "find": "[../zoom-contact-center-web/",
+      "replace": "[../../zoom-contact-center-web/"
+    },
+    {
+      "id": "link-depth-web-skill-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "web/SKILL.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-web-skill-zoom-oauth-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "web/SKILL.md",
+      "find": "[../zoom-oauth/",
+      "replace": "[../../zoom-oauth/"
     }
   ],
   "lean-elaboration-test": [
@@ -8956,6 +9840,72 @@
       "replace": "def fit_first_order(t, y, y0, u, y_err=None):\n    \"\"\"Fit y(t) = y0 + K*u*(1 - exp(-(t - t[0]) / tau)) to step-response arrays.\n\n    Returns (popt, perr, r_squared, rmse) with popt = [K, tau].\n    \"\"\"\n    t = np.asarray(t, dtype=np.float64)\n    y = np.asarray(y, dtype=np.float64)\n    t_rel = t - t[0]  # step applied at the first sample\n\n    def model(t_rel, K, tau):\n        return y0 + K * u * (1 - np.exp(-t_rel / tau))\n\n    lower, upper = [-np.inf, 1e-6], [np.inf, np.inf]\n    K_guess = (y[-1] - y0) / u\n    idx_63 = np.argmin(np.abs(y - (y0 + 0.632 * (y[-1] - y0))))\n    p0 = np.clip([K_guess, t_rel[idx_63]], lower, upper)\n\n    popt, pcov = curve_fit(model, t_rel, y, p0=p0, bounds=(lower, upper),\n                           sigma=y_err, absolute_sigma=y_err is not None)\n    perr = np.sqrt(np.diag(pcov))\n\n    residuals = y - model(t_rel, *popt)\n    r_squared = 1 - np.sum(residuals ** 2) / np.sum((y - y.mean()) ** 2)\n    rmse = np.sqrt(np.mean(residuals ** 2))\n    return popt, perr, r_squared, rmse"
     }
   ],
+  "scribe": [
+    {
+      "id": "link-depth-references-full-guide-build-zoom-rest-api-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../build-zoom-rest-api-app/",
+      "replace": "](../../build-zoom-rest-api-app/"
+    },
+    {
+      "id": "link-depth-references-full-guide-build-zoom-rest-api-app-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "[../build-zoom-rest-api-app/",
+      "replace": "[../../build-zoom-rest-api-app/"
+    },
+    {
+      "id": "link-depth-references-full-guide-setup-zoom-webhooks",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../setup-zoom-webhooks/",
+      "replace": "](../../setup-zoom-webhooks/"
+    },
+    {
+      "id": "link-depth-references-full-guide-setup-zoom-webhooks-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "[../setup-zoom-webhooks/",
+      "replace": "[../../setup-zoom-webhooks/"
+    },
+    {
+      "id": "link-depth-references-full-guide-zoom-general",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../zoom-general/",
+      "replace": "](../../zoom-general/"
+    },
+    {
+      "id": "link-depth-references-full-guide-zoom-general-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "[../zoom-general/",
+      "replace": "[../../zoom-general/"
+    },
+    {
+      "id": "link-depth-references-full-guide-zoom-rtms",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../zoom-rtms/",
+      "replace": "](../../zoom-rtms/"
+    },
+    {
+      "id": "link-depth-references-full-guide-zoom-rtms-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "[../zoom-rtms/",
+      "replace": "[../../zoom-rtms/"
+    }
+  ],
   "trend-analysis": [
     {
       "id": "pvalue-format-linregress",
@@ -9670,6 +10620,970 @@
       "source": "K-Dense-AI/scientific-agent-skills",
       "find": "[released source](https://github.com/zarr-developers/zarr-python/tree/v3.4.0).\n",
       "replace": "[released source](https://github.com/zarr-developers/zarr-python/tree/v3.4.2).\n"
+    }
+  ],
+  "zoom-apps-sdk": [
+    {
+      "id": "link-depth-references-full-guide-zoom-general",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../zoom-general/",
+      "replace": "](../../zoom-general/"
+    },
+    {
+      "id": "link-depth-references-full-guide-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-references-oauth-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/oauth.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-references-oauth-zoom-oauth-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/oauth.md",
+      "find": "[../zoom-oauth/",
+      "replace": "[../../zoom-oauth/"
+    }
+  ],
+  "zoom-general": [
+    {
+      "id": "link-depth-references-authentication-build-zoom-meeting-sdk-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/authentication.md",
+      "find": "](../build-zoom-meeting-sdk-app/",
+      "replace": "](../../build-zoom-meeting-sdk-app/"
+    },
+    {
+      "id": "link-depth-references-authentication-build-zoom-video-sdk-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/authentication.md",
+      "find": "](../build-zoom-video-sdk-app/",
+      "replace": "](../../build-zoom-video-sdk-app/"
+    },
+    {
+      "id": "link-depth-references-environment-variables-build-zoom-contact-center-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/environment-variables.md",
+      "find": "](../build-zoom-contact-center-app/",
+      "replace": "](../../build-zoom-contact-center-app/"
+    },
+    {
+      "id": "link-depth-references-environment-variables-build-zoom-contact-center-app-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/environment-variables.md",
+      "find": "[../build-zoom-contact-center-app/",
+      "replace": "[../../build-zoom-contact-center-app/"
+    },
+    {
+      "id": "link-depth-references-environment-variables-build-zoom-meeting-sdk-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/environment-variables.md",
+      "find": "](../build-zoom-meeting-sdk-app/",
+      "replace": "](../../build-zoom-meeting-sdk-app/"
+    },
+    {
+      "id": "link-depth-references-environment-variables-build-zoom-meeting-sdk-app-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/environment-variables.md",
+      "find": "[../build-zoom-meeting-sdk-app/",
+      "replace": "[../../build-zoom-meeting-sdk-app/"
+    },
+    {
+      "id": "link-depth-references-environment-variables-build-zoom-phone-integration",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/environment-variables.md",
+      "find": "](../build-zoom-phone-integration/",
+      "replace": "](../../build-zoom-phone-integration/"
+    },
+    {
+      "id": "link-depth-references-environment-variables-build-zoom-phone-integration-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/environment-variables.md",
+      "find": "[../build-zoom-phone-integration/",
+      "replace": "[../../build-zoom-phone-integration/"
+    },
+    {
+      "id": "link-depth-references-environment-variables-build-zoom-rest-api-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/environment-variables.md",
+      "find": "](../build-zoom-rest-api-app/",
+      "replace": "](../../build-zoom-rest-api-app/"
+    },
+    {
+      "id": "link-depth-references-environment-variables-build-zoom-rest-api-app-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/environment-variables.md",
+      "find": "[../build-zoom-rest-api-app/",
+      "replace": "[../../build-zoom-rest-api-app/"
+    },
+    {
+      "id": "link-depth-references-environment-variables-build-zoom-team-chat-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/environment-variables.md",
+      "find": "](../build-zoom-team-chat-app/",
+      "replace": "](../../build-zoom-team-chat-app/"
+    },
+    {
+      "id": "link-depth-references-environment-variables-build-zoom-team-chat-app-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/environment-variables.md",
+      "find": "[../build-zoom-team-chat-app/",
+      "replace": "[../../build-zoom-team-chat-app/"
+    },
+    {
+      "id": "link-depth-references-environment-variables-build-zoom-video-sdk-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/environment-variables.md",
+      "find": "](../build-zoom-video-sdk-app/",
+      "replace": "](../../build-zoom-video-sdk-app/"
+    },
+    {
+      "id": "link-depth-references-environment-variables-build-zoom-video-sdk-app-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/environment-variables.md",
+      "find": "[../build-zoom-video-sdk-app/",
+      "replace": "[../../build-zoom-video-sdk-app/"
+    },
+    {
+      "id": "link-depth-references-environment-variables-probe-sdk",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/environment-variables.md",
+      "find": "](../probe-sdk/",
+      "replace": "](../../probe-sdk/"
+    },
+    {
+      "id": "link-depth-references-environment-variables-probe-sdk-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/environment-variables.md",
+      "find": "[../probe-sdk/",
+      "replace": "[../../probe-sdk/"
+    },
+    {
+      "id": "link-depth-references-environment-variables-setup-zoom-webhooks",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/environment-variables.md",
+      "find": "](../setup-zoom-webhooks/",
+      "replace": "](../../setup-zoom-webhooks/"
+    },
+    {
+      "id": "link-depth-references-environment-variables-setup-zoom-webhooks-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/environment-variables.md",
+      "find": "[../setup-zoom-webhooks/",
+      "replace": "[../../setup-zoom-webhooks/"
+    },
+    {
+      "id": "link-depth-references-environment-variables-setup-zoom-websockets",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/environment-variables.md",
+      "find": "](../setup-zoom-websockets/",
+      "replace": "](../../setup-zoom-websockets/"
+    },
+    {
+      "id": "link-depth-references-environment-variables-setup-zoom-websockets-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/environment-variables.md",
+      "find": "[../setup-zoom-websockets/",
+      "replace": "[../../setup-zoom-websockets/"
+    },
+    {
+      "id": "link-depth-references-environment-variables-ui-toolkit",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/environment-variables.md",
+      "find": "](../ui-toolkit/",
+      "replace": "](../../ui-toolkit/"
+    },
+    {
+      "id": "link-depth-references-environment-variables-ui-toolkit-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/environment-variables.md",
+      "find": "[../ui-toolkit/",
+      "replace": "[../../ui-toolkit/"
+    },
+    {
+      "id": "link-depth-references-environment-variables-zoom-apps-sdk",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/environment-variables.md",
+      "find": "](../zoom-apps-sdk/",
+      "replace": "](../../zoom-apps-sdk/"
+    },
+    {
+      "id": "link-depth-references-environment-variables-zoom-apps-sdk-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/environment-variables.md",
+      "find": "[../zoom-apps-sdk/",
+      "replace": "[../../zoom-apps-sdk/"
+    },
+    {
+      "id": "link-depth-references-environment-variables-zoom-cobrowse-sdk",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/environment-variables.md",
+      "find": "](../zoom-cobrowse-sdk/",
+      "replace": "](../../zoom-cobrowse-sdk/"
+    },
+    {
+      "id": "link-depth-references-environment-variables-zoom-cobrowse-sdk-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/environment-variables.md",
+      "find": "[../zoom-cobrowse-sdk/",
+      "replace": "[../../zoom-cobrowse-sdk/"
+    },
+    {
+      "id": "link-depth-references-environment-variables-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/environment-variables.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-references-environment-variables-zoom-oauth-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/environment-variables.md",
+      "find": "[../zoom-oauth/",
+      "replace": "[../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-references-environment-variables-zoom-rtms",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/environment-variables.md",
+      "find": "](../zoom-rtms/",
+      "replace": "](../../zoom-rtms/"
+    },
+    {
+      "id": "link-depth-references-environment-variables-zoom-rtms-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/environment-variables.md",
+      "find": "[../zoom-rtms/",
+      "replace": "[../../zoom-rtms/"
+    },
+    {
+      "id": "link-depth-references-full-guide-build-zoom-contact-center-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../build-zoom-contact-center-app/",
+      "replace": "](../../build-zoom-contact-center-app/"
+    },
+    {
+      "id": "link-depth-references-full-guide-build-zoom-meeting-sdk-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../build-zoom-meeting-sdk-app/",
+      "replace": "](../../build-zoom-meeting-sdk-app/"
+    },
+    {
+      "id": "link-depth-references-full-guide-build-zoom-phone-integration",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../build-zoom-phone-integration/",
+      "replace": "](../../build-zoom-phone-integration/"
+    },
+    {
+      "id": "link-depth-references-full-guide-build-zoom-rest-api-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../build-zoom-rest-api-app/",
+      "replace": "](../../build-zoom-rest-api-app/"
+    },
+    {
+      "id": "link-depth-references-full-guide-build-zoom-team-chat-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../build-zoom-team-chat-app/",
+      "replace": "](../../build-zoom-team-chat-app/"
+    },
+    {
+      "id": "link-depth-references-full-guide-build-zoom-video-sdk-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../build-zoom-video-sdk-app/",
+      "replace": "](../../build-zoom-video-sdk-app/"
+    },
+    {
+      "id": "link-depth-references-full-guide-build-zoom-virtual-agent",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../build-zoom-virtual-agent/",
+      "replace": "](../../build-zoom-virtual-agent/"
+    },
+    {
+      "id": "link-depth-references-full-guide-probe-sdk",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../probe-sdk/",
+      "replace": "](../../probe-sdk/"
+    },
+    {
+      "id": "link-depth-references-full-guide-rivet-sdk",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../rivet-sdk/",
+      "replace": "](../../rivet-sdk/"
+    },
+    {
+      "id": "link-depth-references-full-guide-scribe",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../scribe/",
+      "replace": "](../../scribe/"
+    },
+    {
+      "id": "link-depth-references-full-guide-setup-zoom-webhooks",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../setup-zoom-webhooks/",
+      "replace": "](../../setup-zoom-webhooks/"
+    },
+    {
+      "id": "link-depth-references-full-guide-setup-zoom-websockets",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../setup-zoom-websockets/",
+      "replace": "](../../setup-zoom-websockets/"
+    },
+    {
+      "id": "link-depth-references-full-guide-ui-toolkit",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../ui-toolkit/",
+      "replace": "](../../ui-toolkit/"
+    },
+    {
+      "id": "link-depth-references-full-guide-zoom-apps-sdk",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../zoom-apps-sdk/",
+      "replace": "](../../zoom-apps-sdk/"
+    },
+    {
+      "id": "link-depth-references-full-guide-zoom-cobrowse-sdk",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../zoom-cobrowse-sdk/",
+      "replace": "](../../zoom-cobrowse-sdk/"
+    },
+    {
+      "id": "link-depth-references-full-guide-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-references-full-guide-zoom-rtms",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../zoom-rtms/",
+      "replace": "](../../zoom-rtms/"
+    },
+    {
+      "id": "link-depth-references-known-limitations-build-zoom-rest-api-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/known-limitations.md",
+      "find": "](../build-zoom-rest-api-app/",
+      "replace": "](../../build-zoom-rest-api-app/"
+    },
+    {
+      "id": "link-depth-references-known-limitations-build-zoom-video-sdk-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/known-limitations.md",
+      "find": "](../build-zoom-video-sdk-app/",
+      "replace": "](../../build-zoom-video-sdk-app/"
+    },
+    {
+      "id": "link-depth-use-cases-collaborative-apps-zoom-apps-sdk",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/collaborative-apps.md",
+      "find": "](../zoom-apps-sdk/",
+      "replace": "](../../zoom-apps-sdk/"
+    },
+    {
+      "id": "link-depth-use-cases-custom-meeting-ui-web-build-zoom-meeting-sdk-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/custom-meeting-ui-web.md",
+      "find": "](../build-zoom-meeting-sdk-app/",
+      "replace": "](../../build-zoom-meeting-sdk-app/"
+    },
+    {
+      "id": "link-depth-use-cases-custom-meeting-ui-web-build-zoom-meeting-sdk-app-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/custom-meeting-ui-web.md",
+      "find": "[../build-zoom-meeting-sdk-app/",
+      "replace": "[../../build-zoom-meeting-sdk-app/"
+    },
+    {
+      "id": "link-depth-use-cases-custom-meeting-ui-web-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/custom-meeting-ui-web.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-use-cases-custom-meeting-ui-web-zoom-oauth-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/custom-meeting-ui-web.md",
+      "find": "[../zoom-oauth/",
+      "replace": "[../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-use-cases-custom-video-build-zoom-video-sdk-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/custom-video.md",
+      "find": "](../build-zoom-video-sdk-app/",
+      "replace": "](../../build-zoom-video-sdk-app/"
+    },
+    {
+      "id": "link-depth-use-cases-customer-support-cobrowsing-zoom-cobrowse-sdk",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/customer-support-cobrowsing.md",
+      "find": "](../zoom-cobrowse-sdk/",
+      "replace": "](../../zoom-cobrowse-sdk/"
+    },
+    {
+      "id": "link-depth-use-cases-electron-meeting-embed-build-zoom-meeting-sdk-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/electron-meeting-embed.md",
+      "find": "](../build-zoom-meeting-sdk-app/",
+      "replace": "](../../build-zoom-meeting-sdk-app/"
+    },
+    {
+      "id": "link-depth-use-cases-electron-meeting-embed-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/electron-meeting-embed.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-use-cases-embed-meetings-build-zoom-meeting-sdk-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/embed-meetings.md",
+      "find": "](../build-zoom-meeting-sdk-app/",
+      "replace": "](../../build-zoom-meeting-sdk-app/"
+    },
+    {
+      "id": "link-depth-use-cases-flutter-video-sessions-build-zoom-video-sdk-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/flutter-video-sessions.md",
+      "find": "](../build-zoom-video-sdk-app/",
+      "replace": "](../../build-zoom-video-sdk-app/"
+    },
+    {
+      "id": "link-depth-use-cases-flutter-video-sessions-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/flutter-video-sessions.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-use-cases-form-completion-assistant-zoom-cobrowse-sdk",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/form-completion-assistant.md",
+      "find": "](../zoom-cobrowse-sdk/",
+      "replace": "](../../zoom-cobrowse-sdk/"
+    },
+    {
+      "id": "link-depth-use-cases-high-volume-meeting-platform-build-zoom-rest-api-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/high-volume-meeting-platform.md",
+      "find": "](../build-zoom-rest-api-app/",
+      "replace": "](../../build-zoom-rest-api-app/"
+    },
+    {
+      "id": "link-depth-use-cases-high-volume-meeting-platform-build-zoom-rest-api-app-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/high-volume-meeting-platform.md",
+      "find": "[../build-zoom-rest-api-app/",
+      "replace": "[../../build-zoom-rest-api-app/"
+    },
+    {
+      "id": "link-depth-use-cases-high-volume-meeting-platform-setup-zoom-webhooks",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/high-volume-meeting-platform.md",
+      "find": "](../setup-zoom-webhooks/",
+      "replace": "](../../setup-zoom-webhooks/"
+    },
+    {
+      "id": "link-depth-use-cases-high-volume-meeting-platform-setup-zoom-webhooks-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/high-volume-meeting-platform.md",
+      "find": "[../setup-zoom-webhooks/",
+      "replace": "[../../setup-zoom-webhooks/"
+    },
+    {
+      "id": "link-depth-use-cases-high-volume-meeting-platform-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/high-volume-meeting-platform.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-use-cases-high-volume-meeting-platform-zoom-oauth-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/high-volume-meeting-platform.md",
+      "find": "[../zoom-oauth/",
+      "replace": "[../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-use-cases-immersive-experiences-zoom-apps-sdk",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/immersive-experiences.md",
+      "find": "](../zoom-apps-sdk/",
+      "replace": "](../../zoom-apps-sdk/"
+    },
+    {
+      "id": "link-depth-use-cases-in-meeting-apps-zoom-apps-sdk",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/in-meeting-apps.md",
+      "find": "](../zoom-apps-sdk/",
+      "replace": "](../../zoom-apps-sdk/"
+    },
+    {
+      "id": "link-depth-use-cases-meeting-bots-build-zoom-meeting-sdk-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/meeting-bots.md",
+      "find": "](../build-zoom-meeting-sdk-app/",
+      "replace": "](../../build-zoom-meeting-sdk-app/"
+    },
+    {
+      "id": "link-depth-use-cases-native-meeting-sdk-multi-platform-build-zoom-meeting-sdk-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/native-meeting-sdk-multi-platform.md",
+      "find": "](../build-zoom-meeting-sdk-app/",
+      "replace": "](../../build-zoom-meeting-sdk-app/"
+    },
+    {
+      "id": "link-depth-use-cases-native-meeting-sdk-multi-platform-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/native-meeting-sdk-multi-platform.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-use-cases-native-video-sdk-multi-platform-build-zoom-video-sdk-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/native-video-sdk-multi-platform.md",
+      "find": "](../build-zoom-video-sdk-app/",
+      "replace": "](../../build-zoom-video-sdk-app/"
+    },
+    {
+      "id": "link-depth-use-cases-native-video-sdk-multi-platform-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/native-video-sdk-multi-platform.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-use-cases-prebuilt-video-ui-build-zoom-video-sdk-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/prebuilt-video-ui.md",
+      "find": "](../build-zoom-video-sdk-app/",
+      "replace": "](../../build-zoom-video-sdk-app/"
+    },
+    {
+      "id": "link-depth-use-cases-prebuilt-video-ui-ui-toolkit",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/prebuilt-video-ui.md",
+      "find": "](../ui-toolkit/",
+      "replace": "](../../ui-toolkit/"
+    },
+    {
+      "id": "link-depth-use-cases-probe-sdk-preflight-readiness-gate-build-zoom-meeting-sdk-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/probe-sdk-preflight-readiness-gate.md",
+      "find": "](../build-zoom-meeting-sdk-app/",
+      "replace": "](../../build-zoom-meeting-sdk-app/"
+    },
+    {
+      "id": "link-depth-use-cases-probe-sdk-preflight-readiness-gate-build-zoom-video-sdk-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/probe-sdk-preflight-readiness-gate.md",
+      "find": "](../build-zoom-video-sdk-app/",
+      "replace": "](../../build-zoom-video-sdk-app/"
+    },
+    {
+      "id": "link-depth-use-cases-probe-sdk-preflight-readiness-gate-probe-sdk",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/probe-sdk-preflight-readiness-gate.md",
+      "find": "](../probe-sdk/",
+      "replace": "](../../probe-sdk/"
+    },
+    {
+      "id": "link-depth-use-cases-raw-recording-build-zoom-meeting-sdk-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/raw-recording.md",
+      "find": "](../build-zoom-meeting-sdk-app/",
+      "replace": "](../../build-zoom-meeting-sdk-app/"
+    },
+    {
+      "id": "link-depth-use-cases-raw-recording-build-zoom-video-sdk-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/raw-recording.md",
+      "find": "](../build-zoom-video-sdk-app/",
+      "replace": "](../../build-zoom-video-sdk-app/"
+    },
+    {
+      "id": "link-depth-use-cases-react-native-meeting-embed-build-zoom-meeting-sdk-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/react-native-meeting-embed.md",
+      "find": "](../build-zoom-meeting-sdk-app/",
+      "replace": "](../../build-zoom-meeting-sdk-app/"
+    },
+    {
+      "id": "link-depth-use-cases-react-native-meeting-embed-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/react-native-meeting-embed.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-use-cases-react-native-video-sessions-build-zoom-video-sdk-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/react-native-video-sessions.md",
+      "find": "](../build-zoom-video-sdk-app/",
+      "replace": "](../../build-zoom-video-sdk-app/"
+    },
+    {
+      "id": "link-depth-use-cases-react-native-video-sessions-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/react-native-video-sessions.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-use-cases-real-time-media-streams-zoom-rtms",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/real-time-media-streams.md",
+      "find": "](../zoom-rtms/",
+      "replace": "](../../zoom-rtms/"
+    },
+    {
+      "id": "link-depth-use-cases-retrieve-meeting-and-subscribe-events-zoom-rtms",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/retrieve-meeting-and-subscribe-events.md",
+      "find": "](../zoom-rtms/",
+      "replace": "](../../zoom-rtms/"
+    },
+    {
+      "id": "link-depth-use-cases-rivet-event-driven-api-orchestrator-build-zoom-rest-api-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/rivet-event-driven-api-orchestrator.md",
+      "find": "](../build-zoom-rest-api-app/",
+      "replace": "](../../build-zoom-rest-api-app/"
+    },
+    {
+      "id": "link-depth-use-cases-rivet-event-driven-api-orchestrator-build-zoom-team-chat-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/rivet-event-driven-api-orchestrator.md",
+      "find": "](../build-zoom-team-chat-app/",
+      "replace": "](../../build-zoom-team-chat-app/"
+    },
+    {
+      "id": "link-depth-use-cases-rivet-event-driven-api-orchestrator-rivet-sdk",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/rivet-event-driven-api-orchestrator.md",
+      "find": "](../rivet-sdk/",
+      "replace": "](../../rivet-sdk/"
+    },
+    {
+      "id": "link-depth-use-cases-rivet-event-driven-api-orchestrator-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/rivet-event-driven-api-orchestrator.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-use-cases-scribe-transcription-pipeline-build-zoom-meeting-sdk-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/scribe-transcription-pipeline.md",
+      "find": "](../build-zoom-meeting-sdk-app/",
+      "replace": "](../../build-zoom-meeting-sdk-app/"
+    },
+    {
+      "id": "link-depth-use-cases-scribe-transcription-pipeline-build-zoom-meeting-sdk-app-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/scribe-transcription-pipeline.md",
+      "find": "[../build-zoom-meeting-sdk-app/",
+      "replace": "[../../build-zoom-meeting-sdk-app/"
+    },
+    {
+      "id": "link-depth-use-cases-scribe-transcription-pipeline-build-zoom-rest-api-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/scribe-transcription-pipeline.md",
+      "find": "](../build-zoom-rest-api-app/",
+      "replace": "](../../build-zoom-rest-api-app/"
+    },
+    {
+      "id": "link-depth-use-cases-scribe-transcription-pipeline-build-zoom-rest-api-app-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/scribe-transcription-pipeline.md",
+      "find": "[../build-zoom-rest-api-app/",
+      "replace": "[../../build-zoom-rest-api-app/"
+    },
+    {
+      "id": "link-depth-use-cases-scribe-transcription-pipeline-scribe",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/scribe-transcription-pipeline.md",
+      "find": "](../scribe/",
+      "replace": "](../../scribe/"
+    },
+    {
+      "id": "link-depth-use-cases-scribe-transcription-pipeline-scribe-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/scribe-transcription-pipeline.md",
+      "find": "[../scribe/",
+      "replace": "[../../scribe/"
+    },
+    {
+      "id": "link-depth-use-cases-scribe-transcription-pipeline-setup-zoom-webhooks",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/scribe-transcription-pipeline.md",
+      "find": "](../setup-zoom-webhooks/",
+      "replace": "](../../setup-zoom-webhooks/"
+    },
+    {
+      "id": "link-depth-use-cases-scribe-transcription-pipeline-setup-zoom-webhooks-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/scribe-transcription-pipeline.md",
+      "find": "[../setup-zoom-webhooks/",
+      "replace": "[../../setup-zoom-webhooks/"
+    },
+    {
+      "id": "link-depth-use-cases-scribe-transcription-pipeline-zoom-rtms",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/scribe-transcription-pipeline.md",
+      "find": "](../zoom-rtms/",
+      "replace": "](../../zoom-rtms/"
+    },
+    {
+      "id": "link-depth-use-cases-scribe-transcription-pipeline-zoom-rtms-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/scribe-transcription-pipeline.md",
+      "find": "[../zoom-rtms/",
+      "replace": "[../../zoom-rtms/"
+    },
+    {
+      "id": "link-depth-use-cases-team-chat-llm-bot-build-zoom-rest-api-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/team-chat-llm-bot.md",
+      "find": "](../build-zoom-rest-api-app/",
+      "replace": "](../../build-zoom-rest-api-app/"
+    },
+    {
+      "id": "link-depth-use-cases-team-chat-llm-bot-build-zoom-team-chat-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/team-chat-llm-bot.md",
+      "find": "](../build-zoom-team-chat-app/",
+      "replace": "](../../build-zoom-team-chat-app/"
+    },
+    {
+      "id": "link-depth-use-cases-team-chat-llm-bot-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/team-chat-llm-bot.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-use-cases-transcription-bot-linux-build-zoom-meeting-sdk-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/transcription-bot-linux.md",
+      "find": "](../build-zoom-meeting-sdk-app/",
+      "replace": "](../../build-zoom-meeting-sdk-app/"
+    },
+    {
+      "id": "link-depth-use-cases-transcription-bot-linux-build-zoom-rest-api-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/transcription-bot-linux.md",
+      "find": "](../build-zoom-rest-api-app/",
+      "replace": "](../../build-zoom-rest-api-app/"
+    },
+    {
+      "id": "link-depth-use-cases-transcription-bot-linux-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/transcription-bot-linux.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-use-cases-virtual-agent-campaign-web-mobile-wrapper-build-zoom-contact-center-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/virtual-agent-campaign-web-mobile-wrapper.md",
+      "find": "](../build-zoom-contact-center-app/",
+      "replace": "](../../build-zoom-contact-center-app/"
+    },
+    {
+      "id": "link-depth-use-cases-virtual-agent-campaign-web-mobile-wrapper-build-zoom-virtual-agent",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/virtual-agent-campaign-web-mobile-wrapper.md",
+      "find": "](../build-zoom-virtual-agent/",
+      "replace": "](../../build-zoom-virtual-agent/"
+    },
+    {
+      "id": "link-depth-use-cases-virtual-agent-campaign-web-mobile-wrapper-zoom-virtual-agent-android",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/virtual-agent-campaign-web-mobile-wrapper.md",
+      "find": "](../zoom-virtual-agent-android/",
+      "replace": "](../../zoom-virtual-agent-android/"
+    },
+    {
+      "id": "link-depth-use-cases-virtual-agent-campaign-web-mobile-wrapper-zoom-virtual-agent-ios",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/virtual-agent-campaign-web-mobile-wrapper.md",
+      "find": "](../zoom-virtual-agent-ios/",
+      "replace": "](../../zoom-virtual-agent-ios/"
+    },
+    {
+      "id": "link-depth-use-cases-virtual-agent-campaign-web-mobile-wrapper-zoom-virtual-agent-web",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/virtual-agent-campaign-web-mobile-wrapper.md",
+      "find": "](../zoom-virtual-agent-web/",
+      "replace": "](../../zoom-virtual-agent-web/"
+    },
+    {
+      "id": "link-depth-use-cases-virtual-agent-knowledge-base-sync-pipeline-build-zoom-rest-api-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/virtual-agent-knowledge-base-sync-pipeline.md",
+      "find": "](../build-zoom-rest-api-app/",
+      "replace": "](../../build-zoom-rest-api-app/"
+    },
+    {
+      "id": "link-depth-use-cases-virtual-agent-knowledge-base-sync-pipeline-build-zoom-virtual-agent",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/virtual-agent-knowledge-base-sync-pipeline.md",
+      "find": "](../build-zoom-virtual-agent/",
+      "replace": "](../../build-zoom-virtual-agent/"
+    },
+    {
+      "id": "link-depth-use-cases-virtual-agent-knowledge-base-sync-pipeline-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "use-cases/virtual-agent-knowledge-base-sync-pipeline.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
     }
   ],
   "zoom-meeting-sdk-ios": [
@@ -10582,6 +12496,14 @@
       "file": "agents/openai.yaml",
       "find": "    raw video/audio data, headless bots, and deep integration with meeting features.",
       "replace": "    raw video/audio data and deep integration with meeting features. Not for bots or\n    AI notetakers (unsupported by Zoom; use RTMS)."
+    },
+    {
+      "id": "link-depth-examples-authentication-pattern-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "examples/authentication-pattern.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
     }
   ],
   "zoom-oauth": [
@@ -10762,6 +12684,14 @@
       "file": "troubleshooting/common-issues.md",
       "find": "**Cause**: Node.js version < 20.3.0",
       "replace": "**Cause**: Node.js older than 22.20.0, or 24.0-24.4 (`@zoom/rtms` supports 22.20.0+, 24.5.0+, and 26). On Linux, a Node.js without OpenSSL 3.5+ makes `join()` throw an error naming the required versions."
+    },
+    {
+      "id": "link-depth-examples-rtms-bot-build-zoom-meeting-sdk-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "examples/rtms-bot.md",
+      "find": "](../build-zoom-meeting-sdk-app/",
+      "replace": "](../../build-zoom-meeting-sdk-app/"
     }
   ],
   "langfuse": [
@@ -10998,6 +12928,104 @@
       "file": "references/re-agent-workflow.md",
       "find": "](../../ops/analysis-blindspot-cookbook.md)",
       "replace": "](../../reverse-skill-router/ops/analysis-blindspot-cookbook.md)"
+    }
+  ],
+  "rivet-sdk": [
+    {
+      "id": "link-depth-references-full-guide-build-zoom-meeting-sdk-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../build-zoom-meeting-sdk-app/",
+      "replace": "](../../build-zoom-meeting-sdk-app/"
+    },
+    {
+      "id": "link-depth-references-full-guide-build-zoom-meeting-sdk-app-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "[../build-zoom-meeting-sdk-app/",
+      "replace": "[../../build-zoom-meeting-sdk-app/"
+    },
+    {
+      "id": "link-depth-references-full-guide-build-zoom-rest-api-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../build-zoom-rest-api-app/",
+      "replace": "](../../build-zoom-rest-api-app/"
+    },
+    {
+      "id": "link-depth-references-full-guide-build-zoom-rest-api-app-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "[../build-zoom-rest-api-app/",
+      "replace": "[../../build-zoom-rest-api-app/"
+    },
+    {
+      "id": "link-depth-references-full-guide-build-zoom-team-chat-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../build-zoom-team-chat-app/",
+      "replace": "](../../build-zoom-team-chat-app/"
+    },
+    {
+      "id": "link-depth-references-full-guide-build-zoom-team-chat-app-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "[../build-zoom-team-chat-app/",
+      "replace": "[../../build-zoom-team-chat-app/"
+    },
+    {
+      "id": "link-depth-references-full-guide-build-zoom-video-sdk-app",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../build-zoom-video-sdk-app/",
+      "replace": "](../../build-zoom-video-sdk-app/"
+    },
+    {
+      "id": "link-depth-references-full-guide-build-zoom-video-sdk-app-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "[../build-zoom-video-sdk-app/",
+      "replace": "[../../build-zoom-video-sdk-app/"
+    },
+    {
+      "id": "link-depth-references-full-guide-zoom-oauth",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "](../zoom-oauth/",
+      "replace": "](../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-references-full-guide-zoom-oauth-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "[../zoom-oauth/",
+      "replace": "[../../zoom-oauth/"
+    },
+    {
+      "id": "link-depth-references-versioning-and-compatibility-zoom-general",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/versioning-and-compatibility.md",
+      "find": "](../zoom-general/",
+      "replace": "](../../zoom-general/"
+    },
+    {
+      "id": "link-depth-references-versioning-and-compatibility-zoom-general-text",
+      "issue": 1346,
+      "source": "openai/plugins",
+      "file": "references/versioning-and-compatibility.md",
+      "find": "[../zoom-general/",
+      "replace": "[../../zoom-general/"
     }
   ],
   "airflow": [

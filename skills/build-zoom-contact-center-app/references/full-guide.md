@@ -18,7 +18,7 @@ Official docs:
 - If the user is building an app inside the Zoom Contact Center desktop client, stay on the Zoom Apps SDK path and use this skill plus `zoom-apps-sdk`.
 - If the user is embedding chat/video widgets on a website, route to [web/SKILL.md](../web/SKILL.md).
 - If the user is integrating native Android or iOS SDK binaries, route to [android/SKILL.md](../android/SKILL.md) or [ios/SKILL.md](../ios/SKILL.md).
-- If the user needs Contact Center call-control or queue APIs, chain with [../build-zoom-rest-api-app/SKILL.md](../build-zoom-rest-api-app/SKILL.md).
+- If the user needs Contact Center call-control or queue APIs, chain with [../../build-zoom-rest-api-app/SKILL.md](../../build-zoom-rest-api-app/SKILL.md).
 
 ## Quick Links
 
@@ -96,9 +96,9 @@ See [scenarios/high-level-scenarios.md](../scenarios/high-level-scenarios.md) fo
 
 ## Chaining
 
-- Auth and in-client app identity: [../zoom-apps-sdk/SKILL.md](../zoom-apps-sdk/SKILL.md) and [../zoom-oauth/SKILL.md](../zoom-oauth/SKILL.md)
-- Contact Center REST workflows: [../build-zoom-rest-api-app/SKILL.md](../build-zoom-rest-api-app/SKILL.md)
-- Cobrowse on web voice/chat channels: [../zoom-cobrowse-sdk/SKILL.md](../zoom-cobrowse-sdk/SKILL.md)
+- Auth and in-client app identity: [../../zoom-apps-sdk/SKILL.md](../../zoom-apps-sdk/SKILL.md) and [../../zoom-oauth/SKILL.md](../../zoom-oauth/SKILL.md)
+- Contact Center REST workflows: [../../build-zoom-rest-api-app/SKILL.md](../../build-zoom-rest-api-app/SKILL.md)
+- Cobrowse on web voice/chat channels: [../../zoom-cobrowse-sdk/SKILL.md](../../zoom-cobrowse-sdk/SKILL.md)
 
 ## Environment Variables
 

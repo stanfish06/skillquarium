@@ -141,7 +141,7 @@ The `api_url` field in OAuth token responses indicates the user's region. Use re
 - OAuth credentials (Server-to-Server OAuth or User OAuth)
 - Appropriate scopes for target endpoints
 
-> **Need help with authentication?** See the **[zoom-oauth](../zoom-oauth/SKILL.md)** skill for complete OAuth flow implementation.
+> **Need help with authentication?** See the **[zoom-oauth](../../zoom-oauth/SKILL.md)** skill for complete OAuth flow implementation.
 
 ## Critical Gotchas and Best Practices
 
@@ -214,7 +214,7 @@ app.post('/webhook', (req, res) => {
 });
 ```
 
-> **Webhook setup details:** See the **[zoom-webhooks](../setup-zoom-webhooks/SKILL.md)** skill for comprehensive webhook implementation.
+> **Webhook setup details:** See the **[zoom-webhooks](../../setup-zoom-webhooks/SKILL.md)** skill for comprehensive webhook implementation.
 
 ## Complete Documentation Library
 
@@ -334,7 +334,7 @@ _This section was migrated from `SKILL.md`._
 3. **Set up authentication** → [concepts/authentication-flows.md](../concepts/authentication-flows.md)
    - Server-to-Server OAuth (backend automation)
    - User OAuth with PKCE (user-facing apps)
-   - Cross-reference: [zoom-oauth](../zoom-oauth/SKILL.md)
+   - Cross-reference: [zoom-oauth](../../zoom-oauth/SKILL.md)
 
 4. **Create your first meeting** → [examples/meeting-lifecycle.md](../examples/meeting-lifecycle.md)
    - Full CRUD with curl and Node.js examples
@@ -423,8 +423,8 @@ rest-api/
 
 ### I want to receive real-time events
 1. [Webhook Server](../examples/webhook-server.md) - CRC validation, signature check
-2. Cross-reference: [zoom-webhooks](../setup-zoom-webhooks/SKILL.md) for comprehensive webhook docs
-3. Cross-reference: [zoom-websockets](../setup-zoom-websockets/SKILL.md) for WebSocket events
+2. Cross-reference: [zoom-webhooks](../../setup-zoom-webhooks/SKILL.md) for comprehensive webhook docs
+3. Cross-reference: [zoom-websockets](../../setup-zoom-websockets/SKILL.md) for WebSocket events
 
 ### I want to use GraphQL instead of REST
 1. [GraphQL Queries](../examples/graphql-queries.md) - Queries, mutations, pagination
@@ -432,7 +432,7 @@ rest-api/
 
 ### I want to set up authentication
 1. [Authentication Flows](../concepts/authentication-flows.md) - All OAuth methods
-2. Cross-reference: [zoom-oauth](../zoom-oauth/SKILL.md) for full OAuth implementation
+2. Cross-reference: [zoom-oauth](../../zoom-oauth/SKILL.md) for full OAuth implementation
 
 ### I'm hitting rate limits
 1. [Rate Limiting Strategy](../concepts/rate-limiting-strategy.md) - Limits by plan, strategies
@@ -550,10 +550,10 @@ Complete CRUD with webhook integration — the pattern most developers need firs
 
 | Skill | Use When |
 |-------|----------|
-| **[zoom-oauth](../zoom-oauth/SKILL.md)** | Implementing OAuth flows, token management |
-| **[zoom-webhooks](../setup-zoom-webhooks/SKILL.md)** | Deep webhook implementation, event catalog |
-| **[zoom-websockets](../setup-zoom-websockets/SKILL.md)** | WebSocket event streaming |
-| **[zoom-general](../zoom-general/SKILL.md)** | Cross-product patterns, community repos |
+| **[zoom-oauth](../../zoom-oauth/SKILL.md)** | Implementing OAuth flows, token management |
+| **[zoom-webhooks](../../setup-zoom-webhooks/SKILL.md)** | Deep webhook implementation, event catalog |
+| **[zoom-websockets](../../setup-zoom-websockets/SKILL.md)** | WebSocket event streaming |
+| **[zoom-general](../../zoom-general/SKILL.md)** | Cross-product patterns, community repos |
 
 ---
 

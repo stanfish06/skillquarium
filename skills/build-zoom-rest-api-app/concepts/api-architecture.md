@@ -299,7 +299,7 @@ All API requests require a Bearer token in the Authorization header:
 Authorization: Bearer {access_token}
 ```
 
-> **Full auth implementation:** See [Authentication Flows](authentication-flows.md) or the **[zoom-oauth](../zoom-oauth/SKILL.md)** skill.
+> **Full auth implementation:** See [Authentication Flows](authentication-flows.md) or the **[zoom-oauth](../../zoom-oauth/SKILL.md)** skill.
 
 ## Resources
 

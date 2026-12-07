@@ -44,7 +44,7 @@ Troubleshooting guide for Video SDK across all platforms.
 
 ## Collecting Logs
 
-See [SDK Logs & Troubleshooting](../zoom-general/references/sdk-logs-troubleshooting.md) for log collection.
+See [SDK Logs & Troubleshooting](../../zoom-general/references/sdk-logs-troubleshooting.md) for log collection.
 
 ## Getting Support
 

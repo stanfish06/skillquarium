@@ -17,9 +17,9 @@ Official docs:
 ## Routing Guardrail
 
 - If the user needs **uploaded or stored media transcribed into text**, route here first.
-- If the user needs **live meeting media** without file-based upload/batch jobs, route to [../zoom-rtms/SKILL.md](../zoom-rtms/SKILL.md).
-- If the user needs **Zoom REST API inventory** for AI Services paths, chain [../build-zoom-rest-api-app/SKILL.md](../build-zoom-rest-api-app/SKILL.md).
-- If the user needs webhook signature patterns or generic HMAC receiver hardening, optionally chain [../setup-zoom-webhooks/SKILL.md](../setup-zoom-webhooks/SKILL.md).
+- If the user needs **live meeting media** without file-based upload/batch jobs, route to [../../zoom-rtms/SKILL.md](../../zoom-rtms/SKILL.md).
+- If the user needs **Zoom REST API inventory** for AI Services paths, chain [../../build-zoom-rest-api-app/SKILL.md](../../build-zoom-rest-api-app/SKILL.md).
+- If the user needs webhook signature patterns or generic HMAC receiver hardening, optionally chain [../../setup-zoom-webhooks/SKILL.md](../../setup-zoom-webhooks/SKILL.md).
 
 ## Quick Links
 
@@ -69,7 +69,7 @@ Official docs:
 - This is a practical UI pattern for incremental transcript updates, not a substitute for `rtms`.
 - Treat this as a fallback demo pattern, not the preferred production architecture.
 - It adds repeated upload overhead, chunk-boundary drift, browser codec/container variability, and transcript stitching complexity.
-- If the user asks for actual live stream ingestion, low-latency continuous media, or server-push media transport, route to [../zoom-rtms/SKILL.md](../zoom-rtms/SKILL.md) instead.
+- If the user asks for actual live stream ingestion, low-latency continuous media, or server-push media transport, route to [../../zoom-rtms/SKILL.md](../../zoom-rtms/SKILL.md) instead.
 
 ## Endpoint Surface
 
@@ -92,10 +92,10 @@ Official docs:
 
 ## Chaining
 
-- Stored Zoom recordings -> [../build-zoom-rest-api-app/SKILL.md](../build-zoom-rest-api-app/SKILL.md) + `scribe`
-- Webhook verification hardening -> [../setup-zoom-webhooks/SKILL.md](../setup-zoom-webhooks/SKILL.md)
-- Real-time live transcript/media -> [../zoom-rtms/SKILL.md](../zoom-rtms/SKILL.md)
-- Cross-product routing -> [../zoom-general/SKILL.md](../zoom-general/SKILL.md)
+- Stored Zoom recordings -> [../../build-zoom-rest-api-app/SKILL.md](../../build-zoom-rest-api-app/SKILL.md) + `scribe`
+- Webhook verification hardening -> [../../setup-zoom-webhooks/SKILL.md](../../setup-zoom-webhooks/SKILL.md)
+- Real-time live transcript/media -> [../../zoom-rtms/SKILL.md](../../zoom-rtms/SKILL.md)
+- Cross-product routing -> [../../zoom-general/SKILL.md](../../zoom-general/SKILL.md)
 
 ## Operations
 

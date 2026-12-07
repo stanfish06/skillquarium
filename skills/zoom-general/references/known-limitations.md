@@ -18,7 +18,7 @@ If you need to capture very short sessions, ensure the recording runs for at lea
 
 ### Rate Limits
 
-See [Rate Limits](../build-zoom-rest-api-app/references/rate-limits.md) for detailed information.
+See [Rate Limits](../../build-zoom-rest-api-app/references/rate-limits.md) for detailed information.
 
 Key points:
 - Create/update meeting endpoints are **Heavy** (stricter limits)
@@ -44,7 +44,7 @@ Don't assume 0 = error in your error handling.
 
 **Use ONE rendering control for all videos, not one per participant.**
 
-Multiple rendering controls severely degrade performance. See [Video SDK Web](../build-zoom-video-sdk-app/web/references/web.md#video-rendering-best-practices).
+Multiple rendering controls severely degrade performance. See [Video SDK Web](../../build-zoom-video-sdk-app/web/references/web.md#video-rendering-best-practices).
 
 ### SharedArrayBuffer
 

@@ -9,7 +9,7 @@ Expert guidance for developing with the Zoom Video SDK on Web. This SDK enables 
 
 This skill is for **custom video sessions**, not embedded Zoom meetings.
 If the user wants a custom UI for a real Zoom meeting, route to
-[../build-zoom-meeting-sdk-app/SKILL.md](../build-zoom-meeting-sdk-app/SKILL.md).
+[../../build-zoom-meeting-sdk-app/SKILL.md](../../build-zoom-meeting-sdk-app/SKILL.md).
 
 **Official Documentation**: https://developers.zoom.us/docs/video-sdk/web/
 **API Reference**: https://marketplacefront.zoom.us/sdk/custom/web/modules.html
@@ -28,7 +28,7 @@ If the user wants a custom UI for a real Zoom meeting, route to
 - **[Singleton Hierarchy](concepts/singleton-hierarchy.md)** - 4-level SDK navigation map
 - **[API Reference](references/web-reference.md)** - Methods, events, error codes
 - **[SKILL.md](SKILL.md)** - Complete documentation navigation
-- **[../probe-sdk/SKILL.md](../probe-sdk/SKILL.md)** - Optional browser/device/network readiness diagnostics before join
+- **[../../probe-sdk/SKILL.md](../../probe-sdk/SKILL.md)** - Optional browser/device/network readiness diagnostics before join
 
 **Having issues?**
 - Video not showing → [Video Rendering](examples/video-rendering.md) (use attachVideo, not renderVideo)
@@ -77,11 +77,11 @@ console.log('Unsupported:', features.unSupportFeatures);
 
 Use Probe SDK as a readiness gate before `client.join(...)` when you need to reduce failed starts:
 
-1. Run diagnostics with [../probe-sdk/SKILL.md](../probe-sdk/SKILL.md).
+1. Run diagnostics with [../../probe-sdk/SKILL.md](../../probe-sdk/SKILL.md).
 2. Evaluate policy (`allow`, `warn`, `block`).
 3. Start Video SDK join only when policy allows.
 
-Cross-skill flow: [../zoom-general/use-cases/probe-sdk-preflight-readiness-gate.md](../zoom-general/use-cases/probe-sdk-preflight-readiness-gate.md)
+Cross-skill flow: [../../zoom-general/use-cases/probe-sdk-preflight-readiness-gate.md](../../zoom-general/use-cases/probe-sdk-preflight-readiness-gate.md)
 
 ## Installation
 

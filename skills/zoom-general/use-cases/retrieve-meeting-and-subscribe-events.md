@@ -682,7 +682,7 @@ joinMeeting('123456789', 'John Doe');
 
 ### Complete Implementation
 
-**See comprehensive implementation:** [rtms/examples/rtms-bot.md](../zoom-rtms/examples/rtms-bot.md)
+**See comprehensive implementation:** [rtms/examples/rtms-bot.md](../../zoom-rtms/examples/rtms-bot.md)
 
 **Quick Overview:**
 

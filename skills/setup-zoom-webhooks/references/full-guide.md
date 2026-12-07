@@ -8,7 +8,7 @@ Background reference for Zoom event delivery over HTTP. Prefer workflow skills f
 - HTTPS endpoint to receive webhooks
 - Webhook secret token for verification
 
-> **Need help with authentication?** See the **[zoom-oauth](../zoom-oauth/SKILL.md)** skill for OAuth setup.
+> **Need help with authentication?** See the **[zoom-oauth](../../zoom-oauth/SKILL.md)** skill for OAuth setup.
 
 ## Quick Start
 
@@ -93,7 +93,7 @@ app.post('/webhook', (req, res) => {
 | Python | [Zoom-Webhook-Signature-OAuth-and-REST-API-Development-Sample-In-Python](https://github.com/tanchunsiong/Zoom-Webhook-Signature-OAuth-and-REST-API-Development-Sample-In-Python) |
 | PHP | [Zoom-Webhook-Signature-OAuth-and-REST-API-Development-Sample-In-PHP](https://github.com/tanchunsiong/Zoom-Webhook-Signature-OAuth-and-REST-API-Development-Sample-In-PHP) |
 
-**Full list**: See [general/references/community-repos.md](../zoom-general/references/community-repos.md)
+**Full list**: See [general/references/community-repos.md](../../zoom-general/references/community-repos.md)
 
 ## Resources
 

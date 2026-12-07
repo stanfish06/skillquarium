@@ -41,7 +41,7 @@ Embed Zoom meeting capabilities into Windows desktop applications for native C++
 - C++ development environment
 - vcpkg for dependency management
 
-> **Need help with authentication?** See the **[zoom-oauth](../zoom-oauth/SKILL.md)** skill for JWT token generation.
+> **Need help with authentication?** See the **[zoom-oauth](../../zoom-oauth/SKILL.md)** skill for JWT token generation.
 
 ## Project Preferences & Learnings
 

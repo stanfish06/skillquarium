@@ -10,9 +10,9 @@ Use this flow when knowledge content lives outside Zoom and must stay synchroniz
 
 ## Skill Chain
 
-1. [virtual-agent](../build-zoom-virtual-agent/SKILL.md)
-2. [zoom-rest-api](../build-zoom-rest-api-app/SKILL.md)
-3. [zoom-oauth](../zoom-oauth/SKILL.md)
+1. [virtual-agent](../../build-zoom-virtual-agent/SKILL.md)
+2. [zoom-rest-api](../../build-zoom-rest-api-app/SKILL.md)
+3. [zoom-oauth](../../zoom-oauth/SKILL.md)
 
 ## Typical Flow
 
@@ -25,6 +25,6 @@ Use this flow when knowledge content lives outside Zoom and must stay synchroniz
 
 ## References
 
-- [Virtual Agent Environment Variables](../build-zoom-virtual-agent/references/environment-variables.md)
-- [Virtual Agent Troubleshooting](../build-zoom-virtual-agent/troubleshooting/common-drift-and-breaks.md)
-- [REST API Skill](../build-zoom-rest-api-app/SKILL.md)
+- [Virtual Agent Environment Variables](../../build-zoom-virtual-agent/references/environment-variables.md)
+- [Virtual Agent Troubleshooting](../../build-zoom-virtual-agent/troubleshooting/common-drift-and-breaks.md)
+- [REST API Skill](../../build-zoom-rest-api-app/SKILL.md)

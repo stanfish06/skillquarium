@@ -292,10 +292,10 @@ void onMeetingStatusChanged(MeetingStatus status, int iResult) {
 ## Detailed Platform Guides
 
 ### Meeting SDK (Linux) - Recommended for Bots
-- **[Meeting SDK Linux - Quick Start](../build-zoom-meeting-sdk-app/linux/linux.md)** - Complete setup guide
-- **[High-Level Bot Scenarios](../build-zoom-meeting-sdk-app/linux/concepts/high-level-scenarios.md)** - Production architectures
-- **[Resilient Bot Pattern](../build-zoom-meeting-sdk-app/linux/meeting-sdk-bot.md)** - Retry logic, OBF tokens
-- **[Linux Platform Reference](../build-zoom-meeting-sdk-app/linux/references/linux-reference.md)** - Dependencies, Docker, troubleshooting
+- **[Meeting SDK Linux - Quick Start](../../build-zoom-meeting-sdk-app/linux/linux.md)** - Complete setup guide
+- **[High-Level Bot Scenarios](../../build-zoom-meeting-sdk-app/linux/concepts/high-level-scenarios.md)** - Production architectures
+- **[Resilient Bot Pattern](../../build-zoom-meeting-sdk-app/linux/meeting-sdk-bot.md)** - Retry logic, OBF tokens
+- **[Linux Platform Reference](../../build-zoom-meeting-sdk-app/linux/references/linux-reference.md)** - Dependencies, Docker, troubleshooting
 
 ### Specific Use Cases
 - **[Transcription Bot (Linux)](transcription-bot-linux.md)** - Step-by-step transcription bot guide

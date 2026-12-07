@@ -12,9 +12,9 @@ Reference sample:
 ## Routing Guardrail
 
 - Use Probe SDK when the user needs client-side diagnostics and readiness scoring (device/network/browser capability), not meeting/session join.
-- If user needs embedded meeting flows, route to [../build-zoom-meeting-sdk-app/SKILL.md](../build-zoom-meeting-sdk-app/SKILL.md).
-- If user needs custom real-time session UX, route to [../build-zoom-video-sdk-app/SKILL.md](../build-zoom-video-sdk-app/SKILL.md).
-- If user needs backend orchestration of events/APIs, chain with [../rivet-sdk/SKILL.md](../rivet-sdk/SKILL.md), [../zoom-oauth/SKILL.md](../zoom-oauth/SKILL.md), and [../build-zoom-rest-api-app/SKILL.md](../build-zoom-rest-api-app/SKILL.md).
+- If user needs embedded meeting flows, route to [../../build-zoom-meeting-sdk-app/SKILL.md](../../build-zoom-meeting-sdk-app/SKILL.md).
+- If user needs custom real-time session UX, route to [../../build-zoom-video-sdk-app/SKILL.md](../../build-zoom-video-sdk-app/SKILL.md).
+- If user needs backend orchestration of events/APIs, chain with [../../rivet-sdk/SKILL.md](../../rivet-sdk/SKILL.md), [../../zoom-oauth/SKILL.md](../../zoom-oauth/SKILL.md), and [../../build-zoom-rest-api-app/SKILL.md](../../build-zoom-rest-api-app/SKILL.md).
 
 ## Quick Links
 
@@ -52,9 +52,9 @@ See [scenarios/high-level-scenarios.md](../scenarios/high-level-scenarios.md) fo
 
 ## Chaining
 
-- Meeting pre-join gate: [../build-zoom-meeting-sdk-app/SKILL.md](../build-zoom-meeting-sdk-app/SKILL.md)
-- Video session readiness gate: [../build-zoom-video-sdk-app/SKILL.md](../build-zoom-video-sdk-app/SKILL.md)
-- Telemetry/report ingestion backend: [../rivet-sdk/SKILL.md](../rivet-sdk/SKILL.md) + [../build-zoom-rest-api-app/SKILL.md](../build-zoom-rest-api-app/SKILL.md)
+- Meeting pre-join gate: [../../build-zoom-meeting-sdk-app/SKILL.md](../../build-zoom-meeting-sdk-app/SKILL.md)
+- Video session readiness gate: [../../build-zoom-video-sdk-app/SKILL.md](../../build-zoom-video-sdk-app/SKILL.md)
+- Telemetry/report ingestion backend: [../../rivet-sdk/SKILL.md](../../rivet-sdk/SKILL.md) + [../../build-zoom-rest-api-app/SKILL.md](../../build-zoom-rest-api-app/SKILL.md)
 
 ## Environment Variables
 
