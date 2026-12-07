@@ -346,6 +346,16 @@ def lookup_clinvar(rsid: str, chrom: str = "", pos: str = "", ref: str = "", alt
         result["clinvar_significance"] = "Not queried (no rsID)"
         return result
 
+    allele_key = vcf_allele_key(chrom, pos, ref, alt)
+    if allele_key is None:
+        # An unsplit multi-allelic, symbolic or missing ALT cannot be compared with
+        # ClinVar's per-allele records; never report that as a negative.
+        result["clinvar_significance"] = (
+            "Not determined (ALT is multi-allelic, symbolic or missing; "
+            "split and left-align with bcftools norm -m- first)"
+        )
+        return result
+
     try:
         search = _eutils_json(CLINVAR_API_URL, {"db": "clinvar", "term": rsid,
                                                 "retmax": CLINVAR_RETMAX})
@@ -359,12 +369,18 @@ def lookup_clinvar(rsid: str, chrom: str = "", pos: str = "", ref: str = "", alt
         result["clinvar_significance"] = "Lookup failed"
         return result
 
-    matched = match_clinvar_records(summary.get("result", {}), vcf_allele_key(chrom, pos, ref, alt))
+    records = summary.get("result", {})
+    matched = match_clinvar_records(records, allele_key)
     if not matched:
-        result["clinvar_significance"] = (
-            f"Not determined ({total} ClinVar records for {rsid}; only {len(ids)} checked)"
-            if total > len(ids) else "No ClinVar record for this allele"
-        )
+        unreadable = [uid for uid in records.get("uids", [])
+                      if (records.get(uid) or {}).get("error") or uid not in records]
+        if total > len(ids):
+            status = f"Not determined ({total} ClinVar records for {rsid}; only {len(ids)} checked)"
+        elif unreadable:
+            status = f"Not determined ({len(unreadable)} ClinVar records for {rsid} could not be retrieved)"
+        else:
+            status = "No ClinVar record for this allele"
+        result["clinvar_significance"] = status
         return result
 
     def unique(values):

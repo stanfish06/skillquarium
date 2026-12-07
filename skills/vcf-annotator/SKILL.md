@@ -249,7 +249,8 @@ output_directory/
   values are statuses, not classifications: `Not queried (no rsID)` (ID column
   is `.`), `Not found` (no ClinVar record for the rsID), `No ClinVar record for
   this allele` (the rsID's records are for other alleles or haplotypes),
-  `Not determined (...)` (too many records to check) and `Lookup failed`
+  `Not determined (...)` (too many records to check, a record ESummary could
+  not return, or an unsplit multi-allelic/symbolic/missing ALT) and `Lookup failed`
   (network/API error). GRCh37 coordinates, multi-allelic ALT fields and
   non-left-aligned indels do not match, so split and left-align against
   GRCh38 first (`bcftools norm -m- -f GRCh38.fa`). Somatic (clinical impact / oncogenicity) classifications are

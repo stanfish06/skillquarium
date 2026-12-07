@@ -330,6 +330,19 @@ class TestClinVarLookup:
         r = va.lookup_clinvar("rs80357382", "17", "43106457", "T", "TT")
         assert r["clinvar_significance"].startswith("Not determined")
 
+    @pytest.mark.parametrize("alt", ["A,C", ".", "*", "<DEL>", ""])
+    def test_uncomparable_alt_is_not_a_negative(self, fake_eutils, alt):
+        calls = fake_eutils(RS80357382)
+        r = va.lookup_clinvar("rs80357382", "17", "43106457", "T", alt)
+        assert r["clinvar_significance"].startswith("Not determined")
+        assert calls == []
+
+    def test_esummary_record_error_is_not_a_negative(self, fake_eutils):
+        broken = {"uids": ["17693"], "17693": {"uid": "17693", "error": "cannot get document summary"}}
+        fake_eutils(broken)
+        r = va.lookup_clinvar("rs80357382", "17", "43106457", "T", "C")
+        assert r["clinvar_significance"].startswith("Not determined")
+
     def test_network_failure_is_explicit(self, monkeypatch):
         def boom(url, params):
             raise OSError("offline")
