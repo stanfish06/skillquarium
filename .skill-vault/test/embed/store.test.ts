@@ -91,6 +91,8 @@ describe("writeSkill / readIndex", () => {
     const idx = readIndex(root);
     expect(idx?.ids).toEqual(["a", "gone"]);
     expect([...(idx?.stale ?? [])].sort()).toEqual(["a", "b", "gone"]);
+    // b never had a vector; a has an outdated one and gone is no longer a skill on disk.
+    expect([...(idx?.missing ?? [])]).toEqual(["b"]);
   });
 
   test("removeSkill deletes the row file and tolerates a missing one", () => {
@@ -206,6 +208,7 @@ describe("staleSkills / removedSkills", () => {
     const idx = readIndex(root);
     expect(idx?.ids).toEqual(["a", "c"]);
     expect([...(idx?.stale ?? [])]).toEqual(["b"]);
+    expect([...(idx?.missing ?? [])]).toEqual(["b"]);
   });
 
   test("vectorGaps splits changed vectors from missing ones and skips folders without SKILL.md", () => {

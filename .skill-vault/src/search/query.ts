@@ -53,7 +53,10 @@ export interface QueryDeps {
 export interface HybridResult extends QueryResult {
   /** Signal name -> the rank this skill took in that signal's own list. */
   signals: Partial<Record<ResultSignal, number>>;
+  /** Ranked by a vector embedded from older SKILL.md text. */
   stale?: true;
+  /** Has no vector, so no semantic signal could find or seed from it. */
+  noVector?: true;
 }
 
 export interface QueryRun {
@@ -61,6 +64,8 @@ export interface QueryRun {
   completions: Completion[];
   /** Signals that were asked for but could not run; the command prints them to stderr. */
   notices: string[];
+  /** With semantic search on: how many skills on disk have no vector (absent when it is off). */
+  missingVectors?: number;
 }
 
 export interface Gathered {
@@ -247,7 +252,8 @@ function decorate(result: QueryResult, d: Decoration): HybridResult {
     why = `${why} [${parts.join(", ")}${sum}]`;
   }
   const out: HybridResult = { ...result, why, signals };
-  if (d.index?.stale.has(result.skill)) out.stale = true;
+  if (d.index?.missing.has(result.skill)) out.noVector = true;
+  else if (d.index?.stale.has(result.skill)) out.stale = true;
   return out;
 }
 
@@ -290,5 +296,7 @@ export async function runQuery(
     deps,
     explain: opts.explain,
   };
-  return { results: [...results, ...extras].map((r) => decorate(r, d)), completions, notices };
+  const run: QueryRun = { results: [...results, ...extras].map((r) => decorate(r, d)), completions, notices };
+  if (index) run.missingVectors = index.missing.size;
+  return run;
 }
