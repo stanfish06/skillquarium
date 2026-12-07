@@ -68,7 +68,7 @@ Comprehensive best practices for ClickHouse database optimization. Covers schema
 
 **Impact: CRITICAL**
 
-Proper schema design is foundational to ClickHouse performance. ORDER BY is immutable after table creation; wrong choices require full data migration. Includes primary key selection, data types, partitioning strategy, and JSON usage. Column types and ordering can impact query speed by orders of magnitude.
+Proper schema design is foundational to ClickHouse performance. ORDER BY cannot be reordered or replaced after table creation (MODIFY ORDER BY can append only columns added in the same ALTER); wrong choices require full data migration. Includes primary key selection, data types, partitioning strategy, and JSON usage. Column types and ordering can impact query speed by orders of magnitude.
 
 ### 1.1 Avoid Nullable Unless Semantically Required
 
@@ -376,9 +376,9 @@ Reference: [https://clickhouse.com/docs/best-practices/choosing-a-primary-key](h
 
 ### 1.7 Plan PRIMARY KEY Before Table Creation
 
-**Impact: CRITICAL (ORDER BY is immutable; wrong choice requires full data migration)**
+**Impact: CRITICAL (ORDER BY cannot be reordered after creation; wrong choice requires full data migration)**
 
-ClickHouse's ORDER BY clause defines physical data ordering and the sparse index. Unlike other databases, **ORDER BY cannot be modified after table creation**. A wrong choice requires creating a new table and migrating all data.
+ClickHouse's ORDER BY clause defines physical data ordering and the sparse index. Unlike other databases, **ORDER BY cannot be reordered or replaced after table creation**. `ALTER TABLE ... MODIFY ORDER BY` only changes metadata: it can append expressions that use columns added in the same `ALTER` without a default value (the primary key stays the same), but it rejects reordering the key, changing a column's sort direction, or adding existing columns. Those changes require creating a new table and migrating all data.
 
 **Incorrect: arbitrary ORDER BY without query analysis**
 
@@ -394,7 +394,7 @@ ORDER BY (event_id);  -- Chosen arbitrarily
 
 -- Later: "Most queries filter by user_id!"
 -- Cannot fix with: ALTER TABLE events MODIFY ORDER BY (user_id, timestamp)
--- ERROR: Cannot modify ORDER BY
+-- Rejected (BAD_ARGUMENTS): MODIFY ORDER BY cannot reorder the key or add existing columns
 ```
 
 **Correct: query-driven ORDER BY selection**
@@ -421,6 +421,14 @@ CREATE TABLE events (
 ENGINE = MergeTree()
 PARTITION BY toYYYYMM(event_date)
 ORDER BY (user_id, event_date, event_id);
+```
+
+**Supported later change (MergeTree family only):** extend the sorting key with a column added in the same statement, without a default value. This is a metadata-only change; the primary key stays `(user_id, event_date, event_id)`.
+
+```sql
+ALTER TABLE events
+    ADD COLUMN session_id UInt64,
+    MODIFY ORDER BY (user_id, event_date, event_id, session_id);
 ```
 
 **Pre-creation checklist:**

@@ -2437,6 +2437,110 @@
       "replace": "Source: [CircleCI docs, \"Caching dependencies\"](https://circleci.com/docs/guides/optimize/caching/)"
     }
   ],
+  "clickhouse-best-practices": [
+    {
+      "id": "schema-pk-plan-before-creation-impact-description",
+      "issue": 834,
+      "source": "clickhouse/agent-skills",
+      "find": "impactDescription: \"ORDER BY is immutable; wrong choice requires full data migration\"",
+      "replace": "impactDescription: \"ORDER BY cannot be reordered after creation; wrong choice requires full data migration\"",
+      "file": "rules/schema-pk-plan-before-creation.md"
+    },
+    {
+      "id": "schema-pk-plan-before-creation-impact-label",
+      "issue": 834,
+      "source": "clickhouse/agent-skills",
+      "find": "**Impact: CRITICAL** (immutable after creation)",
+      "replace": "**Impact: CRITICAL** (cannot be reordered or replaced after creation)",
+      "file": "rules/schema-pk-plan-before-creation.md"
+    },
+    {
+      "id": "schema-pk-plan-before-creation-order-by-contract",
+      "issue": 834,
+      "source": "clickhouse/agent-skills",
+      "find": "Unlike other databases, **ORDER BY cannot be modified after table creation**. A wrong choice requires creating a new table and migrating all data.",
+      "replace": "Unlike other databases, **ORDER BY cannot be reordered or replaced after table creation**. `ALTER TABLE ... MODIFY ORDER BY` only changes metadata: it can append expressions that use columns added in the same `ALTER` without a default value (the primary key stays the same), but it rejects reordering the key, changing a column's sort direction, or adding existing columns. Those changes require creating a new table and migrating all data.",
+      "file": "rules/schema-pk-plan-before-creation.md"
+    },
+    {
+      "id": "schema-pk-plan-before-creation-rejected-alter-error",
+      "issue": 834,
+      "source": "clickhouse/agent-skills",
+      "find": "-- ERROR: Cannot modify ORDER BY\n",
+      "replace": "-- Rejected (BAD_ARGUMENTS): MODIFY ORDER BY cannot reorder the key or add existing columns\n",
+      "file": "rules/schema-pk-plan-before-creation.md"
+    },
+    {
+      "id": "schema-pk-plan-before-creation-supported-extension",
+      "issue": 834,
+      "source": "clickhouse/agent-skills",
+      "find": "ORDER BY (user_id, event_date, event_id);\n```\n\n**Pre-creation checklist:**",
+      "replace": "ORDER BY (user_id, event_date, event_id);\n```\n\n**Supported later change (MergeTree family only):** extend the sorting key with a column added in the same statement, without a default value. This is a metadata-only change; the primary key stays `(user_id, event_date, event_id)`.\n\n```sql\nALTER TABLE events\n    ADD COLUMN session_id UInt64,\n    MODIFY ORDER BY (user_id, event_date, event_id, session_id);\n```\n\n**Pre-creation checklist:**",
+      "file": "rules/schema-pk-plan-before-creation.md"
+    },
+    {
+      "id": "agents-section-description",
+      "issue": 834,
+      "source": "clickhouse/agent-skills",
+      "find": "ORDER BY is immutable after table creation; wrong choices require full data migration.",
+      "replace": "ORDER BY cannot be reordered or replaced after table creation (MODIFY ORDER BY can append only columns added in the same ALTER); wrong choices require full data migration.",
+      "file": "AGENTS.md"
+    },
+    {
+      "id": "agents-impact-label",
+      "issue": 834,
+      "source": "clickhouse/agent-skills",
+      "find": "**Impact: CRITICAL (ORDER BY is immutable; wrong choice requires full data migration)**",
+      "replace": "**Impact: CRITICAL (ORDER BY cannot be reordered after creation; wrong choice requires full data migration)**",
+      "file": "AGENTS.md"
+    },
+    {
+      "id": "agents-order-by-contract",
+      "issue": 834,
+      "source": "clickhouse/agent-skills",
+      "find": "Unlike other databases, **ORDER BY cannot be modified after table creation**. A wrong choice requires creating a new table and migrating all data.",
+      "replace": "Unlike other databases, **ORDER BY cannot be reordered or replaced after table creation**. `ALTER TABLE ... MODIFY ORDER BY` only changes metadata: it can append expressions that use columns added in the same `ALTER` without a default value (the primary key stays the same), but it rejects reordering the key, changing a column's sort direction, or adding existing columns. Those changes require creating a new table and migrating all data.",
+      "file": "AGENTS.md"
+    },
+    {
+      "id": "agents-rejected-alter-error",
+      "issue": 834,
+      "source": "clickhouse/agent-skills",
+      "find": "-- ERROR: Cannot modify ORDER BY\n",
+      "replace": "-- Rejected (BAD_ARGUMENTS): MODIFY ORDER BY cannot reorder the key or add existing columns\n",
+      "file": "AGENTS.md"
+    },
+    {
+      "id": "agents-supported-extension",
+      "issue": 834,
+      "source": "clickhouse/agent-skills",
+      "find": "ORDER BY (user_id, event_date, event_id);\n```\n\n**Pre-creation checklist:**",
+      "replace": "ORDER BY (user_id, event_date, event_id);\n```\n\n**Supported later change (MergeTree family only):** extend the sorting key with a column added in the same statement, without a default value. This is a metadata-only change; the primary key stays `(user_id, event_date, event_id)`.\n\n```sql\nALTER TABLE events\n    ADD COLUMN session_id UInt64,\n    MODIFY ORDER BY (user_id, event_date, event_id, session_id);\n```\n\n**Pre-creation checklist:**",
+      "file": "AGENTS.md"
+    },
+    {
+      "id": "sections-section-description",
+      "issue": 834,
+      "source": "clickhouse/agent-skills",
+      "find": "ORDER BY is immutable after table creation; wrong choices require full data migration.",
+      "replace": "ORDER BY cannot be reordered or replaced after table creation (MODIFY ORDER BY can append only columns added in the same ALTER); wrong choices require full data migration.",
+      "file": "rules/_sections.md"
+    },
+    {
+      "id": "review-list-label",
+      "issue": 834,
+      "source": "clickhouse/agent-skills",
+      "find": "`rules/schema-pk-plan-before-creation.md` - ORDER BY is immutable",
+      "replace": "`rules/schema-pk-plan-before-creation.md` - ORDER BY cannot be reordered after creation"
+    },
+    {
+      "id": "rule-index-label",
+      "issue": 834,
+      "source": "clickhouse/agent-skills",
+      "find": "Plan ORDER BY before table creation (immutable)",
+      "replace": "Plan ORDER BY before table creation (cannot be reordered later)"
+    }
+  ],
   "maui-shell-navigation": [
     {
       "id": "deep-linking-docs-split-by-platform",
