@@ -3573,6 +3573,48 @@
       "replace": "                self.assertEqual(graph.main([\"--db\", str(db_path), \"--check\"]), 1)\n            self.assertIn(\"generated dashboard is stale\", output.getvalue())\n\n    def test_cli_reports_dangling_targets_without_a_traceback(self) -> None:\n        with tempfile.TemporaryDirectory() as directory:\n            db_path = Path(directory) / \"DEPGRAPH.md\"\n            db_path.write_text(\"\\n\\n\".join((header(), node(\"root\", deps=\"missing\", routes=\"missing-route\"))), encoding=\"utf-8\")\n            output = io.StringIO()\n            with contextlib.redirect_stderr(output):\n                self.assertEqual(graph.main([\"--db\", str(db_path), \"--report\"]), 1)\n            self.assertIn(\"dangling dependency 'missing'\", output.getvalue())\n            self.assertIn(\"dangling route 'missing-route'\", output.getvalue())\n            self.assertNotIn(\"Traceback\", output.getvalue())\n\n    def test_failed_dashboard_replace_preserves_database_and_cleans_temporary(self) -> None:\n        with tempfile.TemporaryDirectory() as directory:\n            db_path = Path(directory) / \"DEPGRAPH.md\"\n            original = self._db().encode(\"utf-8\")\n            db_path.write_bytes(original)\n            output = io.StringIO()\n            with mock.patch(\"os.replace\", side_effect=OSError(\"simulated replacement failure\")), \\\n                    contextlib.redirect_stderr(output), contextlib.redirect_stdout(io.StringIO()):\n                self.assertEqual(graph.main([\"--db\", str(db_path), \"--write-dashboard\"]), 1)\n            self.assertEqual(db_path.read_bytes(), original)\n            self.assertEqual(list(Path(directory).iterdir()), [db_path])\n            self.assertIn(\"cannot write dashboard\", output.getvalue())\n\n    def test_failed_dashboard_flush_preserves_database_and_cleans_temporary(self) -> None:\n        with tempfile.TemporaryDirectory() as directory:\n            db_path = Path(directory) / \"DEPGRAPH.md\"\n            original = self._db().encode(\"utf-8\")\n            db_path.write_bytes(original)\n            with mock.patch(\"os.fsync\", side_effect=OSError(\"simulated disk full\")), \\\n                    contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):\n                self.assertEqual(graph.main([\"--db\", str(db_path), \"--write-dashboard\"]), 1)\n            self.assertEqual(db_path.read_bytes(), original)\n            self.assertEqual(list(Path(directory).iterdir()), [db_path])\n\n    def test_dashboard_replace_preserves_mode_and_uses_same_directory(self) -> None:\n        with tempfile.TemporaryDirectory() as directory:\n            db_path = Path(directory) / \"DEPGRAPH.md\"\n            db_path.write_text(self._db(), encoding=\"utf-8\")\n            db_path.chmod(0o640)\n            replace = os.replace\n            with mock.patch(\"os.replace\", wraps=replace) as replaced, contextlib.redirect_stdout(io.StringIO()):\n                self.assertEqual(graph.main([\"--db\", str(db_path), \"--write-dashboard\"]), 0)\n            replaced.assert_called_once()\n            temporary, target = replaced.call_args.args\n            self.assertEqual(Path(temporary).parent, db_path.parent)\n            self.assertEqual(Path(target), db_path)\n            self.assertEqual(db_path.stat().st_mode & 0o777, 0o640)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
     }
   ],
+  "build-zoom-video-sdk-app": [
+    {
+      "id": "ui-toolkit-name-1",
+      "issue": 1526,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "videosdk-zoom-ui-toolkit",
+      "replace": "videosdk-ui-toolkit"
+    },
+    {
+      "id": "ui-toolkit-name-2",
+      "issue": 1526,
+      "source": "openai/plugins",
+      "file": "references/triage-intake.md",
+      "find": "videosdk-zoom-ui-toolkit",
+      "replace": "videosdk-ui-toolkit"
+    },
+    {
+      "id": "ui-toolkit-name-3",
+      "issue": 1526,
+      "source": "openai/plugins",
+      "file": "references/ui-toolkit.md",
+      "find": "videosdk-zoom-ui-toolkit",
+      "replace": "videosdk-ui-toolkit"
+    },
+    {
+      "id": "ui-toolkit-name-4",
+      "issue": 1526,
+      "source": "openai/plugins",
+      "file": "web/SKILL.md",
+      "find": "videosdk-zoom-ui-toolkit",
+      "replace": "videosdk-ui-toolkit"
+    },
+    {
+      "id": "ui-toolkit-name-5",
+      "issue": 1526,
+      "source": "openai/plugins",
+      "file": "web/examples/framework-integrations.md",
+      "find": "videosdk-zoom-ui-toolkit",
+      "replace": "videosdk-ui-toolkit"
+    }
+  ],
   "lean-elaboration-test": [
     {
       "id": "review-1221-skill-md-01",
