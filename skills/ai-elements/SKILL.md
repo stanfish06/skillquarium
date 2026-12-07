@@ -251,13 +251,13 @@ import {
 <Tool defaultOpen={part.state === 'output-error'}>
   <ToolHeader type={part.type} state={part.state} />
   <ToolContent>
-    <ToolInput input={part.input} />
+    {part.input !== undefined && <ToolInput input={part.input} />}
     <ToolOutput output={part.output} errorText={part.errorText} />
   </ToolContent>
 </Tool>
 ```
 
-`ToolHeader` shows the tool name and a status badge for `state` (`input-streaming`, `input-available`, `output-available`, `output-error`, and the approval states); `ToolOutput` renders nothing until there is an `output` or `errorText`.
+`ToolHeader` shows the tool name and a status badge for `state` (`input-streaming`, `input-available`, `output-available`, `output-error`, and the approval states); `ToolOutput` renders nothing until there is an `output` or `errorText`. `ToolInput` has no such guard: it passes `JSON.stringify(input)` to `CodeBlock`, which throws while `input` is still `undefined` (as it is when a part enters `input-streaming`), so render it only once the input is defined.
 
 ### Reasoning / Chain of Thought
 
@@ -472,7 +472,7 @@ You can customize any component after installation since you own the source code
 
 ```tsx
 // Custom tool rendering: there is no renderTool prop — branch on part.type
-import type { UIMessage } from 'ai'
+import { isToolUIPart, type UIMessage } from 'ai'
 import {
   Message,
   MessageContent,
@@ -488,7 +488,8 @@ function CustomMessage({ message }: { message: UIMessage }) {
           if (part.type === 'text') {
             return <MessageResponse key={key}>{part.text}</MessageResponse>
           }
-          if (part.type.startsWith('tool-')) {
+          // isToolUIPart matches both `tool-<name>` and `dynamic-tool` parts
+          if (isToolUIPart(part)) {
             return <MyCustomToolCard key={key} tool={part} />
           }
           return null
