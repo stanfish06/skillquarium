@@ -205,6 +205,15 @@
       "replace": "videosdk-ui-toolkit"
     }
   ],
+  "uniprot-database": [
+    {
+      "id": "id-mapping-reference-filename",
+      "issue": 1475,
+      "source": "google-deepmind/science-skills",
+      "find": "references/id_mapping_documentation.md",
+      "replace": "references/id_mapping_databases.md"
+    }
+  ],
   "docker-expert": [
     {
       "id": "compose-v2-cli",
