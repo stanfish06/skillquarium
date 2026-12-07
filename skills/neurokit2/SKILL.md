@@ -74,7 +74,10 @@ and report the version with every result:
 - `epochs_create(events=None)` block count (#1222) and per-event-start
   baselines (#1223); microstate segmentation, labels, and GEV (#1199);
 - `standardize(robust=True)` on several columns (#1229),
-  `signal_detrend(method="tarvainen2002")` (#1198), and `signal_recompose()` (#1221).
+  `signal_detrend(method="tarvainen2002")` (#1198), and `signal_recompose()` (#1221);
+- `*_intervalrelated()` outputs, which in 0.2.13 could carry features (e.g.
+  `HRV_DFA_alpha2`) over from a previous call and stored `ecg_intervalrelated()` HRV
+  values as nested arrays (#1226).
 
 `ecg_process()` now warns and returns NaN/empty outputs when no R-peak is found
 (#1185); `read_acqknowledge()` returns an `int` sampling rate (#1184). In the bundled
