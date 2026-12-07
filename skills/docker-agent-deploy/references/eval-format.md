@@ -58,6 +58,7 @@ eval to run:
 | `--container-runtime` | `docker` | Runtime executable (e.g. `podman`) |
 | `--keep-containers` | `false` | Keep containers after evaluation for inspection |
 | `-e, --env` | (none) | Extra env vars to forward into the container |
+| `--env-from-file` | (none) | Set env vars in the container from a `KEY=VALUE` file |
 | `--repeat` | `1` | Repeat each eval k times; also unlocks `pass@k`/`pass^k` |
 | `--baseline` | (none) | Prior run JSON to regress-test against |
 | `--regression-tolerance` | `0` | Aggregate-rate drop allowed before `--baseline` fails |

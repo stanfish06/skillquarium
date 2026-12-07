@@ -64,10 +64,11 @@ Pass: both checks report **allowed**; the global allow rule is unchanged.
 ```bash
 printf 'throwaway-test-value' | sbx --app-name "$APP" secret set anthropic --sandbox policy-check
 sbx --app-name "$APP" secret ls --sandbox policy-check --json
-sbx --app-name "$APP" exec policy-check sh -c 'test "$ANTHROPIC_API_KEY" = proxy-managed'
+sbx --app-name "$APP" exec policy-check sh -c 'test "$(printenv ANTHROPIC_API_KEY; echo x)" = "$(printf "proxy-managed\nx")"'
 ```
 Pass: `secret ls` lists metadata without the value, and the shell agent's
-Anthropic environment variable contains the sentinel. This does not test
+Anthropic environment variable is exactly the sentinel (the `x` marker keeps
+trailing newlines, which command substitution would otherwise drop). This does not test
 outbound header substitution or OAuth response masking. In particular, it
 does not establish a no-exposure guarantee for OAuth passthrough agents.
 

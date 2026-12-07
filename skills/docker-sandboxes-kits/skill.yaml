@@ -1,6 +1,6 @@
 schema: v1
 id: docker-sandboxes-kits
-version: 1.0.5
+version: 1.0.7
 title: 'Docker Sandboxes: Kits (v3 descriptors)'
 description: Author, verify, publish, and compose sandbox kits with the v3 descriptor (workload/mixin, capabilities, buildx, kit-tck), and reference them from sbxenv.yaml.
 owns:

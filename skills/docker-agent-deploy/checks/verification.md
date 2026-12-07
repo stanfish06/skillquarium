@@ -35,7 +35,8 @@ log files. Fail: "No model is currently available" inside the eval
 container — use `docker-agent-run` for local credential/model troubleshooting,
 then check the eval-specific boundary: credentials must be set in the invoking
 shell. Dedicated model keys are forwarded automatically; `GITHUB_TOKEN`/`GH_TOKEN`
-are not — pass the one your provider needs explicitly (e.g. `-e GITHUB_TOKEN`).
+are not — the user passes the one their provider needs from an env file they
+create (e.g. `--env-from-file YOUR_ENV_FILE`).
 
 ## 4. A regression gate actually gates
 ```bash
