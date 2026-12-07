@@ -180,13 +180,13 @@ subprocess.run([
 
 ```python
 # ❌ INCOMPLETE: Assumes build tools exist
-subprocess.run(["git", "clone", "https://github.com/ggerganov/llama.cpp.git", "/tmp/llama.cpp"])
+subprocess.run(["git", "clone", "https://github.com/ggml-org/llama.cpp.git", "/tmp/llama.cpp"])
 subprocess.run(["make", "-C", "/tmp/llama.cpp", "llama-quantize"])  # FAILS: no gcc/make
 
 # ✅ COMPLETE: Installs all requirements
 subprocess.run(["apt-get", "update", "-qq"], check=True)
 subprocess.run(["apt-get", "install", "-y", "-qq", "build-essential", "cmake"], check=True)
-subprocess.run(["git", "clone", "https://github.com/ggerganov/llama.cpp.git", "/tmp/llama.cpp"])
+subprocess.run(["git", "clone", "https://github.com/ggml-org/llama.cpp.git", "/tmp/llama.cpp"])
 # ... then build
 ```
 

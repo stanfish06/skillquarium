@@ -1,6 +1,6 @@
 ---
 name: huggingface-llm-trainer
-description: Use when users want to train or fine-tune language models using TRL (Transformer Reinforcement Learning) on Hugging Face Jobs infrastructure. Covers SFT, DPO, GRPO and reward modeling training methods, plus GGUF conversion for local deployment. Includes guidance on the TRL Jobs package, UV scripts with PEP 723 format, dataset preparation and validation, hardware selection, cost estimation, Trackio monitoring, Hub authentication, and model persistence. Also covers Unsloth for SFT and vision-language training at roughly 2x speed and 60% less VRAM than standard TRL. Use for tasks involving cloud GPU training, GGUF conversion, Unsloth or FastVisionModel, or when users mention training on Hugging Face Jobs without local GPU setup.
+description: Use when users want to train or fine-tune language models using TRL (Transformer Reinforcement Learning) on Hugging Face Jobs infrastructure. Covers SFT, DPO, GRPO and reward modeling training methods, plus GGUF conversion for local deployment. Includes guidance on the TRL Jobs package, UV scripts with PEP 723 format, dataset preparation and validation, hardware selection, cost estimation, Trackio monitoring, Hub authentication, and model persistence. Also covers Unsloth for SFT and vision-language training at roughly 2x speed and 70% less VRAM than standard TRL. Use for tasks involving cloud GPU training, GGUF conversion, Unsloth or FastVisionModel, or when users mention training on Hugging Face Jobs without local GPU setup.
 
 ---
 
@@ -39,7 +39,7 @@ Use this skill when users want to:
 ### When to Use Unsloth
 
 Use **Unsloth** (`references/unsloth.md`) instead of standard TRL when:
-- **Limited GPU memory** - Unsloth uses ~60% less VRAM
+- **Limited GPU memory** - Unsloth uses ~70% less VRAM
 - **Speed matters** - Unsloth is ~2x faster
 - Training **large models (>13B)** - memory efficiency is critical
 - Training **Vision-Language Models (VLMs)** - Unsloth has `FastVisionModel` support
@@ -675,7 +675,7 @@ Add to PEP 723 header:
 ### References (In This Skill)
 - `references/training_methods.md` - Overview of SFT, DPO, GRPO, KTO, PPO, Reward Modeling
 - `references/training_patterns.md` - Common training patterns and examples
-- `references/unsloth.md` - Unsloth for fast VLM training (~2x speed, 60% less VRAM)
+- `references/unsloth.md` - Unsloth for fast VLM training (~2x speed, 70% less VRAM)
 - `references/gguf_conversion.md` - Complete GGUF conversion guide
 - `references/trackio_guide.md` - Trackio monitoring setup
 - `references/hardware_guide.md` - Hardware specs and selection
