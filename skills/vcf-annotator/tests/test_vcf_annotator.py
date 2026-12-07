@@ -215,3 +215,144 @@ class TestDemoData:
         impacts = [v["impact"] for v in DEMO_ANNOTATIONS]
         ranks   = [IMPACT_RANK.get(i, 5) for i in impacts]
         assert ranks == sorted(ranks)
+
+
+# ── ClinVar ESearch → ESummary tests (recorded NCBI E-utilities shapes) ────────
+
+import vcf_annotator as va
+
+
+def _record(uid, accession, spdis, description, review, traits):
+    return {
+        "uid": uid,
+        "accession": accession,
+        "variation_set": [{"canonical_spdi": s} for s in spdis],
+        "germline_classification": {
+            "description": description,
+            "review_status": review,
+            "trait_set": [{"trait_name": t} for t in traits],
+        },
+    }
+
+
+# Trimmed from live esummary.fcgi?db=clinvar responses, 2026-12-07.
+RS80357382 = {
+    "uids": ["867340", "867339", "17693"],
+    "867340": _record("867340", "VCV000867340", ["NC_000017.11:43106456:T:A"],
+                      "Likely pathogenic", "criteria provided, single submitter",
+                      ["Hereditary cancer-predisposing syndrome"]),
+    "867339": _record("867339", "VCV000867339", ["NC_000017.11:43106456:T:G"],
+                      "Conflicting classifications of pathogenicity",
+                      "criteria provided, conflicting classifications",
+                      ["Hereditary cancer-predisposing syndrome", "not provided"]),
+    "17693": _record("17693", "VCV000017693", ["NC_000017.11:43106456:T:C"],
+                     "Pathogenic", "reviewed by expert panel",
+                     ["Breast-ovarian cancer, familial, susceptibility to, 1"]),
+}
+RS113993960 = {
+    "uids": ["634837", "7105"],
+    "634837": _record("634837", "VCV000634837",
+                      ["NC_000007.14:117559590:TCTT:T", "NC_000007.14:117610609:T:C"],
+                      "Pathogenic", "reviewed by expert panel", ["Cystic fibrosis"]),
+    "7105": _record("7105", "VCV000007105", ["NC_000007.14:117559590:TCTT:T"],
+                    "Pathogenic", "practice guideline", ["Cystic fibrosis"]),
+}
+
+
+@pytest.fixture
+def fake_eutils(monkeypatch):
+    calls = []
+
+    def install(summaries, count=None):
+        def fake(url, params):
+            calls.append((url, dict(params)))
+            if url == va.CLINVAR_API_URL:
+                ids = list(summaries.get("uids", []))
+                return {"esearchresult": {"count": str(count if count is not None else len(ids)),
+                                          "idlist": ids}}
+            assert url == va.CLINVAR_ESUMMARY_URL
+            assert params["id"] == ",".join(summaries["uids"])
+            return {"result": summaries}
+        monkeypatch.setattr(va, "_eutils_json", fake)
+        return calls
+    return install
+
+
+class TestClinVarLookup:
+    def test_esearch_then_esummary(self, fake_eutils):
+        calls = fake_eutils(RS80357382)
+        va.lookup_clinvar("rs80357382", "17", "43106457", "T", "C")
+        assert [c[0] for c in calls] == [va.CLINVAR_API_URL, va.CLINVAR_ESUMMARY_URL]
+
+    @pytest.mark.parametrize("alt,significance,accession", [
+        ("C", "Pathogenic", "VCV000017693"),
+        ("A", "Likely pathogenic", "VCV000867340"),
+        ("G", "Conflicting classifications of pathogenicity", "VCV000867339"),
+    ])
+    def test_reports_the_vcf_alleles_own_classification(self, fake_eutils, alt, significance, accession):
+        fake_eutils(RS80357382)
+        r = va.lookup_clinvar("rs80357382", "chr17", "43106457", "T", alt)
+        assert r["clinvar_significance"] == significance
+        assert r["clinvar_accession"] == accession
+        assert r["clinvar_significance"] != "Found in ClinVar"
+
+    def test_condition_and_review_status_populated(self, fake_eutils):
+        fake_eutils(RS80357382)
+        r = va.lookup_clinvar("rs80357382", "17", "43106457", "T", "C")
+        assert r["clinvar_condition"] == "Breast-ovarian cancer, familial, susceptibility to, 1"
+        assert r["clinvar_review_status"] == "reviewed by expert panel"
+
+    def test_allele_absent_from_clinvar(self, fake_eutils):
+        fake_eutils(RS80357382)
+        r = va.lookup_clinvar("rs80357382", "17", "43106457", "T", "TT")
+        assert r["clinvar_significance"] == "No ClinVar record for this allele"
+        assert r["clinvar_condition"] == ""
+
+    def test_left_aligned_vcf_deletion_matches_spdi_and_skips_haplotype(self, fake_eutils):
+        fake_eutils(RS113993960)
+        # gnomAD/VCF form of CFTR F508del: 7-117559590-ATCT-A
+        r = va.lookup_clinvar("rs113993960", "7", "117559590", "ATCT", "A")
+        assert r["clinvar_accession"] == "VCV000007105"
+        assert r["clinvar_review_status"] == "practice guideline"
+
+    def test_no_rsid_is_not_queried(self, fake_eutils):
+        calls = fake_eutils(RS80357382)
+        r = va.lookup_clinvar("", "17", "43106457", "T", "C")
+        assert r["clinvar_significance"] == "Not queried (no rsID)"
+        assert calls == []
+
+    def test_no_esearch_hit(self, fake_eutils):
+        fake_eutils({"uids": []})
+        assert va.lookup_clinvar("rs1", "1", "1", "A", "G")["clinvar_significance"] == "Not found"
+
+    def test_truncated_search_is_not_reported_as_absent(self, fake_eutils):
+        fake_eutils(RS80357382, count=999)
+        r = va.lookup_clinvar("rs80357382", "17", "43106457", "T", "TT")
+        assert r["clinvar_significance"].startswith("Not determined")
+
+    def test_network_failure_is_explicit(self, monkeypatch):
+        def boom(url, params):
+            raise OSError("offline")
+        monkeypatch.setattr(va, "_eutils_json", boom)
+        assert va.lookup_clinvar("rs80357382", "17", "43106457", "T", "C")[
+            "clinvar_significance"] == "Lookup failed"
+
+
+class TestPathogenicCount:
+    @pytest.mark.parametrize("value,expected", [
+        ("Pathogenic", True),
+        ("Likely pathogenic", True),
+        ("Pathogenic/Likely pathogenic", True),
+        ("Conflicting classifications of pathogenicity", False),
+        ("Uncertain significance", False),
+        ("Benign/Likely benign", False),
+        ("No ClinVar record for this allele", False),
+    ])
+    def test_classification(self, value, expected):
+        assert va.is_pathogenic_classification(value) is expected
+
+    def test_report_does_not_count_conflicting_as_pathogenic(self, tmp_path):
+        variants = [dict(DEMO_ANNOTATIONS[0],
+                         clinvar_significance="Conflicting classifications of pathogenicity")]
+        generate_report(variants, tmp_path)
+        assert "**ClinVar Pathogenic/Likely Pathogenic**: 0" in (tmp_path / "report.md").read_text()
