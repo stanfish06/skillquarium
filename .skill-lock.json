@@ -13134,6 +13134,24 @@
       "skillFolderHash": "854d4b5bc1be1b2d08efab7a0d91073e185c9ced",
       "installedAt": "2026-12-07T14:52:53.305Z",
       "updatedAt": "2026-12-07T14:52:53.305Z"
+    },
+    "elasticsearch-esql": {
+      "source": "elastic/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/elastic/agent-skills.git",
+      "skillPath": "skills/elasticsearch/elasticsearch-esql/SKILL.md",
+      "skillFolderHash": "5b562e08a7e3b71f48663433ffcd47b2c092b101",
+      "installedAt": "2026-12-07T14:54:04.195Z",
+      "updatedAt": "2026-12-07T14:54:04.195Z"
+    },
+    "elasticsearch-index-design": {
+      "source": "elastic/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/elastic/agent-skills.git",
+      "skillPath": "skills/elasticsearch/elasticsearch-index-design/SKILL.md",
+      "skillFolderHash": "894d12c1daa6ce564fb8a086e26a3d77e42c9acc",
+      "installedAt": "2026-12-07T14:54:05.878Z",
+      "updatedAt": "2026-12-07T14:54:05.878Z"
     }
   },
   "dismissed": {
