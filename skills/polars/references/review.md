@@ -56,7 +56,11 @@ These are a tested combination, not minimum versions for every integration.
 
 ## Native validation and limits
 
-Run `python tests/run_all.py --isolated polars` from the repository. The suite
+The suite is not vendored in this skill. It lives in the upstream
+[K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills)
+repository as `tests/polars/test_recipes.py`; from a checkout of that repository, run
+`python tests/run_all.py --isolated polars` (needs `uv`; its isolated environment
+pins `polars==1.44.2` in `tests/skill-requirements.toml`). The suite
 checks leading-zero IDs, CSV record skipping and invalid casts; duplicate raw
 headers; null/NaN/infinity and statistical conventions; optimizer-preserving
 filters; expression contexts/pipe; join cardinality and as-of alignment;

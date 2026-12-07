@@ -165,10 +165,10 @@ df.write_ndjson("output.ndjson")
 df.write_json("output.json")
 
 # write_json emits row-oriented JSON; pretty/row_oriented are not current arguments.
-# To serialize a column dictionary explicitly:
+# To serialize a column dictionary explicitly (default=str writes dates/datetimes as ISO text):
 import json
 from pathlib import Path
-Path("columns.json").write_text(json.dumps(df.to_dict(as_series=False)), encoding="utf-8")
+Path("columns.json").write_text(json.dumps(df.to_dict(as_series=False), default=str), encoding="utf-8")
 ```
 
 ## Excel Files
@@ -502,7 +502,7 @@ result = lf.group_by("category").agg(pl.col("value").sum()).collect(engine="stre
 
 ```python
 # 1. Always use lazy mode
-lf = pl.scan_csv("large.csv")  # NOT read_csv
+lf = pl.scan_csv("large.csv", schema_overrides={"date": pl.Date})  # NOT read_csv
 
 # 2. Filter and select early (pushdown optimization)
 result = (
@@ -579,7 +579,7 @@ else:
 ## Schema Management
 
 A sampled schema does not prove later rows conform. Since Polars 2.0 a CSV `schema`
-is matched to the header by name and the file's column order is kept; extra file
+is matched to the header by name and the result follows the `schema` order; extra file
 columns raise unless `extra_columns="ignore"`, and `missing_columns="insert"` adds
 absent ones. `schema_overrides` only overrides selected inferred types; its list
 form must cover every column.

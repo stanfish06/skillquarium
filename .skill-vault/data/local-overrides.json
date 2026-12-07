@@ -2838,7 +2838,7 @@
       "source": "K-Dense-AI/scientific-agent-skills",
       "file": "references/core_concepts.md",
       "find": "### Streaming Mode\n\nProcess data larger than memory:\n\n```python\n# Enable streaming for very large datasets",
-      "replace": "### Streaming Mode\n\nProcess data larger than memory. Since Polars 2.0, `collect()` resolves\n`engine=\"auto\"` to the streaming engine, which does not guarantee row order for\njoins, `group_by`, or `unpivot`; set `maintain_order` or `sort` when order matters,\nor opt out with `collect(engine=\"in-memory\")`:\n\n```python\n# Explicit engine; plain collect() uses the same engine by default in 2.x"
+      "replace": "### Streaming Mode\n\nProcess data larger than memory. Since Polars 2.0, `collect()` resolves\n`engine=\"auto\"` to the streaming engine unless an engine affinity\n(`pl.Config.set_engine_affinity()` or `POLARS_ENGINE_AFFINITY`) selects another.\nRow order of joins, `group_by`, and `unpivot` is not guaranteed by default; set\n`maintain_order` or `sort` when order matters, whichever engine runs the query.\nTo run in memory instead, use `collect(engine=\"in-memory\")`:\n\n```python\n# Explicit engine; plain collect() uses the same engine by default in 2.x"
     },
     {
       "id": "polars2-bp-header",
@@ -2854,7 +2854,7 @@
       "source": "K-Dense-AI/scientific-agent-skills",
       "file": "references/best_practices.md",
       "find": "Use streaming to reduce intermediate memory; it is not a memory cap.\n`collect(engine=\"streaming\")` still returns one in-memory DataFrame.",
-      "replace": "In Polars 2.x a plain `collect()` already runs on the streaming engine. Use\nstreaming to reduce intermediate memory; it is not a memory cap.\n`collect(engine=\"streaming\")` still returns one in-memory DataFrame."
+      "replace": "In Polars 2.x a plain `collect()` already runs on the streaming engine unless an\nengine affinity (`pl.Config.set_engine_affinity()` or `POLARS_ENGINE_AFFINITY`)\nselects another. Use\nstreaming to reduce intermediate memory; it is not a memory cap.\n`collect(engine=\"streaming\")` still returns one in-memory DataFrame."
     },
     {
       "id": "polars2-io-header",
@@ -2894,7 +2894,7 @@
       "source": "K-Dense-AI/scientific-agent-skills",
       "file": "references/io_guide.md",
       "find": "A sampled schema does not prove later rows conform. A full CSV `schema` must\nmatch file column order; `schema_overrides` only overrides selected inferred types.",
-      "replace": "A sampled schema does not prove later rows conform. Since Polars 2.0 a CSV `schema`\nis matched to the header by name and the file's column order is kept; extra file\ncolumns raise unless `extra_columns=\"ignore\"`, and `missing_columns=\"insert\"` adds\nabsent ones. `schema_overrides` only overrides selected inferred types; its list\nform must cover every column."
+      "replace": "A sampled schema does not prove later rows conform. Since Polars 2.0 a CSV `schema`\nis matched to the header by name and the result follows the `schema` order; extra file\ncolumns raise unless `extra_columns=\"ignore\"`, and `missing_columns=\"insert\"` adds\nabsent ones. `schema_overrides` only overrides selected inferred types; its list\nform must cover every column."
     },
     {
       "id": "polars2-io-sql-eager",
@@ -3015,6 +3015,70 @@
       "file": "references/review.md",
       "find": "they are not complete stand-alone programs. No real research dataset was used.\n",
       "replace": "they are not complete stand-alone programs. No real research dataset was used in\neither review.\n\n## Polars 2.2.0 re-check (2026-12-07)\n\nSources: the [2.0 upgrade guide](https://docs.pola.rs/releases/upgrade/2/) and the\n[py-2.0.0](https://github.com/pola-rs/polars/releases/tag/py-2.0.0),\n[py-2.1.0](https://github.com/pola-rs/polars/releases/tag/py-2.1.0), and\n[py-2.2.0](https://github.com/pola-rs/polars/releases/tag/py-2.2.0) release notes.\nRun on Linux x86-64 with Python 3.11.2, PyArrow 26.0.1, pandas 3.1.2, NumPy 2.4.6,\nSQLAlchemy 2.1.10, fastexcel 0.22.0, and XlsxWriter 3.3.5, against both 1.44.2\nand 2.2.0:\n\n- Every Python block in this skill, statement by statement on small fixtures. The\n  only new 2.2.0 failure was `read_csv(n_threads=...)`, which 2.0 removed. Eager\n  `group_by`/`unique` output order also varied between two runs of the same\n  version, so it is not a 2.x change.\n- The recipe suite described above: all 22 pass on 1.44.2. On 2.2.0, two fail only\n  on removed parameters (`read_csv(n_threads=...)`, `read_ipc(memory_map=...)`), and\n  `concat(strict=True)` emits a deprecation warning.\n- Targeted checks: a plain `collect()` runs the streaming engine and eager methods\n  do not; a 2-million-row lazy left join keeps the left order on 1.44.2 but not on\n  2.2.0, and `maintain_order=\"left\"` or `Config.set_engine_affinity(\"in-memory\")`\n  restores it; the upgrade guide's lazy `unpivot` reordering reproduces;\n  `concat(how=\"horizontal\")`, `explode`, CSV `schema`/`columns`/headerless naming,\n  the removed APIs, the `Int128` supertype, and string-to-`Time` casts behave as\n  the guide states.\n\nGPU, cloud object stores, remote databases, BigQuery, and throughput or peak memory\nwere not re-checked on 2.2.0.\n"
+    },
+    {
+      "id": "polars2-review-suite-location",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/review.md",
+      "find": "Run `python tests/run_all.py --isolated polars` from the repository. The suite\n",
+      "replace": "The suite is not vendored in this skill. It lives in the upstream\n[K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills)\nrepository as `tests/polars/test_recipes.py`; from a checkout of that repository, run\n`python tests/run_all.py --isolated polars` (needs `uv`; its isolated environment\npins `polars==1.44.2` in `tests/skill-requirements.toml`). The suite\n"
+    },
+    {
+      "id": "polars2-io-json-temporal",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/io_guide.md",
+      "find": "# To serialize a column dictionary explicitly:\nimport json\nfrom pathlib import Path\nPath(\"columns.json\").write_text(json.dumps(df.to_dict(as_series=False)), encoding=\"utf-8\")",
+      "replace": "# To serialize a column dictionary explicitly (default=str writes dates/datetimes as ISO text):\nimport json\nfrom pathlib import Path\nPath(\"columns.json\").write_text(json.dumps(df.to_dict(as_series=False), default=str), encoding=\"utf-8\")"
+    },
+    {
+      "id": "polars2-io-large-date-dtype",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/io_guide.md",
+      "find": "lf = pl.scan_csv(\"large.csv\")  # NOT read_csv\n",
+      "replace": "lf = pl.scan_csv(\"large.csv\", schema_overrides={\"date\": pl.Date})  # NOT read_csv\n"
+    },
+    {
+      "id": "polars2-core-map-elements-dtype",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/core_concepts.md",
+      "find": "map_elements(lambda x: x * 10, return_dtype=pl.Int64)",
+      "replace": "map_elements(lambda x: x * 10.0, return_dtype=pl.Float64)"
+    },
+    {
+      "id": "polars2-bp-projection-join",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/best_practices.md",
+      "find": ".join(other.select(\"category\", \"other_col\"), on=\"category\")",
+      "replace": ".join(other.select(\"category\"), on=\"category\")"
+    },
+    {
+      "id": "polars2-pandas-isna-pipe",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/pandas_migration.md",
+      "find": "`df.filter(pl.col(\"value\").is_null() | pl.col(\"value\").is_nan())`",
+      "replace": "`df.filter(pl.col(\"value\").is_null().or_(pl.col(\"value\").is_nan()))`"
+    },
+    {
+      "id": "polars2-transform-stray-asof-concat",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/transformations.md",
+      "find": "variants coerce to a common supertype, so inspect the result dtype.\n\n#As-of keys must have matching dtypes and be sorted within each `by` group. Polars\ncannot verify grouped sortedness automatically in every case. `nearest` may match\na future observation; choose direction and tolerance according to the study.\n",
+      "replace": "variants coerce to a common supertype, so inspect the result dtype.\n"
+    },
+    {
+      "id": "polars2-transform-stray-asof-perf",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/transformations.md",
+      "find": "result = df1_filtered.join(df2, on=\"id\")  # Smaller join\n```\n\n#As-of keys must have matching dtypes and be sorted within each `by` group. Polars\ncannot verify grouped sortedness automatically in every case. `nearest` may match\na future observation; choose direction and tolerance according to the study.\n",
+      "replace": "result = df1_filtered.join(df2, on=\"id\")  # Smaller join\n```\n"
     }
   ],
   "scanpy": [

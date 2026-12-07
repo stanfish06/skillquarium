@@ -72,7 +72,7 @@ pl_df = pl.DataFrame({"int_col": [1, 2, None, 4]})  # dtype: Int64
 | Multiple conditions | `df[(df["age"] > 25) & (df["city"] == "NY")]` | `df.filter(pl.col("age") > 25, pl.col("city") == "NY")` |
 | Query method | `df.query("age > 25")` | `df.filter(pl.col("age") > 25)` |
 | isin | `df[df["city"].isin(["NY", "LA"])]` | `df.filter(pl.col("city").is_in(["NY", "LA"]))` |
-| isna (float) | `df[df["value"].isna()]` | `df.filter(pl.col("value").is_null() | pl.col("value").is_nan())` |
+| isna (float) | `df[df["value"].isna()]` | `df.filter(pl.col("value").is_null().or_(pl.col("value").is_nan()))` |
 | notna (float) | `df[df["value"].notna()]` | `df.filter(pl.col("value").is_not_null() & pl.col("value").is_not_nan())` |
 
 ### Adding/Modifying Columns

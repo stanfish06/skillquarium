@@ -276,9 +276,11 @@ print(result.explain())  # Shows optimized plan
 ### Streaming Mode
 
 Process data larger than memory. Since Polars 2.0, `collect()` resolves
-`engine="auto"` to the streaming engine, which does not guarantee row order for
-joins, `group_by`, or `unpivot`; set `maintain_order` or `sort` when order matters,
-or opt out with `collect(engine="in-memory")`:
+`engine="auto"` to the streaming engine unless an engine affinity
+(`pl.Config.set_engine_affinity()` or `POLARS_ENGINE_AFFINITY`) selects another.
+Row order of joins, `group_by`, and `unpivot` is not guaranteed by default; set
+`maintain_order` or `sort` when order matters, whichever engine runs the query.
+To run in memory instead, use `collect(engine="in-memory")`:
 
 ```python
 # Explicit engine; plain collect() uses the same engine by default in 2.x
@@ -355,7 +357,7 @@ df.with_columns(
 
 # Bad: Uses Python function (sequential)
 df.with_columns(
-    pl.col("value").map_elements(lambda x: x * 10, return_dtype=pl.Int64)
+    pl.col("value").map_elements(lambda x: x * 10.0, return_dtype=pl.Float64)
 )
 ```
 

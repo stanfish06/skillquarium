@@ -213,10 +213,6 @@ with `how="horizontal_extend"`. Since Polars 2.0, `how="horizontal"` raises
 Validate heights explicitly when needed; a keyed join is safer for sample alignment. `vertical` requires matching schemas; the `*_relaxed`
 variants coerce to a common supertype, so inspect the result dtype.
 
-#As-of keys must have matching dtypes and be sorted within each `by` group. Polars
-cannot verify grouped sortedness automatically in every case. `nearest` may match
-a future observation; choose direction and tolerance according to the study.
-
 ## Concatenation Options
 
 ```python
@@ -540,10 +536,6 @@ matches = df1.join(df2, on="id", how="semi")  # Better than filtering after inne
 df1_filtered = df1.filter(pl.col("active"))
 result = df1_filtered.join(df2, on="id")  # Smaller join
 ```
-
-#As-of keys must have matching dtypes and be sorted within each `by` group. Polars
-cannot verify grouped sortedness automatically in every case. `nearest` may match
-a future observation; choose direction and tolerance according to the study.
 
 ## Concatenation Performance
 

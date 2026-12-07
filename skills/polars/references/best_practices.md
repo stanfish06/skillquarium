@@ -46,7 +46,7 @@ result = (
     .group_by("category")
     .agg(pl.col("value").mean())
     .filter(pl.col("value") > 100)
-    .join(other.select("category", "other_col"), on="category")
+    .join(other.select("category"), on="category")
     .select("category", "value")
 )
 ```
@@ -81,7 +81,9 @@ df = df.with_columns(
 
 ### 4. Use Streaming for Very Large Data
 
-In Polars 2.x a plain `collect()` already runs on the streaming engine. Use
+In Polars 2.x a plain `collect()` already runs on the streaming engine unless an
+engine affinity (`pl.Config.set_engine_affinity()` or `POLARS_ENGINE_AFFINITY`)
+selects another. Use
 streaming to reduce intermediate memory; it is not a memory cap.
 `collect(engine="streaming")` still returns one in-memory DataFrame. High-cardinality
 groups, joins, or unsupported operations may need large state or fall back to the
