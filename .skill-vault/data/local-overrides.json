@@ -2253,6 +2253,30 @@
       "file": "references/usd-validation-runner/references/so-run-validators/references/infrastructure.md",
       "find": ".agents/skills/validators/SKILL.md",
       "replace": ".agents/skills/run-validators/SKILL.md"
+    },
+    {
+      "id": "usd-optimize-invocation-pin",
+      "issue": 1216,
+      "source": "openai/plugins",
+      "file": "references/so-run-operations/references/invocation.md",
+      "find": "usd-optimize/blob/main/.agents/operations/INVOCATION.md",
+      "replace": "usd-optimize/blob/v1.0.3/.agents/operations/INVOCATION.md"
+    },
+    {
+      "id": "usd-optimize-pipelines-pin",
+      "issue": 1216,
+      "source": "openai/plugins",
+      "file": "references/so-run-operations/references/pipelines.md",
+      "find": "usd-optimize/blob/main/.agents/operations/PIPELINES.md",
+      "replace": "usd-optimize/blob/v1.0.3/.agents/operations/PIPELINES.md"
+    },
+    {
+      "id": "usd-optimize-operation-guide-pin",
+      "issue": 1216,
+      "source": "openai/plugins",
+      "file": "references/upstreams/usd-optimize.md",
+      "find": "- Upstream web URL template: `https://github.com/NVIDIA-omniverse/usd-optimize/blob/main/.agents/operations/<operation-key>.md`",
+      "replace": "- Upstream web URL template: `https://github.com/NVIDIA-omniverse/usd-optimize/blob/v1.0.3/.agents/operations/<operation-key>.md` (pinned: `.agents/operations/` was removed from `main` in v1.1.0, which moved operation docs to `docs/operations/<operation-key>.rst`; tag `v1.0.3` matches the 110.1.0 prebuilt package above)"
     }
   ],
   "cloudflare": [
