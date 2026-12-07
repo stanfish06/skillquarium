@@ -56,6 +56,7 @@ created: 2026-06-10
 - [proteinmpnn-nim](../../notes/drug-discovery-chem/proteinmpnn-nim.md) — Run ProteinMPNN inverse folding via NVIDIA NIM to design protein sequences for a target backbone
 - [render-docker](../../notes/hosting-edge-platforms/render-docker.md) — Builds and deploys Docker containers on Render—Dockerfiles, multi-stage builds, Blueprint Docker fields, private registries, layer caching, and platform constraints
 - [rfdiffusion-nim](../../notes/drug-discovery-chem/rfdiffusion-nim.md) — Run RFDiffusion protein backbone design via NVIDIA NIM
+- [tailscale](../../notes/cloud-devops/tailscale.md) — Guide for installing, configuring, and managing Tailscale, headscale, and the Tailscale product family
 - [zoom-video-sdk-linux](../../notes/saas-platforms/zoom-video-sdk-linux.md) — Zoom Video SDK for Linux - C++ headless bots, raw audio/video capture/injection, Qt/GTK integration, Docker support
 
 %% ---8<--- personal notes below are preserved on re-run ---8<--- %%

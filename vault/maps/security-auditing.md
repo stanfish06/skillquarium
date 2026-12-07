@@ -14,7 +14,7 @@ created: 2026-06-13
 
 **Related maps:** [Cloud, Infra & MLOps](cloud-devops.md) | [Vault, Skills & Workflow Meta](vault-meta.md) | [Analytics Engineering & LLM Operations](analytics-engineering.md) | [Web Automation, Frontend & Design](web-automation-frontend.md) | [.NET & C# Development](dotnet-development.md)
 
-## Skills (97)
+## Skills (98)
 
 - [aflpp](../notes/security-auditing/aflpp.md) — Sets up and runs AFL++ for multi-core fuzzing of C/C++ projects built with afl-clang-fast or afl-gcc-fast
 - [agentic-actions-auditor](../notes/security-auditing/agentic-actions-auditor.md) — Audits GitHub Actions workflows for security vulnerabilities in AI agent integrations including Claude Code Action, Gemini CLI, OpenAI Codex, and GitHub AI Inference
@@ -34,6 +34,7 @@ created: 2026-06-13
 - [cargo-fuzz](../notes/security-auditing/cargo-fuzz.md) — Sets up and runs cargo-fuzz, the standard fuzzing tool for Cargo-based Rust projects
 - [case-review](../notes/security-auditing/case-review.md) — Reviews a reverse-skill case package for scope readiness, Evidence to Finding to Path traceability, work item coverage, timeline references, and optional artifact hash integrity before...
 - [check-npm](../notes/security-auditing/check-npm.md) — Audit a JavaScript/TypeScript repo's npm, yarn, or pnpm configuration for supply-chain hardening: tool version, lifecycle scripts, unsafe dependency protocols, and minimum release age...
+- [clerk-setup](../notes/security-auditing/clerk-setup.md) — Set up Clerk authentication in any project with the Clerk plugin, the Clerk CLI, and official framework quickstarts
 - [cloud-k8s](../notes/security-auditing/cloud-k8s.md) — Use for authorized cloud, container, and Kubernetes security assessment including metadata SSRF, IAM misconfig, container escape paths, and cluster RBAC review
 - [code-audit](../notes/security-auditing/code-audit.md) — Use for authorized source-code security review and SAST workflows including Semgrep, CodeQL patterns, dangerous API hunting, and fix verification
 - [code-maturity-assessor](../notes/security-auditing/code-maturity-assessor.md) — Systematic code maturity assessment using Trail of Bits' 9-category framework
