@@ -6,8 +6,8 @@
   "nodes": 2353,
   "edges": 17102,
   "generic_names_blocked": 32,
-  "tier1_edges": 5092,
-  "tier2_edges": 806,
+  "tier1_edges": 5093,
+  "tier2_edges": 805,
   "alias_edges": 4764,
   "discipline_edges": 599,
   "ambiguous_aliases": 36,
@@ -92481,6 +92481,15 @@
   {
    "src": "hex",
    "rel": "references",
+   "dst": "open-notebook",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "hex named in open-notebook/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "hex",
+   "rel": "references",
    "dst": "protocol-reverse",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -126285,10 +126294,10 @@
   {
    "src": "open-notebook",
    "rel": "references",
-   "dst": "query",
+   "dst": "hex",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "query referenced in code/link context in open-notebook/SKILL.md",
+   "justification": "hex named in open-notebook/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -143281,15 +143290,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "query referenced in code/link context in officecli/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "query",
-   "rel": "references",
-   "dst": "open-notebook",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "query referenced in code/link context in open-notebook/SKILL.md",
    "status": "accepted"
   },
   {
