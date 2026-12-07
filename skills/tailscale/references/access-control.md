@@ -138,7 +138,7 @@ Control Tailscale SSH access:
 ]
 ```
 
-Actions: `accept` (allow), `check` (require re-authentication), `deny`.
+Actions: `accept` (allow) and `check` (require re-authentication). There is no SSH `deny` action: restrict access by narrowing or removing the `accept`/`check` rules that would allow the connection.
 
 ### Auto-approvers
 
