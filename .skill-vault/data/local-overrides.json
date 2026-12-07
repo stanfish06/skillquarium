@@ -1016,6 +1016,79 @@
       "replace": "videosdk-ui-toolkit"
     }
   ],
+  "ukb-topmed-phewas-skill": [
+    {
+      "id": "fetch-null-and-candidates",
+      "issue": 1192,
+      "source": "openai/plugins",
+      "file": "scripts/ukb_topmed_phewas.py",
+      "find": "    resp.raise_for_status()\n    return resp.json(), resp.status_code\n",
+      "replace": "    resp.raise_for_status()\n    # UKB-TOPMed answers an absent variant with HTTP 200 and a body of `null`.\n    return resp.json(), resp.status_code\n\n\ndef candidate_variants(parsed: dict[str, Any], rsid_alts: list[str]) -> list[dict[str, Any]]:\n    \"\"\"The resolved variant, then one record per other alternate allele of an rsID.\"\"\"\n    out = [parsed]\n    for alt in rsid_alts:\n        if not alt or alt == parsed.get(\"alt\"):\n            continue\n        record = build_variant_record(parsed[\"chr\"], parsed[\"pos\"], parsed.get(\"ref\"), alt)\n        if record.get(\"canonical\"):\n            out.append(record)\n    return out\n"
+    },
+    {
+      "id": "import-build-variant-record",
+      "issue": 1192,
+      "source": "openai/plugins",
+      "file": "scripts/ukb_topmed_phewas.py",
+      "find": "    VariantResolutionError,\n    extract_variant_input,",
+      "replace": "    VariantResolutionError,\n    build_variant_record,\n    extract_variant_input,"
+    },
+    {
+      "id": "probe-every-alt",
+      "issue": 1192,
+      "source": "openai/plugins",
+      "file": "scripts/ukb_topmed_phewas.py",
+      "find": "    session = requests.Session()\n    try:\n        data, status_code = fetch_variant(session, parsed[\"canonical\"], timeout_sec)\n    except requests.RequestException as exc:",
+      "replace": "    session = requests.Session()\n    candidates = candidate_variants(parsed, list(resolution.get(\"rsid_alts\") or []))\n    attempted: list[str] = []\n    hits: list[tuple[dict[str, Any], Any]] = []\n    try:\n        for candidate in candidates:\n            attempted.append(candidate[\"canonical\"])\n            candidate_data, _status = fetch_variant(session, candidate[\"canonical\"], timeout_sec)\n            if candidate_data is not None:\n                hits.append((candidate, candidate_data))\n    except requests.RequestException as exc:"
+    },
+    {
+      "id": "single-match-or-ambiguous",
+      "issue": 1192,
+      "source": "openai/plugins",
+      "file": "scripts/ukb_topmed_phewas.py",
+      "find": "        return 1\n\n    variant_url = f\"{UKB_TOPMED_BASE}/variant/{parsed['canonical']}\"",
+      "replace": "        return 1\n\n    if len(hits) > 1:\n        found = \", \".join(\n            f\"{c['canonical']} ({len(extract_associations(d))} associations)\" for c, d in hits\n        )\n        sys.stdout.write(\n            json.dumps(\n                error(\n                    \"ambiguous_variant\",\n                    f\"{resolution['input']['value']} matches more than one UKB-TOPMed variant: \"\n                    f\"{found}. Re-run with an explicit `grch38` chr:pos-ref-alt for the allele \"\n                    \"of interest.\",\n                    warnings,\n                )\n            )\n        )\n        return 1\n    data = None\n    if hits:\n        parsed, data = hits[0]\n        if len(attempted) > 1:\n            warnings.append(\n                f\"Tried {', '.join(attempted)}; only {parsed['canonical']} is in UKB-TOPMed.\"\n            )\n\n    variant_url = f\"{UKB_TOPMED_BASE}/variant/{parsed['canonical']}\""
+    },
+    {
+      "id": "null-body-not-found",
+      "issue": 1192,
+      "source": "openai/plugins",
+      "file": "scripts/ukb_topmed_phewas.py",
+      "find": "    if status_code == 404:\n        warnings.append(\"Variant not found in UKB-TOPMed PheWAS API (HTTP 404).\")",
+      "replace": "    if data is None:\n        warnings.append(\n            \"Variant not found in UKB-TOPMed PheWAS API; tried \"\n            + \", \".join(attempted)\n            + \". UKB-TOPMed answers an absent variant with HTTP 200 and a body of `null`.\"\n        )"
+    },
+    {
+      "id": "rsid-multiallelic-warning",
+      "issue": 1192,
+      "source": "openai/plugins",
+      "file": "scripts/variant_resolution.py",
+      "find": "        alt = alts[0] if alts else None\n\n        g37 = None",
+      "replace": "        alt = alts[0] if alts else None\n        if len(alts) > 1:\n            warnings.append(\n                f\"{rsid} is multi-allelic (alts {alts}); every alternate is probed and only a \"\n                \"single matching variant is reported.\"\n            )\n\n        g37 = None"
+    },
+    {
+      "id": "rsid-alts-from-resolve-variant",
+      "issue": 1192,
+      "source": "openai/plugins",
+      "file": "scripts/variant_resolution.py",
+      "find": "            \"grch38\": g38,\n            \"warnings\": warnings,\n        }\n\n    if input_type not in",
+      "replace": "            \"grch38\": g38,\n            \"rsid_alts\": list(alts),\n            \"warnings\": warnings,\n        }\n\n    if input_type not in"
+    },
+    {
+      "id": "rsid-alts-from-resolve-query",
+      "issue": 1192,
+      "source": "openai/plugins",
+      "file": "scripts/variant_resolution.py",
+      "find": "        \"grch38\": resolved.get(\"grch38\"),\n        \"warnings\": list(resolved.get(\"warnings\") or []),\n    }",
+      "replace": "        \"grch38\": resolved.get(\"grch38\"),\n        \"rsid_alts\": list(resolved.get(\"rsid_alts\") or []),\n        \"warnings\": list(resolved.get(\"warnings\") or []),\n    }"
+    },
+    {
+      "id": "skill-md-multiallelic-rules",
+      "issue": 1192,
+      "source": "openai/plugins",
+      "find": "- Surface the canonical queried variant, total association count, and whether the results were truncated.\n",
+      "replace": "- Surface the canonical queried variant, total association count, whether the results were truncated, and every entry in `warnings`.\n- An rsID is probed against every alternate allele Ensembl lists, since UKB-TOPMed may hold only one of them (rs7903146 is C/G/T; only `10:112998590-C-T` is present). Report the canonical variant the counts came from. On `ambiguous_variant`, ask which allele is wanted and re-run with an explicit `grch38` variant.\n"
+    }
+  ],
   "umap-learn": [
     {
       "id": "umap-060-not-current-stable-install",

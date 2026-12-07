@@ -21,6 +21,7 @@ from typing import Any
 import requests
 from variant_resolution import (
     VariantResolutionError,
+    build_variant_record,
     extract_variant_input,
     resolve_query_variant,
 )
@@ -86,7 +87,20 @@ def fetch_variant(
     if resp.status_code == 404:
         return None, 404
     resp.raise_for_status()
+    # UKB-TOPMed answers an absent variant with HTTP 200 and a body of `null`.
     return resp.json(), resp.status_code
+
+
+def candidate_variants(parsed: dict[str, Any], rsid_alts: list[str]) -> list[dict[str, Any]]:
+    """The resolved variant, then one record per other alternate allele of an rsID."""
+    out = [parsed]
+    for alt in rsid_alts:
+        if not alt or alt == parsed.get("alt"):
+            continue
+        record = build_variant_record(parsed["chr"], parsed["pos"], parsed.get("ref"), alt)
+        if record.get("canonical"):
+            out.append(record)
+    return out
 
 
 def extract_associations(data: Any) -> list[Any]:
@@ -145,8 +159,15 @@ def main() -> int:
         return 1
 
     session = requests.Session()
+    candidates = candidate_variants(parsed, list(resolution.get("rsid_alts") or []))
+    attempted: list[str] = []
+    hits: list[tuple[dict[str, Any], Any]] = []
     try:
-        data, status_code = fetch_variant(session, parsed["canonical"], timeout_sec)
+        for candidate in candidates:
+            attempted.append(candidate["canonical"])
+            candidate_data, _status = fetch_variant(session, candidate["canonical"], timeout_sec)
+            if candidate_data is not None:
+                hits.append((candidate, candidate_data))
     except requests.RequestException as exc:
         sys.stdout.write(json.dumps(error("network_error", f"UKB-TOPMed request failed: {exc}")))
         return 1
@@ -155,6 +176,30 @@ def main() -> int:
             json.dumps(error("invalid_response", f"UKB-TOPMed returned non-JSON: {exc}"))
         )
         return 1
+
+    if len(hits) > 1:
+        found = ", ".join(
+            f"{c['canonical']} ({len(extract_associations(d))} associations)" for c, d in hits
+        )
+        sys.stdout.write(
+            json.dumps(
+                error(
+                    "ambiguous_variant",
+                    f"{resolution['input']['value']} matches more than one UKB-TOPMed variant: "
+                    f"{found}. Re-run with an explicit `grch38` chr:pos-ref-alt for the allele "
+                    "of interest.",
+                    warnings,
+                )
+            )
+        )
+        return 1
+    data = None
+    if hits:
+        parsed, data = hits[0]
+        if len(attempted) > 1:
+            warnings.append(
+                f"Tried {', '.join(attempted)}; only {parsed['canonical']} is in UKB-TOPMed."
+            )
 
     variant_url = f"{UKB_TOPMED_BASE}/variant/{parsed['canonical']}"
     saved_raw_output_path: str | None = None
@@ -167,8 +212,12 @@ def main() -> int:
             return 1
         saved_raw_output_path = str(raw_path)
 
-    if status_code == 404:
-        warnings.append("Variant not found in UKB-TOPMed PheWAS API (HTTP 404).")
+    if data is None:
+        warnings.append(
+            "Variant not found in UKB-TOPMed PheWAS API; tried "
+            + ", ".join(attempted)
+            + ". UKB-TOPMed answers an absent variant with HTTP 200 and a body of `null`."
+        )
         output = {
             "ok": True,
             "source": "ukb-topmed",

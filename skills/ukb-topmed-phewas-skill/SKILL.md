@@ -14,7 +14,8 @@ description: Fetch compact UKB-TOPMed PheWAS summaries for single variants by ac
 ## Execution behavior
 - Return concise markdown summaries from the script JSON by default.
 - Return the JSON verbatim only if the user explicitly asks for machine-readable output.
-- Surface the canonical queried variant, total association count, and whether the results were truncated.
+- Surface the canonical queried variant, total association count, whether the results were truncated, and every entry in `warnings`.
+- An rsID is probed against every alternate allele Ensembl lists, since UKB-TOPMed may hold only one of them (rs7903146 is C/G/T; only `10:112998590-C-T` is present). Report the canonical variant the counts came from. On `ambiguous_variant`, ask which allele is wanted and re-run with an explicit `grch38` variant.
 - Increase `max_results` gradually instead of asking for large association dumps in one call.
 
 ## Input
