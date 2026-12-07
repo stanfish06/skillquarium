@@ -5757,6 +5757,56 @@
       "replace": "    \"@zoom/meetingsdk\": \"6.0.2-zfg\""
     }
   ],
+  "zoom-oauth": [
+    {
+      "id": "sample-repo-renamed",
+      "issue": 1499,
+      "source": "openai/plugins",
+      "file": "examples/device-flow.md",
+      "find": "https://github.com/zoom/oauth-sample-app",
+      "replace": "https://github.com/zoom/zoom-oauth-sample-app"
+    },
+    {
+      "id": "sample-repo-renamed",
+      "issue": 1499,
+      "source": "openai/plugins",
+      "file": "examples/pkce-implementation.md",
+      "find": "https://github.com/zoom/oauth-sample-app",
+      "replace": "https://github.com/zoom/zoom-oauth-sample-app"
+    },
+    {
+      "id": "sample-repo-renamed",
+      "issue": 1499,
+      "source": "openai/plugins",
+      "file": "examples/s2s-oauth-basic.md",
+      "find": "https://github.com/zoom/oauth-sample-app",
+      "replace": "https://github.com/zoom/zoom-oauth-sample-app"
+    },
+    {
+      "id": "sample-repo-renamed",
+      "issue": 1499,
+      "source": "openai/plugins",
+      "file": "examples/token-refresh.md",
+      "find": "https://github.com/zoom/oauth-sample-app",
+      "replace": "https://github.com/zoom/zoom-oauth-sample-app"
+    },
+    {
+      "id": "sample-repo-renamed",
+      "issue": 1499,
+      "source": "openai/plugins",
+      "file": "examples/user-oauth-basic.md",
+      "find": "https://github.com/zoom/oauth-sample-app",
+      "replace": "https://github.com/zoom/zoom-oauth-sample-app"
+    },
+    {
+      "id": "sample-repo-renamed",
+      "issue": 1499,
+      "source": "openai/plugins",
+      "file": "examples/user-oauth-mysql.md",
+      "find": "https://github.com/zoom/oauth-sample-app",
+      "replace": "https://github.com/zoom/zoom-oauth-sample-app"
+    }
+  ],
   "langfuse": [
     {
       "id": "forward-looking-cli-package-rename",
