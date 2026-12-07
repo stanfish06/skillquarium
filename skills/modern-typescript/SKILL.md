@@ -33,8 +33,27 @@ npx tsc --noEmit             # type-check only (bundler does the emit)
 
 **7.0 ships no programmatic API** (one is planned for 7.1). Tools that `import "typescript"`
 (typescript-eslint, editor plugins, Vue/Svelte/Astro/MDX/Angular template checking) still need
-6.0. Install the `@typescript/typescript6` compatibility package, which provides a `tsc6`
-executable and re-exports the 6.0 API. Or stay on `typescript@6` until your toolchain supports 7.
+the 6.0 API. The `@typescript/typescript6` compatibility package re-exports it and provides a
+`tsc6` executable, but adding it next to `typescript@7` is not enough: those tools resolve the
+`typescript` specifier, which would still be the API-less 7.0. Use npm aliases instead: point
+`typescript` at the compatibility package and install 7.0 under another name, so tools get the
+6.0 API while `npx tsc` runs 7.0:
+
+```bash
+npm i -D typescript@npm:@typescript/typescript6@^6.0.2 @typescript/native@npm:typescript@^7.0.2
+```
+
+```json
+{
+  "devDependencies": {
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
+  }
+}
+```
+
+With only the `typescript` alias you get `tsc6` and no 7.0 `tsc`. Or stay on `typescript@6` until
+your toolchain supports 7.
 
 **Defaults changed in 6.0 (and kept in 7.0):** `strict` is `true`, `module` is `esnext`, `target`
 is the newest ES version (`es2025`), `noUncheckedSideEffectImports` is `true`, `rootDir` is the
