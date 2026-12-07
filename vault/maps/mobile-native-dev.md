@@ -34,7 +34,7 @@ created: 2026-08-09
 - [expo-ui-jetpack-compose](../notes/mobile-native-dev/expo-ui-jetpack-compose.md) — `@expo/ui/jetpack-compose` package lets you use Jetpack Compose Views and modifiers in your app
 - [expo-ui-swift-ui](../notes/mobile-native-dev/expo-ui-swift-ui.md) — `@expo/ui/swift-ui` package lets you use SwiftUI Views and modifiers in your app
 - [ios-app-intents](../notes/mobile-native-dev/ios-app-intents.md) — Design App Intents, app entities, and App Shortcuts for iOS system surfaces
-- [ios-debugger-agent](../notes/mobile-native-dev/ios-debugger-agent.md) — Build, run, and debug iOS apps on Simulator with XcodeBuildMCP
+- [ios-debugger-agent](../notes/mobile-native-dev/ios-debugger-agent.md) — Build, run, and debug iOS apps on Simulator with MobileBuildMCP (formerly XcodeBuildMCP)
 - [ios-ettrace-performance](../notes/mobile-native-dev/ios-ettrace-performance.md) — Capture and interpret iOS Simulator ETTrace profiles
 - [ios-memgraph-leaks](../notes/mobile-native-dev/ios-memgraph-leaks.md) — Capture and inspect iOS leaks and memgraphs
 - [ios-simulator-browser](../notes/mobile-native-dev/ios-simulator-browser.md) — Mirror an iOS Simulator into the Codex in-app browser and render SwiftUI previews from importable Swift packages in that simulator with hot reload
