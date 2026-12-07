@@ -1,7 +1,8 @@
 # General signal processing
 
 Checked **2026-10-01** against NeuroKit2 0.2.13, its stable wheel, tagged
-source, and the live signal API page (`0.2.13.dev214`).
+source, and the live signal API page (`0.2.13.dev214`). Re-checked **2026-12-07**
+against the 0.3.0 wheel/source, its NEWS, and the live page (`0.3.1.dev4`).
 
 ## Start with a signal contract
 
@@ -15,7 +16,7 @@ For every channel retain:
 - the exact NeuroKit2 function, method, parameters, and package version.
 
 `signal_sanitize()` does **not** clean artifacts or interpolate missing values. In
-0.2.13 it resets an indexed pandas Series to a default index.
+0.2.13 and 0.3.0 it returns a NumPy array, dropping any pandas index.
 
 ## Safe preprocessing order
 
@@ -32,7 +33,7 @@ Do not use a filter to “fix” clipping, sensor detachment, dropped packets, o
 Do not interpolate event markers, quality flags, or peak indicator vectors as
 continuous amplitudes.
 
-## Verified 0.2.13 interfaces
+## Verified 0.3.0 interfaces (unchanged from 0.2.13)
 
 | Function | Stable behavior relevant to schemas |
 |---|---|
@@ -52,7 +53,7 @@ continuous amplitudes.
 | `signal_decompose()` | Returns a component array; stable methods are EMD and SSA, not a component dictionary. |
 | `signal_changepoints()` | Implements PELT and returns change-point sample indices. |
 
-Never unpack `signal_psd()` into `(psd, frequencies)` in 0.2.13:
+Never unpack `signal_psd()` into `(psd, frequencies)` in 0.3.0:
 
 ```python
 psd = nk.signal_psd(
@@ -69,6 +70,12 @@ power = psd["Power"]
 `normalize=True` scales by maximum PSD power. It is not physical calibration. Use
 `normalize=False` when absolute spectral units are required and derive those units from
 the acquisition and estimator.
+
+0.3.0 changed values of related helpers: `signal_detrend(method="tarvainen2002")`
+now detrends the final samples (#1198), `signal_interpolate(method="monotone_cubic")`
+fills every out-of-range sample (#1227), `signal_recompose()` applies `keep_sd` to the
+reconstruction (#1221), and `standardize(robust=True)` scales each column by its own
+MAD (#1229). Recompute affected 0.2.13 outputs instead of comparing them.
 
 ## Filtering and resampling
 
@@ -98,7 +105,7 @@ resampled = nk.signal_resample(
 )
 ```
 
-Downsampling requires anti-alias filtering. In 0.2.13 the default `interpolation`
+Downsampling requires anti-alias filtering. In 0.3.0 the default `interpolation`
 method uses spline interpolation (`scipy.ndimage.zoom`), not an anti-alias low-pass
 filter. Use a suitable explicit filter before decimation or a validated filtered
 resampler such as `poly`; check attenuation above the new Nyquist frequency.
@@ -156,9 +163,9 @@ python skills/neurokit2/scripts/inspect_signal.py \
   --columns ECG --time-column time_s --units ECG=mV
 ```
 
-## Sources checked 2026-10-01
+## Sources checked 2026-10-01 (release items 2026-12-07)
 
 - [Official signal API](https://neuropsychology.github.io/NeuroKit/functions/signal.html)
-- [Stable v0.2.13 source tag](https://github.com/neuropsychology/NeuroKit/tree/v0.2.13/neurokit2/signal)
+- [Stable v0.3.0 source tag](https://github.com/neuropsychology/NeuroKit/tree/v0.3.0/neurokit2/signal)
 - [NeuroKit2 main paper](https://doi.org/10.3758/s13428-020-01516-y)
 - [Lipponen & Tarvainen (2019), peak correction](https://doi.org/10.1080/03091902.2019.1640306)

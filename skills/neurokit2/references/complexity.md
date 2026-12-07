@@ -2,10 +2,11 @@
 
 Checked **2026-10-01** against NeuroKit2 0.2.13 stable runtime/source,
 the official Complexity API, and the NeuroKit2 complexity comparison paper.
+Re-checked **2026-12-07** against 0.3.0 runtime/source and its NEWS.
 
 ## Return convention changed from older examples
 
-Most stable 0.2.13 complexity functions return:
+Most stable 0.3.0 complexity functions return:
 
 ```python
 value, info = function(signal, ...)
@@ -41,8 +42,8 @@ features, details = nk.complexity(
 )
 ```
 
-The default does not compute “all complexity measures.” The pinned 0.2.13 probe
-returned a one-row DataFrame with 15 columns:
+The default does not compute “all complexity measures.” The pinned 0.3.0 probe
+(same as 0.2.13) returned a one-row DataFrame with 15 columns:
 
 ```text
 AttEn, BubbEn, CWPEn, Hjorth, LL,
@@ -114,6 +115,9 @@ Some values are corrected/normalized by default (for example corrected permutati
 entropy). Record every parameter and logarithm base. Entropy values from different
 algorithms/normalizations are not interchangeable.
 
+`entropy_spectral(..., sampling_rate=...)` raised a `TypeError` in 0.2.13; 0.3.0
+forwards the rate so `min_frequency`/`max_frequency` are in Hz (#1219).
+
 ### Fractals
 
 Stable functions include Katz, Higuchi, Petrosian, Sevcik, NLD, PSD slope, Hurst,
@@ -123,6 +127,11 @@ correlation dimension, DFA/MFDFA, density, line length, and tMF.
 DataFrame-like multifractal summary. Report scales, overlap, integration, detrending
 order, q values, and fit diagnostics. Do not interpret alpha values without checking
 which regime and preprocessing generated them.
+
+0.3.0 makes the near-zero segment-variance threshold relative to the signal scale
+(#1208, #1209). Values can shift for negative `q` and for small-amplitude signals:
+a probe scaled to 1e-4 units moved monofractal alpha 0.577 → 0.600, while unit and
+1e3 scales were unchanged. Do not compare such 0.2.13 DFA/MFDFA values with 0.3.0.
 
 ### Lyapunov and RQA
 
@@ -202,10 +211,10 @@ Record:
 - surrogate/null and sensitivity results; and
 - multiplicity control and participant-level statistical design.
 
-## Sources checked 2026-10-01
+## Sources checked 2026-10-01 (release items 2026-12-07)
 
 - [Official Complexity API](https://neuropsychology.github.io/NeuroKit/functions/complexity.html)
-- [Stable v0.2.13 complexity source](https://github.com/neuropsychology/NeuroKit/tree/v0.2.13/neurokit2/complexity)
+- [Stable v0.3.0 complexity source](https://github.com/neuropsychology/NeuroKit/tree/v0.3.0/neurokit2/complexity)
 - [Makowski et al. (2022), empirical comparison using NeuroKit2](https://doi.org/10.3390/e24081036)
 - [Richman & Moorman (2000), sample entropy](https://doi.org/10.1152/ajpheart.2000.278.6.H2039)
 - [Peng et al. (1995), DFA](https://doi.org/10.1063/1.166141)

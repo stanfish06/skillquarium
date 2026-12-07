@@ -2,6 +2,7 @@
 
 Checked **2026-10-01** against NeuroKit2 0.2.13 stable source/runtime,
 the live ECG API, and current psychophysiology measurement guidance.
+Re-checked **2026-12-07** against 0.3.0 runtime/source and its NEWS.
 
 ## Acquisition contract
 
@@ -16,7 +17,7 @@ at least 125 Hz and regards 500 Hz as conservative for HRV timing, but this is n
 universal validation threshold. Validate the complete acquisition and detector on
 representative signals; morphology/delineation often uses 250–1000 Hz.
 
-## `ecg_process()` in stable 0.2.13
+## `ecg_process()` in 0.3.0
 
 ```python
 signals, info = nk.ecg_process(
@@ -54,10 +55,15 @@ This is a verified default schema, not a universal promise. Persist
 R-peaks, `ECG_fixpeaks_*` diagnostics, sampling rate, methods, and delineated wave
 indices. It is not nested under an `ECG` key.
 
+When no R-peak is detected, 0.3.0 `ecg_process()`, `ecg_delineate()`, `ecg_phase()`,
+and `ecg_quality()` warn and return NaN/empty outputs (#1185); 0.2.13 raised. Check
+`len(info["ECG_R_Peaks"])` rather than relying on an exception.
+
 ## Cleaning and R-peak methods
 
 High-level methods documented for `ecg_process()` include `neurokit`,
-`pantompkins1985`, `hamilton2002`, `elgendi2010`, and `engzeemod2012`.
+`pantompkins1985`, `hamilton2002`, `elgendi2010`, `elgendi2013` (new in 0.3.0;
+#1202, #1232), and `engzeemod2012`.
 `ecg_clean()` and lower-level peak detection expose additional methods. A cleaning
 method and detector encode different assumptions; do not select whichever produces
 the expected group effect.
@@ -88,7 +94,7 @@ Validate:
 
 ## Peak correction
 
-`ecg_process()` always requests Lipponen–Tarvainen correction in 0.2.13. Inspect:
+`ecg_process()` always requests Lipponen–Tarvainen correction in 0.3.0. Inspect:
 
 ```python
 uncorrected = info["ECG_R_Peaks_Uncorrected"]
@@ -143,7 +149,9 @@ delineation_signals, waves = nk.ecg_delineate(
 
 The first object is a same-length marker DataFrame; the second is a dict of wave sample
 indices. Stable methods include `peak`, `prominence`, `cwt`, and `dwt`. Missing wave
-indices may be NaN. Validate every wave endpoint needed for an interval/morphology
+indices may be NaN. In 0.3.0 DWT P/T candidate selection is scale-free, so P/T waves
+and derived onsets/offsets can differ from 0.2.13 for signals in original units
+(#1210, #1220). Validate every wave endpoint needed for an interval/morphology
 claim; R-peak accuracy does not validate P/T delineation.
 
 ## Phase and event-related analysis
@@ -187,10 +195,10 @@ python skills/neurokit2/scripts/ecg_hrv_pipeline.py \
 The helper rejects missing/non-finite samples instead of silently interpolating them,
 reports observed schemas and correction categories, and gates longer HRV domains.
 
-## Sources checked 2026-10-01
+## Sources checked 2026-10-01 (release items 2026-12-07)
 
 - [Official ECG API](https://neuropsychology.github.io/NeuroKit/functions/ecg.html)
-- [Stable v0.2.13 `ecg_process` source](https://github.com/neuropsychology/NeuroKit/blob/v0.2.13/neurokit2/ecg/ecg_process.py)
+- [Stable v0.3.0 `ecg_process` source](https://github.com/neuropsychology/NeuroKit/blob/v0.3.0/neurokit2/ecg/ecg_process.py)
 - [Quigley et al. (2024), HR/HRV measurement guidelines](https://doi.org/10.1111/psyp.14604)
 - [Laborde et al. (2017), HRV planning/reporting](https://doi.org/10.3389/fpsyg.2017.00213)
 - [Lipponen & Tarvainen (2019), correction algorithm](https://doi.org/10.1080/03091902.2019.1640306)

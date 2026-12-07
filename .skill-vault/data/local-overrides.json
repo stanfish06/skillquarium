@@ -230,6 +230,774 @@
       "replace": "model: \"claude-sonnet-5-5\","
     }
   ],
+  "neurokit2": [
+    {
+      "id": "nk030-skill-1",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "compatibility: Python 3.10+ and uv; pinned workflows use NeuroKit2 0.2.13. Core processing needs NumPy, SciPy, pandas<3, scikit-learn, matplotlib, PyWavelets, requests, and setuptools; selected EEG, cvxEDA, plotting, file-format, and RQA features need separately locked optional packages.\n",
+      "replace": "compatibility: Python 3.10+ and uv; pinned workflows use NeuroKit2 0.3.0. Core processing needs NumPy>=2, SciPy, pandas>=2, scikit-learn, matplotlib, PyWavelets, requests, and setuptools<82; selected EEG, cvxEDA, plotting, file-format, and RQA features need separately locked optional packages.\n"
+    },
+    {
+      "id": "nk030-skill-2",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "  version: \"1.4\"\n  last-reviewed: \"2026-10-01\"\n",
+      "replace": "  version: \"1.5\"\n  last-reviewed: \"2026-12-07\"\n"
+    },
+    {
+      "id": "nk030-skill-3",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "snapshot was checked on **2026-10-01** against:\n\n- stable PyPI **0.2.13**, released 2026-03-02;\n- Python metadata (`>=3.10`; classifiers 3.10–3.14) and wheel dependencies;\n- GitHub release notes/tags, `NEWS.rst`, source at tag `v0.2.13`;\n- official API pages/examples (the live site identified itself as\n  `0.2.13.dev214`); and\n- pinned 0.2.13 runtime signatures and synthetic output schemas.\n\nThe current wheel requires `pandas<3.0.0`. The refreshed core checks use Python 3.13,\nNumPy 2.5.3, and pandas 2.3.3; forcing pandas 3 conflicts with upstream metadata.\n",
+      "replace": "snapshot was checked on **2026-10-01** against 0.2.13 and re-checked on\n**2026-12-07** against:\n\n- stable PyPI **0.3.0**, released 2026-11-01 (previous stable: 0.2.13, 2026-03-02);\n- Python metadata (`>=3.10`; NEWS reports 3.10–3.14 tested) and wheel dependencies;\n- GitHub release notes/tags, `NEWS.rst`, and the `v0.2.13...v0.3.0` source diff;\n- official API pages/examples (the live site identified itself as\n  `0.3.1.dev4`); and\n- 0.3.0 runtime signatures and synthetic output schemas, compared with 0.2.13.\n\n0.3.0 dropped the `pandas<3` cap (it requires pandas>=2, NumPy>=2, setuptools<82).\nThe 0.3.0 re-check used Python 3.11.2, NumPy 2.4.6, SciPy 1.17.1, and both pandas\n3.1.2 and 2.3.3, which gave identical probe results; still pin pandas in the lock.\n"
+    },
+    {
+      "id": "nk030-skill-4",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "uv pip install \"neurokit2==0.2.13\"\n```\n",
+      "replace": "uv pip install \"neurokit2==0.3.0\"\n```\n\n### 0.2.13 and 0.3.0 results are not interchangeable\n\n0.3.0 bug fixes change computed values. Do not pool or compare numbers produced by\n0.2.13 with 0.3.0 results for the outputs below; recompute both under one version\nand report the version with every result:\n\n- `HRV_SDANN*`/`HRV_SDNNI*` (last RR interval kept per window, real interval\n  timestamps; #1213, #1215), `HRV_TINN` (#1216), and `HRV_PSS` (#1214);\n- `RSA_PorgesBohrer`, now heart-period based, ln(ms²), and positive (#1230, #1231);\n- `EMG_Amplitude` and threshold activations at rates other than 1000 Hz (#1211);\n- `rsp_intervalrelated()` phase durations for time-indexed epochs (#1196, #1201) and\n  `rsp_rvt()` `power2020`/`birn2006` at rates other than 1000 Hz (#1233);\n- `eda_process(amplitude_min=...)`, which 0.2.13 silently ignored (#1197, #1203);\n- `fractal_dfa()` with negative `q` or small-amplitude signals (#1208, #1209);\n- `ecg_delineate(method=\"dwt\")` P/T waves in original units (#1210, #1220);\n- `epochs_create(events=None)` block count (#1222) and per-event-start\n  baselines (#1223); microstate segmentation, labels, and GEV (#1199);\n- `standardize(robust=True)` on several columns (#1229),\n  `signal_detrend(method=\"tarvainen2002\")` (#1198), and `signal_recompose()` (#1221);\n- `*_intervalrelated()` outputs, which in 0.2.13 could carry features (e.g.\n  `HRV_DFA_alpha2`) over from a previous call and stored `ecg_intervalrelated()` HRV\n  values as nested arrays (#1226).\n\n`ecg_process()` now warns and returns NaN/empty outputs when no R-peak is found\n(#1185); `read_acqknowledge()` returns an `int` sampling rate (#1184). In the bundled\nhelpers on synthetic input, only `HRV_SDANN*`, `HRV_SDNNI*`, and `HRV_PSS` changed\n(5-min `HRV_SDANN1` 0.441 → 0.363 ms, `HRV_PSS` 0.793 → 0.689); processed signal\nCSVs were byte-identical.\n"
+    },
+    {
+      "id": "nk030-skill-5",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "Optional capabilities can require MNE, cvxopt, Plotly, PyEMD, pyRQA, Pillow, OpenCV,\n",
+      "replace": "Optional capabilities can require MNE, cvxopt, Plotly, EMD-signal (`PyEMD`), pyRQA, Pillow, OpenCV,\n"
+    },
+    {
+      "id": "nk030-skill-6",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "quality/exclusion summary. Reference files list verified default schemas for 0.2.13,\nnot guarantees for every method.\n",
+      "replace": "quality/exclusion summary. Reference files list verified default schemas for 0.3.0\n(unchanged from 0.2.13), not guarantees for every method.\n"
+    },
+    {
+      "id": "nk030-skill-7",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "In stable 0.2.13, `ecg_process()` performs cleaning, R-peak detection with\n",
+      "replace": "In 0.3.0 (as in 0.2.13), `ecg_process()` performs cleaning, R-peak detection with\n"
+    },
+    {
+      "id": "nk030-skill-8",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "In 0.2.13 the epoch slice is end-exclusive, but the generated floating time index\n",
+      "replace": "In 0.3.0 the epoch slice is end-exclusive, but the generated floating time index\n"
+    },
+    {
+      "id": "nk030-skill-9",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "Most complexity functions in 0.2.13 return `(value, info)`. The convenience function\n",
+      "replace": "Most complexity functions in 0.3.0 return `(value, info)`. The convenience function\n"
+    },
+    {
+      "id": "nk030-skill-10",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "## Primary sources checked 2026-10-01\n\n- [PyPI 0.2.13](https://pypi.org/project/neurokit2/)\n",
+      "replace": "## Primary sources checked 2026-10-01 and 2026-12-07\n\n- [PyPI 0.3.0](https://pypi.org/project/neurokit2/0.3.0/)\n- [NeuroKit2 0.3.0 release](https://github.com/neuropsychology/NeuroKit/releases/tag/v0.3.0) and [NEWS](https://github.com/neuropsychology/NeuroKit/blob/v0.3.0/NEWS.rst)\n"
+    },
+    {
+      "id": "nk030-references-bio-module-1",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/bio_module.md",
+      "find": "and the official Bio API/examples.\n\n",
+      "replace": "and the official Bio API/examples.\nRe-checked **2026-12-07** against 0.3.0 runtime/source and its NEWS.\n\n"
+    },
+    {
+      "id": "nk030-references-bio-module-2",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/bio_module.md",
+      "find": "bio_info[\"ECG\"][\"ECG_R_Peaks\"]  # wrong for stable 0.2.13\n",
+      "replace": "bio_info[\"ECG\"][\"ECG_R_Peaks\"]  # wrong in 0.2.13 and 0.3.0\n"
+    },
+    {
+      "id": "nk030-references-bio-module-3",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/bio_module.md",
+      "find": "## Sources checked 2026-10-01\n",
+      "replace": "## Sources checked 2026-10-01 (release items 2026-12-07)\n"
+    },
+    {
+      "id": "nk030-references-bio-module-4",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/bio_module.md",
+      "find": "- [Stable v0.2.13 `bio_process` source](https://github.com/neuropsychology/NeuroKit/blob/v0.2.13/neurokit2/bio/bio_process.py)\n",
+      "replace": "- [Stable v0.3.0 `bio_process` source](https://github.com/neuropsychology/NeuroKit/blob/v0.3.0/neurokit2/bio/bio_process.py)\n"
+    },
+    {
+      "id": "nk030-references-complexity-1",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/complexity.md",
+      "find": "the official Complexity API, and the NeuroKit2 complexity comparison paper.\n\n",
+      "replace": "the official Complexity API, and the NeuroKit2 complexity comparison paper.\nRe-checked **2026-12-07** against 0.3.0 runtime/source and its NEWS.\n\n"
+    },
+    {
+      "id": "nk030-references-complexity-2",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/complexity.md",
+      "find": "Most stable 0.2.13 complexity functions return:\n",
+      "replace": "Most stable 0.3.0 complexity functions return:\n"
+    },
+    {
+      "id": "nk030-references-complexity-3",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/complexity.md",
+      "find": "The default does not compute “all complexity measures.” The pinned 0.2.13 probe\nreturned a one-row DataFrame with 15 columns:\n",
+      "replace": "The default does not compute “all complexity measures.” The pinned 0.3.0 probe\n(same as 0.2.13) returned a one-row DataFrame with 15 columns:\n"
+    },
+    {
+      "id": "nk030-references-complexity-4",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/complexity.md",
+      "find": "algorithms/normalizations are not interchangeable.\n\n### Fractals\n\n",
+      "replace": "algorithms/normalizations are not interchangeable.\n\n`entropy_spectral(..., sampling_rate=...)` raised a `TypeError` in 0.2.13; 0.3.0\nforwards the rate so `min_frequency`/`max_frequency` are in Hz (#1219).\n\n### Fractals\n\n"
+    },
+    {
+      "id": "nk030-references-complexity-5",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/complexity.md",
+      "find": "which regime and preprocessing generated them.\n\n### Lyapunov and RQA\n",
+      "replace": "which regime and preprocessing generated them.\n\n0.3.0 makes the near-zero segment-variance threshold relative to the signal scale\n(#1208, #1209). Values can shift for negative `q` and for small-amplitude signals:\na probe scaled to 1e-4 units moved monofractal alpha 0.577 → 0.600, while unit and\n1e3 scales were unchanged. Do not compare such 0.2.13 DFA/MFDFA values with 0.3.0.\n\n### Lyapunov and RQA\n"
+    },
+    {
+      "id": "nk030-references-complexity-6",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/complexity.md",
+      "find": "## Sources checked 2026-10-01\n",
+      "replace": "## Sources checked 2026-10-01 (release items 2026-12-07)\n"
+    },
+    {
+      "id": "nk030-references-complexity-7",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/complexity.md",
+      "find": "- [Stable v0.2.13 complexity source](https://github.com/neuropsychology/NeuroKit/tree/v0.2.13/neurokit2/complexity)\n",
+      "replace": "- [Stable v0.3.0 complexity source](https://github.com/neuropsychology/NeuroKit/tree/v0.3.0/neurokit2/complexity)\n"
+    },
+    {
+      "id": "nk030-references-ecg-cardiac-1",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/ecg_cardiac.md",
+      "find": "the live ECG API, and current psychophysiology measurement guidance.\n\n",
+      "replace": "the live ECG API, and current psychophysiology measurement guidance.\nRe-checked **2026-12-07** against 0.3.0 runtime/source and its NEWS.\n\n"
+    },
+    {
+      "id": "nk030-references-ecg-cardiac-2",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/ecg_cardiac.md",
+      "find": "## `ecg_process()` in stable 0.2.13\n",
+      "replace": "## `ecg_process()` in 0.3.0\n"
+    },
+    {
+      "id": "nk030-references-ecg-cardiac-3",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/ecg_cardiac.md",
+      "find": "indices. It is not nested under an `ECG` key.\n\n## Cleaning and R-peak methods\n\n",
+      "replace": "indices. It is not nested under an `ECG` key.\n\nWhen no R-peak is detected, 0.3.0 `ecg_process()`, `ecg_delineate()`, `ecg_phase()`,\nand `ecg_quality()` warn and return NaN/empty outputs (#1185); 0.2.13 raised. Check\n`len(info[\"ECG_R_Peaks\"])` rather than relying on an exception.\n\n## Cleaning and R-peak methods\n\n"
+    },
+    {
+      "id": "nk030-references-ecg-cardiac-4",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/ecg_cardiac.md",
+      "find": "`pantompkins1985`, `hamilton2002`, `elgendi2010`, and `engzeemod2012`.\n",
+      "replace": "`pantompkins1985`, `hamilton2002`, `elgendi2010`, `elgendi2013` (new in 0.3.0;\n#1202, #1232), and `engzeemod2012`.\n"
+    },
+    {
+      "id": "nk030-references-ecg-cardiac-5",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/ecg_cardiac.md",
+      "find": "`ecg_process()` always requests Lipponen–Tarvainen correction in 0.2.13. Inspect:\n",
+      "replace": "`ecg_process()` always requests Lipponen–Tarvainen correction in 0.3.0. Inspect:\n"
+    },
+    {
+      "id": "nk030-references-ecg-cardiac-6",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/ecg_cardiac.md",
+      "find": "indices may be NaN. Validate every wave endpoint needed for an interval/morphology\n",
+      "replace": "indices may be NaN. In 0.3.0 DWT P/T candidate selection is scale-free, so P/T waves\nand derived onsets/offsets can differ from 0.2.13 for signals in original units\n(#1210, #1220). Validate every wave endpoint needed for an interval/morphology\n"
+    },
+    {
+      "id": "nk030-references-ecg-cardiac-7",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/ecg_cardiac.md",
+      "find": "## Sources checked 2026-10-01\n",
+      "replace": "## Sources checked 2026-10-01 (release items 2026-12-07)\n"
+    },
+    {
+      "id": "nk030-references-ecg-cardiac-8",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/ecg_cardiac.md",
+      "find": "- [Stable v0.2.13 `ecg_process` source](https://github.com/neuropsychology/NeuroKit/blob/v0.2.13/neurokit2/ecg/ecg_process.py)\n",
+      "replace": "- [Stable v0.3.0 `ecg_process` source](https://github.com/neuropsychology/NeuroKit/blob/v0.3.0/neurokit2/ecg/ecg_process.py)\n"
+    },
+    {
+      "id": "nk030-references-eda-1",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/eda.md",
+      "find": "the official EDA API/examples, and Society for Psychophysiological Research guidance.\n\n",
+      "replace": "the official EDA API/examples, and Society for Psychophysiological Research guidance.\nRe-checked **2026-12-07** against 0.3.0 runtime/source and its NEWS.\n\n"
+    },
+    {
+      "id": "nk030-references-eda-2",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/eda.md",
+      "find": "In stable 0.2.13 the NeuroKit pipeline performs cleaning, **high-pass**\n",
+      "replace": "In 0.3.0, as in 0.2.13, the NeuroKit pipeline performs cleaning, **high-pass**\n"
+    },
+    {
+      "id": "nk030-references-eda-3",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/eda.md",
+      "find": "default 0.2.13 observation, not a universal schema.\n\nThere is no public `eda_quality()` in stable 0.2.13. Quality must combine acquisition\n",
+      "replace": "default 0.3.0 observation, not a universal schema.\n\nThere is no public `eda_quality()` in 0.3.0. Quality must combine acquisition\n"
+    },
+    {
+      "id": "nk030-references-eda-4",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/eda.md",
+      "find": "cutoff. Other supported methods ignore `amplitude_min`.\n\n`eda_peaks()` returns `(signals, info)`:\n\n",
+      "replace": "cutoff. Other supported methods ignore `amplitude_min`.\n\n`eda_process()` forwards a custom `amplitude_min` to `eda_peaks()` from 0.3.0\n(#1197, #1203). 0.2.13 always used 0.1 and silently ignored the argument, so\n0.2.13 SCR counts produced with a non-default value are not comparable.\n\n`eda_peaks()` returns `(signals, info)`:\n\n"
+    },
+    {
+      "id": "nk030-references-eda-5",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/eda.md",
+      "find": "locations and are otherwise **zero**, not missing, in stable 0.2.13. Invalid feature\n",
+      "replace": "locations and are otherwise **zero**, not missing, in 0.3.0. Invalid feature\n"
+    },
+    {
+      "id": "nk030-references-eda-6",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/eda.md",
+      "find": "## Sources checked 2026-10-01\n",
+      "replace": "## Sources checked 2026-10-01 (release items 2026-12-07)\n"
+    },
+    {
+      "id": "nk030-references-eda-7",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/eda.md",
+      "find": "- [Stable v0.2.13 EDA source](https://github.com/neuropsychology/NeuroKit/tree/v0.2.13/neurokit2/eda)\n",
+      "replace": "- [Stable v0.3.0 EDA source](https://github.com/neuropsychology/NeuroKit/tree/v0.3.0/neurokit2/eda)\n"
+    },
+    {
+      "id": "nk030-references-eda-8",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/eda.md",
+      "find": "- [Stable `eda_simulate.py` implementation](https://github.com/neuropsychology/NeuroKit/blob/v0.2.13/neurokit2/eda/eda_simulate.py)\n",
+      "replace": "- [Stable `eda_simulate.py` implementation](https://github.com/neuropsychology/NeuroKit/blob/v0.3.0/neurokit2/eda/eda_simulate.py)\n"
+    },
+    {
+      "id": "nk030-references-eeg-1",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/eeg.md",
+      "find": "the official EEG/microstate APIs, and SPR EEG/MEG guidance.\n\n",
+      "replace": "the official EEG/microstate APIs, and SPR EEG/MEG guidance.\nRe-checked **2026-12-07** against 0.3.0 runtime/source and its NEWS.\n\n"
+    },
+    {
+      "id": "nk030-references-eeg-2",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/eeg.md",
+      "find": "The pinned 0.2.13 output dict included:\n",
+      "replace": "The pinned 0.3.0 output dict (same keys as 0.2.13) included:\n"
+    },
+    {
+      "id": "nk030-references-eeg-3",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/eeg.md",
+      "find": "maps, and `Sequence` is the sample-wise class assignment.\n\n### Preparation and summaries\n",
+      "replace": "maps, and `Sequence` is the sample-wise class assignment.\n\n0.3.0 fixed microstate bugs (#1199): `method=\"ica\"` ran PCA and `\"aahc\"` was not\nrecognized; `train=\"all\"`, precomputed GFP, standardization axis, MNE `Epochs`\ninput, label/`GEV_per_microstate` remapping after reordering, backfitting scale,\nand first-lifetime counting were corrected. Segmentations, GEV, and static/dynamic\nsummaries from 0.2.13 are not comparable with 0.3.0.\n\n### Preparation and summaries\n"
+    },
+    {
+      "id": "nk030-references-eeg-4",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/eeg.md",
+      "find": "Its classification depends on channel ordering, so it is not a reliable substitute for\n",
+      "replace": "0.3.0 adds `return_order=False`; with `True` it also returns the map order. Its\nclassification depends on channel ordering, so it is not a reliable substitute for\n"
+    },
+    {
+      "id": "nk030-references-eeg-5",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/eeg.md",
+      "find": "## Sources checked 2026-10-01\n",
+      "replace": "## Sources checked 2026-10-01 (release items 2026-12-07)\n"
+    },
+    {
+      "id": "nk030-references-eeg-6",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/eeg.md",
+      "find": "- [Stable v0.2.13 EEG source](https://github.com/neuropsychology/NeuroKit/tree/v0.2.13/neurokit2/eeg)\n- [Stable v0.2.13 microstates source](https://github.com/neuropsychology/NeuroKit/tree/v0.2.13/neurokit2/microstates)\n",
+      "replace": "- [Stable v0.3.0 EEG source](https://github.com/neuropsychology/NeuroKit/tree/v0.3.0/neurokit2/eeg)\n- [Stable v0.3.0 microstates source](https://github.com/neuropsychology/NeuroKit/tree/v0.3.0/neurokit2/microstates)\n"
+    },
+    {
+      "id": "nk030-references-emg-1",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/emg.md",
+      "find": "the official EMG API, and human surface-EMG guidance.\n\n",
+      "replace": "the official EMG API, and human surface-EMG guidance.\nRe-checked **2026-12-07** against 0.3.0 runtime/source and its NEWS.\n\n"
+    },
+    {
+      "id": "nk030-references-emg-2",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/emg.md",
+      "find": "Pinned 0.2.13 default columns:\n",
+      "replace": "Pinned 0.3.0 default columns (same as 0.2.13):\n"
+    },
+    {
+      "id": "nk030-references-emg-3",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/emg.md",
+      "find": "amplitude = nk.emg_amplitude(clean)\n",
+      "replace": "amplitude = nk.emg_amplitude(clean, sampling_rate=1000)\n"
+    },
+    {
+      "id": "nk030-references-emg-4",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/emg.md",
+      "find": "- `emg_amplitude()` takes only the cleaned vector; it has no `sampling_rate` argument\n  in 0.2.13.\n\nThe last point is a scientific constraint: its private envelope routine defaults to\n1000 Hz (10–400 Hz band-pass, rectification, 8 Hz low-pass), and the public wrapper\ndoes not forward the acquisition rate. `emg_process(..., sampling_rate=500)` changes\ncleaning/detection timing but still computes that envelope as if sampled at 1000 Hz.\nThe example above uses 1000 Hz. At other rates, implement and validate an explicit\nenvelope with the actual rate or use a justified resampling workflow; do not report\nthe hard-coded nominal cutoffs as the physical cutoffs of that recording.\n",
+      "replace": "- `emg_amplitude(emg_cleaned, sampling_rate=1000)` gained `sampling_rate` in 0.3.0,\n  and `emg_process()` now forwards it (#1211).\n\nThe envelope is a TKEO, a 10–400 Hz band-pass, rectification, and an 8 Hz low-pass.\nIn 0.3.0 the band-pass drops its 400 Hz upper edge when that is at or above Nyquist,\nleaving a 10 Hz high-pass. Pass the true rate: the default is still 1000 Hz. 0.2.13\nalways filtered as if sampled at 1000 Hz, so `EMG_Amplitude` and threshold\nactivations computed there at any other rate differ from 0.3.0 and are not\ncomparable (synthetic 500 Hz probe: activity fraction 0.360 → 0.331; 1000 Hz was\nidentical).\n"
+    },
+    {
+      "id": "nk030-references-emg-5",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/emg.md",
+      "find": "    duration_min=50,  # samples: 50 ms at 1000 Hz in stable 0.2.13\n",
+      "replace": "    duration_min=50,  # samples: 50 ms at 1000 Hz in 0.2.13 and 0.3.0\n"
+    },
+    {
+      "id": "nk030-references-emg-6",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/emg.md",
+      "find": "An explicit `duration_min` is passed to sample-count event filtering in stable\n0.2.13; the docstring incorrectly says seconds. Only `\"default\"` converts 0.05 seconds\nusing the supplied rate. Pass `round(minimum_seconds * sampling_rate)` for an explicit\n",
+      "replace": "An explicit `duration_min` is passed to sample-count event filtering in 0.2.13 and\n0.3.0 (`emg_activation.py` is unchanged); the docstring incorrectly says seconds.\nOnly `\"default\"` converts 0.05 seconds using the supplied rate. Pass `round(minimum_seconds * sampling_rate)` for an explicit\n"
+    },
+    {
+      "id": "nk030-references-emg-7",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/emg.md",
+      "find": "## Sources checked 2026-10-01\n",
+      "replace": "## Sources checked 2026-10-01 (release items 2026-12-07)\n"
+    },
+    {
+      "id": "nk030-references-emg-8",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/emg.md",
+      "find": "- [Stable v0.2.13 EMG source](https://github.com/neuropsychology/NeuroKit/tree/v0.2.13/neurokit2/emg)\n",
+      "replace": "- [Stable v0.3.0 EMG source](https://github.com/neuropsychology/NeuroKit/tree/v0.3.0/neurokit2/emg)\n"
+    },
+    {
+      "id": "nk030-references-emg-9",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/emg.md",
+      "find": "- [Stable `emg_activation.py` implementation](https://github.com/neuropsychology/NeuroKit/blob/v0.2.13/neurokit2/emg/emg_activation.py)\n\n- [Stable `emg_amplitude.py` implementation](https://github.com/neuropsychology/NeuroKit/blob/v0.2.13/neurokit2/emg/emg_amplitude.py)\n",
+      "replace": "- [Stable `emg_activation.py` implementation](https://github.com/neuropsychology/NeuroKit/blob/v0.3.0/neurokit2/emg/emg_activation.py)\n\n- [Stable `emg_amplitude.py` implementation](https://github.com/neuropsychology/NeuroKit/blob/v0.3.0/neurokit2/emg/emg_amplitude.py)\n- [EMG sampling-rate fix (#1211)](https://github.com/neuropsychology/NeuroKit/pull/1211)\n"
+    },
+    {
+      "id": "nk030-references-eog-1",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/eog.md",
+      "find": "and the official EOG API/example.\n\n",
+      "replace": "and the official EOG API/example.\nRe-checked **2026-12-07** against 0.3.0 runtime/source and its NEWS.\n\n"
+    },
+    {
+      "id": "nk030-references-eog-2",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/eog.md",
+      "find": "`eog_peaks()` and `eog_findpeaks()` default to `method=\"mne\"`. In the core 0.2.13\n",
+      "replace": "`eog_peaks()` and `eog_findpeaks()` default to `method=\"mne\"`. In the core 0.3.0\n"
+    },
+    {
+      "id": "nk030-references-eog-3",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/eog.md",
+      "find": "The 0.2.13 `eog_peaks()` docstring return section says array, while its tagged source\nreturns `(signals, info)`. The pinned source/runtime is authoritative for stable work.\n",
+      "replace": "The `eog_peaks()` docstring return section (unchanged in 0.3.0) says array, while its\nsource returns `(signals, info)`. The pinned source/runtime is authoritative for stable work.\n"
+    },
+    {
+      "id": "nk030-references-eog-4",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/eog.md",
+      "find": "## Sources checked 2026-10-01\n",
+      "replace": "## Sources checked 2026-10-01 (release items 2026-12-07)\n"
+    },
+    {
+      "id": "nk030-references-eog-5",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/eog.md",
+      "find": "- [Stable v0.2.13 EOG source](https://github.com/neuropsychology/NeuroKit/tree/v0.2.13/neurokit2/eog)\n",
+      "replace": "- [Stable v0.3.0 EOG source](https://github.com/neuropsychology/NeuroKit/tree/v0.3.0/neurokit2/eog)\n"
+    },
+    {
+      "id": "nk030-references-epochs-events-1",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/epochs_events.md",
+      "find": "the live Events and Epochs API pages.\n\n",
+      "replace": "the live Events and Epochs API pages.\nRe-checked **2026-12-07** against 0.3.0 runtime/source and its NEWS.\n\n"
+    },
+    {
+      "id": "nk030-references-epochs-events-2",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/epochs_events.md",
+      "find": "## `epochs_create()` semantics in 0.2.13\n",
+      "replace": "## `epochs_create()` semantics in 0.3.0\n"
+    },
+    {
+      "id": "nk030-references-epochs-events-3",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/epochs_events.md",
+      "find": "floating index. Use `Index`, the known sampling rate, and explicit half-open bounds.\n\n## Boundary policy\n",
+      "replace": "floating index. Use `Index`, the known sampling rate, and explicit half-open bounds.\n\n0.3.0 changes two cases (#1222, #1223). With `events=None` it keeps the final complete\nblock (1000 samples, 1 s blocks at 100 Hz: 9 → 10 epochs) and aligns blocks to the\ndata for nonzero `epochs_start`. With a per-event list of `epochs_start`, baseline\ncorrection now uses each event's own start.\n\n## Boundary policy\n"
+    },
+    {
+      "id": "nk030-references-epochs-events-4",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/epochs_events.md",
+      "find": "`epochs_to_array()` does not take a `column` argument in 0.2.13. Equal-length,\n",
+      "replace": "`epochs_to_array()` does not take a `column` argument in 0.3.0. Equal-length,\n"
+    },
+    {
+      "id": "nk030-references-epochs-events-5",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/epochs_events.md",
+      "find": "## Sources checked 2026-10-01\n",
+      "replace": "## Sources checked 2026-10-01 (release items 2026-12-07)\n"
+    },
+    {
+      "id": "nk030-references-epochs-events-6",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/epochs_events.md",
+      "find": "- [Stable v0.2.13 epoch source](https://github.com/neuropsychology/NeuroKit/blob/v0.2.13/neurokit2/epochs/epochs_create.py)\n",
+      "replace": "- [Stable v0.3.0 epoch source](https://github.com/neuropsychology/NeuroKit/blob/v0.3.0/neurokit2/epochs/epochs_create.py)\n"
+    },
+    {
+      "id": "nk030-references-hrv-1",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/hrv.md",
+      "find": "the official HRV API/tutorial, and HRV/RSA measurement guidance.\n\n",
+      "replace": "the official HRV API/tutorial, and HRV/RSA measurement guidance.\nRe-checked **2026-12-07** against 0.3.0 runtime/source and its NEWS.\n\n"
+    },
+    {
+      "id": "nk030-references-hrv-2",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/hrv.md",
+      "find": "- a dict with `RRI` (milliseconds) and `RRI_Time` (seconds).\n",
+      "replace": "- a dict with `RRI` (milliseconds) and `RRI_Time` (seconds); and\n- from 0.3.0, a `(peaks, sampling_rate)` tuple (#1205).\n"
+    },
+    {
+      "id": "nk030-references-hrv-3",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/hrv.md",
+      "find": "Pinned 0.2.13 observations:\n",
+      "replace": "Pinned 0.3.0 observations (same schemas as 0.2.13):\n"
+    },
+    {
+      "id": "nk030-references-hrv-4",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/hrv.md",
+      "find": "  (`SDANN*`, `SDNNI*`) can be NaN when duration is insufficient.\n- `hrv_frequency()` returned exactly `HRV_ULF`, `HRV_VLF`, `HRV_LF`, `HRV_HF`,\n",
+      "replace": "  (`SDANN*`, `SDNNI*`) can be NaN when duration is insufficient.\n  0.3.0 changed their values: each window now keeps its last RR interval and uses\n  actual interval timestamps (#1213, #1215), and `HRV_TINN` no longer returns 0 with\n  large interval counts (#1216). On a 20-min synthetic ECG, `HRV_SDANN1` moved\n  1.646 → 1.894 ms and `HRV_SDNNI1` 55.82 → 56.00 ms; `HRV_SDNN`/`HRV_RMSSD` were\n  identical. Do not compare these indices across the two versions.\n- `hrv_frequency()` returned exactly `HRV_ULF`, `HRV_VLF`, `HRV_LF`, `HRV_HF`,\n"
+    },
+    {
+      "id": "nk030-references-hrv-5",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/hrv.md",
+      "find": "  default `HRV_Symbolic_EqualProb4_*` features.\n",
+      "replace": "  default `HRV_Symbolic_EqualProb4_*` features. In 0.3.0 `HRV_PSS` weights short\n  segments by their RR-difference count (#1214; synthetic 20 min: 0.651 → 0.528).\n"
+    },
+    {
+      "id": "nk030-references-hrv-6",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/hrv.md",
+      "find": "`ecg_process()` requests artifact correction automatically in 0.2.13. If that is not\n",
+      "replace": "`ecg_process()` requests artifact correction automatically in 0.3.0. If that is not\n"
+    },
+    {
+      "id": "nk030-references-hrv-7",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/hrv.md",
+      "find": "`RSA_P2T` and `RSA_Gates`.\n\nRequirements:\n\n",
+      "replace": "`RSA_P2T` and `RSA_Gates`.\n\n`RSA_PorgesBohrer` changed in 0.3.0: it is computed on heart period and reported in\nln(ms²), so it is positive; 0.2.13 used heart rate and gave negative values (#1230,\n#1231; synthetic probe −7.24 → 4.67). Never mix the two versions' values.\n\nRequirements:\n\n"
+    },
+    {
+      "id": "nk030-references-hrv-8",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/hrv.md",
+      "find": "## Sources checked 2026-10-01\n",
+      "replace": "## Sources checked 2026-10-01 (release items 2026-12-07)\n"
+    },
+    {
+      "id": "nk030-references-hrv-9",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/hrv.md",
+      "find": "- [Stable `hrv_frequency.py` implementation](https://github.com/neuropsychology/NeuroKit/blob/v0.2.13/neurokit2/hrv/hrv_frequency.py)\n",
+      "replace": "- [NeuroKit2 0.3.0 NEWS](https://github.com/neuropsychology/NeuroKit/blob/v0.3.0/NEWS.rst)\n- [Stable `hrv_frequency.py` implementation](https://github.com/neuropsychology/NeuroKit/blob/v0.3.0/neurokit2/hrv/hrv_frequency.py)\n"
+    },
+    {
+      "id": "nk030-references-ppg-1",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/ppg.md",
+      "find": "the official PPG API, 0.2.13 release notes, and measurement guidance.\n\n",
+      "replace": "the official PPG API, 0.2.13 release notes, and measurement guidance.\nRe-checked **2026-12-07** against 0.3.0 runtime/source and its NEWS.\n\n"
+    },
+    {
+      "id": "nk030-references-ppg-2",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/ppg.md",
+      "find": "Pinned 0.2.13 default columns:\n",
+      "replace": "Pinned 0.3.0 default columns (same as 0.2.13):\n"
+    },
+    {
+      "id": "nk030-references-ppg-3",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/ppg.md",
+      "find": "The live doc's older codebook can omit `PPG_Quality`; stable runtime/source includes it.\n",
+      "replace": "The 0.2.13 docstring codebook omitted `PPG_Quality` (fixed in 0.3.0, #1217); the\nruntime output includes it in both versions.\n"
+    },
+    {
+      "id": "nk030-references-ppg-4",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/ppg.md",
+      "find": "## Sources checked 2026-10-01\n",
+      "replace": "## Sources checked 2026-10-01 (release items 2026-12-07)\n"
+    },
+    {
+      "id": "nk030-references-ppg-5",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/ppg.md",
+      "find": "- [Stable v0.2.13 PPG source](https://github.com/neuropsychology/NeuroKit/tree/v0.2.13/neurokit2/ppg)\n",
+      "replace": "- [Stable v0.3.0 PPG source](https://github.com/neuropsychology/NeuroKit/tree/v0.3.0/neurokit2/ppg)\n"
+    },
+    {
+      "id": "nk030-references-ppg-6",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/ppg.md",
+      "find": "- [Stable `ppg_quality.py` implementation](https://github.com/neuropsychology/NeuroKit/blob/v0.2.13/neurokit2/ppg/ppg_quality.py)\n",
+      "replace": "- [Stable `ppg_quality.py` implementation](https://github.com/neuropsychology/NeuroKit/blob/v0.3.0/neurokit2/ppg/ppg_quality.py)\n"
+    },
+    {
+      "id": "nk030-references-rsp-1",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/rsp.md",
+      "find": "the official RSP API/examples, and cardiorespiratory interpretation guidance.\n\n",
+      "replace": "the official RSP API/examples, and cardiorespiratory interpretation guidance.\nRe-checked **2026-12-07** against 0.3.0 runtime/source and its NEWS.\n\n"
+    },
+    {
+      "id": "nk030-references-rsp-2",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/rsp.md",
+      "find": "`method_rvt` to `harrison2021`. Other stable option: `birn2006`.\n",
+      "replace": "`method_rvt` to `harrison2021`. Other stable option: `birn2006`. In 0.3.0 `power2020`\nand `birn2006` pass `sampling_rate` to breath detection; at rates other than 1000 Hz\ntheir 0.2.13 values skipped breaths and differ (#1233). `harrison2021` is unchanged.\n"
+    },
+    {
+      "id": "nk030-references-rsp-3",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/rsp.md",
+      "find": "runtime schema.\n\nBaseline subtraction is usually inappropriate for binary phase/peak columns. Prespecify\nwhich continuous features, if any, are baseline corrected.\n",
+      "replace": "runtime schema.\n\n0.3.0 computes `RSP_Phase_Duration_*` from sample positions (#1196, #1201). For\ntime-indexed epochs, 0.2.13 divided index-label differences by the sampling rate and\nreturned durations about `sampling_rate` times too small (50 Hz probe: inspiration\n0.038 → 1.894 s); continuous `RangeIndex` input is unchanged. Discard 0.2.13 epoch\nphase durations rather than comparing them with 0.3.0 values.\n\nBaseline subtraction is usually inappropriate for binary phase/peak columns. Prespecify\nwhich continuous features, if any, are baseline corrected.\n"
+    },
+    {
+      "id": "nk030-references-rsp-4",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/rsp.md",
+      "find": "## Sources checked 2026-10-01\n",
+      "replace": "## Sources checked 2026-10-01 (release items 2026-12-07)\n"
+    },
+    {
+      "id": "nk030-references-rsp-5",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/rsp.md",
+      "find": "- [Stable v0.2.13 RSP source](https://github.com/neuropsychology/NeuroKit/tree/v0.2.13/neurokit2/rsp)\n",
+      "replace": "- [Stable v0.3.0 RSP source](https://github.com/neuropsychology/NeuroKit/tree/v0.3.0/neurokit2/rsp)\n"
+    },
+    {
+      "id": "nk030-references-signal-processing-1",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/signal_processing.md",
+      "find": "source, and the live signal API page (`0.2.13.dev214`).\n",
+      "replace": "source, and the live signal API page (`0.2.13.dev214`). Re-checked **2026-12-07**\nagainst the 0.3.0 wheel/source, its NEWS, and the live page (`0.3.1.dev4`).\n"
+    },
+    {
+      "id": "nk030-references-signal-processing-2",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/signal_processing.md",
+      "find": "0.2.13 it resets an indexed pandas Series to a default index.\n",
+      "replace": "0.2.13 and 0.3.0 it returns a NumPy array, dropping any pandas index.\n"
+    },
+    {
+      "id": "nk030-references-signal-processing-3",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/signal_processing.md",
+      "find": "## Verified 0.2.13 interfaces\n",
+      "replace": "## Verified 0.3.0 interfaces (unchanged from 0.2.13)\n"
+    },
+    {
+      "id": "nk030-references-signal-processing-4",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/signal_processing.md",
+      "find": "Never unpack `signal_psd()` into `(psd, frequencies)` in 0.2.13:\n",
+      "replace": "Never unpack `signal_psd()` into `(psd, frequencies)` in 0.3.0:\n"
+    },
+    {
+      "id": "nk030-references-signal-processing-5",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/signal_processing.md",
+      "find": "the acquisition and estimator.\n\n## Filtering and resampling\n",
+      "replace": "the acquisition and estimator.\n\n0.3.0 changed values of related helpers: `signal_detrend(method=\"tarvainen2002\")`\nnow detrends the final samples (#1198), `signal_interpolate(method=\"monotone_cubic\")`\nfills every out-of-range sample (#1227), `signal_recompose()` applies `keep_sd` to the\nreconstruction (#1221), and `standardize(robust=True)` scales each column by its own\nMAD (#1229). Recompute affected 0.2.13 outputs instead of comparing them.\n\n## Filtering and resampling\n"
+    },
+    {
+      "id": "nk030-references-signal-processing-6",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/signal_processing.md",
+      "find": "Downsampling requires anti-alias filtering. In 0.2.13 the default `interpolation`\n",
+      "replace": "Downsampling requires anti-alias filtering. In 0.3.0 the default `interpolation`\n"
+    },
+    {
+      "id": "nk030-references-signal-processing-7",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/signal_processing.md",
+      "find": "## Sources checked 2026-10-01\n",
+      "replace": "## Sources checked 2026-10-01 (release items 2026-12-07)\n"
+    },
+    {
+      "id": "nk030-references-signal-processing-8",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/signal_processing.md",
+      "find": "- [Stable v0.2.13 source tag](https://github.com/neuropsychology/NeuroKit/tree/v0.2.13/neurokit2/signal)\n",
+      "replace": "- [Stable v0.3.0 source tag](https://github.com/neuropsychology/NeuroKit/tree/v0.3.0/neurokit2/signal)\n"
+    },
+    {
+      "id": "nk030-scripts-common-1",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "scripts/_common.py",
+      "find": "NEUROKIT2_VERSION = \"0.2.13\"\nPINNED_INSTALL = 'uv pip install \"neurokit2==0.2.13\"'\n",
+      "replace": "NEUROKIT2_VERSION = \"0.3.0\"\nPINNED_INSTALL = 'uv pip install \"neurokit2==0.3.0\"'\n"
+    },
+    {
+      "id": "nk030-scripts-ecg-hrv-pipeline-1",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "scripts/ecg_hrv_pipeline.py",
+      "find": "    \"elgendi2010\",\n    \"engzeemod2012\",\n",
+      "replace": "    \"elgendi2010\",\n    \"elgendi2013\",\n    \"engzeemod2012\",\n"
+    },
+    {
+      "id": "nk030-scripts-ecg-hrv-pipeline-2",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "scripts/ecg_hrv_pipeline.py",
+      "find": "            \"signal with NeuroKit2 0.2.13, report peak correction and quality, \"\n",
+      "replace": "            \"signal with NeuroKit2 0.3.0, report peak correction and quality, \"\n"
+    },
+    {
+      "id": "nk030-scripts-eda-pipeline-1",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "scripts/eda_pipeline.py",
+      "find": "            \"NeuroKit2 0.2.13.\"\n",
+      "replace": "            \"NeuroKit2 0.3.0.\"\n"
+    },
+    {
+      "id": "nk030-scripts-plan-epochs-1",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "scripts/plan_epochs.py",
+      "find": "            f\"{invalid} event(s) cross a boundary; NeuroKit2 0.2.13 pads \"\n",
+      "replace": "            f\"{invalid} event(s) cross a boundary; NeuroKit2 0.3.0 pads \"\n"
+    },
+    {
+      "id": "nk030-scripts-validate-multimodal-1",
+      "issue": 1332,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "scripts/validate_multimodal.py",
+      "find": "            \"0.2.13 does not synchronize or automatically resample inputs\"\n",
+      "replace": "            \"0.3.0 does not synchronize or automatically resample inputs\"\n"
+    }
+  ],
   "ui-toolkit": [
     {
       "id": "videosdk-ui-toolkit-rename-guide",

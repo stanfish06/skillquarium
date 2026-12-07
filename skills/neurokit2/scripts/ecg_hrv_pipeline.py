@@ -30,6 +30,7 @@ ECG_METHODS = (
     "pantompkins1985",
     "hamilton2002",
     "elgendi2010",
+    "elgendi2013",
     "engzeemod2012",
 )
 HRV_DOMAINS = {"time", "frequency", "nonlinear"}
@@ -68,7 +69,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description=(
             "Process a bounded deidentified ECG CSV or a reproducible synthetic "
-            "signal with NeuroKit2 0.2.13, report peak correction and quality, "
+            "signal with NeuroKit2 0.3.0, report peak correction and quality, "
             "and gate HRV domains by duration and beat count."
         )
     )
