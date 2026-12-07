@@ -4,29 +4,29 @@
   "skills": 2280,
   "expert_profiles": 503,
   "nodes": 2353,
-  "edges": 17098,
+  "edges": 17100,
   "generic_names_blocked": 32,
   "tier1_edges": 5092,
   "tier2_edges": 806,
-  "alias_edges": 4762,
+  "alias_edges": 4763,
   "discipline_edges": 599,
   "ambiguous_aliases": 36,
   "artifact_edges": 544,
   "asserted_edges": 0,
   "recipes": 7,
   "observations": 0,
-  "mean_skill_degree": 5.94,
+  "mean_skill_degree": 5.95,
   "median_skill_degree": 4,
   "orphan_count": 123,
   "orphan_rate": 0.0539,
   "by_provenance": {
-   "EXTRACTED": 16312,
+   "EXTRACTED": 16314,
    "ASSERTED": 668,
    "INFERRED": 118
   },
   "by_relation": {
    "in_domain": 2280,
-   "references": 13488,
+   "references": 13490,
    "in_discipline": 599,
    "touches": 544,
    "has_step": 69,
@@ -127563,6 +127563,15 @@
   {
    "src": "optimize-for-gpu",
    "rel": "references",
+   "dst": "shap",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of optimize-for-gpu appears in shap/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "optimize-for-gpu",
+   "rel": "references",
    "dst": "streamlit",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -161686,6 +161695,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "shap named in data-scientist/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "shap",
+   "rel": "references",
+   "dst": "optimize-for-gpu",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of optimize-for-gpu appears in shap/SKILL.md",
    "status": "accepted"
   },
   {
