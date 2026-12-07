@@ -4,11 +4,11 @@
   "skills": 2286,
   "expert_profiles": 503,
   "nodes": 2359,
-  "edges": 17137,
+  "edges": 17135,
   "generic_names_blocked": 32,
-  "tier1_edges": 5106,
+  "tier1_edges": 5105,
   "tier2_edges": 805,
-  "alias_edges": 4771,
+  "alias_edges": 4770,
   "discipline_edges": 599,
   "ambiguous_aliases": 36,
   "artifact_edges": 545,
@@ -20,13 +20,13 @@
   "orphan_count": 125,
   "orphan_rate": 0.0547,
   "by_provenance": {
-   "EXTRACTED": 16351,
+   "EXTRACTED": 16349,
    "ASSERTED": 668,
    "INFERRED": 118
   },
   "by_relation": {
    "in_domain": 2286,
-   "references": 13520,
+   "references": 13518,
    "in_discipline": 599,
    "touches": 545,
    "has_step": 69,
@@ -23690,7 +23690,7 @@
    "id": "polars",
    "type": "Skill",
    "label": "polars",
-   "description": "High-performance DataFrame library for Python ETL, analytics, and pandas migration. Use for expression-based data manipulation with lazy query optimization, parallel execution, streaming out-of-core processing, Arrow interoperability, and optional GPU execution.",
+   "description": "High-performance DataFrame library for Python ETL, analytics, and pandas migration. It supports expression-based data manipulation with lazy query optimization, parallel execution, streaming out-of-core processing, Arrow interoperability, and optional GPU execution.",
    "source": "skills/polars/SKILL.md",
    "aliases": [],
    "uses": 0,
@@ -131901,15 +131901,6 @@
   {
    "src": "performance-optimization",
    "rel": "references",
-   "dst": "polars",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "performance-optimization named in polars/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "performance-optimization",
-   "rel": "references",
    "dst": "react-best-practices",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -135478,15 +135469,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "polars named in pandas/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "polars",
-   "rel": "references",
-   "dst": "performance-optimization",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "performance-optimization named in polars/SKILL.md body",
    "status": "accepted"
   },
   {
