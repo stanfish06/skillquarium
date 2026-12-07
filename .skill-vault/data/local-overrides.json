@@ -1628,6 +1628,14 @@
       "file": "references/cron-triggers/gotchas.md",
       "find": "- [Vitest Pool Workers](https://github.com/cloudflare/workers-sdk/tree/main/fixtures/vitest-pool-workers-examples)",
       "replace": "- [Vitest plugin examples](https://github.com/cloudflare/workers-sdk/tree/main/fixtures/vitest-plugin-examples)"
+    },
+    {
+      "id": "wrangler-config-schema-local-path",
+      "issue": 1557,
+      "source": "openai/plugins",
+      "file": "references/c3/configuration.md",
+      "find": "\"$schema\": \"https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json\",",
+      "replace": "\"$schema\": \"./node_modules/wrangler/config-schema.json\","
     }
   ],
   "supabase-postgres-best-practices": [
