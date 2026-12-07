@@ -174,8 +174,16 @@ The most commonly used components for building chat interfaces:
 'use client'
 import { useChat } from '@ai-sdk/react'
 import { DefaultChatTransport } from 'ai'
-import { Conversation } from '@/components/ai-elements/conversation'
-import { Message } from '@/components/ai-elements/message'
+import {
+  Conversation,
+  ConversationContent,
+  ConversationScrollButton,
+} from '@/components/ai-elements/conversation'
+import {
+  Message,
+  MessageContent,
+  MessageResponse,
+} from '@/components/ai-elements/message'
 
 export function Chat() {
   const { messages, sendMessage, status } = useChat({
@@ -184,49 +192,92 @@ export function Chat() {
 
   return (
     <Conversation>
-      {messages.map((message) => (
-        <Message key={message.id} message={message} />
-      ))}
+      <ConversationContent>
+        {messages.map((message) => (
+          <Message key={message.id} from={message.role}>
+            <MessageContent>
+              {message.parts.map((part, i) => {
+                switch (part.type) {
+                  case 'text':
+                    return (
+                      <MessageResponse key={`${message.id}-${i}`}>
+                        {part.text}
+                      </MessageResponse>
+                    )
+                  default:
+                    return null // add cases for reasoning, tool-*, etc.
+                }
+              })}
+            </MessageContent>
+          </Message>
+        ))}
+      </ConversationContent>
+      <ConversationScrollButton />
     </Conversation>
   )
 }
 ```
 
-The `Conversation` component wraps messages with auto-scrolling and a scroll-to-bottom button.
+The `Conversation` component sticks the scroll position to the bottom as messages stream in; `ConversationContent` holds the messages and `ConversationScrollButton` adds the scroll-to-bottom button.
 
-The `Message` component renders message parts automatically — text, tool calls, reasoning, images — without manual part-type checking.
+`Message` is a layout wrapper: it takes `from={message.role}` (plus ordinary `div` attributes) and does not render `message.parts` itself. Iterate `message.parts` and choose a component per `part.type` — `MessageResponse` for `text`, `Reasoning` for `reasoning`, `Tool` for `tool-*` and `dynamic-tool` parts.
 
-### Message Markdown
+### Streaming Markdown
 
-The `MessageMarkdown` sub-component is optimized for streaming — it efficiently handles incremental markdown updates without re-parsing the entire content on each stream chunk:
+There is no `MessageMarkdown` export. `MessageResponse` is the streaming markdown renderer: a memoized Streamdown wrapper that re-renders only when its text changes and tolerates the incomplete markdown of a partial stream. Pass the text as children:
 
 ```tsx
-import { MessageMarkdown } from '@/components/ai-elements/message'
+import { MessageResponse } from '@/components/ai-elements/message'
 
-// Inside a custom message renderer
-<MessageMarkdown content={part.text} />
+// Inside the message.parts loop
+<MessageResponse>{part.text}</MessageResponse>
 ```
 
 ### Tool Call Display
 
-Renders tool invocations with inputs, outputs, and status indicators:
+Renders tool invocations with inputs, outputs, and status indicators. `Tool` is a collapsible root that takes Collapsible props (such as `defaultOpen`), not the tool part; pass the part's fields to its children:
 
 ```tsx
-import { Tool } from '@/components/ai-elements/tool'
+import {
+  Tool,
+  ToolContent,
+  ToolHeader,
+  ToolInput,
+  ToolOutput,
+} from '@/components/ai-elements/tool'
 
-// Renders tool name, input parameters, output, and loading state
-<Tool toolInvocation={toolPart} />
+// part is a `tool-<name>` part from message.parts
+// (for a 'dynamic-tool' part, also pass toolName={part.toolName} to ToolHeader)
+<Tool defaultOpen={part.state === 'output-error'}>
+  <ToolHeader type={part.type} state={part.state} />
+  <ToolContent>
+    <ToolInput input={part.input} />
+    <ToolOutput output={part.output} errorText={part.errorText} />
+  </ToolContent>
+</Tool>
 ```
+
+`ToolHeader` shows the tool name and a status badge for `state` (`input-streaming`, `input-available`, `output-available`, `output-error`, and the approval states); `ToolOutput` renders nothing until there is an `output` or `errorText`.
 
 ### Reasoning / Chain of Thought
 
 Collapsible reasoning display for models that expose thinking:
 
 ```tsx
-import { Reasoning } from '@/components/ai-elements/reasoning'
+import {
+  Reasoning,
+  ReasoningContent,
+  ReasoningTrigger,
+} from '@/components/ai-elements/reasoning'
 
-<Reasoning content={reasoningText} />
+// reasoningText: the text of the message's `reasoning` part(s)
+<Reasoning isStreaming={isReasoningStreaming}>
+  <ReasoningTrigger />
+  <ReasoningContent>{reasoningText}</ReasoningContent>
+</Reasoning>
 ```
+
+The text goes in `ReasoningContent` as children; there is no `content` prop. `Reasoning` opens while `isStreaming` is true and closes when it finishes. Some models return several `reasoning` parts — join their text into one block rather than rendering one `Reasoning` per part.
 
 ### Code Block
 
@@ -370,18 +421,24 @@ import { SchemaDisplay } from '@/components/ai-elements/schema-display' // REST 
 
 ## Integration with AI SDK v6
 
-AI Elements components understand the AI SDK v6 `UIMessage` format and render `message.parts` automatically:
+AI Elements components are built for the AI SDK v6 `UIMessage` format, but `Message` does not render `message.parts` for you. Map each part type to its component:
 
 ```tsx
-// The Message component handles all part types:
-// - type: "text" → renders as markdown
-// - type: "tool-*" → renders tool call UI with status
-// - type: "reasoning" → renders collapsible reasoning
-// - type: "image" → renders image
-// No manual part.type checking needed!
-
 {messages.map((message) => (
-  <Message key={message.id} message={message} />
+  <Message key={message.id} from={message.role}>
+    <MessageContent>
+      {message.parts.map((part, i) => {
+        if (part.type === 'text') {
+          return (
+            <MessageResponse key={`${message.id}-${i}`}>{part.text}</MessageResponse>
+          )
+        }
+        // 'reasoning' → Reasoning (see Reasoning / Chain of Thought)
+        // 'tool-*' and 'dynamic-tool' → Tool (see Tool Call Display)
+        return null
+      })}
+    </MessageContent>
+  </Message>
 ))}
 ```
 
@@ -414,19 +471,35 @@ export async function POST(req: Request) {
 You can customize any component after installation since you own the source code:
 
 ```tsx
-// Customize the Message component for your app
-import { Message as BaseMessage } from '@/components/ai-elements/message'
+// Custom tool rendering: there is no renderTool prop — branch on part.type
+import type { UIMessage } from 'ai'
+import {
+  Message,
+  MessageContent,
+  MessageResponse,
+} from '@/components/ai-elements/message'
 
-function CustomMessage({ message }) {
-  // Add custom tool result rendering
+function CustomMessage({ message }: { message: UIMessage }) {
   return (
-    <BaseMessage
-      message={message}
-      renderTool={(toolPart) => <MyCustomToolCard tool={toolPart} />}
-    />
+    <Message from={message.role}>
+      <MessageContent>
+        {message.parts.map((part, i) => {
+          const key = `${message.id}-${i}`
+          if (part.type === 'text') {
+            return <MessageResponse key={key}>{part.text}</MessageResponse>
+          }
+          if (part.type.startsWith('tool-')) {
+            return <MyCustomToolCard key={key} tool={part} />
+          }
+          return null
+        })}
+      </MessageContent>
+    </Message>
   )
 }
 ```
+
+To change how a component looks everywhere, edit its installed source under `components/ai-elements/` instead.
 
 ## When to Use AI Elements
 
@@ -444,10 +517,10 @@ function CustomMessage({ message }) {
 
 AI Elements should be the **first choice** for rendering streaming AI responses in any React project using the AI SDK. Default to AI Elements when:
 
-- **Any `useChat` UI** — `<Message message={message} />` handles all UIMessage part types (text, tool calls, reasoning, images) without manual `part.type` switching. This is the recommended rendering path for streaming chat.
-- **Streaming markdown** — `MessageMarkdown` is optimized for incremental streaming updates. Rolling your own markdown renderer leads to flicker, re-parse overhead, and broken partial syntax.
-- **Tool call results** — The `<Tool>` component renders input args, output, loading spinners, and error states. Building this from scratch is error-prone.
-- **Multi-modal messages** — Messages with mixed text + images + tool calls + reasoning are handled automatically. Manual part iteration is tedious and fragile.
+- **Any `useChat` UI** — `<Message from={message.role}>` + `<MessageContent>`, with one component per `message.parts` entry (`MessageResponse`, `Reasoning`, `Tool`), is the recommended rendering path for streaming chat.
+- **Streaming markdown** — `MessageResponse` is optimized for incremental streaming updates. Rolling your own markdown renderer leads to flicker, re-parse overhead, and broken partial syntax.
+- **Tool call results** — `Tool` with `ToolHeader`, `ToolInput`, and `ToolOutput` renders input args, status, output, and error states. Building this from scratch is error-prone.
+- **Multi-modal messages** — Messages with mixed text + images + tool calls + reasoning need a `part.type` switch, but each branch is a ready-made component.
 - **Rapid prototyping** — `npx ai-elements` + `<Conversation>` + `<Message>` gives you a production-quality chat UI in under 5 minutes.
 
 Do **not** default to AI Elements when:
