@@ -14,7 +14,7 @@ created: 2026-08-09
 
 **Related maps:** [Cloud, Infra & MLOps](cloud-devops.md) | [SaaS & Vendor Platform Integrations](saas-platforms.md) | [Web Automation, Frontend & Design](web-automation-frontend.md) | [Software Development & Engineering](software-dev.md)
 
-## Skills (68)
+## Skills (69)
 
 - [building-ai-agent-on-cloudflare](../notes/hosting-edge-platforms/building-ai-agent-on-cloudflare.md) — Builds AI agents on Cloudflare using the Agents SDK with state management, real-time WebSockets, scheduled tasks, tool integration, and chat capabilities
 - [building-mcp-server-on-cloudflare](../notes/hosting-edge-platforms/building-mcp-server-on-cloudflare.md) — Builds remote MCP (Model Context Protocol) servers on Cloudflare Workers with tools, OAuth authentication, and production deployment
@@ -22,6 +22,7 @@ created: 2026-08-09
 - [circleci-cli](../notes/hosting-edge-platforms/circleci-cli.md) — Operate and troubleshoot CircleCI using the CircleCI CLI
 - [circleci-config](../notes/hosting-edge-platforms/circleci-config.md) — Optimize CircleCI configuration for speed, reliability, and maintainability
 - [cloudflare](../notes/hosting-edge-platforms/cloudflare.md) — Comprehensive Cloudflare platform skill covering Workers, Pages, storage (KV, D1, R2), AI (Workers AI, Vectorize, Agents SDK), networking (Tunnel, Spectrum), security (WAF, DDoS), and...
+- [convex-expert](../notes/hosting-edge-platforms/convex-expert.md) — Convex backend specialist. Use this agent for any code inside a `convex/` directory — function definitions, schemas, indexes, queries, mutations, actions, HTTP endpoints, cron jobs...
 - [cron-jobs](../notes/hosting-edge-platforms/cron-jobs.md) — Vercel Cron Jobs configuration and best practices
 - [deployments-cicd](../notes/hosting-edge-platforms/deployments-cicd.md) — Vercel deployment and CI/CD expert guidance
 - [durable-objects](../notes/hosting-edge-platforms/durable-objects.md) — Create and review Cloudflare Durable Objects

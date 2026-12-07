@@ -7875,5 +7875,15 @@
       "find": "https://docs.blender.org/manual/en/latest/addons/import_export/scene_gltf2.html",
       "replace": "https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html"
     }
+  ],
+  "tailscale": [
+    {
+      "id": "ssh-no-deny-action",
+      "issue": 1613,
+      "source": "tailscale/tailscale-skill",
+      "file": "references/access-control.md",
+      "find": "Actions: `accept` (allow), `check` (require re-authentication), `deny`.",
+      "replace": "Actions: `accept` (allow) and `check` (require re-authentication). There is no SSH `deny` action: restrict access by narrowing or removing the `accept`/`check` rules that would allow the connection."
+    }
   ]
 }

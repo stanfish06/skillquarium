@@ -13071,6 +13071,33 @@
       "skillFolderHash": "4046bb0979819379d3f8d052c229bb6ecc2951e6",
       "installedAt": "2026-11-28T11:26:16.642Z",
       "updatedAt": "2026-11-28T11:26:16.642Z"
+    },
+    "clerk-setup": {
+      "source": "clerk/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/clerk/skills.git",
+      "skillPath": "skills/clerk-setup/SKILL.md",
+      "skillFolderHash": "56d857ce080a6505f7c03c3dd43fbfd1e27a3746",
+      "installedAt": "2026-12-07T14:50:49.425Z",
+      "updatedAt": "2026-12-07T14:50:49.425Z"
+    },
+    "convex-expert": {
+      "source": "convex/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/convex/agent-skills.git",
+      "skillPath": "skills/convex-expert/SKILL.md",
+      "skillFolderHash": "83046631c27d490baec82cdd01fcb70b0b0f5dcf",
+      "installedAt": "2026-12-07T14:50:52.118Z",
+      "updatedAt": "2026-12-07T14:50:52.118Z"
+    },
+    "tailscale": {
+      "source": "tailscale/tailscale-skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/tailscale/tailscale-skill.git",
+      "skillPath": "skills/tailscale/SKILL.md",
+      "skillFolderHash": "a869ca83270acf031ebb8ffff4b664d62d5d9b0f",
+      "installedAt": "2026-12-07T14:50:53.752Z",
+      "updatedAt": "2026-12-07T14:50:53.752Z"
     }
   },
   "dismissed": {
