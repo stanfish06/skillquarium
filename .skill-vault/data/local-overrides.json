@@ -2403,7 +2403,7 @@
       "source": "K-Dense-AI/scientific-agent-skills",
       "file": "references/api_reference.md",
       "find": "| `DELETE /api/notebooks/{notebook_id}` | Query `delete_exclusive_sources=false`. Always removes associated notes/chat sessions, unlinks shared sources, optionally deletes exclusive sources. Returns `message`, `deleted_notes`, `deleted_sources`, `unlinked_sources`, `deleted_chat_sessions`. |\n| `POST /api/notebooks/{notebook_id}/sources/{source_id}` | No body; links source and returns `message`. Verify membership before repeated calls; do not depend on duplicate-link prevention. |\n| `DELETE /api/notebooks/{notebook_id}/sources/{source_id}` | No body; removes association, returns `message`. Does not delete the source. |\n",
-      "replace": "| `DELETE /api/notebooks/{notebook_id}` | Query `delete_exclusive_sources=false`. Always removes associated notes/chat sessions, unlinks shared sources, optionally deletes exclusive sources. Returns `message`, `deleted_notes`, `deleted_sources`, `unlinked_sources`, `deleted_chat_sessions`. |\n| `POST /api/notebooks/{notebook_id}/sources/{source_id}` | No body; links source and returns `message`. Skips an existing link since v1.15.0; on older servers verify membership before repeated calls. |\n| `DELETE /api/notebooks/{notebook_id}/sources/{source_id}` | No body; removes association, returns `message`. Does not delete the source. |\n"
+      "replace": "| `DELETE /api/notebooks/{notebook_id}` | Query `delete_exclusive_sources=false`. Always removes associated notes/chat sessions, unlinks shared sources, optionally deletes exclusive sources. Returns `message`, `deleted_notes`, `deleted_sources`, `unlinked_sources`, `deleted_chat_sessions`. |\n| `POST /api/notebooks/{notebook_id}/sources/{source_id}` | No body; links source and returns `message`. Skips an existing link since v1.16.0; on older servers verify membership before repeated calls. |\n| `DELETE /api/notebooks/{notebook_id}/sources/{source_id}` | No body; removes association, returns `message`. Does not delete the source. |\n"
     },
     {
       "id": "v1160-api-ref-5",
@@ -2411,7 +2411,7 @@
       "source": "K-Dense-AI/scientific-agent-skills",
       "file": "references/api_reference.md",
       "find": "`source_count`, and `note_count`. There is no `updated_at` sort field or\n`delete_sources` query parameter. The source-link handler's existing-reference\nlookup uses the reverse edge direction from its insertion at this reviewed version;\nits advertised idempotence is therefore not treated as a reliable contract here.\n\n",
-      "replace": "`source_count`, and `note_count`. There is no `updated_at` sort field or\n`delete_sources` query parameter. A malformed notebook ID returns 400 on\n`GET /api/notebooks/{notebook_id}`. On `PUT`, an explicit empty or null `description`\nclears it. v1.15.0 fixed the source-link handler's existing-reference lookup, which\nused the reverse edge direction on v1.14.0. Sequential repeated links are idempotent\nsince then; check membership first when the server version is older or unknown.\n\n"
+      "replace": "`source_count`, and `note_count`. There is no `updated_at` sort field or\n`delete_sources` query parameter. A malformed notebook ID returns 400 on\n`GET /api/notebooks/{notebook_id}`. On `PUT`, an explicit empty or null `description`\nclears it. v1.16.0 fixed the source-link handler's existing-reference lookup, which\nused the reverse edge direction through v1.15.1. Sequential repeated links are idempotent\nsince then; check membership first when the server version is older or unknown.\n\n"
     },
     {
       "id": "v1160-api-ref-6",
@@ -2699,7 +2699,7 @@
       "source": "K-Dense-AI/scientific-agent-skills",
       "file": "scripts/notebook_management.py",
       "find": "def link_source_to_notebook(notebook_id, source_id):\n    \"\"\"Associate a source; verify membership before repeatedly linking it.\"\"\"\n    return request_json(\"POST\", f\"/notebooks/{record_path(notebook_id)}\"\n",
-      "replace": "def link_source_to_notebook(notebook_id, source_id):\n    \"\"\"Associate a source. v1.15.0+ skips an existing link; older servers may not.\"\"\"\n    return request_json(\"POST\", f\"/notebooks/{record_path(notebook_id)}\"\n"
+      "replace": "def link_source_to_notebook(notebook_id, source_id):\n    \"\"\"Associate a source. v1.16.0+ skips an existing link; older servers may not.\"\"\"\n    return request_json(\"POST\", f\"/notebooks/{record_path(notebook_id)}\"\n"
     }
   ],
   "cloudflare": [

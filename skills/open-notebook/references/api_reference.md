@@ -50,15 +50,15 @@ source, embedding, and podcast endpoints.
 | `PUT /api/notebooks/{notebook_id}` | JSON optional `name`, `description`, `archived`; returns notebook. |
 | `GET /api/notebooks/{notebook_id}/delete-preview` | Returns `notebook_id`, `notebook_name`, `note_count`, `exclusive_source_count`, `shared_source_count`. |
 | `DELETE /api/notebooks/{notebook_id}` | Query `delete_exclusive_sources=false`. Always removes associated notes/chat sessions, unlinks shared sources, optionally deletes exclusive sources. Returns `message`, `deleted_notes`, `deleted_sources`, `unlinked_sources`, `deleted_chat_sessions`. |
-| `POST /api/notebooks/{notebook_id}/sources/{source_id}` | No body; links source and returns `message`. Skips an existing link since v1.15.0; on older servers verify membership before repeated calls. |
+| `POST /api/notebooks/{notebook_id}/sources/{source_id}` | No body; links source and returns `message`. Skips an existing link since v1.16.0; on older servers verify membership before repeated calls. |
 | `DELETE /api/notebooks/{notebook_id}/sources/{source_id}` | No body; removes association, returns `message`. Does not delete the source. |
 
 Notebook objects have `id`, `name`, `description`, `archived`, `created`, `updated`,
 `source_count`, and `note_count`. There is no `updated_at` sort field or
 `delete_sources` query parameter. A malformed notebook ID returns 400 on
 `GET /api/notebooks/{notebook_id}`. On `PUT`, an explicit empty or null `description`
-clears it. v1.15.0 fixed the source-link handler's existing-reference lookup, which
-used the reverse edge direction on v1.14.0. Sequential repeated links are idempotent
+clears it. v1.16.0 fixed the source-link handler's existing-reference lookup, which
+used the reverse edge direction through v1.15.1. Sequential repeated links are idempotent
 since then; check membership first when the server version is older or unknown.
 
 ## Sources
