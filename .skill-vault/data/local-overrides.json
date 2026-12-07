@@ -8010,6 +8010,127 @@
       "replace": "- **Conversations (classic) is not being replaced for chat** — Twilio's newer conversation layer (Conversation Orchestrator, Conversation Memory, Conversation Intelligence, Agent Connect) adds automatic multi-channel capture and AI routing on top of this API; Chat traffic still runs through Conversations (classic) underneath via `conversationsV1Bridge`. For automatic capture/routing across channels, see `twilio-conversation-orchestrator`; for persistent cross-conversation context, see `twilio-customer-memory`. For manual CRUD on classic Conversation Services (this skill), Conversations (classic) remains the current API. Conversation Orchestrator (Conversations v2) has its own endpoints under `/v2/Conversations` for orchestrated conversations; it is a separate product, not a migration target for classic Services — see `twilio-conversation-orchestrator`.\n"
     }
   ],
+  "twilio-enterprise-knowledge": [
+    {
+      "id": "kb-create-intro",
+      "issue": 990,
+      "source": "openai/plugins",
+      "find": "Knowledge Bases are containers for knowledge sources. Creation is async — returns 202, poll the `Location` header until `status: ACTIVE`.",
+      "replace": "Knowledge Bases are containers for knowledge sources. All Enterprise Knowledge endpoints are on `knowledge.twilio.com/v2`. Creation is async — `POST /v2/ControlPlane/KnowledgeBases` returns 202 with a `Location` header pointing at an operation; poll it until `status` is `COMPLETED` and read the Knowledge Base ID from `result.id` (`GET /v2/ControlPlane/KnowledgeBases/{kbId}` returns the Knowledge Base with its provisioning `status`, e.g. `ACTIVE`)."
+    },
+    {
+      "id": "kb-create-python",
+      "issue": 990,
+      "source": "openai/plugins",
+      "find": "res = requests.post(\n    \"https://memory.twilio.com/v1/ControlPlane/KnowledgeBases\",\n    auth=(account_sid, auth_token),\n    json={\n        \"displayName\": \"product-docs\",          # alphanumeric + hyphens only\n        \"description\": \"Product documentation for customer support agents\"\n    }\n)\n\noperation_url = res.headers[\"Location\"]\n\n# Poll until ready\nwhile True:\n    kb = requests.get(operation_url, auth=(account_sid, auth_token)).json()\n    if kb.get(\"status\") == \"ACTIVE\":\n        kb_id = kb[\"id\"]\n        break\n    if kb.get(\"status\") == \"FAILED\":\n        raise Exception(\"Knowledge Base creation failed\")\n    time.sleep(2)",
+      "replace": "res = requests.post(\n    \"https://knowledge.twilio.com/v2/ControlPlane/KnowledgeBases\",\n    auth=(account_sid, auth_token),\n    json={\n        \"displayName\": \"product-docs\",          # alphanumeric + hyphens only\n        \"description\": \"Product documentation for customer support agents\"\n    }\n)\nres.raise_for_status()\n\noperation_url = res.headers[\"Location\"]\n\n# Poll the operation until it completes\nwhile True:\n    op = requests.get(operation_url, auth=(account_sid, auth_token)).json()\n    if op[\"status\"] == \"COMPLETED\":\n        kb_id = op[\"result\"][\"id\"]              # know_knowledgebase_...\n        break\n    if op[\"status\"] in (\"FAILED\", \"CANCELLED\"):\n        raise Exception(f\"Knowledge Base creation failed: {op.get('error')}\")\n    time.sleep(2)"
+    },
+    {
+      "id": "kb-create-node",
+      "issue": 990,
+      "source": "openai/plugins",
+      "find": "const res = await fetch(\"https://memory.twilio.com/v1/ControlPlane/KnowledgeBases\", {",
+      "replace": "const res = await fetch(\"https://knowledge.twilio.com/v2/ControlPlane/KnowledgeBases\", {"
+    },
+    {
+      "id": "kb-poll-node",
+      "issue": 990,
+      "source": "openai/plugins",
+      "find": "let kbId;\nwhile (true) {\n    const kb = await fetch(operationUrl, {\n        headers: { \"Authorization\": authHeader },\n    }).then(r => r.json());\n    if (kb.status === \"ACTIVE\") { kbId = kb.id; break; }\n    if (kb.status === \"FAILED\") throw new Error(\"Knowledge Base creation failed\");\n    await new Promise(r => setTimeout(r, 2000));\n}",
+      "replace": "let kbId;\nwhile (true) {\n    const op = await fetch(operationUrl, {\n        headers: { \"Authorization\": authHeader },\n    }).then(r => r.json());\n    if (op.status === \"COMPLETED\") { kbId = op.result.id; break; }\n    if (op.status === \"FAILED\" || op.status === \"CANCELLED\") {\n        throw new Error(`Knowledge Base creation failed: ${JSON.stringify(op.error)}`);\n    }\n    await new Promise(r => setTimeout(r, 2000));\n}"
+    },
+    {
+      "id": "v2-web-source",
+      "issue": 990,
+      "source": "openai/plugins",
+      "find": "    f\"https://knowledge.twilio.com/v1/KnowledgeBases/{kb_id}/Knowledge\",\n    auth=(account_sid, auth_token),\n    json={\n        \"name\": \"Product Documentation\",",
+      "replace": "    f\"https://knowledge.twilio.com/v2/KnowledgeBases/{kb_id}/Knowledge\",\n    auth=(account_sid, auth_token),\n    json={\n        \"name\": \"Product Documentation\","
+    },
+    {
+      "id": "v2-file-source",
+      "issue": 990,
+      "source": "openai/plugins",
+      "find": "    f\"https://knowledge.twilio.com/v1/KnowledgeBases/{kb_id}/Knowledge\",\n    auth=(account_sid, auth_token),\n    json={\n        \"name\": \"Company Handbook\",",
+      "replace": "    f\"https://knowledge.twilio.com/v2/KnowledgeBases/{kb_id}/Knowledge\",\n    auth=(account_sid, auth_token),\n    json={\n        \"name\": \"Company Handbook\","
+    },
+    {
+      "id": "v2-text-source",
+      "issue": 990,
+      "source": "openai/plugins",
+      "find": "    f\"https://knowledge.twilio.com/v1/KnowledgeBases/{kb_id}/Knowledge\",\n    auth=(account_sid, auth_token),\n    json={\n        \"name\": \"Refund Policy\",",
+      "replace": "    f\"https://knowledge.twilio.com/v2/KnowledgeBases/{kb_id}/Knowledge\",\n    auth=(account_sid, auth_token),\n    json={\n        \"name\": \"Refund Policy\","
+    },
+    {
+      "id": "v2-knowledge-status",
+      "issue": 990,
+      "source": "openai/plugins",
+      "find": "f\"https://knowledge.twilio.com/v1/KnowledgeBases/{kb_id}/Knowledge/{knowledge_id}\",",
+      "replace": "f\"https://knowledge.twilio.com/v2/KnowledgeBases/{kb_id}/Knowledge/{knowledge_id}\","
+    },
+    {
+      "id": "v2-search-python",
+      "issue": 990,
+      "source": "openai/plugins",
+      "find": "    f\"https://knowledge.twilio.com/v1/KnowledgeBases/{kb_id}/Search\",\n    auth=(account_sid, auth_token),\n    json={\n        \"query\": \"How do I reset my password?\",",
+      "replace": "    f\"https://knowledge.twilio.com/v2/KnowledgeBases/{kb_id}/Search\",\n    auth=(account_sid, auth_token),\n    json={\n        \"query\": \"How do I reset my password?\","
+    },
+    {
+      "id": "v2-search-node",
+      "issue": 990,
+      "source": "openai/plugins",
+      "find": "`https://knowledge.twilio.com/v1/KnowledgeBases/${kbId}/Search`,",
+      "replace": "`https://knowledge.twilio.com/v2/KnowledgeBases/${kbId}/Search`,"
+    },
+    {
+      "id": "memory-recall-stores-path",
+      "issue": 990,
+      "source": "openai/plugins",
+      "find": "f\"https://memory.twilio.com/v1/Services/{MEMORY_STORE_SID}/Profiles/{profile_id}/Recall\",",
+      "replace": "f\"https://memory.twilio.com/v1/Stores/{MEMORY_STORE_ID}/Profiles/{profile_id}/Recall\","
+    },
+    {
+      "id": "v2-search-combined",
+      "issue": 990,
+      "source": "openai/plugins",
+      "find": "f\"https://knowledge.twilio.com/v1/KnowledgeBases/{KB_ID}/Search\",",
+      "replace": "f\"https://knowledge.twilio.com/v2/KnowledgeBases/{KB_ID}/Search\","
+    },
+    {
+      "id": "v2-refresh",
+      "issue": 990,
+      "source": "openai/plugins",
+      "find": "f\"https://knowledge.twilio.com/v1/KnowledgeBases/{kb_id}/Knowledge/{knowledge_id}?refresh=true\",",
+      "replace": "f\"https://knowledge.twilio.com/v2/KnowledgeBases/{kb_id}/Knowledge/{knowledge_id}?refresh=true\","
+    },
+    {
+      "id": "v2-search-filter",
+      "issue": 990,
+      "source": "openai/plugins",
+      "find": "    f\"https://knowledge.twilio.com/v1/KnowledgeBases/{kb_id}/Search\",\n    auth=(account_sid, auth_token),\n    json={\n        \"query\": \"cancellation policy\",",
+      "replace": "    f\"https://knowledge.twilio.com/v2/KnowledgeBases/{kb_id}/Search\",\n    auth=(account_sid, auth_token),\n    json={\n        \"query\": \"cancellation policy\","
+    },
+    {
+      "id": "v2-chunks",
+      "issue": 990,
+      "source": "openai/plugins",
+      "find": "f\"https://knowledge.twilio.com/v1/KnowledgeBases/{kb_id}/Knowledge/{knowledge_id}/Chunks\",",
+      "replace": "f\"https://knowledge.twilio.com/v2/KnowledgeBases/{kb_id}/Knowledge/{knowledge_id}/Chunks\","
+    },
+    {
+      "id": "cannot-kb-active",
+      "issue": 990,
+      "source": "openai/plugins",
+      "find": "Creation is async (returns 202). Poll `Location` header until `status: ACTIVE`.",
+      "replace": "Creation is async (returns 202). Poll the operation in the `Location` header until `status: COMPLETED`."
+    },
+    {
+      "id": "cannot-host",
+      "issue": 990,
+      "source": "openai/plugins",
+      "find": "- **Cannot use one host for all operations** — Management is on `memory.twilio.com`; sources and search are on `knowledge.twilio.com`. Wrong host returns 404.",
+      "replace": "- **Cannot use `memory.twilio.com` or `/v1` for Knowledge Bases** — Knowledge Base management, sources, and search are all on `knowledge.twilio.com/v2`. `memory.twilio.com/v1/ControlPlane/KnowledgeBases` and `knowledge.twilio.com/v1/KnowledgeBases/...` return 404."
+    }
+  ],
   "twilio-customer-memory": [
     {
       "id": "store-id-prerequisite",
