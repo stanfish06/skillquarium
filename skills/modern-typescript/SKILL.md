@@ -94,7 +94,8 @@ substitute made-up names. Options that are now defaults stay explicit to record 
     "sourceMap": true,
     "outDir": "dist",
     "noEmit": true                        // remove when tsc is the emitter
-  }
+  },
+  "include": ["src"]                      // keep in step with rootDir; files outside it fail with TS6059
 }
 ```
 
@@ -240,6 +241,7 @@ function assertDefined<T>(x: T): asserts x is NonNullable<T> {
   | TS2367 | Comparison appears unintentional | comparing non-overlapping types (often a bug) |
   | TS2591 | Cannot find name 'process' / 'node:fs' | add `"types": ["node"]` (`types` defaults to `[]` since 6.0) |
   | TS5108 / TS5102 | Option '…' has been removed | delete the removed option (see Removed options) |
+  | TS6059 | File is not under 'rootDir' | set `"include"` to match `rootDir`, or widen `rootDir` |
 
 ## Use this vs related skills
 
