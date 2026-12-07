@@ -2,6 +2,7 @@
 
 Checked **2026-10-01** against NeuroKit2 0.2.13 stable runtime/source,
 the official EDA API/examples, and Society for Psychophysiological Research guidance.
+Re-checked **2026-12-07** against 0.3.0 runtime/source and its NEWS.
 
 ## Measurement contract
 
@@ -27,7 +28,7 @@ signals, info = nk.eda_process(
 )
 ```
 
-In stable 0.2.13 the NeuroKit pipeline performs cleaning, **high-pass**
+In 0.3.0, as in 0.2.13, the NeuroKit pipeline performs cleaning, **high-pass**
 tonic/phasic decomposition, and NeuroKit SCR detection. It does not use cvxEDA by
 default.
 
@@ -40,9 +41,9 @@ SCR_RiseTime, SCR_Recovery, SCR_RecoveryTime
 ```
 
 `info` was a flat dict containing SCR arrays plus `sampling_rate`. Treat this as a
-default 0.2.13 observation, not a universal schema.
+default 0.3.0 observation, not a universal schema.
 
-There is no public `eda_quality()` in stable 0.2.13. Quality must combine acquisition
+There is no public `eda_quality()` in 0.3.0. Quality must combine acquisition
 metadata, missing/flat/clipped/motion checks, raw/clean overlays, decomposition
 plausibility, and response review.
 
@@ -90,6 +91,10 @@ threshold. In stable source, `neurokit` thresholds peak prominence, whereas `kim
 thresholds phasic peak height. Neither is a common absolute onset-to-peak amplitude
 cutoff. Other supported methods ignore `amplitude_min`.
 
+`eda_process()` forwards a custom `amplitude_min` to `eda_peaks()` from 0.3.0
+(#1197, #1203). 0.2.13 always used 0.1 and silently ignored the argument, so
+0.2.13 SCR counts produced with a non-default value are not comparable.
+
 `eda_peaks()` returns `(signals, info)`:
 
 - marker/feature DataFrame: `SCR_Onsets`, `SCR_Peaks`, `SCR_Height`,
@@ -97,7 +102,7 @@ cutoff. Other supported methods ignore `amplitude_min`.
 - info dict: event-indexed arrays and sampling rate.
 
 Marker columns are same-length arrays; feature values are placed at relevant marker
-locations and are otherwise **zero**, not missing, in stable 0.2.13. Invalid feature
+locations and are otherwise **zero**, not missing, in 0.3.0. Invalid feature
 values at a detected response can still be NaN. Use `info` for event-level arrays. Do not average
 same-length feature columns as if every sample were an independent response.
 
@@ -188,13 +193,13 @@ within a theory-driven design with contextual measures and validated preprocessi
 Do not use this workflow for clinical/driver/workplace monitoring or medical-device
 validation.
 
-## Sources checked 2026-10-01
+## Sources checked 2026-10-01 (release items 2026-12-07)
 
 - [Official EDA API](https://neuropsychology.github.io/NeuroKit/functions/eda.html)
 - [Official SCR example](https://neuropsychology.github.io/NeuroKit/examples/eda_peaks/eda_peaks.html)
-- [Stable v0.2.13 EDA source](https://github.com/neuropsychology/NeuroKit/tree/v0.2.13/neurokit2/eda)
+- [Stable v0.3.0 EDA source](https://github.com/neuropsychology/NeuroKit/tree/v0.3.0/neurokit2/eda)
 - [SPR Ad Hoc Committee (2012), publication recommendations](https://doi.org/10.1111/j.1469-8986.2012.01384.x)
 - [Greco et al. (2016), cvxEDA](https://doi.org/10.1109/TBME.2015.2474131)
 - [NeuroKit2 main paper](https://doi.org/10.3758/s13428-020-01516-y)
 
-- [Stable `eda_simulate.py` implementation](https://github.com/neuropsychology/NeuroKit/blob/v0.2.13/neurokit2/eda/eda_simulate.py)
+- [Stable `eda_simulate.py` implementation](https://github.com/neuropsychology/NeuroKit/blob/v0.3.0/neurokit2/eda/eda_simulate.py)

@@ -152,7 +152,7 @@ def plan(
         warnings.append("duplicate event onsets are present")
     if invalid:
         warnings.append(
-            f"{invalid} event(s) cross a boundary; NeuroKit2 0.2.13 pads "
+            f"{invalid} event(s) cross a boundary; NeuroKit2 0.3.0 pads "
             "non-integer signal columns with NaN"
         )
 

@@ -55,7 +55,7 @@ def build_parser() -> argparse.ArgumentParser:
         description=(
             "Clean, explicitly decompose, and detect SCRs in bounded "
             "deidentified EDA CSV data or a reproducible synthetic signal using "
-            "NeuroKit2 0.2.13."
+            "NeuroKit2 0.3.0."
         )
     )
     source = parser.add_mutually_exclusive_group(required=True)

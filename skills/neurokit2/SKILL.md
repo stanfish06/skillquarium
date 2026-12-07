@@ -2,11 +2,11 @@
 name: neurokit2
 description: Builds and audits reproducible NeuroKit2 research workflows for physiological time-series preprocessing, event/interval analysis, multimodal alignment, variability, and complexity. Use when code imports neurokit2 or needs its current APIs, schemas, and method-aware validation—not for diagnosis or device validation.
 license: MIT
-compatibility: Python 3.10+ and uv; pinned workflows use NeuroKit2 0.2.13. Core processing needs NumPy, SciPy, pandas<3, scikit-learn, matplotlib, PyWavelets, requests, and setuptools; selected EEG, cvxEDA, plotting, file-format, and RQA features need separately locked optional packages.
+compatibility: Python 3.10+ and uv; pinned workflows use NeuroKit2 0.3.0. Core processing needs NumPy>=2, SciPy, pandas>=2, scikit-learn, matplotlib, PyWavelets, requests, and setuptools<82; selected EEG, cvxEDA, plotting, file-format, and RQA features need separately locked optional packages.
 allowed-tools: Read Write Edit Bash Glob
 metadata:
-  version: "1.4"
-  last-reviewed: "2026-10-01"
+  version: "1.5"
+  last-reviewed: "2026-12-07"
   skill-author: K-Dense Inc.
 ---
 
@@ -15,17 +15,19 @@ metadata:
 ## Scope and evidence cutoff
 
 Use this skill for method-aware, reproducible biosignal research with NeuroKit2. The
-snapshot was checked on **2026-10-01** against:
+snapshot was checked on **2026-10-01** against 0.2.13 and re-checked on
+**2026-12-07** against:
 
-- stable PyPI **0.2.13**, released 2026-03-02;
-- Python metadata (`>=3.10`; classifiers 3.10–3.14) and wheel dependencies;
-- GitHub release notes/tags, `NEWS.rst`, source at tag `v0.2.13`;
+- stable PyPI **0.3.0**, released 2026-11-01 (previous stable: 0.2.13, 2026-03-02);
+- Python metadata (`>=3.10`; NEWS reports 3.10–3.14 tested) and wheel dependencies;
+- GitHub release notes/tags, `NEWS.rst`, and the `v0.2.13...v0.3.0` source diff;
 - official API pages/examples (the live site identified itself as
-  `0.2.13.dev214`); and
-- pinned 0.2.13 runtime signatures and synthetic output schemas.
+  `0.3.1.dev4`); and
+- 0.3.0 runtime signatures and synthetic output schemas, compared with 0.2.13.
 
-The current wheel requires `pandas<3.0.0`. The refreshed core checks use Python 3.13,
-NumPy 2.5.3, and pandas 2.3.3; forcing pandas 3 conflicts with upstream metadata.
+0.3.0 dropped the `pandas<3` cap (it requires pandas>=2, NumPy>=2, setuptools<82).
+The 0.3.0 re-check used Python 3.11.2, NumPy 2.4.6, SciPy 1.17.1, and both pandas
+3.1.2 and 2.3.3, which gave identical probe results; still pin pandas in the lock.
 API fragments below assume caller-provided arrays and imports. Optional MNE source
 reconstruction, cvxEDA, EMD, and pyRQA paths are source-reviewed, not runtime-validated
 by this refresh. Synthetic checks establish software behavior, not empirical validity.
@@ -51,14 +53,40 @@ bundled fixtures.
 ## Reproducible installation
 
 ```bash
-uv pip install "neurokit2==0.2.13"
+uv pip install "neurokit2==0.3.0"
 ```
+
+### 0.2.13 and 0.3.0 results are not interchangeable
+
+0.3.0 bug fixes change computed values. Do not pool or compare numbers produced by
+0.2.13 with 0.3.0 results for the outputs below; recompute both under one version
+and report the version with every result:
+
+- `HRV_SDANN*`/`HRV_SDNNI*` (last RR interval kept per window, real interval
+  timestamps; #1213, #1215), `HRV_TINN` (#1216), and `HRV_PSS` (#1214);
+- `RSA_PorgesBohrer`, now heart-period based, ln(ms²), and positive (#1230, #1231);
+- `EMG_Amplitude` and threshold activations at rates other than 1000 Hz (#1211);
+- `rsp_intervalrelated()` phase durations for time-indexed epochs (#1196, #1201) and
+  `rsp_rvt()` `power2020`/`birn2006` at rates other than 1000 Hz (#1233);
+- `eda_process(amplitude_min=...)`, which 0.2.13 silently ignored (#1197, #1203);
+- `fractal_dfa()` with negative `q` or small-amplitude signals (#1208, #1209);
+- `ecg_delineate(method="dwt")` P/T waves in original units (#1210, #1220);
+- `epochs_create(events=None)` block count (#1222) and per-event-start
+  baselines (#1223); microstate segmentation, labels, and GEV (#1199);
+- `standardize(robust=True)` on several columns (#1229),
+  `signal_detrend(method="tarvainen2002")` (#1198), and `signal_recompose()` (#1221).
+
+`ecg_process()` now warns and returns NaN/empty outputs when no R-peak is found
+(#1185); `read_acqknowledge()` returns an `int` sampling rate (#1184). In the bundled
+helpers on synthetic input, only `HRV_SDANN*`, `HRV_SDNNI*`, and `HRV_PSS` changed
+(5-min `HRV_SDANN1` 0.441 → 0.363 ms, `HRV_PSS` 0.793 → 0.689); processed signal
+CSVs were byte-identical.
 
 For optional features, create a uv project, add only the packages actually required at
 reviewed exact versions, and commit/review the resulting `uv.lock` before
 `uv sync --locked`. NeuroKit2 exposes an upstream `full` extra, but this skill
 intentionally does not install that floating transitive set in an automated workflow.
-Optional capabilities can require MNE, cvxopt, Plotly, PyEMD, pyRQA, Pillow, OpenCV,
+Optional capabilities can require MNE, cvxopt, Plotly, EMD-signal (`PyEMD`), pyRQA, Pillow, OpenCV,
 or file readers. Record the resolved environment with the analysis. Provision any MNE
 data/template download as an explicit, checksummed study input. Do not install a moving
 development branch for a reproducible study.
@@ -127,14 +155,14 @@ observed_schema = {
 ```
 
 Persist the observed schema with package version, method parameters, sampling rate, and
-quality/exclusion summary. Reference files list verified default schemas for 0.2.13,
-not guarantees for every method.
+quality/exclusion summary. Reference files list verified default schemas for 0.3.0
+(unchanged from 0.2.13), not guarantees for every method.
 
 ## Current patterns
 
 ### ECG, corrected peaks, and duration-aware HRV
 
-In stable 0.2.13, `ecg_process()` performs cleaning, R-peak detection with
+In 0.3.0 (as in 0.2.13), `ecg_process()` performs cleaning, R-peak detection with
 `correct_artifacts=True`, rate, default `averageQRS` quality, DWT delineation, and phase.
 
 ```python
@@ -216,7 +244,7 @@ python skills/neurokit2/scripts/plan_epochs.py \
   --baseline-start -0.2 --baseline-end 0
 ```
 
-In 0.2.13 the epoch slice is end-exclusive, but the generated floating time index
+In 0.3.0 the epoch slice is end-exclusive, but the generated floating time index
 includes `epochs_end`. Built-in baseline correction subtracts the epoch mean from its
 start through `t=0`; use manual correction for a narrower prespecified baseline.
 Boundary epochs are padded and can contain NaN. Decide drop/pad/error before analysis.
@@ -263,7 +291,7 @@ rate/depth/context; RSA is not a direct, context-free measure of vagal tone.
 
 ### Complexity returns values plus metadata
 
-Most complexity functions in 0.2.13 return `(value, info)`. The convenience function
+Most complexity functions in 0.3.0 return `(value, info)`. The convenience function
 also returns two objects:
 
 ```python
@@ -328,9 +356,10 @@ All bundled Markdown paths below are under `references/`; this skill has no
 | `references/bio_module.md` | Multimodal alignment and `bio_*` schemas |
 | `references/complexity.md` | Tuple returns, parameter sensitivity, RQA |
 
-## Primary sources checked 2026-10-01
+## Primary sources checked 2026-10-01 and 2026-12-07
 
-- [PyPI 0.2.13](https://pypi.org/project/neurokit2/)
+- [PyPI 0.3.0](https://pypi.org/project/neurokit2/0.3.0/)
+- [NeuroKit2 0.3.0 release](https://github.com/neuropsychology/NeuroKit/releases/tag/v0.3.0) and [NEWS](https://github.com/neuropsychology/NeuroKit/blob/v0.3.0/NEWS.rst)
 - [Official documentation](https://neuropsychology.github.io/NeuroKit/)
 - [API index](https://neuropsychology.github.io/NeuroKit/functions/index.html)
 - [GitHub releases](https://github.com/neuropsychology/NeuroKit/releases)

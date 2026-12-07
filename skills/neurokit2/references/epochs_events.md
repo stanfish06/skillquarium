@@ -2,6 +2,7 @@
 
 Checked **2026-10-01** against NeuroKit2 0.2.13 stable source/runtime and
 the live Events and Epochs API pages.
+Re-checked **2026-12-07** against 0.3.0 runtime/source and its NEWS.
 
 ## Event coordinate contract
 
@@ -59,7 +60,7 @@ events = nk.events_create(
 Labels must be unique. Keep experimental trial IDs outside participant-identifying
 names.
 
-## `epochs_create()` semantics in 0.2.13
+## `epochs_create()` semantics in 0.3.0
 
 ```text
 epochs_create(
@@ -83,6 +84,11 @@ epochs_create(
 The pinned probe for one signal, `-0.2` to `0.5` s at 100 Hz, produced 70 rows with
 an index from exactly `-0.2` through `0.5`. Do not derive sample count from that
 floating index. Use `Index`, the known sampling rate, and explicit half-open bounds.
+
+0.3.0 changes two cases (#1222, #1223). With `events=None` it keeps the final complete
+block (1000 samples, 1 s blocks at 100 Hz: 9 → 10 epochs) and aligns blocks to the
+data for nonzero `epochs_start`. With a per-event list of `epochs_start`, baseline
+correction now uses each event's own start.
 
 ## Boundary policy
 
@@ -148,7 +154,7 @@ using fewer samples.
 `epochs_to_df()` stacks epochs and adds a `Time` column; the stable probe observed
 `Signal`, `Index`, `Label`, `Condition`, and `Time`.
 
-`epochs_to_array()` does not take a `column` argument in 0.2.13. Equal-length,
+`epochs_to_array()` does not take a `column` argument in 0.3.0. Equal-length,
 single-signal epochs produced shape `(time, epochs)` in the pinned probe. Multiple
 signal columns add an intermediate dimension. Unequal epochs are not supported.
 
@@ -195,10 +201,10 @@ There is no universal minimum number of trials or universal epoch window. Determ
 both from the expected response, acquisition, study design, reliability, and power
 analysis.
 
-## Sources checked 2026-10-01
+## Sources checked 2026-10-01 (release items 2026-12-07)
 
 - [Official Events API](https://neuropsychology.github.io/NeuroKit/functions/events.html)
 - [Official Epochs API](https://neuropsychology.github.io/NeuroKit/functions/epochs.html)
 - [Official event-related example](https://neuropsychology.github.io/NeuroKit/examples/bio_eventrelated/bio_eventrelated.html)
-- [Stable v0.2.13 epoch source](https://github.com/neuropsychology/NeuroKit/blob/v0.2.13/neurokit2/epochs/epochs_create.py)
+- [Stable v0.3.0 epoch source](https://github.com/neuropsychology/NeuroKit/blob/v0.3.0/neurokit2/epochs/epochs_create.py)
 - [SPR EEG/ERP guideline index](https://sprweb.org/guidelines-papers)

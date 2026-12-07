@@ -2,6 +2,7 @@
 
 Checked **2026-10-01** against NeuroKit2 0.2.13 stable runtime/source,
 the official HRV API/tutorial, and HRV/RSA measurement guidance.
+Re-checked **2026-12-07** against 0.3.0 runtime/source and its NEWS.
 
 ## Define the interval series
 
@@ -20,7 +21,8 @@ Accepted NeuroKit2 inputs include:
 - a list/array of peak sample indices;
 - marker/info objects from `ecg_peaks()`, `ppg_peaks()`, `ecg_process()`, or
   `bio_process()`; and
-- a dict with `RRI` (milliseconds) and `RRI_Time` (seconds).
+- a dict with `RRI` (milliseconds) and `RRI_Time` (seconds); and
+- from 0.3.0, a `(peaks, sampling_rate)` tuple (#1205).
 
 Always pass the sampling rate of the continuous signal in which peak indices were
 defined.
@@ -38,18 +40,24 @@ All four return one-row DataFrames. `hrv()` concatenates the available domains a
 append RSA when its input contains processed respiration data. Columns vary with data
 length, kwargs, available modalities, and release.
 
-Pinned 0.2.13 observations:
+Pinned 0.3.0 observations (same schemas as 0.2.13):
 
 - `hrv_time()` returned 25 columns, including `HRV_MeanNN`, `HRV_SDNN`,
   `HRV_RMSSD`, `HRV_SDSD`, `HRV_CVNN`, `HRV_CVSD`, robust interval summaries,
   `HRV_pNN50`, `HRV_pNN20`, `HRV_HTI`, and `HRV_TINN`. Long-segment indices
   (`SDANN*`, `SDNNI*`) can be NaN when duration is insufficient.
+  0.3.0 changed their values: each window now keeps its last RR interval and uses
+  actual interval timestamps (#1213, #1215), and `HRV_TINN` no longer returns 0 with
+  large interval counts (#1216). On a 20-min synthetic ECG, `HRV_SDANN1` moved
+  1.646 → 1.894 ms and `HRV_SDNNI1` 55.82 → 56.00 ms; `HRV_SDNN`/`HRV_RMSSD` were
+  identical. Do not compare these indices across the two versions.
 - `hrv_frequency()` returned exactly `HRV_ULF`, `HRV_VLF`, `HRV_LF`, `HRV_HF`,
   `HRV_VHF`, `HRV_TP`, `HRV_LFHF`, `HRV_LFn`, `HRV_HFn`, and `HRV_LnHF` in the
   default probe.
 - `hrv_nonlinear()` returned Poincaré, asymmetry, fragmentation, DFA/MFDFA,
   entropy/fractal, Lempel–Ziv, and symbolic-dynamics columns. Stable 0.2.13 added
-  default `HRV_Symbolic_EqualProb4_*` features.
+  default `HRV_Symbolic_EqualProb4_*` features. In 0.3.0 `HRV_PSS` weights short
+  segments by their RR-difference count (#1214; synthetic 20 min: 0.651 → 0.528).
 
 Do not hard-code a “complete” HRV column list. Persist `list(result.columns)` and map
 only prespecified outputs.
@@ -105,7 +113,7 @@ duration.
 5. Limit interpolation/correction according to a prespecified exclusion rule.
 6. Repeat key analyses under plausible correction choices.
 
-`ecg_process()` requests artifact correction automatically in 0.2.13. If that is not
+`ecg_process()` requests artifact correction automatically in 0.3.0. If that is not
 the planned policy, run `ecg_clean()` and `ecg_peaks()` explicitly.
 
 Heavy correction can manufacture smooth HRV. A segment with excessive ectopy,
@@ -180,6 +188,10 @@ The pinned summary returned a dict with P2T and Gates statistics, including
 mean/SD/log fields. `continuous=True` returned a same-length DataFrame with
 `RSA_P2T` and `RSA_Gates`.
 
+`RSA_PorgesBohrer` changed in 0.3.0: it is computed on heart period and reported in
+ln(ms²), so it is positive; 0.2.13 used heart rate and gave negative values (#1230,
+#1231; synthetic probe −7.24 → 4.67). Never mix the two versions' values.
+
 Requirements:
 
 - shared clock, sampling grid, and defined lag/drift policy;
@@ -204,7 +216,7 @@ posture, and within- versus between-person contrasts can change interpretation.
 - prespecified metrics and multiplicity control; and
 - no diagnostic, monitoring, or medical-device claim without separate validation.
 
-## Sources checked 2026-10-01
+## Sources checked 2026-10-01 (release items 2026-12-07)
 
 - [Official HRV API](https://neuropsychology.github.io/NeuroKit/functions/hrv.html)
 - [Official HRV example](https://neuropsychology.github.io/NeuroKit/examples/ecg_hrv/ecg_hrv.html)
@@ -215,4 +227,5 @@ posture, and within- versus between-person contrasts can change interpretation.
 - [Laborde et al. (2017), planning/reporting](https://doi.org/10.3389/fpsyg.2017.00213)
 - [Grossman & Taylor (2007), RSA caveats](https://doi.org/10.1016/j.biopsycho.2005.11.014)
 
-- [Stable `hrv_frequency.py` implementation](https://github.com/neuropsychology/NeuroKit/blob/v0.2.13/neurokit2/hrv/hrv_frequency.py)
+- [NeuroKit2 0.3.0 NEWS](https://github.com/neuropsychology/NeuroKit/blob/v0.3.0/NEWS.rst)
+- [Stable `hrv_frequency.py` implementation](https://github.com/neuropsychology/NeuroKit/blob/v0.3.0/neurokit2/hrv/hrv_frequency.py)

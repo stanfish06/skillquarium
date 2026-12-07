@@ -15,8 +15,8 @@ from collections.abc import Iterable, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
-NEUROKIT2_VERSION = "0.2.13"
-PINNED_INSTALL = 'uv pip install "neurokit2==0.2.13"'
+NEUROKIT2_VERSION = "0.3.0"
+PINNED_INSTALL = 'uv pip install "neurokit2==0.3.0"'
 MAX_CSV_BYTES = 64 * 1024 * 1024
 MAX_JSON_BYTES = 4 * 1024 * 1024
 MAX_OUTPUT_BYTES = 128 * 1024 * 1024

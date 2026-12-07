@@ -2,6 +2,7 @@
 
 Checked **2026-10-01** against NeuroKit2 0.2.13 stable runtime/source,
 the official PPG API, 0.2.13 release notes, and measurement guidance.
+Re-checked **2026-12-07** against 0.3.0 runtime/source and its NEWS.
 
 ## Acquisition contract
 
@@ -25,14 +26,15 @@ signals, info = nk.ppg_process(
 )
 ```
 
-Pinned 0.2.13 default columns:
+Pinned 0.3.0 default columns (same as 0.2.13):
 
 ```text
 PPG_Raw, PPG_Clean, PPG_Rate, PPG_Quality, PPG_Peaks
 ```
 
 `info` contained `PPG_Peaks`, `sampling_rate`, and peak/correction method metadata.
-The live doc's older codebook can omit `PPG_Quality`; stable runtime/source includes it.
+The 0.2.13 docstring codebook omitted `PPG_Quality` (fixed in 0.3.0, #1217); the
+runtime output includes it in both versions.
 
 ## Cleaning and peak methods
 
@@ -184,14 +186,14 @@ Use these tools for research and education. They are not validated here for arrh
 oxygen saturation, blood pressure, disease detection, remote patient monitoring,
 alarms, or wearable medical-device validation.
 
-## Sources checked 2026-10-01
+## Sources checked 2026-10-01 (release items 2026-12-07)
 
 - [Official PPG API](https://neuropsychology.github.io/NeuroKit/functions/ppg.html)
-- [Stable v0.2.13 PPG source](https://github.com/neuropsychology/NeuroKit/tree/v0.2.13/neurokit2/ppg)
+- [Stable v0.3.0 PPG source](https://github.com/neuropsychology/NeuroKit/tree/v0.3.0/neurokit2/ppg)
 - [NeuroKit2 0.2.13 release](https://github.com/neuropsychology/NeuroKit/releases/tag/v0.2.13)
 - [Charlton et al. (2023), wearable PPG roadmap](https://doi.org/10.1088/1361-6579/acead2)
 - [Allen (2007), PPG measurement review](https://doi.org/10.1088/0967-3334/28/3/R01)
 - [Quigley et al. (2024), ECG/PPG and HRV guidance](https://doi.org/10.1111/psyp.14604)
 - [Yuda et al. (2020), PRV site differences](https://pmc.ncbi.nlm.nih.gov/articles/PMC7035641/)
 
-- [Stable `ppg_quality.py` implementation](https://github.com/neuropsychology/NeuroKit/blob/v0.2.13/neurokit2/ppg/ppg_quality.py)
+- [Stable `ppg_quality.py` implementation](https://github.com/neuropsychology/NeuroKit/blob/v0.3.0/neurokit2/ppg/ppg_quality.py)
