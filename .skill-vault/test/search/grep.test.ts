@@ -60,3 +60,20 @@ test("without ripgrep the fff index answers with the same skills", async () => {
   expect(fff.map((h) => h.skill)).toEqual(rg.map((h) => h.skill));
   expect(fff.map((h) => `${h.file}:${h.line}`)).toEqual(rg.map((h) => `${h.file}:${h.line}`));
 });
+
+// fff pages by file, 500 matches a page: 300 files of 2 matches each need two pages.
+test("the fff fallback follows its cursor past the first page", async () => {
+  const paged = mkdtempSync(join(tmpdir(), "sq-grep-paged-"));
+  try {
+    for (let i = 0; i < 300; i++) {
+      mkdirSync(join(paged, "skills", `s${i}`), { recursive: true });
+      writeFileSync(join(paged, "skills", `s${i}`, "SKILL.md"), "pagedterm one\npagedterm two\n");
+    }
+    const fff = await grepSkills(paged, "pagedterm", { rgPath: "/nonexistent/rg" });
+    expect(fff.length).toBe(600);
+    expect(new Set(fff.map((h) => h.skill)).size).toBe(300);
+  } finally {
+    await destroyFinder(paged);
+    rmSync(paged, { recursive: true, force: true });
+  }
+});

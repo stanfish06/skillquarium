@@ -37,6 +37,8 @@ export const COERCION_NEEDLES: readonly string[] = [
   "must use when",
   "invoke this skill",
   "invoke first",
+  "you must trigger this skill",
+  "must not be skipped",
 ];
 
 /**
@@ -309,15 +311,17 @@ export function processFile(path: string, root: string, dryRun: boolean, io: Sof
   // description, and the re-emitted frontmatter.
   if (!needsSoften(parsed.value)) return "none";
   const softened = soften(parsed.value);
-  if (softened === parsed.value) {
-    const lowered = parsed.value.toLowerCase();
-    const needles = COERCION_NEEDLES.filter((needle) => lowered.includes(needle));
+  // Checked apart from whether the text changed: whitespace cleanup alone can change it while
+  // the coercive phrase survives.
+  const lowered = softened.toLowerCase();
+  const remaining = COERCION_NEEDLES.filter((needle) => lowered.includes(needle));
+  if (remaining.length) {
     io.err(
-      `detected but unchanged ${displayPath(path, root)}: no rewrite rule covers ` +
-        `${needles.map((needle) => `"${needle}"`).join(", ")}`,
+      `${softened === parsed.value ? "detected but unchanged" : "partly softened"} ${displayPath(path, root)}: ` +
+        `no rewrite rule covers ${remaining.map((needle) => `"${needle}"`).join(", ")}`,
     );
-    return "unchanged";
   }
+  if (softened === parsed.value) return "unchanged";
   const after = document.frontmatter.slice(parsed.end);
   const rendered = renderDescription(softened, parsed.style);
   // The frontmatter stops before the closing fence's newline, so a description on the last

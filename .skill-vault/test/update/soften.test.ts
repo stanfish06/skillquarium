@@ -355,6 +355,35 @@ describe("soften skill descriptions", () => {
     expect(result.out).toContain("softened 0 skill descriptions");
   });
 
+  test.each([
+    ["You MUST trigger this skill whenever editing SQL.", "Use whenever editing SQL."],
+    ["Helps with SQL and must NOT be skipped.", "Helps with SQL."],
+  ])("%p opens the detection gate on its own", (description, expected) => {
+    const root = tempRoot();
+    const path = writeSkill(root, "solo", `description: "${description}"\n`);
+
+    const result = run(root);
+
+    expect(result.err).toEqual([]);
+    expect(descriptionOf(path)).toBe(expected);
+  });
+
+  test("coercion left after a whitespace-only change is still reported", () => {
+    const root = tempRoot();
+    const path = writeSkill(
+      root,
+      "spaced",
+      'description: "Invoke first when touching the build.  Keep the log."\n',
+    );
+
+    const result = run(root);
+
+    expect(descriptionOf(path)).toBe("Invoke first when touching the build. Keep the log.");
+    expect(result.err).toEqual([
+      'partly softened skills/spaced/SKILL.md: no rewrite rule covers "invoke first"',
+    ]);
+  });
+
   // The Python already softened this tree; a port that disagreed would report files to change.
   test("the tracked tree has no coercive descriptions left", () => {
     const result = run(REPO_ROOT, true);
