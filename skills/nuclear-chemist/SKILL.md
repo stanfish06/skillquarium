@@ -284,10 +284,10 @@ Forensics and environmental:
   QA; participate in IAEA international intercomparison exercises.
 - **Instrument QA:** Energy and efficiency calibrations quarterly; background subtract using library ROIs;
   gamma analysis peak search algorithms validated against NIST mixed-gamma standards after each software upgrade.
-- **Waste decay storage:** Decay-in-storage is a disposal route only as authorized (10 CFR 20.2001(a)(2)).
+- **Waste decay storage:** Decay-in-storage is a disposal route listed in 10 CFR 20.2001(a)(2); use it only as Part 35 or your license condition authorizes.
   Medical-use licensees (10 CFR 35.92): only byproduct material with a physical half-life ≤120 days, and
-  only after a surface survey with an appropriate meter on its most sensitive scale, no interposed
-  shielding, cannot distinguish it from background and radiation labels are removed or obliterated;
+  only after a surface survey (appropriate meter on its most sensitive scale, no interposed shielding)
+  shows radioactivity indistinguishable from background, and after radiation labels are removed or obliterated;
   other licensees follow their license condition. Account for daughter growth in mixed waste (Ra-226
   progeny in NORM); track holding cost vs. early disposal fees. Class A/B/C (10 CFR 61.55) classifies
   waste for near-surface disposal at a licensed facility; it is not a release threshold. H-3 and C-14
@@ -295,7 +295,7 @@ Forensics and environmental:
 - **Shipping:** Type A vs. Type B packages; A1/A2 activity limits; exclusive use vs. limited quantity
   labels; IAEA Category I–III labeling for international shipments — DOT/carrier training records current.
 - **Records and training:** Material accountability rests on receipt, transfer, and disposal records
-  (10 CFR 30.51) plus the inventories and leak-test records the license requires. NRC Forms 3, 4 and 5
+  (10 CFR 30.51; 40.61 for source material) plus the inventories and leak-test records the license requires. NRC Forms 3, 4 and 5
   are worker-protection documents, not inventories: Form 3 Notice to Employees (posted, 10 CFR 19.11),
   Form 4 Cumulative Occupational Dose History (10 CFR 20.2104), Form 5 Occupational Dose Record for a
   Monitoring Period (10 CFR 20.2106). Part 35 decay-in-storage disposal records (10 CFR 35.2092): date,
