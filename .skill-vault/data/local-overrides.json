@@ -3450,6 +3450,381 @@
       "replace": "1. [Rule Syntax](https://docs.semgrep.dev/writing-rules/rule-syntax.md)\n2. [Pattern Syntax](https://docs.semgrep.dev/writing-rules/pattern-syntax.md)\n3. [Testing Rules](https://docs.semgrep.dev/writing-rules/testing-rules.md)\n4. [Taint analysis](https://docs.semgrep.dev/writing-rules/data-flow/taint-mode/overview.md)\n5. [Advanced techniques for taint analysis](https://docs.semgrep.dev/writing-rules/data-flow/taint-mode/advanced.md)\n6. [Constant propagation](https://docs.semgrep.dev/writing-rules/data-flow/constant-propagation.md)"
     }
   ],
+  "shap": [
+    {
+      "id": "compat-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "compatibility: Requires Python 3.12+ and uv for SHAP 0.52.0; model-specific libraries are optional.",
+      "replace": "compatibility: Requires Python 3.12+ and uv for SHAP 0.54.1; model-specific libraries are optional."
+    },
+    {
+      "id": "metadata-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "  version: \"2.3\"\n  last-reviewed: \"2026-10-01\"\n  upstream-version: \"0.52.0\"\n",
+      "replace": "  version: \"2.4\"\n  last-reviewed: \"2026-12-07\"\n  upstream-version: \"0.54.1\"\n"
+    },
+    {
+      "id": "aligned-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "This skill is aligned with **SHAP 0.52.0** (released 2026-05-28). That release requires Python 3.12 or newer.",
+      "replace": "This skill is aligned with **SHAP 0.54.1** (released 2026-10-16). Like 0.52.0 and 0.53.0, it requires Python 3.12 or newer and NumPy 2 or newer."
+    },
+    {
+      "id": "checked-scope-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "The maintained examples were checked on Python 3.12.10 with SHAP 0.52.0,",
+      "replace": "The maintained examples were last executed on Python 3.12.10 with SHAP 0.52.0,"
+    },
+    {
+      "id": "review-note-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "optional pretrained/deep, GPU, and distributed integrations remain illustrative and require their own runtime validation.\n",
+      "replace": "optional pretrained/deep, GPU, and distributed integrations remain illustrative and require their own runtime validation. The 0.54.1 refresh was reviewed against the v0.54.1 tagged source and the 0.53.0/0.54.1 release notes but not re-executed; statements about runs name the version they ran on.\n"
+    },
+    {
+      "id": "install-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "uv pip install \"shap[plots]==0.52.0\"\n```\n\n`shap[plots]` installs the plotting dependencies.",
+      "replace": "uv pip install \"shap==0.54.1\" matplotlib ipython\n```\n\nSince 0.53.0 the former `plots` extra is a development dependency group, so `shap[plots]` no longer installs matplotlib or IPython; list them explicitly (IPython is needed only for `shap.initjs()` and notebook force plots). From 0.54.0, `GPUTreeExplainer` needs the separate CUDA backend: `uv pip install \"shap[cuda]==0.54.1\"`."
+    },
+    {
+      "id": "tree-defaults-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "In SHAP 0.52:\n",
+      "replace": "In SHAP 0.54.1 (unchanged since 0.52):\n"
+    },
+    {
+      "id": "permutation-comment-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "# 0.52 selector dispatch may drop output_names for permutation.",
+      "replace": "# 0.52.0-0.54.1 selector dispatch may drop output_names for permutation."
+    },
+    {
+      "id": "output-names-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "In 0.52.0, the generic permutation selector may drop supplied output names,",
+      "replace": "In 0.52.0 (dispatch code unchanged through 0.54.1), the generic permutation selector may drop supplied output names,"
+    },
+    {
+      "id": "script-run-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "uv run --no-project --python 3.12 --with \"shap[plots]==0.52.0\" \\\n",
+      "replace": "uv run --no-project --python 3.12 --with \"shap==0.54.1\" --with matplotlib \\\n"
+    },
+    {
+      "id": "script-forest-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "(including seed 3 with 150 background rows); the script rejects those",
+      "replace": "(including seed 3 with 150 background rows; the float-threshold independent Tree SHAP code behind this is unchanged in 0.54.1); the script rejects those"
+    },
+    {
+      "id": "script-docstring-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "scripts/tabular_report.py",
+      "find": "\"\"\"Generate a validated SHAP 0.52 tabular report from a built-in dataset.",
+      "replace": "\"\"\"Generate a validated SHAP (0.52.0+) tabular report from a built-in dataset."
+    },
+    {
+      "id": "ts-install-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/troubleshooting.md",
+      "find": "SHAP 0.52.0 requires Python 3.12+ and NumPy 2+.\n",
+      "replace": "SHAP 0.54.1, like 0.52.0 and 0.53.0, requires Python 3.12+ and NumPy 2+. Since 0.53.0, Numba and llvmlite are no longer SHAP dependencies, and `shap[plots]` no longer installs plotting libraries: `matplotlib is not installed so plotting is not available!` means matplotlib was never installed explicitly. From 0.54.0, `shap.GPUTreeExplainer` raises `ImportError` (\"requires an accelerator backend\") until `shap[cuda]` installs the `shap-cuda` package.\n"
+    },
+    {
+      "id": "ts-categorical-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/troubleshooting.md",
+      "find": "and 0.52 tightened unsupported categorical handling in GPU/sklearn paths.\n",
+      "replace": "and 0.52 tightened unsupported categorical handling in GPU/sklearn paths. 0.53.0 added LightGBM categorical GPU TreeSHAP.\n"
+    },
+    {
+      "id": "ts-xgb-flag-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/troubleshooting.md",
+      "find": "SHAP 0.52.0 rejects that flag in the interventional path even on an all-numeric fixture. For a new numeric-only model, construct it with `enable_categorical=False` and validate predictions/explanations.",
+      "replace": "SHAP 0.52.0 rejected that flag in the interventional path even on an all-numeric fixture. Since 0.53.0, with XGBoost 3.3 or newer, SHAP ignores the default flag and raises `NotImplementedError` only when the booster reports categorical feature types (read from the 0.54.1 source, not re-run). For a new numeric-only model, constructing it with `enable_categorical=False` remains the portable choice; validate predictions/explanations."
+    },
+    {
+      "id": "ts-xgb-fixtures-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/troubleshooting.md",
+      "find": "Tiny 3.4.1 numeric fixtures passed raw,",
+      "replace": "On SHAP 0.52.0, tiny 3.4.1 numeric fixtures passed raw,"
+    },
+    {
+      "id": "ts-thresholds-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/troubleshooting.md",
+      "find": "the 0.52.0 independent-tree implementation stores thresholds as float.",
+      "replace": "the independent-tree implementation stores thresholds as float (0.52.0 through 0.54.1)."
+    },
+    {
+      "id": "ts-source-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/troubleshooting.md",
+      "find": "https://github.com/shap/shap/blob/v0.52.0/shap/cext/tree_shap.h",
+      "replace": "https://github.com/shap/shap/blob/v0.54.1/shap/cext/tree_shap.h"
+    },
+    {
+      "id": "ex-target-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/explainers.md",
+      "find": "This reference targets SHAP 0.52.0.",
+      "replace": "This reference targets SHAP 0.54.1."
+    },
+    {
+      "id": "ex-selector-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/explainers.md",
+      "find": "The 0.52.0 selector advertises",
+      "replace": "The 0.54.1 selector (unchanged since 0.52.0) advertises"
+    },
+    {
+      "id": "ex-gpu-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/explainers.md",
+      "find": "`GPUTreeExplainer` is experimental and requires a source build with CUDA support.",
+      "replace": "`GPUTreeExplainer` is experimental. Since 0.54.0 its CUDA backend ships as the separate `shap-cuda` package (`uv pip install \"shap[cuda]==0.54.1\"`; Linux x86_64 wheels only, and `shap-cuda` 0.54.1 requires NumPy <2.5). Without it, accessing `shap.GPUTreeExplainer` raises `ImportError`. 0.53.0 added LightGBM categorical GPU TreeSHAP."
+    },
+    {
+      "id": "ex-tree-link-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/explainers.md",
+      "find": "`TreeExplainer`'s link constructor arguments are unused in 0.52.0;",
+      "replace": "`TreeExplainer`'s link constructor arguments are unused in 0.52.0-0.54.1 (GH #3513);"
+    },
+    {
+      "id": "ex-kernel-call-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/explainers.md",
+      "find": "but its 0.52.0 call signature only exposes",
+      "replace": "but its call signature (0.52.0-0.54.1) only exposes"
+    },
+    {
+      "id": "ex-kernel-columns-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/explainers.md",
+      "find": "sufficiently determined.\n\nFor new general tabular work,",
+      "replace": "sufficiently determined.\n\nSince 0.53.0, when the background is a DataFrame, a DataFrame `X` is aligned to it by column name and the values are returned in `X`'s column order; a missing or extra column raises `ValueError`. Duplicated column names in the background or a DataFrame `X` now raise `ValueError` instead of being used positionally. A NumPy `X` is still matched by position.\n\nFor new general tabular work,"
+    },
+    {
+      "id": "ex-deep-stack-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/explainers.md",
+      "find": "the 0.52.0 PyTorch Deep implementation stacks even a single output;",
+      "replace": "the PyTorch Deep implementation (0.52.0-0.54.1) stacks even a single output;"
+    },
+    {
+      "id": "ex-coalition-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/explainers.md",
+      "find": "checked against 0.52.0 source and a tiny known game.",
+      "replace": "checked against 0.54.1 source and a tiny known game."
+    },
+    {
+      "id": "ex-output-names-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/explainers.md",
+      "find": "In 0.52.0, `Explainer(..., algorithm=\"permutation\", output_names=...)` may discard",
+      "replace": "In 0.52.0-0.54.1, `Explainer(..., algorithm=\"permutation\", output_names=...)` may discard"
+    },
+    {
+      "id": "ex-sources-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/explainers.md",
+      "find": "https://github.com/shap/shap/blob/v0.52.0/shap/explainers/_explainer.py\n- Released source / upstream contract: https://github.com/shap/shap/blob/v0.52.0/shap/explainers/_kernel.py\n- Released source / upstream contract: https://github.com/shap/shap/blob/v0.52.0/shap/explainers/_tree.py\n",
+      "replace": "https://github.com/shap/shap/blob/v0.54.1/shap/explainers/_explainer.py\n- Released source / upstream contract: https://github.com/shap/shap/blob/v0.54.1/shap/explainers/_kernel.py\n- Released source / upstream contract: https://github.com/shap/shap/blob/v0.54.1/shap/explainers/_tree.py\n"
+    },
+    {
+      "id": "plots-api-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/plots.md",
+      "find": "This reference uses the SHAP 0.52 plotting API.",
+      "replace": "This reference uses the SHAP 0.54.1 plotting API."
+    },
+    {
+      "id": "plots-names-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/plots.md",
+      "find": "0.52.0 can discard names in permutation dispatch.",
+      "replace": "0.52.0-0.54.1 can discard names in permutation dispatch."
+    },
+    {
+      "id": "plots-beeswarm-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/plots.md",
+      "find": "Current 0.52 controls include:",
+      "replace": "Current 0.54.1 controls include:"
+    },
+    {
+      "id": "plots-violin-ax-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/plots.md",
+      "find": "The violin API retains array-oriented parameters. Prefer beeswarm",
+      "replace": "The violin API retains array-oriented parameters. Since 0.54.0 it accepts `ax=` and returns the axes; with an existing axis it ignores `plot_size`, so pass `show=False` and size the figure yourself before saving or composing subplots. Prefer beeswarm"
+    },
+    {
+      "id": "mod-checked-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/modalities.md",
+      "find": "they were checked against SHAP 0.52.0 source but not run",
+      "replace": "they were checked against SHAP 0.52.0 source, re-reviewed against the 0.54.1 source diff, but not run"
+    },
+    {
+      "id": "mod-transformers-pin-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/modalities.md",
+      "find": "SHAP 0.52.0's upstream test extras pin `transformers<4.54.0`;",
+      "replace": "SHAP 0.54.1's upstream `test` dependency group still pins `transformers<4.54.0` (a `test` extra in 0.52.0);"
+    },
+    {
+      "id": "mod-tf-warnings-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/modalities.md",
+      "find": "TensorFlow 2.16 compatibility. Later versions may",
+      "replace": "TensorFlow 2.16 compatibility. 0.53.0 removed DeepExplainer's outdated TensorFlow-version warnings, so a missing warning is not evidence of support. Later versions may"
+    },
+    {
+      "id": "mod-deep-stack-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/modalities.md",
+      "find": "the PyTorch Deep 0.52.0 backend stacks even one output;",
+      "replace": "the PyTorch Deep backend (0.52.0-0.54.1) stacks even one output;"
+    },
+    {
+      "id": "mod-sources-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/modalities.md",
+      "find": "https://github.com/shap/shap/blob/v0.52.0/pyproject.toml\n- Released source / upstream contract: https://github.com/shap/shap/blob/v0.52.0/shap/models/_transformers_pipeline.py\n- Released source / upstream contract: https://github.com/shap/shap/blob/v0.52.0/shap/explainers/_deep/deep_pytorch.py\n",
+      "replace": "https://github.com/shap/shap/blob/v0.54.1/pyproject.toml\n- Released source / upstream contract: https://github.com/shap/shap/blob/v0.54.1/shap/models/_transformers_pipeline.py\n- Released source / upstream contract: https://github.com/shap/shap/blob/v0.54.1/shap/explainers/_deep/deep_pytorch.py\n"
+    },
+    {
+      "id": "theory-interactions-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/theory.md",
+      "find": "In 0.52.0, do not reuse an interventional/probability explainer for this operation;",
+      "replace": "In 0.52.0-0.54.1, do not reuse an interventional/probability explainer for this operation;"
+    },
+    {
+      "id": "wf-target-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/workflows.md",
+      "find": "These workflows target SHAP 0.52.0 and",
+      "replace": "These workflows target SHAP 0.54.1 and"
+    },
+    {
+      "id": "wf-sklearn-loss-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/workflows.md",
+      "find": "In 0.52.0, sklearn 1.9.1 gradient-boosting classifiers",
+      "replace": "In 0.52.0 (the loss/objective code is unchanged in 0.54.1), sklearn 1.9.1 gradient-boosting classifiers"
+    },
+    {
+      "id": "wf-xgb-flag-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/workflows.md",
+      "find": "passed a tiny native binary XGBoost 3.4.1 fixture. For that numeric-only fixture the model was constructed with `enable_categorical=False`; XGBoost 3.4.1 defaults this flag to true, which SHAP 0.52.0 rejects on the interventional path even for purely numeric inputs.",
+      "replace": "passed a tiny native binary XGBoost 3.4.1 fixture on SHAP 0.52.0. For that numeric-only fixture the model was constructed with `enable_categorical=False`; XGBoost 3.4.1 defaults this flag to true, which SHAP 0.52.0 rejected on the interventional path even for purely numeric inputs (0.53.0+ with XGBoost 3.3+ rejects only boosters with categorical feature types)."
+    },
+    {
+      "id": "wf-callable-base-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/workflows.md",
+      "find": "# 0.52.0 can return callable base_values.",
+      "replace": "# 0.52.0-0.54.1 can return callable base_values."
+    },
+    {
+      "id": "mig-target-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/migration.md",
+      "find": "This guide covers migration to SHAP 0.52.0 and",
+      "replace": "This guide covers migration to SHAP 0.54.1 and"
+    },
+    {
+      "id": "mig-table-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/migration.md",
+      "find": "| 0.52.0 | `>=3.12` | Current release; NumPy `>=2`; native bindings moved to nanobind/scikit-build-core |\n",
+      "replace": "| 0.54.1 | `>=3.12` | Current release; `GPUTreeExplainer` backend moved to `shap-cuda` (`shap[cuda]`); 0.54.0 differed only in release CI |\n| 0.53.0 | `>=3.12` | Numba/llvmlite dropped; `plots` extra became a dependency group; Kernel DataFrame columns matched by name |\n| 0.52.0 | `>=3.12` | NumPy `>=2`; native bindings moved to nanobind/scikit-build-core |\n"
+    },
+    {
+      "id": "mig-install-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/migration.md",
+      "find": "uv venv --python 3.12\nsource .venv/bin/activate\nuv pip install \"shap[plots]==0.52.0\"\n",
+      "replace": "uv venv --python 3.12\nsource .venv/bin/activate\nuv pip install \"shap==0.54.1\" matplotlib ipython\n"
+    },
+    {
+      "id": "mig-identical-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/migration.md",
+      "find": "Do not claim 0.49.1 behavior is identical to 0.52.",
+      "replace": "Do not claim 0.49.1 behavior is identical to 0.54.1. Releases 0.49.1 to 0.52.0 still ship the `plots` extra used above; from 0.53.0 install matplotlib and IPython explicitly."
+    },
+    {
+      "id": "mig-changes-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/migration.md",
+      "find": "### Verified 0.52.0 traps\n",
+      "replace": "### 0.53.0\n\n- Breaking: `KernelExplainer` aligns a DataFrame `X` to a DataFrame background by column name; missing, extra, or duplicated column names raise `ValueError`.\n- Numba and llvmlite are no longer dependencies; core utilities moved to nanobind/C++. Python 3.15, free-threaded Python, Windows ARM64, and Emscripten builds were added.\n- Optional dependencies moved to dependency groups: `shap[plots]` no longer installs matplotlib or IPython.\n- With XGBoost 3.3+, interventional `TreeExplainer` no longer rejects a booster merely because `enable_categorical` defaulted to true; boosters with categorical feature types still raise.\n- Independent (interventional) Tree SHAP no longer overflows int16 node indices, which could segfault on trees with more than 32,767 nodes.\n- LightGBM categorical GPU TreeSHAP was added, and DeepExplainer's outdated TensorFlow-version warnings were removed.\n\n### 0.54.0-0.54.1\n\n- `GPUTreeExplainer` moved to the separate `shap-cuda` package; install `shap[cuda]`. Without a backend, accessing `shap.GPUTreeExplainer` raises `ImportError`.\n- `shap.plots.violin` accepts `ax=` and returns the axes.\n- 0.54.0 and 0.54.1 were published the same day; 0.54.1 changed only release CI.\n\n### Verified 0.52.0 traps (code paths unchanged in 0.54.1 source)\n"
+    },
+    {
+      "id": "mig-sources-0541",
+      "issue": 1374,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/migration.md",
+      "find": "- SHAP 0.52.0 release: https://github.com/shap/shap/releases/tag/v0.52.0\n- PyPI metadata: https://pypi.org/project/shap/0.52.0/\n",
+      "replace": "- SHAP 0.52.0 release: https://github.com/shap/shap/releases/tag/v0.52.0\n- SHAP 0.53.0 release: https://github.com/shap/shap/releases/tag/v0.53.0\n- SHAP 0.54.1 release: https://github.com/shap/shap/releases/tag/v0.54.1\n- PyPI metadata: https://pypi.org/project/shap/0.54.1/\n"
+    }
+  ],
   "emil-animate": [
     {
       "id": "rename-ref-improve-animations-1",

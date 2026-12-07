@@ -2,12 +2,12 @@
 name: shap
 description: Explain and audit machine-learning predictions with SHAP. Use for selecting SHAP explainers and maskers, computing and validating feature attributions, handling multi-output explanations, and producing local or global SHAP visualizations.
 license: MIT
-compatibility: Requires Python 3.12+ and uv for SHAP 0.52.0; model-specific libraries are optional.
+compatibility: Requires Python 3.12+ and uv for SHAP 0.54.1; model-specific libraries are optional.
 allowed-tools: "Read Bash"
 metadata:
-  version: "2.3"
-  last-reviewed: "2026-10-01"
-  upstream-version: "0.52.0"
+  version: "2.4"
+  last-reviewed: "2026-12-07"
+  upstream-version: "0.54.1"
   skill-author: K-Dense Inc.
 ---
 
@@ -15,9 +15,9 @@ metadata:
 
 Use SHAP to describe how a fitted predictive model maps inputs to outputs. Work from the modern `shap.Explanation` API, make the explained output and background distribution explicit, and validate every explanation before interpreting it.
 
-This skill is aligned with **SHAP 0.52.0** (released 2026-05-28). That release requires Python 3.12 or newer.
+This skill is aligned with **SHAP 0.54.1** (released 2026-10-16). Like 0.52.0 and 0.53.0, it requires Python 3.12 or newer and NumPy 2 or newer.
 
-The maintained examples were checked on Python 3.12.10 with SHAP 0.52.0, NumPy 2.5.3, pandas 3.0.6, scikit-learn 1.9.1, and matplotlib 3.11.2. Native tests cover small tree, exact, permutation, partition, linear, additive, kernel, text, and constant-image games; additional numeric XGBoost 3.4.1 smoke checks cover raw, probability, loss, and interaction outputs. Reference snippets that require a project model, framework, or data are adaptation templates; optional pretrained/deep, GPU, and distributed integrations remain illustrative and require their own runtime validation.
+The maintained examples were last executed on Python 3.12.10 with SHAP 0.52.0, NumPy 2.5.3, pandas 3.0.6, scikit-learn 1.9.1, and matplotlib 3.11.2. Native tests cover small tree, exact, permutation, partition, linear, additive, kernel, text, and constant-image games; additional numeric XGBoost 3.4.1 smoke checks cover raw, probability, loss, and interaction outputs. Reference snippets that require a project model, framework, or data are adaptation templates; optional pretrained/deep, GPU, and distributed integrations remain illustrative and require their own runtime validation. The 0.54.1 refresh was reviewed against the v0.54.1 tagged source and the 0.53.0/0.54.1 release notes but not re-executed; statements about runs name the version they ran on.
 
 ## Operating Rules
 
@@ -38,10 +38,10 @@ Create an isolated environment and pin the documented release:
 ```bash
 uv venv --python 3.12
 source .venv/bin/activate
-uv pip install "shap[plots]==0.52.0"
+uv pip install "shap==0.54.1" matplotlib ipython
 ```
 
-`shap[plots]` installs the plotting dependencies. Add the fitted model's package at a version compatible with the project. For older Python compatibility, read [references/migration.md](references/migration.md) instead of silently installing a different SHAP release.
+Since 0.53.0 the former `plots` extra is a development dependency group, so `shap[plots]` no longer installs matplotlib or IPython; list them explicitly (IPython is needed only for `shap.initjs()` and notebook force plots). From 0.54.0, `GPUTreeExplainer` needs the separate CUDA backend: `uv pip install "shap[cuda]==0.54.1"`. Add the fitted model's package at a version compatible with the project. For older Python compatibility, read [references/migration.md](references/migration.md) instead of silently installing a different SHAP release.
 
 Confirm the environment before debugging an API mismatch:
 
@@ -157,7 +157,7 @@ probability_exp = explainer(X_test)
 
 A bare background frame is capped at 100 rows by the default masker. The explicit masker above retains all 200 sampled rows; inspect `len(explainer.data)` when reporting or comparing background sizes.
 
-In SHAP 0.52:
+In SHAP 0.54.1 (unchanged since 0.52):
 
 - `feature_perturbation="auto"` uses interventional semantics when background data is supplied and tree-path-dependent semantics otherwise;
 - probability and log-loss output modes are supported only with interventional semantics;
@@ -179,7 +179,7 @@ explainer = shap.Explainer(
 
 budget = 2 * X_test.shape[1] + 1
 all_outputs = explainer(X_test.iloc[:20], max_evals=budget)
-# 0.52 selector dispatch may drop output_names for permutation.
+# 0.52.0-0.54.1 selector dispatch may drop output_names for permutation.
 all_outputs.output_names = [str(label) for label in model.classes_]
 positive = all_outputs[..., 1]
 ```
@@ -230,7 +230,7 @@ class_exp = explanation[..., list(explanation.output_names).index("class_name")]
 class_exp = explanation[..., class_index]
 ```
 
-In 0.52.0, the generic permutation selector may drop supplied output names, and combining an ellipsis with a string output index can fail. Verify the class mapping, set names explicitly when needed, and resolve names to integer indexes before slicing.
+In 0.52.0 (dispatch code unchanged through 0.54.1), the generic permutation selector may drop supplied output names, and combining an ellipsis with a string output index can fail. Verify the class mapping, set names explicitly when needed, and resolve names to integer indexes before slicing.
 
 Never average signed attributions across classes. For cross-class comparison, preserve the same model, rows, background, output space, and aggregation.
 
@@ -267,11 +267,11 @@ Use [references/troubleshooting.md](references/troubleshooting.md) for additivit
 Run a deterministic, self-contained tabular example that writes importance data, metadata, and plots:
 
 ```bash
-uv run --no-project --python 3.12 --with "shap[plots]==0.52.0" \
+uv run --no-project --python 3.12 --with "shap==0.54.1" --with matplotlib \
   skills/shap/scripts/tabular_report.py --output-dir /tmp/shap-report
 ```
 
-The script labels the default output as **benign probability**, retains the requested background up to the training-set size, and rejects non-finite validation tolerances. Its synthetic software checks and built-in dataset demo do not validate causal or clinical claims. Some SHAP 0.52.0 forest configurations fail explicit reconstruction (including seed 3 with 150 background rows); the script rejects those without writing report artifacts. See [references/troubleshooting.md](references/troubleshooting.md).
+The script labels the default output as **benign probability**, retains the requested background up to the training-set size, and rejects non-finite validation tolerances. Its synthetic software checks and built-in dataset demo do not validate causal or clinical claims. Some SHAP 0.52.0 forest configurations fail explicit reconstruction (including seed 3 with 150 background rows; the float-threshold independent Tree SHAP code behind this is unchanged in 0.54.1); the script rejects those without writing report artifacts. See [references/troubleshooting.md](references/troubleshooting.md).
 
 It exports `feature_importance.csv`, `first_row_contributions.csv`, `prediction_reconstruction.csv`, and `metadata.json`, plus `bar.png`, `beeswarm.png`, `waterfall-first-row.png`, and `scatter-top-feature.png`. Plot titles identify the selected class probability.
 

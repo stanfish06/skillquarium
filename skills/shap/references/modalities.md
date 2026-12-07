@@ -1,6 +1,6 @@
 # Text, Images, and Deep Models
 
-Framework/model integration fragments below are illustrative: they were checked against SHAP 0.52.0 source but not run with pretrained weights or a TensorFlow/PyTorch/Transformers installation during this review. Tiny local text and constant-image masking games are tested separately.
+Framework/model integration fragments below are illustrative: they were checked against SHAP 0.52.0 source, re-reviewed against the 0.54.1 source diff, but not run with pretrained weights or a TensorFlow/PyTorch/Transformers installation during this review. Tiny local text and constant-image masking games are tested separately.
 
 Structured inputs require structured maskers. Token deletion, image inpainting, and neural-network reference activations define different explanation games; do not reduce them to ordinary independent tabular columns without justification.
 
@@ -90,7 +90,7 @@ explanation = explainer(texts)
 
 `rescale_to_logits=True` applies `log(p / (1-p))` independently to each returned class probability. These are one-versus-rest log-odds, not recovered multiclass model logits; scores at 0 or 1 produce infinities. Prefer an explicit model callable when original logits are required. Do not compare these values directly with probability-space explanations.
 
-SHAP 0.52.0's upstream test extras pin `transformers<4.54.0`; this is a compatibility warning, not proof of current Transformers 5 support. Test a separately locked integration rather than promising compatibility from the wrapper's existence. Generation wrappers below have the same framework-validation requirement.
+SHAP 0.54.1's upstream `test` dependency group still pins `transformers<4.54.0` (a `test` extra in 0.52.0); this is a compatibility warning, not proof of current Transformers 5 support. Test a separately locked integration rather than promising compatibility from the wrapper's existence. Generation wrappers below have the same framework-validation requirement.
 
 ### Text masking choices
 
@@ -244,7 +244,7 @@ explainer = shap.DeepExplainer(model, background)
 values = explainer.shap_values(to_explain, check_additivity=True)
 ```
 
-SHAP 0.46 added NumPy 2, Keras 3, and TensorFlow 2.16 compatibility. Later versions may still have architecture-specific limitations. Verify installed TensorFlow/Keras versions against SHAP release notes and test a minimal batch.
+SHAP 0.46 added NumPy 2, Keras 3, and TensorFlow 2.16 compatibility. 0.53.0 removed DeepExplainer's outdated TensorFlow-version warnings, so a missing warning is not evidence of support. Later versions may still have architecture-specific limitations. Verify installed TensorFlow/Keras versions against SHAP release notes and test a minimal batch.
 
 For graph-specific use, TensorFlow may accept an `(input_tensors, output_tensor)` pair. The selected output tensor should be one-dimensional per sample.
 
@@ -279,7 +279,7 @@ Report:
 
 Since SHAP 0.45:
 
-- one input, one output: `(samples, *input_shape)` or an additional final singleton output axis; the PyTorch Deep 0.52.0 backend stacks even one output;
+- one input, one output: `(samples, *input_shape)` or an additional final singleton output axis; the PyTorch Deep backend (0.52.0-0.54.1) stacks even one output;
 - one input, multiple outputs: `(samples, *input_shape, outputs)`;
 - multiple inputs: a list with one array per model input.
 
@@ -359,7 +359,7 @@ Text and image plots can reproduce sensitive input content. Before export:
 - GradientExplainer: https://shap.readthedocs.io/en/latest/generated/shap.GradientExplainer.html
 - TransformersPipeline: https://shap.readthedocs.io/en/latest/generated/shap.models.TransformersPipeline.html
 
-- Released source / upstream contract: https://github.com/shap/shap/blob/v0.52.0/pyproject.toml
-- Released source / upstream contract: https://github.com/shap/shap/blob/v0.52.0/shap/models/_transformers_pipeline.py
-- Released source / upstream contract: https://github.com/shap/shap/blob/v0.52.0/shap/explainers/_deep/deep_pytorch.py
+- Released source / upstream contract: https://github.com/shap/shap/blob/v0.54.1/pyproject.toml
+- Released source / upstream contract: https://github.com/shap/shap/blob/v0.54.1/shap/models/_transformers_pipeline.py
+- Released source / upstream contract: https://github.com/shap/shap/blob/v0.54.1/shap/explainers/_deep/deep_pytorch.py
 - Released source / upstream contract: https://huggingface.co/docs/transformers/main_classes/pipelines#transformers.TextClassificationPipeline

@@ -1,6 +1,6 @@
 # SHAP Explainers
 
-This reference targets SHAP 0.52.0. Prefer the callable interface (`explanation = explainer(X)`) so results retain values, baselines, data, feature names, and output names in a `shap.Explanation`.
+This reference targets SHAP 0.54.1. Prefer the callable interface (`explanation = explainer(X)`) so results retain values, baselines, data, feature names, and output names in a `shap.Explanation`.
 
 ## Selection Checklist
 
@@ -42,7 +42,7 @@ explainer = shap.Explainer(
 explanation = explainer(X_eval)
 ```
 
-The 0.52.0 selector advertises `auto`, `permutation`, `partition`, `tree`, `linear`, `deep`, `exact`, and `additive`. However, its `algorithm="deep"` dispatch forwards unsupported keywords to `DeepExplainer` and raises `TypeError`; construct `shap.DeepExplainer(model, background)` directly. `auto` is not a general framework detector.
+The 0.54.1 selector (unchanged since 0.52.0) advertises `auto`, `permutation`, `partition`, `tree`, `linear`, `deep`, `exact`, and `additive`. However, its `algorithm="deep"` dispatch forwards unsupported keywords to `DeepExplainer` and raises `TypeError`; construct `shap.DeepExplainer(model, background)` directly. `auto` is not a general framework detector.
 
 Use the auto-selector when:
 
@@ -156,7 +156,7 @@ Since 0.45, multiple outputs use a NumPy array rather than a list. Interaction c
 
 ### GPU tree explainer
 
-`GPUTreeExplainer` is experimental and requires a source build with CUDA support. Validate parity against CPU `TreeExplainer`, especially for missing values, multiclass baselines, and categorical splits.
+`GPUTreeExplainer` is experimental. Since 0.54.0 its CUDA backend ships as the separate `shap-cuda` package (`uv pip install "shap[cuda]==0.54.1"`; Linux x86_64 wheels only, and `shap-cuda` 0.54.1 requires NumPy <2.5). Without it, accessing `shap.GPUTreeExplainer` raises `ImportError`. 0.53.0 added LightGBM categorical GPU TreeSHAP. Validate parity against CPU `TreeExplainer`, especially for missing values, multiclass baselines, and categorical splits.
 
 ## `LinearExplainer`
 
@@ -252,7 +252,7 @@ np.testing.assert_allclose(
 )
 ```
 
-This fragment assumes a scalar probability strictly between 0 and 1. Check finiteness on masked inputs too; exact endpoints make log-odds infinite. With default link linearization, the baseline is `logit(mean(background probabilities))`, not the mean background logit. Record `linearize_link`; applying a link inside the model callable defines a different game. This is distinct from the force plot's display-only link. `TreeExplainer`'s link constructor arguments are unused in 0.52.0; configure its supported `model_output` instead.
+This fragment assumes a scalar probability strictly between 0 and 1. Check finiteness on masked inputs too; exact endpoints make log-odds infinite. With default link linearization, the baseline is `logit(mean(background probabilities))`, not the mean background logit. Record `linearize_link`; applying a link inside the model callable defines a different game. This is distinct from the force plot's display-only link. `TreeExplainer`'s link constructor arguments are unused in 0.52.0-0.54.1 (GH #3513); configure its supported `model_output` instead.
 
 ## `PartitionExplainer`
 
@@ -303,7 +303,9 @@ Use it when:
 - a specific identity/logit link behavior is required;
 - another explainer cannot represent the model/masker combination.
 
-`KernelExplainer(X)` also returns an `Explanation`, but its 0.52.0 call signature only exposes `l1_reg` and `silent`; use `.shap_values(..., nsamples=...)` for an explicit sampling budget. The default `l1_reg="num_features(10)"` selects at most ten features (changed in 0.47), so omitted features are not evidence of zero model use. Choose and record regularization; `l1_reg=0` removes this selection when the sampled system is sufficiently determined.
+`KernelExplainer(X)` also returns an `Explanation`, but its call signature (0.52.0-0.54.1) only exposes `l1_reg` and `silent`; use `.shap_values(..., nsamples=...)` for an explicit sampling budget. The default `l1_reg="num_features(10)"` selects at most ten features (changed in 0.47), so omitted features are not evidence of zero model use. Choose and record regularization; `l1_reg=0` removes this selection when the sampled system is sufficiently determined.
+
+Since 0.53.0, when the background is a DataFrame, a DataFrame `X` is aligned to it by column name and the values are returned in `X`'s column order; a missing or extra column raises `ValueError`. Duplicated column names in the background or a DataFrame `X` now raise `ValueError` instead of being used positionally. A NumPy `X` is still matched by position.
 
 For new general tabular work, consider `PermutationExplainer` for its direct evaluation-budget control.
 
@@ -338,7 +340,7 @@ Background cost is linear in sample count. Official guidance describes roughly 1
 
 Output shapes since 0.45:
 
-- one input, one output: inspect for `(samples, *input_shape)` **or a final singleton output axis**; the 0.52.0 PyTorch Deep implementation stacks even a single output;
+- one input, one output: inspect for `(samples, *input_shape)` **or a final singleton output axis**; the PyTorch Deep implementation (0.52.0-0.54.1) stacks even a single output;
 - one input, multiple outputs: `(samples, *input_shape, outputs)`;
 - multiple inputs: a list, one array per input.
 
@@ -372,7 +374,7 @@ It remains an approximation. Report `nsamples`, seed, background, and any smooth
 
 - `AdditiveExplainer`: first-order additive models with an `Independent` masker; do not use for models containing interaction terms.
 - `SamplingExplainer`: Shapley sampling/IME-style approximation; mainly relevant to existing workflows.
-- `CoalitionExplainer`: custom coalition-tree workflows using Winter (recursive Owen) values; its `partition_tree` contract is separate from `PartitionExplainer`, and text/image inputs are not implemented. Treat a new application as illustrative until checked against 0.52.0 source and a tiny known game.
+- `CoalitionExplainer`: custom coalition-tree workflows using Winter (recursive Owen) values; its `partition_tree` contract is separate from `PartitionExplainer`, and text/image inputs are not implemented. Treat a new application as illustrative until checked against 0.54.1 source and a tiny known game.
 - `shap.explainers.other.*`: wrappers and diagnostic baselines, not the default for a SHAP audit.
 
 ## Multi-Output Handling
@@ -388,7 +390,7 @@ one_output = explanation[..., output_index]
 one_output = explanation[..., list(explanation.output_names).index("output_name")]
 ```
 
-In 0.52.0, `Explainer(..., algorithm="permutation", output_names=...)` may discard those names during subclass dispatch. Set `explanation.output_names` from the verified model mapping after checking output count. Avoid ellipsis plus a string index, which can raise `IndexError`; resolve the name to an integer as above.
+In 0.52.0-0.54.1, `Explainer(..., algorithm="permutation", output_names=...)` may discard those names during subclass dispatch. Set `explanation.output_names` from the verified model mapping after checking output count. Avoid ellipsis plus a string index, which can raise `IndexError`; resolve the name to an integer as above.
 
 For ranked deep outputs, use the returned indexes; they can differ by sample.
 
@@ -408,6 +410,6 @@ Do not:
 - DeepExplainer: https://shap.readthedocs.io/en/latest/generated/shap.DeepExplainer.html
 - API reference: https://shap.readthedocs.io/en/latest/api.html
 
-- Released source / upstream contract: https://github.com/shap/shap/blob/v0.52.0/shap/explainers/_explainer.py
-- Released source / upstream contract: https://github.com/shap/shap/blob/v0.52.0/shap/explainers/_kernel.py
-- Released source / upstream contract: https://github.com/shap/shap/blob/v0.52.0/shap/explainers/_tree.py
+- Released source / upstream contract: https://github.com/shap/shap/blob/v0.54.1/shap/explainers/_explainer.py
+- Released source / upstream contract: https://github.com/shap/shap/blob/v0.54.1/shap/explainers/_kernel.py
+- Released source / upstream contract: https://github.com/shap/shap/blob/v0.54.1/shap/explainers/_tree.py
