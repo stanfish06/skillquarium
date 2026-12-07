@@ -17108,7 +17108,7 @@
   {
    "key": "polars",
    "name": "polars",
-   "description": "High-performance DataFrame library for Python ETL, analytics, and pandas migration. Use for expression-based data manipulation with lazy query optimization, parallel execution, streaming out-of-core processing, Arrow interoperability, and optional GPU execution.",
+   "description": "High-performance DataFrame library for Python ETL, analytics, and pandas migration. It supports expression-based data manipulation with lazy query optimization, parallel execution, streaming out-of-core processing, Arrow interoperability, and optional GPU execution.",
    "directory": "skills/polars",
    "category": "data-science-compute",
    "claude_enabled": null,
