@@ -8878,6 +8878,136 @@
       "replace": "https://github.com/zoom/zoom-oauth-sample-app"
     }
   ],
+  "zoom-rtms": [
+    {
+      "id": "sdk-quickstart-node-floor",
+      "issue": 1229,
+      "source": "openai/plugins",
+      "file": "examples/sdk-quickstart.md",
+      "find": "Node.js 20.3.0+ (24 LTS recommended)",
+      "replace": "Node.js 22.20.0+ or 24.5.0+ (26 LTS recommended)"
+    },
+    {
+      "id": "sdk-quickstart-data-callback-size",
+      "issue": 1229,
+      "source": "openai/plugins",
+      "file": "examples/sdk-quickstart.md",
+      "find": "(data, timestamp, metadata) =>",
+      "replace": "(data, size, timestamp, metadata) =>"
+    },
+    {
+      "id": "sdk-quickstart-buffer-callback-size",
+      "issue": 1229,
+      "source": "openai/plugins",
+      "file": "examples/sdk-quickstart.md",
+      "find": "(buffer, timestamp, metadata) =>",
+      "replace": "(buffer, size, timestamp, metadata) =>"
+    },
+    {
+      "id": "sdk-quickstart-video-callback-size",
+      "issue": 1229,
+      "source": "openai/plugins",
+      "file": "examples/sdk-quickstart.md",
+      "find": "(buffer, timestamp, trackId, metadata) =>",
+      "replace": "(buffer, size, timestamp, metadata) =>"
+    },
+    {
+      "id": "sdk-quickstart-class-callback-size",
+      "issue": 1229,
+      "source": "openai/plugins",
+      "file": "examples/sdk-quickstart.md",
+      "find": "(data, ts, meta) =>",
+      "replace": "(data, size, ts, meta) =>"
+    },
+    {
+      "id": "sdk-quickstart-chat-platform",
+      "issue": 1229,
+      "source": "openai/plugins",
+      "file": "examples/sdk-quickstart.md",
+      "find": "  // Chat messages\n  client.onChatData(",
+      "replace": "  // Chat messages (Linux RTMS SDK only; on macOS onChatData returns false and never fires)\n  client.onChatData("
+    },
+    {
+      "id": "sdk-quickstart-deskshare-callback",
+      "issue": 1229,
+      "source": "openai/plugins",
+      "file": "examples/sdk-quickstart.md",
+      "find": "  // Screen share\n  client.onShareData(",
+      "replace": "  // Screen share (desk share media)\n  client.onDeskshareData("
+    },
+    {
+      "id": "ai-integration-buffer-callback-size",
+      "issue": 1229,
+      "source": "openai/plugins",
+      "file": "examples/ai-integration.md",
+      "find": "(buffer, timestamp, metadata) =>",
+      "replace": "(buffer, size, timestamp, metadata) =>"
+    },
+    {
+      "id": "quickstart-node-floor",
+      "issue": 1229,
+      "source": "openai/plugins",
+      "file": "references/quickstart.md",
+      "find": "1. **Node.js 20.3.0+** (24 LTS recommended)",
+      "replace": "1. **Node.js 22.20.0+ or 24.5.0+** (26 LTS recommended)"
+    },
+    {
+      "id": "quickstart-data-callback-size",
+      "issue": 1229,
+      "source": "openai/plugins",
+      "file": "references/quickstart.md",
+      "find": "(data, timestamp, metadata) =>",
+      "replace": "(data, size, timestamp, metadata) =>"
+    },
+    {
+      "id": "quickstart-chat-platform",
+      "issue": 1229,
+      "source": "openai/plugins",
+      "file": "references/quickstart.md",
+      "find": "  });\n\n  client.onChatData(",
+      "replace": "  });\n\n  // Chat messages (Linux RTMS SDK only; on macOS onChatData returns false and never fires)\n  client.onChatData("
+    },
+    {
+      "id": "quickstart-deskshare-callback",
+      "issue": 1229,
+      "source": "openai/plugins",
+      "file": "references/quickstart.md",
+      "find": "client.onScreenShareData(",
+      "replace": "client.onDeskshareData("
+    },
+    {
+      "id": "full-guide-runtime-floors",
+      "issue": 1229,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "- **Node.js 20.3.0+** (24 LTS recommended) for JavaScript SDK\n- **Python 3.10+** for Python SDK",
+      "replace": "- **Node.js 22.20.0+ or 24.5.0+** (26 LTS recommended) for JavaScript SDK\n- **Python 3.11+** for Python SDK"
+    },
+    {
+      "id": "full-guide-data-callback-size",
+      "issue": 1229,
+      "source": "openai/plugins",
+      "file": "references/full-guide.md",
+      "find": "(data, timestamp, metadata) =>",
+      "replace": "(data, size, timestamp, metadata) =>"
+    },
+    {
+      "id": "common-issues-node-table",
+      "issue": 1229,
+      "source": "openai/plugins",
+      "file": "troubleshooting/common-issues.md",
+      "find": "| Segmentation fault | Old Node.js | Upgrade to 20.3.0+ |",
+      "replace": "| Segmentation fault | Old Node.js | Upgrade to 22.20.0+ or 24.5.0+ |"
+    },
+    {
+      "id": "common-issues-node-cause",
+      "issue": 1229,
+      "source": "openai/plugins",
+      "file": "troubleshooting/common-issues.md",
+      "find": "**Cause**: Node.js version < 20.3.0",
+      "replace": "**Cause**: Node.js older than 22.20.0, or 24.0-24.4 (`@zoom/rtms` supports 22.20.0+, 24.5.0+, and 26). On Linux, a Node.js without OpenSSL 3.5+ makes `join()` throw an error naming the required versions."
+    }
+  ],
   "langfuse": [
     {
       "id": "forward-looking-cli-package-rename",

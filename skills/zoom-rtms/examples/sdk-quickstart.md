@@ -5,7 +5,7 @@ The fastest way to receive RTMS media using the official `@zoom/rtms` SDK.
 ## Installation
 
 ```bash
-# Requires Node.js 20.3.0+ (24 LTS recommended)
+# Requires Node.js 22.20.0+ or 24.5.0+ (26 LTS recommended)
 npm install @zoom/rtms express
 ```
 
@@ -40,7 +40,7 @@ rtms.onWebhookEvent(({ event, payload }) => {
 
   const client = new rtms.Client();
 
-  client.onTranscriptData((data, timestamp, metadata) => {
+  client.onTranscriptData((data, size, timestamp, metadata) => {
     const text = data.toString('utf8');
     console.log(`${metadata.userName}: ${text}`);
   });
@@ -92,31 +92,31 @@ rtms.onWebhookEvent(({ event, payload }) => {
   });
 
   // Audio data
-  client.onAudioData((buffer, timestamp, metadata) => {
+  client.onAudioData((buffer, size, timestamp, metadata) => {
     console.log(`Audio from ${metadata.userName}: ${buffer.length} bytes`);
     // Save to file, send to transcription service, etc.
   });
 
   // Video data
-  client.onVideoData((buffer, timestamp, trackId, metadata) => {
+  client.onVideoData((buffer, size, timestamp, metadata) => {
     console.log(`Video from ${metadata.userName}: ${buffer.length} bytes`);
     // H.264 NAL units or JPG/PNG frames
   });
 
   // Transcript (real-time speech-to-text from Zoom)
-  client.onTranscriptData((buffer, timestamp, metadata) => {
+  client.onTranscriptData((buffer, size, timestamp, metadata) => {
     const text = buffer.toString('utf8');
     console.log(`[${metadata.userName}]: ${text}`);
   });
 
-  // Chat messages
-  client.onChatData((buffer, timestamp, metadata) => {
+  // Chat messages (Linux RTMS SDK only; on macOS onChatData returns false and never fires)
+  client.onChatData((buffer, size, timestamp, metadata) => {
     const text = buffer.toString('utf8');
     console.log(`[Chat] ${metadata.userName}: ${text}`);
   });
 
-  // Screen share
-  client.onShareData((buffer, timestamp, metadata) => {
+  // Screen share (desk share media)
+  client.onDeskshareData((buffer, size, timestamp, metadata) => {
     console.log(`Screen share from ${metadata.userName}: ${buffer.length} bytes`);
   });
 
@@ -218,7 +218,7 @@ app.post('/webhook', rtms.createWebhookHandler(({ event, payload }) => {
 
   const client = new rtms.Client();
 
-  client.onTranscriptData((data, timestamp, metadata) => {
+  client.onTranscriptData((data, size, timestamp, metadata) => {
     console.log(`${metadata.userName}: ${data.toString('utf8')}`);
   });
 
@@ -244,11 +244,11 @@ rtms.Client.initialize();
 const client1 = new rtms.Client();
 const client2 = new rtms.Client();
 
-client1.onTranscriptData((data, ts, meta) => {
+client1.onTranscriptData((data, size, ts, meta) => {
   console.log(`[Meeting 1] ${meta.userName}: ${data.toString('utf8')}`);
 });
 
-client2.onTranscriptData((data, ts, meta) => {
+client2.onTranscriptData((data, size, ts, meta) => {
   console.log(`[Meeting 2] ${meta.userName}: ${data.toString('utf8')}`);
 });
 
@@ -354,7 +354,7 @@ ZM_RTMS_LOG_ENABLED=true
 
 | Issue | Solution |
 |-------|----------|
-| Segmentation fault | Upgrade to Node.js 20.3.0+ (24 LTS recommended) |
+| Segmentation fault | Upgrade to Node.js 22.20.0+ or 24.5.0+ (26 LTS recommended) |
 | Audio metadata missing userId | Use `onActiveSpeakerEvent` for speaker identification with mixed stream |
 | Video params ignored | Call `setVideoParams` BEFORE `setAudioParams` |
 
