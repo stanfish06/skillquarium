@@ -279,7 +279,8 @@ Process data larger than memory. Since Polars 2.0, `collect()` resolves
 `engine="auto"` to the streaming engine unless an engine affinity
 (`pl.Config.set_engine_affinity()` or `POLARS_ENGINE_AFFINITY`) selects another.
 Row order of joins, `group_by`, and `unpivot` is not guaranteed by default; set
-`maintain_order` or `sort` when order matters, whichever engine runs the query.
+`maintain_order` (joins, `group_by`) or `sort` (`unpivot` has no `maintain_order`)
+when order matters, whichever engine runs the query.
 To run in memory instead, use `collect(engine="in-memory")`:
 
 ```python

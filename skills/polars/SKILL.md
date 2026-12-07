@@ -443,7 +443,7 @@ and were reproduced by running this skill's examples on 1.44.2 and 2.2.0.
 - **CSV reading:** `read_csv` runs `scan_csv(...).collect()`. It no longer accepts
   `n_threads`, `batch_size`, `sample_size`, or `rechunk`; `columns=[...]` keeps the
   requested order; a `schema` is matched to header names and extra file columns raise
-  unless `extra_columns="ignore"`; headerless columns are named from `column_0`.
+  unless `extra_columns="ignore"` (which also silently truncates ragged rows); headerless columns are named from `column_0`.
 - **Removed 1.x APIs now raise:** `collect(streaming=True)` (use `engine="streaming"`),
   `LazyFrame.profile()`, `melt` (use `unpivot`), `with_row_count` (use
   `with_row_index`), `group_by(...).count()` and argument-less `pl.count()` (use

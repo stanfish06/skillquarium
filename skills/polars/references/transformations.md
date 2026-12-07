@@ -55,7 +55,9 @@ large streaming join, and test the selected engine.
 
 Null keys do not match unless `nulls_equal=True` (formerly `join_nulls`). Full joins
 retain both key columns by default; choose `coalesce=True` if merged keys are wanted.
-Request `maintain_order="left"` or sort by explicit keys whenever order matters. The
+Request `maintain_order="left"` or sort by explicit keys whenever order matters;
+`"left"` orders left rows only, so use `"left_right"` or an explicit sort when the
+order of several right matches for one left row matters. The
 default `maintain_order="none"` promises no order, and since Polars 2.0 a lazy join
 collected on the default streaming engine does not keep the left order that 1.x
 in-memory joins happened to keep.
@@ -209,7 +211,8 @@ result = pl.concat([df1, df2], how="horizontal_extend")
 
 **Note:** Horizontal concat aligns by row position and pads shorter frames with nulls
 with `how="horizontal_extend"`. Since Polars 2.0, `how="horizontal"` raises
-`ShapeError` on unequal heights instead of padding, and passing `strict` is deprecated.
+`ShapeError` on unequal heights instead of padding; `strict=True` is deprecated and
+`strict=False` raises `ValueError` (use `how="horizontal_extend"` instead).
 Validate heights explicitly when needed; a keyed join is safer for sample alignment. `vertical` requires matching schemas; the `*_relaxed`
 variants coerce to a common supertype, so inspect the result dtype.
 

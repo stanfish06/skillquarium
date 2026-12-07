@@ -580,7 +580,8 @@ else:
 
 A sampled schema does not prove later rows conform. Since Polars 2.0 a CSV `schema`
 is matched to the header by name and the result follows the `schema` order; extra file
-columns raise unless `extra_columns="ignore"`, and `missing_columns="insert"` adds
+columns raise unless `extra_columns="ignore"`, which also silently truncates ragged rows
+(header `a,b`, row `1,2,3` reads as `1,2`), so validate record widths first; and `missing_columns="insert"` adds
 absent ones. `schema_overrides` only overrides selected inferred types; its list
 form must cover every column.
 Keep IDs with leading zeros as String. Reject duplicate raw CSV headers before
