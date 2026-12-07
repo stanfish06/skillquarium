@@ -5215,6 +5215,29 @@
       "replace": "For exoplanet transits, search with BLS (`lc.to_periodogram(method='bls')` or `astropy.timeseries.BoxLeastSquares`) or TLS; use Lomb-Scargle to find and remove stellar variability first."
     }
   ],
+  "matchms": [
+    {
+      "id": "matchms-1.0-scope-compatibility",
+      "issue": 1470,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "uv, and matchms 0.33.1. Local file workflows",
+      "replace": "uv, and matchms 0.33.1 (pre-1.0 API; not valid for matchms 1.x). Local file workflows"
+    },
+    {
+      "id": "matchms-1.0-scope-note",
+      "issue": 1470,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "migration reference.\n\nUse matchms for:",
+      "replace": "migration reference.\n\n**Not for matchms 1.x.** matchms 1.0.0 (released 2026-11-19) is a breaking\nrelease, and the code in this skill fails or changes results there:\n`calculate_scores()` and `matrix()` take `spectra_1`/`spectra_2` and no longer\naccept `references`/`queries`, `array_type`, or `is_symmetric`;\n`FlashSimilarity` was split into `EntropyFlash` and `CosineFlash`;\n`BlinkCosine` was renamed `CosineBlink`; `IntersectMz` was removed; a new\nhigh-level `ModifiedCosine` was added; `Scores` became a lightweight container;\nand cosine/entropy scoring now defaults to `remove_precursor=True` and\n`noise_cutoff=0.01`. Keep `matchms==0.33.1` pinned to use this skill. For 1.x,\nfollow the breaking-change list at\nhttps://github.com/matchms/matchms/releases/tag/1.0.0.dev1 and the agent skill\nshipped with matchms 1.0.0 at\nhttps://github.com/matchms/matchms/tree/1.0.0/.agents/skills/matchms instead.\n\nUse matchms for:"
+    },
+    {
+      "id": "matchms-1.0-scope-version-check",
+      "issue": 1470,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "print(matchms.__version__)\"\n```\n\nMatchms 0.33.1 supports",
+      "replace": "print(matchms.__version__)\"\n```\n\nIf this prints 1.0 or later, stop: the examples below target the 0.33.1 API.\n\nMatchms 0.33.1 supports"
+    }
+  ],
   "finite-horizon-lqr": [
     {
       "id": "description-unconstrained",
