@@ -14,9 +14,9 @@ from typing import Any
 
 
 VERIFIED_VERSIONS = {
-    "qiskit": "2.5.2",
-    "qiskit-ibm-runtime": "0.50.0",
-    "qiskit-aer": "0.17.2",
+    "qiskit": "2.6.3",
+    "qiskit-ibm-runtime": "0.52.1",
+    "qiskit-aer": "0.18.4",
     "qiskit-algorithms": "0.4.0",
     "qiskit-nature": "0.8.0",
     "qiskit-machine-learning": "0.9.1",
@@ -74,7 +74,9 @@ def collect_report(
     platform_ok = pointer_bits == 64
 
     if not python_ok:
-        errors.append("Qiskit 2.5 requires Python 3.10 or newer.")
+        errors.append("Qiskit 2.6 requires Python 3.10 or newer.")
+    elif sys.version_info < (3, 11):
+        warnings.append("qiskit-aer 0.18 requires Python 3.11 or newer.")
     if not platform_ok:
         errors.append("Qiskit 2.x requires a supported 64-bit platform.")
 

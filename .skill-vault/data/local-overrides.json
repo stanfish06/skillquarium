@@ -6630,6 +6630,402 @@
       "replace": "| `%` (modulo) | `Math.floorMod(x, y)` for Python semantics; Scala `%` takes the dividend's sign (`-7 % 3 == -1`, Python `-7 % 3 == 2`) |"
     }
   ],
+  "qiskit": [
+    {
+      "id": "qiskit-1331-compat",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "compatibility: Python 3.10+ on a supported 64-bit platform.",
+      "replace": "compatibility: Python 3.10+ (3.11+ for qiskit-aer 0.18) on a supported 64-bit platform."
+    },
+    {
+      "id": "qiskit-1331-version",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "version: \"2.3\"\n  last-reviewed: \"2026-10-01\"",
+      "replace": "version: \"2.4\"\n  last-reviewed: \"2026-12-07\""
+    },
+    {
+      "id": "qiskit-1331-reviewed",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "Reviewed **2026-10-01** with local tests on `qiskit==2.5.2`, `qiskit-ibm-runtime==0.50.0`, and `qiskit-aer==0.17.2`.",
+      "replace": "Reviewed **2026-12-07** with local tests on `qiskit==2.6.3`, `qiskit-ibm-runtime==0.52.1`, and `qiskit-aer==0.18.4` (Python 3.11)."
+    },
+    {
+      "id": "qiskit-1331-runtime-imports",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "Runtime 0.50 deprecates the top-level `SamplerV2`/`EstimatorV2` implementations. New code imports `Sampler` from `qiskit_ibm_runtime.executor_sampler` and `Estimator` from `qiskit_ibm_runtime.executor_estimator`. These still implement the V2 PUB interface",
+      "replace": "Runtime 0.50 added client-side `Sampler` and `Estimator` implementations and deprecated the server-side `SamplerV2`/`EstimatorV2`. Since Runtime 0.52, top-level `qiskit_ibm_runtime.Sampler`/`Estimator`, their `V2` aliases, and `SamplerOptions`/`EstimatorOptions` resolve to the client-side classes; the deprecated server-side classes moved to `qiskit_ibm_runtime.server_side`. This skill imports `Sampler` from `qiskit_ibm_runtime.executor_sampler` and `Estimator` from `qiskit_ibm_runtime.executor_estimator`, which name the same classes and also work on 0.50 and 0.51. They implement the V2 PUB interface"
+    },
+    {
+      "id": "qiskit-1331-skill-pins",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "uv pip install \"qiskit[visualization]==2.5.2\"\n\n# Add only when needed\nuv pip install \"qiskit-ibm-runtime==0.50.0\"\nuv pip install \"qiskit-aer==0.17.2\"",
+      "replace": "uv pip install \"qiskit[visualization]==2.6.3\"\n\n# Add only when needed\nuv pip install \"qiskit-ibm-runtime==0.52.1\"\nuv pip install \"qiskit-aer==0.18.4\""
+    },
+    {
+      "id": "qiskit-1331-skill-join-order",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "Qiskit 2.5.2 puts the first joined `BitArray` register in the least-significant bits",
+      "replace": "Qiskit 2.5.2 and 2.6.3 put the first joined `BitArray` register in the least-significant bits"
+    },
+    {
+      "id": "qiskit-1331-setup-date",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/setup.md",
+      "find": "Checked against PyPI and official release notes on **2026-10-01**:",
+      "replace": "Checked against PyPI and official release notes on **2026-12-07**:"
+    },
+    {
+      "id": "qiskit-1331-setup-table",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/setup.md",
+      "find": "| `qiskit` | 2.5.2 | Core circuits, operators, transpiler, local statevector primitives | Python 3.10+ |\n| `qiskit-ibm-runtime` | 0.50.0 | IBM Quantum Platform service and Runtime primitives | Python 3.10+ |\n| `qiskit-aer` | 0.17.2 | High-performance and noisy simulation | See its PyPI metadata |",
+      "replace": "| `qiskit` | 2.6.3 | Core circuits, operators, transpiler, local statevector primitives | Python 3.10+ |\n| `qiskit-ibm-runtime` | 0.52.1 | IBM Quantum Platform service and Runtime primitives | Python 3.10+ |\n| `qiskit-aer` | 0.18.4 | High-performance and noisy simulation | Python 3.11+ |"
+    },
+    {
+      "id": "qiskit-1331-setup-python",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/setup.md",
+      "find": "Qiskit 2.5 supports CPython 3.10 and newer on supported 64-bit platforms.",
+      "replace": "Qiskit 2.6 supports CPython 3.10 and newer on supported 64-bit platforms. Aer 0.18 dropped Python 3.10: it needs Python 3.11+ and, on Linux, glibc 2.28+."
+    },
+    {
+      "id": "qiskit-1331-setup-core-pin",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/setup.md",
+      "find": "==2.5.2\"",
+      "replace": "==2.6.3\""
+    },
+    {
+      "id": "qiskit-1331-setup-runtime-pin",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/setup.md",
+      "find": "\"qiskit-ibm-runtime==0.50.0\"",
+      "replace": "\"qiskit-ibm-runtime==0.52.1\""
+    },
+    {
+      "id": "qiskit-1331-setup-aer-pin",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/setup.md",
+      "find": "\"qiskit-aer==0.17.2\"",
+      "replace": "\"qiskit-aer==0.18.4\""
+    },
+    {
+      "id": "qiskit-1331-prim-shots",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/primitives.md",
+      "find": "Runtime 0.50 client-side primitives require equal shot budgets across PUBs in one call; split unequal budgets into separate jobs.",
+      "replace": "Runtime client-side primitives (0.50 through 0.52.1 tested) require equal shot budgets across PUBs in one call, and Runtime 0.52 removed unequal per-PUB shots from the legacy server-side Sampler too; split unequal budgets into separate jobs."
+    },
+    {
+      "id": "qiskit-1331-prim-join-comment",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/primitives.md",
+      "find": "# Qiskit 2.5.2 BitArray: first listed register occupies least-significant bits.",
+      "replace": "# Qiskit 2.5.2 and 2.6.3 BitArray: first listed register occupies least-significant bits."
+    },
+    {
+      "id": "qiskit-1331-prim-join-text",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/primitives.md",
+      "find": "In executed Qiskit 2.5.2, `left=1`, `right=0`",
+      "replace": "In executed Qiskit 2.5.2 and 2.6.3, `left=1`, `right=0`"
+    },
+    {
+      "id": "qiskit-1331-prim-precision",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/primitives.md",
+      "find": "Use one precision per Runtime call; heterogeneous budgets are implementation-specific.",
+      "replace": "Use one precision per Runtime call; Runtime 0.52.1 rejects unequal per-PUB precision."
+    },
+    {
+      "id": "qiskit-1331-prim-options",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/primitives.md",
+      "find": "Top-level `EstimatorOptions`/`SamplerOptions` belong to the deprecated implementation.",
+      "replace": "Since Runtime 0.52, top-level `EstimatorOptions`/`SamplerOptions` are these same models; in 0.50 and 0.51 they belonged to the deprecated server-side implementation, whose options now live in `qiskit_ibm_runtime.options`. Runtime 0.52 also removed `dataclasses.asdict()` support for option models; use `model_dump()`."
+    },
+    {
+      "id": "qiskit-1331-backends-aer-pin",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/backends.md",
+      "find": "Install the pinned Aer distribution:\n\n```bash\nuv pip install \"qiskit-aer==0.17.2\"",
+      "replace": "Install the pinned Aer distribution. Aer 0.18 requires Python 3.11+, and its README states that Aer is in reduced maintenance mode (critical bug fixes only):\n\n```bash\nuv pip install \"qiskit-aer==0.18.4\""
+    },
+    {
+      "id": "qiskit-1331-backends-client-side",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/backends.md",
+      "find": "The Runtime 0.50 client-side primitives perform preprocessing",
+      "replace": "The Runtime client-side primitives (0.50 and later; the top-level default since 0.52) perform preprocessing"
+    },
+    {
+      "id": "qiskit-1331-backends-boxop",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/backends.md",
+      "find": "Client-side Sampler 0.50 rejects input `BoxOp` circuits (including with twirling enabled in the tested wheel);",
+      "replace": "Client-side Sampler rejects input `BoxOp` circuits, including with twirling enabled (tested with Runtime 0.50.0 and 0.52.1);"
+    },
+    {
+      "id": "qiskit-1331-mig-title",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/migration.md",
+      "find": "# Migration to Qiskit 2.5 and Runtime 0.50",
+      "replace": "# Migration to Qiskit 2.6 and Runtime 0.52"
+    },
+    {
+      "id": "qiskit-1331-mig-runtime",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/migration.md",
+      "find": "## Runtime 0.50 client-side primitives\n\nThe top-level `qiskit_ibm_runtime.SamplerV2`/`EstimatorV2` and their aliases are deprecated, not removed. Replace their imports with:",
+      "replace": "## Runtime client-side primitives (0.50 and later)\n\nRuntime 0.50 deprecated the server-side `SamplerV2`/`EstimatorV2` implementations. Since Runtime 0.52, top-level `qiskit_ibm_runtime.Sampler`/`Estimator`, their `V2` aliases, and `SamplerOptions`/`EstimatorOptions` resolve to the client-side implementations and `options_models`. The deprecated server-side classes moved to `qiskit_ibm_runtime.server_side`, with options in `qiskit_ibm_runtime.options`. Unchanged top-level imports therefore switch implementation when upgrading to 0.52; recheck options and results. Runtime 0.52 also removed `dataclasses.asdict()` on option models and the deprecated `qiskit_ibm_runtime.utils` modules `estimator_pub_result`, `json`, and `noise_learner_result`; 0.51 deprecated `NoiseLearner` in favor of `NoiseLearnerV3`. These explicit imports work on 0.50 and later:"
+    },
+    {
+      "id": "qiskit-1331-mig-pins",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/migration.md",
+      "find": "\"qiskit==2.5.2\" \\\n  \"qiskit-ibm-runtime==0.50.0\" \\\n  \"qiskit-aer==0.17.2\"",
+      "replace": "\"qiskit==2.6.3\" \\\n  \"qiskit-ibm-runtime==0.52.1\" \\\n  \"qiskit-aer==0.18.4\""
+    },
+    {
+      "id": "qiskit-1331-mig-table",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/migration.md",
+      "find": "| Legacy pattern | Qiskit 2.5 pattern |",
+      "replace": "| Legacy pattern | Qiskit 2.6 pattern |"
+    },
+    {
+      "id": "qiskit-1331-alg-date",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/algorithms.md",
+      "find": "Release metadata and official API documentation checked on **2026-10-01**. The VQE example was executed against a dense exact reference, and the two-variable Optimization/QAOA example returned the known optimum.",
+      "replace": "Core and application-package release metadata checked on **2026-12-07**; addon versions and official API documentation were last checked on 2026-10-01. With Qiskit 2.6.3, the VQE example was executed against a dense exact reference, and the two-variable Optimization/QAOA example returned the known optimum."
+    },
+    {
+      "id": "qiskit-1331-alg-pins",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/algorithms.md",
+      "find": "\"qiskit==2.5.2\"",
+      "replace": "\"qiskit==2.6.3\""
+    },
+    {
+      "id": "qiskit-1331-vis-pins",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/visualization.md",
+      "find": "\"qiskit[visualization]==2.5.2\"",
+      "replace": "\"qiskit[visualization]==2.6.3\""
+    },
+    {
+      "id": "qiskit-1331-vis-styles",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/visualization.md",
+      "find": "`iqp` and `bw` are useful starting points in Qiskit 2.5.",
+      "replace": "`iqp` and `bw` are useful starting points in Qiskit 2.6."
+    },
+    {
+      "id": "qiskit-1331-vis-creator",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/visualization.md",
+      "find": "\"Creator\": \"Qiskit 2.5 workflow\"",
+      "replace": "\"Creator\": \"Qiskit 2.6 workflow\""
+    },
+    {
+      "id": "qiskit-1331-tr-seed",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/transpilation.md",
+      "find": "Qiskit 2.5 also supports `QISKIT_TRANSPILER_SEED`",
+      "replace": "Qiskit 2.6 also supports `QISKIT_TRANSPILER_SEED`"
+    },
+    {
+      "id": "qiskit-1331-tr-parallel",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/transpilation.md",
+      "find": "isa_circuits = pass_manager.run(circuits)\n```\n\n`qiskit.transpile()`",
+      "replace": "isa_circuits = pass_manager.run(circuits)\n```\n\nSince Qiskit 2.6, compiling a list of circuits no longer uses Python multiprocessing by default on Linux. Opt in with `QISKIT_PARALLEL=TRUE` or a `fork`/`forkserver` start method only when profiling shows a benefit.\n\n`qiskit.transpile()`"
+    },
+    {
+      "id": "qiskit-1331-circ-qpy",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/circuits.md",
+      "find": "Older releases are not expected to load QPY produced by newer versions.\n\nRecord the writing Qiskit version",
+      "replace": "Older releases are not expected to load QPY produced by newer versions. Qiskit 2.6 writes QPY version 18 by default, which Qiskit 2.5.2 rejects; pass `version=17` to `qpy.dump` when a 2.5 reader must load the file. Qiskit 2.6.2 fixed QPY-load security issues (unbounded recursion, GHSA-9g9r-qpqr-c8fr, and sympy-encoded expressions), so do not load untrusted QPY with older releases.\n\nRecord the writing Qiskit version"
+    },
+    {
+      "id": "qiskit-1331-src-date",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/sources.md",
+      "find": "Reviewed **2026-10-01** using current official IBM Quantum documentation",
+      "replace": "Reviewed **2026-12-07** (core pins; previous full review 2026-10-01) using current official IBM Quantum documentation"
+    },
+    {
+      "id": "qiskit-1331-src-table",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/sources.md",
+      "find": "| Qiskit SDK | 2.5.2 | [qiskit](https://pypi.org/project/qiskit/) |\n| Qiskit IBM Runtime | 0.50.0 | [qiskit-ibm-runtime](https://pypi.org/project/qiskit-ibm-runtime/) |\n| Qiskit Aer | 0.17.2 |",
+      "replace": "| Qiskit SDK | 2.6.3 | [qiskit](https://pypi.org/project/qiskit/) |\n| Qiskit IBM Runtime | 0.52.1 | [qiskit-ibm-runtime](https://pypi.org/project/qiskit-ibm-runtime/) |\n| Qiskit Aer | 0.18.4 |"
+    },
+    {
+      "id": "qiskit-1331-src-baseline",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/sources.md",
+      "find": "The executable core baseline is Qiskit 2.5.2, Runtime 0.50.0, Aer 0.17.2, and Algorithms 0.4.0 on Python 3.13.",
+      "replace": "The executable core baseline is Qiskit 2.6.3, Runtime 0.52.1, Aer 0.18.4, Algorithms 0.4.0, and Optimization 0.7.0 on Python 3.11. The previous 2026-10-01 baseline (Qiskit 2.5.2, Runtime 0.50.0, Aer 0.17.2) ran on Python 3.13."
+    },
+    {
+      "id": "qiskit-1331-src-relnotes",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/sources.md",
+      "find": "- [Qiskit 2.5 release notes](https://quantum.cloud.ibm.com/docs/api/qiskit/release-notes/2.5)",
+      "replace": "- [Qiskit 2.6 release notes](https://quantum.cloud.ibm.com/docs/api/qiskit/release-notes/2.6)"
+    },
+    {
+      "id": "qiskit-1331-src-runtime",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/sources.md",
+      "find": "Runtime 0.50 deprecates top-level `SamplerV2`/`EstimatorV2` in favor of the client-side modules above.",
+      "replace": "Runtime 0.50 deprecated the server-side `SamplerV2`/`EstimatorV2` in favor of the client-side modules above; since 0.52 the top-level `Sampler`/`Estimator` imports resolve to the client-side classes and the server-side ones live in `qiskit_ibm_runtime.server_side` ([0.52.0 release notes](https://github.com/Qiskit/qiskit-ibm-runtime/blob/0.52.1/release-notes/0.52.0.rst))."
+    },
+    {
+      "id": "qiskit-1331-src-aer",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/sources.md",
+      "find": "aer_primitives.html)\n\nThe Aer documentation landing page can lag the newest patch label.",
+      "replace": "aer_primitives.html)\n\nAer 0.18 requires Python 3.11+, and its [README](https://github.com/Qiskit/qiskit-aer/blob/0.18.4/README.md) states that it is in reduced maintenance mode (critical bug fixes only). The Aer documentation landing page can lag the newest patch label."
+    },
+    {
+      "id": "qiskit-1331-src-addons",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/sources.md",
+      "find": "Addon versions observed on PyPI:",
+      "replace": "Addon versions observed on PyPI on 2026-10-01 (not rechecked for the 2026-12-07 core refresh, by which time `qiskit-addon-cutting` 0.10.1 and `qiskit-addon-sqd` 0.14.2 had been released):"
+    },
+    {
+      "id": "qiskit-1331-src-suite",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/sources.md",
+      "find": "The repository suite executes the three script CLIs,",
+      "replace": "The 2026-12-07 refresh used Qiskit 2.6.3, Runtime 0.52.1, and Aer 0.18.4 on Python 3.11. It ran the three script CLIs. Without saved credentials, `inspect_runtime.py` exits 2 as designed. It ran every Python snippet in `SKILL.md` and the references against a fake-backend prelude, with pass/fail results identical to a Qiskit 2.5.2, Runtime 0.50.0, and Aer 0.17.2 control environment; failures were fragment context, credentials, or optional tools. It also ran targeted checks of multi-register join order, `StatevectorEstimator` precision noise, client-side Sampler/Estimator on Aer, rejected unequal shots/precision and input boxes, option finalization, the `asdict` removal, QPY v18 round trips, and the VQE and Optimization 0.7.0 QAOA examples (`[0, 1]`, objective `1`, SUCCESS).\n\nOn 2026-10-01, the repository suite executed the three script CLIs,"
+    },
+    {
+      "id": "qiskit-1331-src-bitarray",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/sources.md",
+      "find": "- [SamplerPubResult source, 2.5.2](https://github.com/Qiskit/qiskit/blob/2.5.2/qiskit/primitives/containers/sampler_pub_result.py) delegates to [BitArray source](https://github.com/Qiskit/qiskit/blob/2.5.2/qiskit/primitives/containers/bit_array.py). Runtime confirms",
+      "replace": "- [SamplerPubResult source, 2.6.3](https://github.com/Qiskit/qiskit/blob/2.6.3/qiskit/primitives/containers/sampler_pub_result.py) (unchanged since 2.5.2) delegates to [BitArray source](https://github.com/Qiskit/qiskit/blob/2.6.3/qiskit/primitives/containers/bit_array.py), whose `concatenate_bits` is also unchanged. Execution on 2.5.2 and 2.6.3 confirms"
+    },
+    {
+      "id": "qiskit-1331-src-estimator",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/sources.md",
+      "find": "[released implementation](https://github.com/Qiskit/qiskit/blob/2.5.2/qiskit/primitives/statevector_estimator.py)",
+      "replace": "[released implementation](https://github.com/Qiskit/qiskit/blob/2.6.3/qiskit/primitives/statevector_estimator.py)"
+    },
+    {
+      "id": "qiskit-1331-src-prepare",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/sources.md",
+      "find": "- [Runtime Sampler preparation source](https://github.com/Qiskit/qiskit-ibm-runtime/blob/0.50.0/qiskit_ibm_runtime/executor_sampler/prepare.py) rejects input boxes even when twirling is enabled; the current API page documents a weaker restriction. Executed both branches.",
+      "replace": "- [Runtime Sampler preparation source](https://github.com/Qiskit/qiskit-ibm-runtime/blob/0.52.1/qiskit_ibm_runtime/executor_sampler/prepare.py) (unchanged since 0.50.0) rejects input boxes even when twirling is enabled; its docstring and the API page document a weaker restriction. Executed both branches on 0.50.0 and 0.52.1."
+    },
+    {
+      "id": "qiskit-1331-src-bloch",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/sources.md",
+      "find": "- `Statevector.to_bloch()` does not exist in 2.5.2.",
+      "replace": "- `Statevector.to_bloch()` does not exist in 2.5.2 or 2.6.3."
+    },
+    {
+      "id": "qiskit-1331-src-http-source",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/sources.md",
+      "find": "and [Runtime 0.50 source](https://github.com/Qiskit/qiskit-ibm-runtime/tree/0.50.0/qiskit_ibm_runtime/api). They were not authenticated end-to-end tests.",
+      "replace": "and [Runtime 0.52.1 source](https://github.com/Qiskit/qiskit-ibm-runtime/tree/0.52.1/qiskit_ibm_runtime/api). They were not authenticated end-to-end tests. Between 0.50.0 and 0.52.1, the `api/rest` adapters changed only by adding an optional `include_mocks` flag to backend, job, and workload listing (Runtime 0.51); the OpenAPI schema was not re-read in the 2026-12-07 refresh."
+    },
+    {
+      "id": "qiskit-1331-src-header",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/sources.md",
+      "find": "Runtime 0.50 sends `IBM-API-Version: 2026-04-15`;",
+      "replace": "Runtime 0.50.0 through 0.52.1 send `IBM-API-Version: 2026-04-15`;"
+    },
+    {
+      "id": "qiskit-1331-check-versions",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "scripts/check_environment.py",
+      "find": "    \"qiskit\": \"2.5.2\",\n    \"qiskit-ibm-runtime\": \"0.50.0\",\n    \"qiskit-aer\": \"0.17.2\",",
+      "replace": "    \"qiskit\": \"2.6.3\",\n    \"qiskit-ibm-runtime\": \"0.52.1\",\n    \"qiskit-aer\": \"0.18.4\","
+    },
+    {
+      "id": "qiskit-1331-check-python",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "scripts/check_environment.py",
+      "find": "        errors.append(\"Qiskit 2.5 requires Python 3.10 or newer.\")",
+      "replace": "        errors.append(\"Qiskit 2.6 requires Python 3.10 or newer.\")\n    elif sys.version_info < (3, 11):\n        warnings.append(\"qiskit-aer 0.18 requires Python 3.11 or newer.\")"
+    },
+    {
+      "id": "qiskit-1331-inspect-pin",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "scripts/inspect_runtime.py",
+      "find": "\"qiskit-ibm-runtime==0.50.0\"",
+      "replace": "\"qiskit-ibm-runtime==0.52.1\""
+    },
+    {
+      "id": "qiskit-1331-local-pin",
+      "issue": 1331,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "scripts/run_local_primitives.py",
+      "find": "\"qiskit==2.5.2\"",
+      "replace": "\"qiskit==2.6.3\""
+    }
+  ],
   "scipy-curve-fit": [
     {
       "id": "positive-tau-clip-p0",

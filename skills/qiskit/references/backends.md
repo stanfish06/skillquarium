@@ -198,10 +198,10 @@ Memory for a dense statevector grows as \(2^n\). Use an algorithm-appropriate Ae
 
 ## Aer Simulation
 
-Install the pinned Aer distribution:
+Install the pinned Aer distribution. Aer 0.18 requires Python 3.11+, and its README states that Aer is in reduced maintenance mode (critical bug fixes only):
 
 ```bash
-uv pip install "qiskit-aer==0.17.2"
+uv pip install "qiskit-aer==0.18.4"
 ```
 
 Create an ideal Aer backend:
@@ -232,7 +232,7 @@ sampler = Sampler(
 result = sampler.run([isa_circuit], shots=1024).result()
 ```
 
-The Runtime 0.50 client-side primitives perform preprocessing and postprocessing locally, including enabled mitigation/twirling paths. This differs from deprecated server-side primitives whose local mode ignored many options. Use `resilience_level=0` for an unmitigated Estimator baseline and inspect finalized options. Local results still do not verify service limits, scheduling, costs, or QPU mitigation effectiveness. `dry_run=True` on a remote backend is a server job returning random mock data, not Aer simulation.
+The Runtime client-side primitives (0.50 and later; the top-level default since 0.52) perform preprocessing and postprocessing locally, including enabled mitigation/twirling paths. This differs from deprecated server-side primitives whose local mode ignored many options. Use `resilience_level=0` for an unmitigated Estimator baseline and inspect finalized options. Local results still do not verify service limits, scheduling, costs, or QPU mitigation effectiveness. `dry_run=True` on a remote backend is a server job returning random mock data, not Aer simulation.
 
 ## Approximate a Real Backend in Aer
 
@@ -331,7 +331,7 @@ Some combinations are restricted. Current examples include incompatibilities amo
 - gate-folding zero-noise extrapolation (ZNE),
 - some dynamic-circuit features.
 
-Client-side Sampler 0.50 rejects input `BoxOp` circuits (including with twirling enabled in the tested wheel); dynamical decoupling rejects dynamic control flow. This is stricter than the current Sampler page, which only mentions boxes when twirling is disabled. Always consult the current Estimator/Sampler options and backend target. Do not copy a mitigation configuration between Runtime versions without revalidation.
+Client-side Sampler rejects input `BoxOp` circuits, including with twirling enabled (tested with Runtime 0.50.0 and 0.52.1); dynamical decoupling rejects dynamic control flow. This is stricter than the current Sampler page, which only mentions boxes when twirling is disabled. Always consult the current Estimator/Sampler options and backend target. Do not copy a mitigation configuration between Runtime versions without revalidation.
 
 ## Fractional Gates
 
