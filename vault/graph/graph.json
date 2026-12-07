@@ -4,11 +4,11 @@
   "skills": 2277,
   "expert_profiles": 503,
   "nodes": 2350,
-  "edges": 17091,
+  "edges": 17083,
   "generic_names_blocked": 32,
-  "tier1_edges": 5091,
-  "tier2_edges": 805,
-  "alias_edges": 4762,
+  "tier1_edges": 5088,
+  "tier2_edges": 804,
+  "alias_edges": 4761,
   "discipline_edges": 599,
   "ambiguous_aliases": 36,
   "artifact_edges": 544,
@@ -20,13 +20,13 @@
   "orphan_count": 122,
   "orphan_rate": 0.0536,
   "by_provenance": {
-   "EXTRACTED": 16305,
+   "EXTRACTED": 16297,
    "ASSERTED": 668,
    "INFERRED": 118
   },
   "by_relation": {
    "in_domain": 2277,
-   "references": 13484,
+   "references": 13476,
    "in_discipline": 599,
    "touches": 544,
    "has_step": 69,
@@ -16574,7 +16574,7 @@
    "id": "logfire-instrumentation",
    "type": "Skill",
    "label": "logfire-instrumentation",
-   "description": "Add Pydantic Logfire observability to application code — traces, logs, metrics, and AI/agent spans. Use when the user asks to add or configure Logfire, observability, tracing, logging, or monitoring; maximize useful telemetry; or understand what an app is doing. Supports Python, JavaScript/TypeScript, Rust, and major AI agent frameworks including Pydantic AI, OpenAI Agents SDK, Claude Agent SDK, LangChain, LangGraph, CrewAI, AutoGen, and Google ADK. For infrastructure-only monitoring (hosts, Docker, Kubernetes, databases, or cloud metrics with no app-code changes), use `logfire-infrastructure`. For evaluating AI/agent behavior against test datasets, use `logfire-evals`.",
+   "description": "Add Pydantic Logfire observability to application code — traces, logs, metrics, and AI/agent spans. Use when the user asks to add or configure Logfire, observability, tracing, logging, or monitoring; maximize useful telemetry; or understand what an app is doing. Supports Python, JavaScript/TypeScript, Rust, and major AI agent frameworks. For browser RUM/errors/session replay use `logfire-frontend`; for infrastructure-only monitoring use `logfire-infrastructure`; for evaluations use `logfire-evals`.",
    "source": "skills/logfire-instrumentation/SKILL.md",
    "aliases": [
     "logfire instrumentation"
@@ -36318,15 +36318,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "durable-objects named in agents-sdk/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "agents-sdk",
-   "rel": "references",
-   "dst": "logfire-instrumentation",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "agents-sdk named in logfire-instrumentation/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -62418,15 +62409,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "literature-review named in crewai/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "crewai",
-   "rel": "references",
-   "dst": "logfire-instrumentation",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "crewai named in logfire-instrumentation/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -99728,15 +99710,6 @@
   {
    "src": "langgraph",
    "rel": "references",
-   "dst": "logfire-instrumentation",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "langgraph named in logfire-instrumentation/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "langgraph",
-   "rel": "references",
    "dst": "managed-deep-agents",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -102374,15 +102347,6 @@
   {
    "src": "logfire-instrumentation",
    "rel": "references",
-   "dst": "agents-sdk",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "agents-sdk named in logfire-instrumentation/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "logfire-instrumentation",
-   "rel": "references",
    "dst": "ai-sdk",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -102396,15 +102360,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "cloudflare named in logfire-instrumentation/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "logfire-instrumentation",
-   "rel": "references",
-   "dst": "crewai",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "crewai named in logfire-instrumentation/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -102428,19 +102383,19 @@
   {
    "src": "logfire-instrumentation",
    "rel": "references",
-   "dst": "langgraph",
+   "dst": "logfire-query",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "langgraph named in logfire-instrumentation/SKILL.md body",
+   "justification": "logfire-instrumentation named in logfire-query/SKILL.md body",
    "status": "accepted"
   },
   {
    "src": "logfire-instrumentation",
    "rel": "references",
-   "dst": "logfire-query",
+   "dst": "nextjs",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "logfire-instrumentation named in logfire-query/SKILL.md body",
+   "justification": "nextjs named in logfire-instrumentation/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -102464,28 +102419,10 @@
   {
    "src": "logfire-instrumentation",
    "rel": "references",
-   "dst": "sqlalchemy",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "sqlalchemy named in logfire-instrumentation/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "logfire-instrumentation",
-   "rel": "references",
    "dst": "telemetry",
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "telemetry named in logfire-instrumentation/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "logfire-instrumentation",
-   "rel": "references",
-   "dst": "uv",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "uv referenced in code/link context in logfire-instrumentation/SKILL.md",
    "status": "accepted"
   },
   {
@@ -121323,6 +121260,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "nextjs named in json-render/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "nextjs",
+   "rel": "references",
+   "dst": "logfire-instrumentation",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "nextjs named in logfire-instrumentation/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -165084,15 +165030,6 @@
    "status": "accepted"
   },
   {
-   "src": "sqlalchemy",
-   "rel": "references",
-   "dst": "logfire-instrumentation",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "sqlalchemy named in logfire-instrumentation/SKILL.md body",
-   "status": "accepted"
-  },
-  {
    "src": "sqlite-expert",
    "rel": "in_domain",
    "dst": "domain:software-dev",
@@ -180471,15 +180408,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "uv referenced in code/link context in literature-search-openalex/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "uv",
-   "rel": "references",
-   "dst": "logfire-instrumentation",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "uv referenced in code/link context in logfire-instrumentation/SKILL.md",
    "status": "accepted"
   },
   {
