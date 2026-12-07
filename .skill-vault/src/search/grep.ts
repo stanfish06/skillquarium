@@ -44,6 +44,43 @@ const SHAPE_LONG = new Set([
 const SHAPE_SHORT = new Set(["l", "L", "c", "N", "I", "0", "A", "B", "C"]);
 /** Short rg flags that take a value: the rest of a cluster after one of these is that value. */
 const VALUED_SHORT = new Set(["A", "B", "C", "d", "e", "E", "f", "g", "j", "m", "M", "r", "t", "T"]);
+/** Long rg flags that take a value; written `--flag value`, the value is the next argument. */
+const VALUED_LONG = new Set([
+  "--after-context",
+  "--before-context",
+  "--color",
+  "--colors",
+  "--context",
+  "--context-separator",
+  "--dfa-size-limit",
+  "--encoding",
+  "--engine",
+  "--field-context-separator",
+  "--field-match-separator",
+  "--file",
+  "--glob",
+  "--hostname-bin",
+  "--hyperlink-format",
+  "--iglob",
+  "--ignore-file",
+  "--max-columns",
+  "--max-count",
+  "--max-depth",
+  "--max-filesize",
+  "--path-separator",
+  "--pre",
+  "--pre-glob",
+  "--regex-size-limit",
+  "--regexp",
+  "--replace",
+  "--sort",
+  "--sortr",
+  "--threads",
+  "--type",
+  "--type-add",
+  "--type-clear",
+  "--type-not",
+]);
 
 /** The first rg flag in `rgArgs` that changes the output shape, as written, or undefined. */
 export function outputShapeFlag(rgArgs: string[]): string | undefined {
@@ -51,6 +88,7 @@ export function outputShapeFlag(rgArgs: string[]): string | undefined {
     const arg = rgArgs[i] ?? "";
     if (arg.startsWith("--")) {
       if (SHAPE_LONG.has(arg.split("=")[0] ?? "")) return arg;
+      if (!arg.includes("=") && VALUED_LONG.has(arg)) i++; // `--replace -c`: -c is the value
       continue;
     }
     if (!arg.startsWith("-") || arg.length < 2) continue;

@@ -89,6 +89,10 @@ test("outputShapeFlag finds shape flags, alone or in a short cluster, and skips 
   expect(outputShapeFlag(["-g", "-l*"])).toBeUndefined();
   expect(outputShapeFlag(["-glob"])).toBeUndefined();
   expect(outputShapeFlag(["-m", "1", "-c"])).toBe("-c");
+  // A long flag's separate value is not a flag either, but the flag after it still counts.
+  expect(outputShapeFlag(["--replace", "-c"])).toBeUndefined();
+  expect(outputShapeFlag(["--glob", "-l*", "--count"])).toBe("--count");
+  expect(outputShapeFlag(["--replace=-c", "-l"])).toBe("-l");
 });
 
 // The library path, when a caller skips the command's flag check.
