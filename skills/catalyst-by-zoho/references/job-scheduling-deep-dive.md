@@ -5,7 +5,7 @@ Load this file when the user asks about: Job Scheduling, job pools, cron jobs, c
 dynamic cron, scheduled tasks, job execution history, or migrating from deprecated Cron to Job
 Scheduling.
 
-External docs: https://docs.catalyst.zoho.com/en/serverless/job-scheduling/
+External docs: https://docs.catalyst.zoho.com/en/job-scheduling/
 
 ---
 

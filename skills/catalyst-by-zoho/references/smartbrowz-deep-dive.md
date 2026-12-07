@@ -5,7 +5,7 @@ Load this file when the user asks about: SmartBrowz headless browser, Puppeteer/
 in Catalyst, Browser Logic functions, Browser Grid, PDF generation, screenshot capture, HTML templates,
 LiquidJS templates, or Dataverse APIs.
 
-External docs: https://docs.catalyst.zoho.com/en/serverless/smartbrowz/
+External docs: https://docs.catalyst.zoho.com/en/smartbrowz/
 
 ---
 

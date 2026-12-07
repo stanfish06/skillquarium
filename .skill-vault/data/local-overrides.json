@@ -356,6 +356,30 @@
       "source": "openai/plugins",
       "find": "- **New users after Aug 27, 2025** cannot access File Store, Event Listeners, or Cron — these services are deprecated (originally scheduled for removal April 30, 2026 — still functional with deprecation warnings, removal date TBD)",
       "replace": "- **File Store, Event Listeners, and Cron reached end-of-life on April 30, 2026** — they no longer function; users who signed up after Aug 27, 2025 never had access at all"
+    },
+    {
+      "id": "catalyst-docs-job-scheduling-path",
+      "issue": 1555,
+      "source": "openai/plugins",
+      "file": "references/job-scheduling-deep-dive.md",
+      "find": "External docs: https://docs.catalyst.zoho.com/en/serverless/job-scheduling/",
+      "replace": "External docs: https://docs.catalyst.zoho.com/en/job-scheduling/"
+    },
+    {
+      "id": "catalyst-docs-signals-path",
+      "issue": 1555,
+      "source": "openai/plugins",
+      "file": "references/signals-deep-dive.md",
+      "find": "External docs: https://docs.catalyst.zoho.com/en/serverless/signals/",
+      "replace": "External docs: https://docs.catalyst.zoho.com/en/signals/"
+    },
+    {
+      "id": "catalyst-docs-smartbrowz-path",
+      "issue": 1555,
+      "source": "openai/plugins",
+      "file": "references/smartbrowz-deep-dive.md",
+      "find": "External docs: https://docs.catalyst.zoho.com/en/serverless/smartbrowz/",
+      "replace": "External docs: https://docs.catalyst.zoho.com/en/smartbrowz/"
     }
   ],
   "cellxgene-census": [
