@@ -746,6 +746,264 @@
       "replace": "https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html"
     }
   ],
+  "wix-manage": [
+    {
+      "id": "local-link-flow-add-free-shipping-to-guardrail-rate-pricing-sanity",
+      "issue": 1474,
+      "source": "openai/plugins",
+      "file": "references/ecommerce/flow-add-free-shipping.md",
+      "find": "](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/guardrail-rate-pricing-sanity",
+      "replace": "](guardrail-rate-pricing-sanity.md"
+    },
+    {
+      "id": "local-link-flow-add-free-shipping-to-setup-shipping-rates",
+      "issue": 1474,
+      "source": "openai/plugins",
+      "file": "references/ecommerce/flow-add-free-shipping.md",
+      "find": "](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/setup-shipping-rates",
+      "replace": "](setup-shipping-rates.md"
+    },
+    {
+      "id": "local-link-flow-add-free-shipping-to-api-shipping",
+      "issue": 1474,
+      "source": "openai/plugins",
+      "file": "references/ecommerce/flow-add-free-shipping.md",
+      "find": "](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/api-shipping",
+      "replace": "](api-shipping.md"
+    },
+    {
+      "id": "local-link-flow-bundle-and-save-to-guardrail-discount-conflicts",
+      "issue": 1474,
+      "source": "openai/plugins",
+      "file": "references/ecommerce/flow-bundle-and-save.md",
+      "find": "](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/guardrail-discount-conflicts",
+      "replace": "](guardrail-discount-conflicts.md"
+    },
+    {
+      "id": "local-link-flow-bundle-and-save-to-setup-discount-rules",
+      "issue": 1474,
+      "source": "openai/plugins",
+      "file": "references/ecommerce/flow-bundle-and-save.md",
+      "find": "](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/setup-discount-rules",
+      "replace": "](setup-discount-rules.md"
+    },
+    {
+      "id": "local-link-flow-fix-coverage-gaps-to-guardrail-shipping-health",
+      "issue": 1474,
+      "source": "openai/plugins",
+      "file": "references/ecommerce/flow-fix-coverage-gaps.md",
+      "find": "](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/guardrail-shipping-health",
+      "replace": "](guardrail-shipping-health.md"
+    },
+    {
+      "id": "local-link-flow-fix-coverage-gaps-to-setup-shipping-regions",
+      "issue": 1474,
+      "source": "openai/plugins",
+      "file": "references/ecommerce/flow-fix-coverage-gaps.md",
+      "find": "](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/setup-shipping-regions",
+      "replace": "](setup-shipping-regions.md"
+    },
+    {
+      "id": "local-link-flow-fix-coverage-gaps-to-api-shipping",
+      "issue": 1474,
+      "source": "openai/plugins",
+      "file": "references/ecommerce/flow-fix-coverage-gaps.md",
+      "find": "](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/api-shipping",
+      "replace": "](api-shipping.md"
+    },
+    {
+      "id": "local-link-flow-optimize-shipping-rates-to-guardrail-rate-pricing-sanity",
+      "issue": 1474,
+      "source": "openai/plugins",
+      "file": "references/ecommerce/flow-optimize-shipping-rates.md",
+      "find": "](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/guardrail-rate-pricing-sanity",
+      "replace": "](guardrail-rate-pricing-sanity.md"
+    },
+    {
+      "id": "local-link-flow-optimize-shipping-rates-to-setup-shipping-rates",
+      "issue": 1474,
+      "source": "openai/plugins",
+      "file": "references/ecommerce/flow-optimize-shipping-rates.md",
+      "find": "](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/setup-shipping-rates",
+      "replace": "](setup-shipping-rates.md"
+    },
+    {
+      "id": "local-link-flow-optimize-shipping-rates-to-api-shipping",
+      "issue": 1474,
+      "source": "openai/plugins",
+      "file": "references/ecommerce/flow-optimize-shipping-rates.md",
+      "find": "](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/api-shipping",
+      "replace": "](api-shipping.md"
+    },
+    {
+      "id": "local-link-flow-seasonal-promotion-to-guardrail-discount-conflicts",
+      "issue": 1474,
+      "source": "openai/plugins",
+      "file": "references/ecommerce/flow-seasonal-promotion.md",
+      "find": "](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/guardrail-discount-conflicts",
+      "replace": "](guardrail-discount-conflicts.md"
+    },
+    {
+      "id": "local-link-flow-seasonal-promotion-to-setup-discount-rules",
+      "issue": 1474,
+      "source": "openai/plugins",
+      "file": "references/ecommerce/flow-seasonal-promotion.md",
+      "find": "](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/setup-discount-rules",
+      "replace": "](setup-discount-rules.md"
+    },
+    {
+      "id": "local-link-flow-stock-mover-to-guardrail-discount-conflicts",
+      "issue": 1474,
+      "source": "openai/plugins",
+      "file": "references/ecommerce/flow-stock-mover.md",
+      "find": "](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/guardrail-discount-conflicts",
+      "replace": "](guardrail-discount-conflicts.md"
+    },
+    {
+      "id": "local-link-flow-stock-mover-to-guardrail-margin-protection",
+      "issue": 1474,
+      "source": "openai/plugins",
+      "file": "references/ecommerce/flow-stock-mover.md",
+      "find": "](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/guardrail-margin-protection",
+      "replace": "](guardrail-margin-protection.md"
+    },
+    {
+      "id": "local-link-flow-stock-mover-to-setup-discount-rules",
+      "issue": 1474,
+      "source": "openai/plugins",
+      "file": "references/ecommerce/flow-stock-mover.md",
+      "find": "](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/setup-discount-rules",
+      "replace": "](setup-discount-rules.md"
+    },
+    {
+      "id": "local-link-flow-upsell-boost-to-guardrail-discount-conflicts",
+      "issue": 1474,
+      "source": "openai/plugins",
+      "file": "references/ecommerce/flow-upsell-boost.md",
+      "find": "](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/guardrail-discount-conflicts",
+      "replace": "](guardrail-discount-conflicts.md"
+    },
+    {
+      "id": "local-link-flow-upsell-boost-to-guardrail-margin-protection",
+      "issue": 1474,
+      "source": "openai/plugins",
+      "file": "references/ecommerce/flow-upsell-boost.md",
+      "find": "](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/guardrail-margin-protection",
+      "replace": "](guardrail-margin-protection.md"
+    },
+    {
+      "id": "local-link-flow-upsell-boost-to-setup-discount-rules",
+      "issue": 1474,
+      "source": "openai/plugins",
+      "file": "references/ecommerce/flow-upsell-boost.md",
+      "find": "](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/setup-discount-rules",
+      "replace": "](setup-discount-rules.md"
+    },
+    {
+      "id": "local-link-goal-clear-inventory-to-guardrail-margin-protection",
+      "issue": 1474,
+      "source": "openai/plugins",
+      "file": "references/ecommerce/goal-clear-inventory.md",
+      "find": "](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/guardrail-margin-protection",
+      "replace": "](guardrail-margin-protection.md"
+    },
+    {
+      "id": "local-link-goal-increase-aov-to-flow-add-free-shipping",
+      "issue": 1474,
+      "source": "openai/plugins",
+      "file": "references/ecommerce/goal-increase-aov.md",
+      "find": "](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/flow-add-free-shipping",
+      "replace": "](flow-add-free-shipping.md"
+    },
+    {
+      "id": "local-link-goal-increase-aov-to-flow-optimize-shipping-rates",
+      "issue": 1474,
+      "source": "openai/plugins",
+      "file": "references/ecommerce/goal-increase-aov.md",
+      "find": "](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/flow-optimize-shipping-rates",
+      "replace": "](flow-optimize-shipping-rates.md"
+    },
+    {
+      "id": "local-link-goal-increase-aov-to-guardrail-margin-protection",
+      "issue": 1474,
+      "source": "openai/plugins",
+      "file": "references/ecommerce/goal-increase-aov.md",
+      "find": "](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/guardrail-margin-protection",
+      "replace": "](guardrail-margin-protection.md"
+    },
+    {
+      "id": "local-link-goal-reduce-cart-abandonment-to-flow-fix-coverage-gaps",
+      "issue": 1474,
+      "source": "openai/plugins",
+      "file": "references/ecommerce/goal-reduce-cart-abandonment.md",
+      "find": "](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/flow-fix-coverage-gaps",
+      "replace": "](flow-fix-coverage-gaps.md"
+    },
+    {
+      "id": "local-link-goal-reduce-cart-abandonment-to-recipe-apply-shipping-recommendations",
+      "issue": 1474,
+      "source": "openai/plugins",
+      "file": "references/ecommerce/goal-reduce-cart-abandonment.md",
+      "find": "](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/recipe-apply-shipping-recommendations",
+      "replace": "](recipe-apply-shipping-recommendations.md"
+    },
+    {
+      "id": "local-link-goal-reduce-cart-abandonment-to-setup-store-pickup-location",
+      "issue": 1474,
+      "source": "openai/plugins",
+      "file": "references/ecommerce/goal-reduce-cart-abandonment.md",
+      "find": "](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/setup-store-pickup-location",
+      "replace": "](setup-store-pickup-location.md"
+    },
+    {
+      "id": "local-link-guardrail-discount-conflicts-to-troubleshoot-discount-not-applying",
+      "issue": 1474,
+      "source": "openai/plugins",
+      "file": "references/ecommerce/guardrail-discount-conflicts.md",
+      "find": "](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/troubleshoot-discount-not-applying",
+      "replace": "](troubleshoot-discount-not-applying.md"
+    },
+    {
+      "id": "local-link-guardrail-shipping-health-to-troubleshoot-checkout-delivery-dropoff",
+      "issue": 1474,
+      "source": "openai/plugins",
+      "file": "references/ecommerce/guardrail-shipping-health.md",
+      "find": "](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/troubleshoot-checkout-delivery-dropoff",
+      "replace": "](troubleshoot-checkout-delivery-dropoff.md"
+    },
+    {
+      "id": "local-link-recipe-apply-shipping-recommendations-to-api-shipping",
+      "issue": 1474,
+      "source": "openai/plugins",
+      "file": "references/ecommerce/recipe-apply-shipping-recommendations.md",
+      "find": "](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/api-shipping",
+      "replace": "](api-shipping.md"
+    },
+    {
+      "id": "local-link-recommend-ecommerce-strategy-to-goal-reduce-cart-abandonment",
+      "issue": 1474,
+      "source": "openai/plugins",
+      "file": "references/ecommerce/recommend-ecommerce-strategy.md",
+      "find": "](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/goal-reduce-cart-abandonment",
+      "replace": "](goal-reduce-cart-abandonment.md"
+    },
+    {
+      "id": "local-link-setup-store-pickup-location-to-api-shipping",
+      "issue": 1474,
+      "source": "openai/plugins",
+      "file": "references/ecommerce/setup-store-pickup-location.md",
+      "find": "](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/api-shipping",
+      "replace": "](api-shipping.md"
+    },
+    {
+      "id": "local-link-create-product-from-image-to-create-product-with-options-catalog-v3",
+      "issue": 1474,
+      "source": "openai/plugins",
+      "file": "references/stores/create-product-from-image.md",
+      "find": "](https://dev.wix.com/docs/api-reference/business-solutions/stores/skills/create-product-with-options-catalog-v3",
+      "replace": "](create-product-with-options-catalog-v3.md"
+    }
+  ],
   "protobuf": [
     {
       "id": "buf-yaml-above-proto-dir",

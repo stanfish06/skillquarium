@@ -16,9 +16,9 @@ references:
 # Goal: Reduce Cart Abandonment
 
 > **Related skills**:
-> - [Flow: Fix Coverage Gaps](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/flow-fix-coverage-gaps) — shipping coverage gaps block checkout entirely
-> - [Recipe: Apply Shipping Recommendations](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/recipe-apply-shipping-recommendations)
-> - [Setup Store Pickup Location](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/setup-store-pickup-location)
+> - [Flow: Fix Coverage Gaps](flow-fix-coverage-gaps.md) — shipping coverage gaps block checkout entirely
+> - [Recipe: Apply Shipping Recommendations](recipe-apply-shipping-recommendations.md)
+> - [Setup Store Pickup Location](setup-store-pickup-location.md)
 
 Reduce checkout abandonment caused by shipping friction — coverage gaps, unexpected costs, and missing free shipping options — by optimizing the delivery step of the checkout funnel.
 
