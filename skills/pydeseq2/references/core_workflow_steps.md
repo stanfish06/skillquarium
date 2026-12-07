@@ -69,4 +69,4 @@ counts, full results, formula, contrast, thresholds, versions, exclusions and
 normalization choices. H5AD preserves arrays/annotations but does not reconstruct
 the Python model's formulaic machinery; retain the original analysis code.
 
-Source: [official minimal workflow](https://pydeseq2.readthedocs.io/en/stable/auto_examples/plot_minimal_pydeseq2_pipeline.html).
+Source: [official minimal workflow](https://pydeseq2.readthedocs.io/en/v0.5.4/auto_examples/plot_minimal_pydeseq2_pipeline.html).

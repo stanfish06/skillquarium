@@ -6,8 +6,9 @@ not a complete replacement for upstream documentation.
 
 ## Installation and tested scope
 
-The [current release](https://pypi.org/project/pydeseq2/0.5.4/) is 0.5.4 and requires
-Python >=3.11. Its dependency floor includes AnnData >=0.11, NumPy >=2,
+The [pinned release](https://pypi.org/project/pydeseq2/0.5.4/) is 0.5.4 (2026-01-23) and requires
+Python >=3.11. It is no longer the latest release: 0.6.0 and 0.7.0 require Python >=3.12
+and change APIs listed in the version-scope note of `SKILL.md`. Its dependency floor includes AnnData >=0.11, NumPy >=2,
 pandas >=2.2, SciPy >=1.12, scikit-learn >=1.4, formulaic >=1.0.2, and
 formulaic-contrasts >=0.2.0. Dependency floors are not a claim that every later
 combination was tested. AnnData 0.13.4 requires Python >=3.12.
@@ -148,9 +149,9 @@ of a scientific dataset or remote computation.
 
 ## Sources
 
-- [Official dataset API](https://pydeseq2.readthedocs.io/en/stable/api/docstrings/pydeseq2.dds.DeseqDataSet.html)
-- [Official statistics API](https://pydeseq2.readthedocs.io/en/stable/api/docstrings/pydeseq2.ds.DeseqStats.html)
-- [Release metadata and requirements](https://pydeseq2.readthedocs.io/en/stable/usage/requirements.html)
+- [Official dataset API](https://pydeseq2.readthedocs.io/en/v0.5.4/api/docstrings/pydeseq2.dds.DeseqDataSet.html)
+- [Official statistics API](https://pydeseq2.readthedocs.io/en/v0.5.4/api/docstrings/pydeseq2.ds.DeseqStats.html)
+- [Release metadata and requirements](https://pydeseq2.readthedocs.io/en/v0.5.4/usage/requirements.html)
 - [Tagged dataset implementation](https://github.com/scverse/PyDESeq2/blob/v0.5.4/pydeseq2/dds.py)
 - [Tagged statistics implementation](https://github.com/scverse/PyDESeq2/blob/v0.5.4/pydeseq2/ds.py)
 - [Tagged utilities and example loader](https://github.com/scverse/PyDESeq2/blob/v0.5.4/pydeseq2/utils.py)
