@@ -26,7 +26,7 @@ the upstream mechanics path instead of storing per-operation package details in
 this repo:
 
 - Package path template: `.agents/operations/<operation-key>.md`
-- Upstream web URL template: `https://github.com/NVIDIA-omniverse/usd-optimize/blob/main/.agents/operations/<operation-key>.md`
+- Upstream web URL template: `https://github.com/NVIDIA-omniverse/usd-optimize/blob/v1.0.3/.agents/operations/<operation-key>.md` (pinned: `.agents/operations/` was removed from `main` in v1.1.0, which moved operation docs to `docs/operations/<operation-key>.rst`; tag `v1.0.3` matches the 110.1.0 prebuilt package above)
 - Package operation index: `.agents/operations/INDEX.md`
 
 Resolve local upstream guidance without cloning the source repo:
