@@ -4,9 +4,9 @@
   "skills": 2280,
   "expert_profiles": 503,
   "nodes": 2353,
-  "edges": 17104,
+  "edges": 17102,
   "generic_names_blocked": 32,
-  "tier1_edges": 5093,
+  "tier1_edges": 5092,
   "tier2_edges": 806,
   "alias_edges": 4764,
   "discipline_edges": 599,
@@ -20,13 +20,13 @@
   "orphan_count": 123,
   "orphan_rate": 0.0539,
   "by_provenance": {
-   "EXTRACTED": 16318,
+   "EXTRACTED": 16316,
    "ASSERTED": 668,
    "INFERRED": 118
   },
   "by_relation": {
    "in_domain": 2280,
-   "references": 13494,
+   "references": 13492,
    "in_discipline": 599,
    "touches": 544,
    "has_step": 69,
@@ -92481,15 +92481,6 @@
   {
    "src": "hex",
    "rel": "references",
-   "dst": "modern-typescript",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "hex named in modern-typescript/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "hex",
-   "rel": "references",
    "dst": "protocol-reverse",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -112456,15 +112447,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "curated alias of hepatologist appears in modern-typescript/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "modern-typescript",
-   "rel": "references",
-   "dst": "hex",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "hex named in modern-typescript/SKILL.md body",
    "status": "accepted"
   },
   {
