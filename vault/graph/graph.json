@@ -1,32 +1,32 @@
 {
  "schema_version": 1,
  "metrics": {
-  "skills": 2277,
+  "skills": 2280,
   "expert_profiles": 503,
-  "nodes": 2350,
-  "edges": 17083,
+  "nodes": 2353,
+  "edges": 17098,
   "generic_names_blocked": 32,
-  "tier1_edges": 5088,
-  "tier2_edges": 804,
-  "alias_edges": 4761,
+  "tier1_edges": 5092,
+  "tier2_edges": 806,
+  "alias_edges": 4762,
   "discipline_edges": 599,
   "ambiguous_aliases": 36,
   "artifact_edges": 544,
   "asserted_edges": 0,
   "recipes": 7,
   "observations": 0,
-  "mean_skill_degree": 5.95,
+  "mean_skill_degree": 5.94,
   "median_skill_degree": 4,
-  "orphan_count": 122,
-  "orphan_rate": 0.0536,
+  "orphan_count": 123,
+  "orphan_rate": 0.0539,
   "by_provenance": {
-   "EXTRACTED": 16297,
+   "EXTRACTED": 16312,
    "ASSERTED": 668,
    "INFERRED": 118
   },
   "by_relation": {
-   "in_domain": 2277,
-   "references": 13476,
+   "in_domain": 2280,
+   "references": 13488,
    "in_discipline": 599,
    "touches": 544,
    "has_step": 69,
@@ -4894,6 +4894,21 @@
    "deprecated": false
   },
   {
+   "id": "clerk-setup",
+   "type": "Skill",
+   "label": "clerk-setup",
+   "description": "Set up Clerk authentication in any project with the Clerk plugin, the Clerk CLI, and official framework quickstarts. Use when adding Clerk, initializing Clerk, scaffolding a new app with Clerk, or migrating an existing authentication system to Clerk.",
+   "source": "skills/clerk-setup/SKILL.md",
+   "aliases": [
+    "clerk setup"
+   ],
+   "uses": 0,
+   "successes": 0,
+   "success_rate": null,
+   "last_used": null,
+   "deprecated": false
+  },
+  {
    "id": "clickhouse-architecture-advisor",
    "type": "Skill",
    "label": "clickhouse-architecture-advisor",
@@ -6330,6 +6345,21 @@
    "source": "skills/convert-to-cpm/SKILL.md",
    "aliases": [
     "convert to cpm"
+   ],
+   "uses": 0,
+   "successes": 0,
+   "success_rate": null,
+   "last_used": null,
+   "deprecated": false
+  },
+  {
+   "id": "convex-expert",
+   "type": "Skill",
+   "label": "convex-expert",
+   "description": "Convex backend specialist. Use this agent for any code inside a `convex/` directory — function definitions, schemas, indexes, queries, mutations, actions, HTTP endpoints, cron jobs, file storage, auth wiring, and component installation. Knows the object-form function syntax, validator patterns, resource limits, and component ecosystem that generic Claude routinely gets wrong.",
+   "source": "skills/convex-expert/SKILL.md",
+   "aliases": [
+    "convex expert"
    ],
    "uses": 0,
    "successes": 0,
@@ -30141,6 +30171,19 @@
    "deprecated": false
   },
   {
+   "id": "tailscale",
+   "type": "Skill",
+   "label": "tailscale",
+   "description": ">- Guide for installing, configuring, and managing Tailscale, headscale, and the Tailscale product family. Covers core mesh VPN (exit nodes, subnet routers, access controls, SSH, MagicDNS), Docker and Kubernetes integration, CI/CD pipelines, ephemeral nodes, infrastructure access, site-to-site networking, app connectors, Aperture (AI/LLM gateway for governance, cost control, usage visibility), device posture, MDM, SCIM provisioning, SSH and kubectl session recording, tsrecorder, Taildrop, Tailscale Serve, Funnel, and building Go applications that embed Tailscale via the tsnet library. Use when someone asks about Tailscale networking, mesh VPN, VPN replacement, containers, Kubernetes operator, CI/CD runners, device management, session recording, audit logging, LLM API access, AI cost control, file sharing, exposing internal services, or writing a Go program that joins a tailnet as its own device — even when they describe the scenario without naming the product.",
+   "source": "skills/tailscale/SKILL.md",
+   "aliases": [],
+   "uses": 0,
+   "successes": 0,
+   "success_rate": null,
+   "last_used": null,
+   "deprecated": false
+  },
+  {
    "id": "target-authoring",
    "type": "Skill",
    "label": "target-authoring",
@@ -49922,6 +49965,15 @@
   {
    "src": "bun",
    "rel": "references",
+   "dst": "clerk-setup",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "bun named in clerk-setup/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "bun",
+   "rel": "references",
    "dst": "codex-expo-run-actions",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -54615,6 +54667,42 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "skill-builder named in clawpathy-autoresearch/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "clerk-setup",
+   "rel": "in_domain",
+   "dst": "domain:security-auditing",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "clerk-setup",
+   "rel": "references",
+   "dst": "bun",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "bun named in clerk-setup/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "clerk-setup",
+   "rel": "references",
+   "dst": "pnpm",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "pnpm named in clerk-setup/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "clerk-setup",
+   "rel": "references",
+   "dst": "shadcn",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "shadcn named in clerk-setup/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -61404,6 +61492,42 @@
    "status": "accepted"
   },
   {
+   "src": "convex-expert",
+   "rel": "in_domain",
+   "dst": "domain:hosting-edge-platforms",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "convex-expert",
+   "rel": "references",
+   "dst": "cron-jobs",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "cron-jobs named in convex-expert/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "convex-expert",
+   "rel": "references",
+   "dst": "query",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "query referenced in code/link context in convex-expert/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "convex-expert",
+   "rel": "references",
+   "dst": "workflow",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "workflow referenced in code/link context in convex-expert/SKILL.md",
+   "status": "accepted"
+  },
+  {
    "src": "coordinate-components",
    "rel": "in_domain",
    "dst": "domain:dotnet-development",
@@ -62535,6 +62659,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "cron-jobs",
+   "rel": "references",
+   "dst": "convex-expert",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "cron-jobs named in convex-expert/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -134774,6 +134907,15 @@
   {
    "src": "pnpm",
    "rel": "references",
+   "dst": "clerk-setup",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "pnpm named in clerk-setup/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "pnpm",
+   "rel": "references",
    "dst": "codex-expo-run-actions",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -142968,6 +143110,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "query referenced in code/link context in civic-skill/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "query",
+   "rel": "references",
+   "dst": "convex-expert",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "query referenced in code/link context in convex-expert/SKILL.md",
    "status": "accepted"
   },
   {
@@ -161432,6 +161583,15 @@
   {
    "src": "shadcn",
    "rel": "references",
+   "dst": "clerk-setup",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "shadcn named in clerk-setup/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "shadcn",
+   "rel": "references",
    "dst": "design-taste-frontend",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -168933,6 +169093,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "syzlang-ioctl-basics named in syz-extract-constants/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "tailscale",
+   "rel": "in_domain",
+   "dst": "domain:cloud-devops",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "domain from vault/notes layout",
    "status": "accepted"
   },
   {
@@ -185480,6 +185649,15 @@
   {
    "src": "workflow",
    "rel": "references",
+   "dst": "convex-expert",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "workflow referenced in code/link context in convex-expert/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "workflow",
+   "rel": "references",
    "dst": "kermt-monitor",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -188522,6 +188700,7 @@
   "swiftpm-macos",
   "swiftui-ui-patterns",
   "system-text-json-net11",
+  "tailscale",
   "test-triage",
   "thread-abort-migration",
   "to-questionnaire",
