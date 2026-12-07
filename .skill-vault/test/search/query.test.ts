@@ -53,7 +53,7 @@ function deps(over: Partial<QueryDeps> = {}): QueryDeps {
  * A two-dimensional index placing each id at its own angle in degrees, so the cosine between two
  * ids is the cosine of the angle between them and the 0.8 similarity floor sits at 36.9 degrees.
  */
-function fakeIndex(angles: Record<string, number>, stale: string[] = []): EmbedIndex {
+function fakeIndex(angles: Record<string, number>, stale: string[] = [], missing: string[] = []): EmbedIndex {
   const ids = Object.keys(angles).sort();
   const rows = ids.map((id) => {
     const rad = ((angles[id] ?? 0) * Math.PI) / 180;
@@ -64,7 +64,8 @@ function fakeIndex(angles: Record<string, number>, stale: string[] = []): EmbedI
     ids,
     desc: rows,
     body: rows,
-    stale: new Set(stale),
+    stale: new Set([...stale, ...missing]),
+    missing: new Set(missing),
     manifest: { model: "fake", dim: 2, hashVersion: HASH_VERSION, skills: {} },
   };
 }
@@ -125,6 +126,26 @@ test("signals record the rank each signal gave the skill", async () => {
   expect(byId.get("scanpy")).toEqual({ lexical: 12, fuzzy: 1 });
   const scanpy = run.results.find((r) => r.skill === "scanpy");
   expect(scanpy?.why).toBe(`${DIRECT_WHY} (lexical, fuzzy)`);
+});
+
+// #1533: a skill with no vector at all is not "stale"; it never entered the semantic signal.
+test("a result with no vector is tagged noVector, not stale, and the run counts the gap", async () => {
+  const run = await runQuery(
+    ROOT,
+    PROBE,
+    opts({ semantic: true }),
+    deps({
+      vectors: () => fakeIndex({ anndata: 5, pymc: 20, scanpy: 70 }, ["pymc"], ["harmonypy", "absent"]),
+    }),
+  );
+  const harmonypy = run.results.find((r) => r.skill === "harmonypy");
+  expect(harmonypy?.noVector).toBe(true);
+  expect(harmonypy?.stale).toBeUndefined();
+  expect(run.missingVectors).toBe(2);
+
+  const lexicalOnly = await runQuery(ROOT, PROBE, opts(), deps());
+  expect(lexicalOnly.missingVectors).toBeUndefined();
+  expect(lexicalOnly.results.some((r) => r.noVector)).toBe(false);
 });
 
 test("the top seed's nearest skill is added, named after the seed, and tagged when stale", async () => {

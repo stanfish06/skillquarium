@@ -31,6 +31,11 @@ export interface EmbedIndex {
   body: Float32Array[];
   /** Ids whose SKILL.md changed, is missing from the manifest, or is gone from disk. */
   stale: Set<string>;
+  /**
+   * The subset of `stale` with no vector at all (no manifest record or no `<id>.f16`): skills
+   * on disk that semantic search can never seed from or return.
+   */
+  missing: Set<string>;
   manifest: Manifest;
 }
 
@@ -262,6 +267,7 @@ export function readIndex(root: string): EmbedIndex | null {
     body.push(b);
   }
   const entries = discoverSkills(root, { bundles: false, excludeTransient: true });
-  const stale = new Set([...staleSkills(root, manifest, entries), ...removedSkills(manifest, entries)]);
-  return { dim: manifest.dim, ids, desc, body, stale, manifest };
+  const { changed, missing } = vectorGaps(root, manifest, entries);
+  const stale = new Set([...changed, ...missing, ...removedSkills(manifest, entries)]);
+  return { dim: manifest.dim, ids, desc, body, stale, missing: new Set(missing), manifest };
 }

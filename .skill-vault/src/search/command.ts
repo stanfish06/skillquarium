@@ -130,8 +130,8 @@ function signalLabel(r: HybridResult): string {
 
 function printResults(ctx: Context, run: Awaited<ReturnType<typeof runQuery>>, args: QueryArgs): void {
   for (const [i, r] of run.results.entries()) {
-    const stale = r.stale ? " (stale)" : "";
-    ctx.out(`${String(i + 1).padStart(2)}. ${r.skill}${stale}  [${signalLabel(r)}]  ${r.description}`);
+    const mark = r.noVector ? " (no vector)" : r.stale ? " (stale)" : "";
+    ctx.out(`${String(i + 1).padStart(2)}. ${r.skill}${mark}  [${signalLabel(r)}]  ${r.description}`);
     if (args.explain) ctx.out(`      why: ${r.why}`);
   }
   if (run.completions.length === 0) return;
@@ -182,8 +182,12 @@ const queryRun: Command = async (args, ctx) => {
       ctx.out(JSON.stringify({ query: parsed.text, k: parsed.k, ...run }, null, 1));
       return 0;
     }
+    // A skill with no vector cannot be a semantic hit, so say how many when there are some.
+    const gap = run.missingVectors
+      ? `; ${run.missingVectors} without vectors, semantic signal unavailable for those`
+      : "";
     ctx.out(
-      `query: "${parsed.text}"   (${deps.graph.skills.length} skills, ${deps.graph.edgeCount} edges)\n`,
+      `query: "${parsed.text}"   (${deps.graph.skills.length} skills, ${deps.graph.edgeCount} edges${gap})\n`,
     );
     printResults(ctx, run, parsed);
     return 0;
