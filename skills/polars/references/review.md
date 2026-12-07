@@ -99,7 +99,7 @@ and 2.2.0:
   2.2.0, and `maintain_order="left"` or `Config.set_engine_affinity("in-memory")`
   restores it; the upgrade guide's lazy `unpivot` reordering reproduces;
   `concat(how="horizontal")`, `explode`, CSV `schema`/`columns`/headerless naming,
-  the removed APIs, the `Int128` supertype, and string-to-`Time` casts behave as
+  the removed APIs, the `Int128` supertype, and string-to-temporal casts behave as
   the guide states.
 
 GPU, cloud object stores, remote databases, BigQuery, and throughput or peak memory

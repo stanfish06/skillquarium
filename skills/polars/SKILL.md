@@ -449,9 +449,10 @@ and were reproduced by running this skill's examples on 1.44.2 and 2.2.0.
   `with_row_index`), `group_by(...).count()` and argument-less `pl.count()` (use
   `len`), `join(join_nulls=...)` (use `nulls_equal`), and `read_ipc(memory_map=...)`.
   `cut`/`qcut` are deprecated in favour of `bin_intervals`/`bin_quantiles`.
-- **Silent dtype changes:** a signed integer combined with `UInt64` now yields `Int128`
-  instead of `Float64`; `is_in` raises instead of casting lossily; casting strings to
-  `Time` raises (parse with `str.to_time`).
+- **Dtype and cast changes:** a signed integer combined with `UInt64` now silently yields
+  `Int128` instead of `Float64`; `is_in` raises instead of casting lossily; casting strings
+  to `Date`, `Datetime`, or `Time` raises (parse with `str.to_date`, `str.to_datetime`, or
+  `str.to_time`; SQL `CAST` still works).
 
 To stay on 1.x, pin `polars==1.44.2` (Python 3.10+) and treat the points above as the
 upgrade checklist.
