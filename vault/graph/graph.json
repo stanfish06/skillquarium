@@ -4,11 +4,11 @@
   "skills": 2286,
   "expert_profiles": 503,
   "nodes": 2359,
-  "edges": 17136,
+  "edges": 17138,
   "generic_names_blocked": 32,
-  "tier1_edges": 5105,
+  "tier1_edges": 5106,
   "tier2_edges": 805,
-  "alias_edges": 4770,
+  "alias_edges": 4771,
   "discipline_edges": 599,
   "ambiguous_aliases": 36,
   "artifact_edges": 544,
@@ -20,13 +20,13 @@
   "orphan_count": 125,
   "orphan_rate": 0.0547,
   "by_provenance": {
-   "EXTRACTED": 16350,
+   "EXTRACTED": 16352,
    "ASSERTED": 668,
    "INFERRED": 118
   },
   "by_relation": {
    "in_domain": 2286,
-   "references": 13520,
+   "references": 13522,
    "in_discipline": 599,
    "touches": 544,
    "has_step": 69,
@@ -34408,7 +34408,7 @@
    "id": "zoom-meeting-sdk-windows",
    "type": "Skill",
    "label": "zoom-meeting-sdk-windows",
-   "description": "| Zoom Meeting SDK for Windows - Native C++ SDK for embedding Zoom meetings into Windows desktop applications. Supports custom UI architecture with raw video/audio data, headless bots, and deep integration with meeting features. Includes SDK architecture patterns and Windows message loop handling.",
+   "description": "| Zoom Meeting SDK for Windows - Native C++ SDK for embedding Zoom meetings into Windows desktop applications. Supports custom UI architecture with raw video/audio data and deep integration with meeting features. Includes SDK architecture patterns and Windows message loop handling. For human use cases only: Zoom does not support bots or AI notetakers on the Meeting SDK; use zoom-rtms for those.",
    "source": "skills/zoom-meeting-sdk-windows/SKILL.md",
    "aliases": [
     "zoom meeting sdk windows"
@@ -188383,6 +188383,15 @@
    "status": "accepted"
   },
   {
+   "src": "zoom-meeting-sdk-windows",
+   "rel": "references",
+   "dst": "zoom-rtms",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "zoom-rtms named in zoom-meeting-sdk-windows/SKILL.md body",
+   "status": "accepted"
+  },
+  {
    "src": "zoom-oauth",
    "rel": "in_domain",
    "dst": "domain:saas-platforms",
@@ -188578,6 +188587,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "zoom-meeting-sdk-linux named in zoom-rtms/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "zoom-rtms",
+   "rel": "references",
+   "dst": "zoom-meeting-sdk-windows",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "zoom-rtms named in zoom-meeting-sdk-windows/SKILL.md body",
    "status": "accepted"
   },
   {

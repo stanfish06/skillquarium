@@ -10356,6 +10356,58 @@
       "replace": "    \"@zoom/meetingsdk\": \"6.0.2-zfg\""
     }
   ],
+  "zoom-meeting-sdk-windows": [
+    {
+      "id": "description-no-bots",
+      "issue": 1230,
+      "source": "openai/plugins",
+      "find": "  applications. Supports custom UI architecture with raw video/audio data, headless bots, and deep\n  integration with meeting features. Includes SDK architecture patterns and Windows message loop handling.",
+      "replace": "  applications. Supports custom UI architecture with raw video/audio data and deep integration with\n  meeting features. Includes SDK architecture patterns and Windows message loop handling. For human\n  use cases only: Zoom does not support bots or AI notetakers on the Meeting SDK; use zoom-rtms for those."
+    },
+    {
+      "id": "intro-usage-policy",
+      "issue": 1230,
+      "source": "openai/plugins",
+      "find": "Embed Zoom meeting capabilities into Windows desktop applications for native C++ integrations and headless bots.",
+      "replace": "Embed Zoom meeting capabilities into Windows desktop applications for native C++ integrations.\n\n> **Usage policy**: Zoom states that the Meeting SDK is designed for human use cases and does not support bots or AI notetakers. To build an AI notetaker or access real-time meeting media from a backend service, use Zoom RTMS — see the **[zoom-rtms](../zoom-rtms/SKILL.md)** skill. Source: [Meeting SDK usage policy](https://developers.zoom.us/docs/meeting-sdk/windows/error-codes/#meeting-sdk-usage-policy)."
+    },
+    {
+      "id": "start-here-join",
+      "issue": 1230,
+      "source": "openai/plugins",
+      "find": "- Get a working bot joining meetings",
+      "replace": "- Get a working app joining meetings"
+    },
+    {
+      "id": "overview-no-headless-bots",
+      "issue": 1230,
+      "source": "openai/plugins",
+      "find": "- **Headless bots** - Join meetings without UI",
+      "replace": "- **Not for bots** - Bots and AI notetakers are not supported ([usage policy](https://developers.zoom.us/docs/meeting-sdk/windows/error-codes/#meeting-sdk-usage-policy)); use [zoom-rtms](../zoom-rtms/SKILL.md)"
+    },
+    {
+      "id": "use-case-bot-to-rtms",
+      "issue": 1230,
+      "source": "openai/plugins",
+      "find": "### I want to build a meeting bot\n1. [SDK Architecture Pattern]",
+      "replace": "### I want to build a meeting bot or AI notetaker\nNot supported by the Meeting SDK — Zoom directs bots and AI notetakers to RTMS ([usage policy](https://developers.zoom.us/docs/meeting-sdk/windows/error-codes/#meeting-sdk-usage-policy)). Use the [zoom-rtms](../zoom-rtms/SKILL.md) skill.\n\n### I want my app to join meetings\n1. [SDK Architecture Pattern]"
+    },
+    {
+      "id": "learning-path-production-apps",
+      "issue": 1230,
+      "source": "openai/plugins",
+      "find": "### Advanced (Building production bots)",
+      "replace": "### Advanced (Building production apps)"
+    },
+    {
+      "id": "agent-description-no-bots",
+      "issue": 1230,
+      "source": "openai/plugins",
+      "file": "agents/openai.yaml",
+      "find": "    raw video/audio data, headless bots, and deep integration with meeting features.",
+      "replace": "    raw video/audio data and deep integration with meeting features. Not for bots or\n    AI notetakers (unsupported by Zoom; use RTMS)."
+    }
+  ],
   "zoom-oauth": [
     {
       "id": "sample-repo-renamed",

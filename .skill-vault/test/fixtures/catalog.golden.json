@@ -24973,7 +24973,7 @@
   {
    "key": "zoom-meeting-sdk-windows",
    "name": "zoom-meeting-sdk-windows",
-   "description": "Zoom Meeting SDK for Windows - Native C++ SDK for embedding Zoom meetings into Windows desktop applications. Supports custom UI architecture with raw video/audio data, headless bots, and deep integration with meeting features. Includes SDK architecture patterns and Windows message loop handling.",
+   "description": "Zoom Meeting SDK for Windows - Native C++ SDK for embedding Zoom meetings into Windows desktop applications. Supports custom UI architecture with raw video/audio data and deep integration with meeting features. Includes SDK architecture patterns and Windows message loop handling. For human use cases only: Zoom does not support bots or AI notetakers on the Meeting SDK; use zoom-rtms for those.",
    "directory": "skills/zoom-meeting-sdk-windows",
    "category": "saas-platforms",
    "claude_enabled": null,
