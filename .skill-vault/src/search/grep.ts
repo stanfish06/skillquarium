@@ -1,4 +1,5 @@
 // Content search across skills/: ripgrep when it is installed, the fff index when it is not.
+import type { GrepCursor } from "@ff-labs/fff-bun";
 import { finderFor } from "./fff";
 
 export interface GrepHit {
@@ -45,15 +46,20 @@ function parseRg(stdout: string): GrepHit[] {
 async function fffGrep(root: string, pattern: string): Promise<GrepHit[]> {
   const finder = await finderFor(root);
   if (finder.api === null) throw new Error(`no ripgrep and no file index: ${finder.problem}`);
-  const found = finder.api.grep(pattern, { mode: "regex", pageSize: FFF_PAGE_SIZE });
-  if (!found.ok) throw new Error(found.error);
   const hits: GrepHit[] = [];
-  for (const match of found.value.items) {
-    const file = `skills/${match.relativePath}`;
-    const skill = skillOf(file);
-    if (skill === null) continue;
-    hits.push({ skill, file, line: match.lineNumber, text: match.lineContent });
-  }
+  // Each call returns one page; follow nextCursor so totals and --limit 0 see every match.
+  let cursor: GrepCursor | null = null;
+  do {
+    const found = finder.api.grep(pattern, { mode: "regex", pageSize: FFF_PAGE_SIZE, cursor });
+    if (!found.ok) throw new Error(found.error);
+    for (const match of found.value.items) {
+      const file = `skills/${match.relativePath}`;
+      const skill = skillOf(file);
+      if (skill === null) continue;
+      hits.push({ skill, file, line: match.lineNumber, text: match.lineContent });
+    }
+    cursor = found.value.nextCursor;
+  } while (cursor);
   return hits;
 }
 

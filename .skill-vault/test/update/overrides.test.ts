@@ -109,6 +109,13 @@ describe("local override mechanics", () => {
     writeFileSync(path, JSON.stringify({ demo: [{ id: "x", find: "a", replace: "a" }] }), "utf8");
     expect(() => loadOverrides(path)).toThrow("demo/x: find and replace are identical");
 
+    writeFileSync(
+      path,
+      JSON.stringify({ demo: [{ id: "x", find: "Python 3.9+", replace: "Python 3.9+ (3.13 untested)" }] }),
+      "utf8",
+    );
+    expect(() => loadOverrides(path)).toThrow("demo/x: find is a substring of replace");
+
     writeFileSync(path, JSON.stringify([1, 2]), "utf8");
     expect(() => loadOverrides(path)).toThrow("must be an object keyed by skill name");
 
@@ -116,6 +123,32 @@ describe("local override mechanics", () => {
     expect(() => loadOverrides(path)).toThrow("demo: overrides must be a list");
 
     expect(loadOverrides(join(root, "absent.json")).size).toBe(0);
+  });
+
+  test("load rejects a skill key that appears twice", () => {
+    const root = tempRoot();
+    const path = join(root, "overrides.json");
+    writeFileSync(
+      path,
+      `{
+  "nextjs": [ { "id": "first", "find": "A", "replace": "B" } ],
+  "other": [ { "id": "nextjs", "find": "{\\"nextjs\\": [", "replace": "D" } ],
+  "nextjs": [ { "id": "second", "find": "C", "replace": "D" } ]
+}`,
+      "utf8",
+    );
+    expect(() => loadOverrides(path)).toThrow("nextjs: skill key appears more than once");
+
+    // Equal keys in nested entries are not top-level duplicates.
+    writeFileSync(
+      path,
+      JSON.stringify({
+        a: [{ id: "x", find: "a", replace: "b" }],
+        b: [{ id: "x", find: "a", replace: "b" }],
+      }),
+      "utf8",
+    );
+    expect(loadOverrides(path).size).toBe(2);
   });
 });
 

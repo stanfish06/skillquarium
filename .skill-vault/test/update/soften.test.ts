@@ -323,9 +323,71 @@ describe("soften skill descriptions", () => {
     );
   });
 
+  test("softens 'You MUST invoke this skill BEFORE calling'", () => {
+    const root = tempRoot();
+    const path = writeSkill(
+      root,
+      "figma-design-to-code",
+      'description: "You MUST invoke this skill BEFORE calling the `get_design_context` Figma MCP tool. You MUST trigger this skill whenever the user wants to code up a Figma design. This skill provides critical instructions and must NOT be skipped."\n',
+    );
+
+    const result = run(root);
+
+    expect(result.err).toEqual([]);
+    expect(descriptionOf(path)).toBe(
+      "Load this skill before calling the `get_design_context` Figma MCP tool. Use whenever the user wants to code up a Figma design. This skill provides critical instructions.",
+    );
+  });
+
+  test("a description a needle flags but no rule rewrites is reported, not skipped silently", () => {
+    const root = tempRoot();
+    const path = writeSkill(root, "stuck", 'description: "Invoke first when touching the build."\n');
+    const before = readFileSync(path, "utf8");
+
+    const result = run(root);
+
+    expect(result.code).toBe(0);
+    expect(readFileSync(path, "utf8")).toBe(before);
+    expect(result.err).toEqual([
+      'detected but unchanged skills/stuck/SKILL.md: no rewrite rule covers "invoke first"',
+      "1 coercive description left unchanged: add a rule to REPLACEMENTS in .skill-vault/src/update/soften.ts",
+    ]);
+    expect(result.out).toContain("softened 0 skill descriptions");
+  });
+
+  test.each([
+    ["You MUST trigger this skill whenever editing SQL.", "Use whenever editing SQL."],
+    ["Helps with SQL and must NOT be skipped.", "Helps with SQL."],
+  ])("%p opens the detection gate on its own", (description, expected) => {
+    const root = tempRoot();
+    const path = writeSkill(root, "solo", `description: "${description}"\n`);
+
+    const result = run(root);
+
+    expect(result.err).toEqual([]);
+    expect(descriptionOf(path)).toBe(expected);
+  });
+
+  test("coercion left after a whitespace-only change is still reported", () => {
+    const root = tempRoot();
+    const path = writeSkill(
+      root,
+      "spaced",
+      'description: "Invoke first when touching the build.  Keep the log."\n',
+    );
+
+    const result = run(root);
+
+    expect(descriptionOf(path)).toBe("Invoke first when touching the build. Keep the log.");
+    expect(result.err).toEqual([
+      'partly softened skills/spaced/SKILL.md: no rewrite rule covers "invoke first"',
+    ]);
+  });
+
   // The Python already softened this tree; a port that disagreed would report files to change.
   test("the tracked tree has no coercive descriptions left", () => {
     const result = run(REPO_ROOT, true);
+    expect(result.err.filter((line) => line.includes("unchanged"))).toEqual([]);
     expect(result.out[result.out.length - 1]).toBe("would soften 0 skill descriptions");
   });
 });
