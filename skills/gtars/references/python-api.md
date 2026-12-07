@@ -1,6 +1,7 @@
-# Python API (`gtars==0.10.0`)
+# Python API (`gtars==0.12.0`)
 
-Research and runtime verification date: **2026-10-01**. The PyPI package requires
+Research and runtime verification date: **2026-12-07** (Python 3.11). Behavior
+noted as unchanged was also run against 0.10.0. The PyPI package requires
 Python 3.10+ and contains a native PyO3 extension.
 
 ## Import surface
@@ -15,13 +16,14 @@ from gtars.tokenizers import Tokenizer, tokenize_fragment_file
 from gtars.refget import RefgetStore, digest_fasta, digest_sequence
 ```
 
-`gtars.__version__` is `0.10.0`. `Region`, `RegionSet`, `Tokenizer`, and
-`RefgetStore` are not documented as top-level classes. Python 0.10.0 does not
-export Python `uniwig`, `igd`, `scoring`, `fragsplit`, or `bbcache` submodules.
+`gtars.__version__` is `0.12.0`. `Region`, `RegionSet`, `Tokenizer`, and
+`RefgetStore` are not documented as top-level classes. Python 0.12.0 (like
+0.10.0) does not export Python `uniwig`, `igd`, `scoring`, `fragsplit`, or
+`bbcache` submodules.
 
 ## Verified signatures
 
-The installed 0.10.0 wheel reported:
+The installed 0.12.0 wheel reported (unchanged from 0.10.0):
 
 ```text
 Region(chr, start, end, rest)
@@ -40,8 +42,9 @@ RefgetStore.open_remote(cache_path, remote_url)
 RefgetStore.get_substring(self, seq_digest, start, end)
 ```
 
-The shipped `.pyi` stubs omit some runtime methods (`from_vectors`, `disjoin`,
-`strands`, and several refget load methods). The tagged PyO3 source and the
+The shipped 0.12.0 `.pyi` stubs omit some runtime methods (`from_vectors`,
+`disjoin`, `strands`, and refget `load_sequence`, `load_collection`,
+`load_all_sequences`, `load_all_collections`). The tagged PyO3 source and the
 installed runtime are authoritative for those omissions.
 
 ## `Region`
@@ -85,7 +88,9 @@ error-message improvement.
 
 File parsing:
 
-- accepts tab-separated BED-like input and `.gz`;
+- accepts tab-separated BED-like input, gzip-compressed or not; in 0.12.0
+  (`gtars-core` 0.5.7 and later) gzip is detected from the file's magic bytes,
+  not a `.gz` extension;
 - skips `browser`, `track`, and `#` lines;
 - treats a first row with a nonnumeric second field as a column header;
 - requires at least three columns;
@@ -133,7 +138,7 @@ strands = regions.strands
 regions.sort()           # in-place; returns None; see strand caveat below
 regions.to_bed("out.bed")
 regions.to_bed_gz("out.bed.gz")
-regions.to_bigbed("out.bb", "assembly.chrom.sizes")
+regions.to_bigbed("out.bb", "assembly.chrom.sizes")  # or {"chr1": 248956422}
 ```
 
 - `identifier` is an MD5-like identifier over sorted first-three-column content.
@@ -141,11 +146,13 @@ regions.to_bigbed("out.bb", "assembly.chrom.sizes")
   an independently recorded SHA-256 provenance hash.
 - `path` raises `ValueError` for a set created from regions/vectors.
 - `sort()` reorders regions but does not reorder the separate `strands` vector
-  in 0.10.0. Sort `(region, strand)` pairs before construction, or maintain the
-  association externally; otherwise strand-dependent annotations can be silently
-  reassigned. File loading already sets this vector to `"*"`.
+  in 0.10.0 or 0.12.0. Sort `(region, strand)` pairs before construction, or
+  maintain the association externally; otherwise strand-dependent annotations
+  can be silently reassigned. File loading already sets this vector to `"*"`.
 - Writers overwrite/create the specified output; check output policy first.
-- `to_bigbed` needs chromosome sizes matching every contig and bound.
+- `to_bigbed` needs chromosome sizes matching every contig and bound. Since
+  0.12.0 it takes a chrom.sizes path (`str` or path-like) or a
+  `{name: length}` dict, and raises `ValueError` for an unreadable sizes file.
 
 ## Interval statistics and structural operations
 
@@ -268,7 +275,7 @@ Do not use a broad catch to continue past corrupted rows.
 
 ## APIs that are not present
 
-The 0.10.0 Python surface does not provide:
+The 0.12.0 Python surface (like 0.10.0) does not provide:
 
 - `gtars.RegionSet` or `RegionSet.from_bed`;
 - `total_coverage`, `filter_by_size`, `filter_by_chromosome`, `intersect`,
@@ -278,11 +285,12 @@ The 0.10.0 Python surface does not provide:
 - global `set_option`, `option_context`, or `set_log_level`;
 - a Python `uniwig` coverage object.
 
-## Official sources (accessed 2026-10-01)
+## Official sources (accessed 2026-12-07)
 
-- [PyPI gtars 0.10.0](https://pypi.org/project/gtars/)
-- [Python 0.10.0 model stubs](https://github.com/databio/gtars/blob/gtars-python-v0.10.0/gtars-python/py_src/gtars/models/__init__.pyi)
-- [Python 0.10.0 Region binding](https://github.com/databio/gtars/blob/gtars-python-v0.10.0/gtars-python/src/models/region.rs)
-- [Python 0.10.0 RegionSet binding](https://github.com/databio/gtars/blob/gtars-python-v0.10.0/gtars-python/src/models/region_set.rs)
-- [Python 0.10.0 genomic-distribution stubs](https://github.com/databio/gtars/blob/gtars-python-v0.10.0/gtars-python/py_src/gtars/genomic_distributions/__init__.pyi)
+- [PyPI gtars 0.12.0](https://pypi.org/project/gtars/0.12.0/)
+- [Python 0.12.0 release notes](https://github.com/databio/gtars/releases/tag/gtars-python-v0.12.0)
+- [Python 0.12.0 model stubs](https://github.com/databio/gtars/blob/gtars-python-v0.12.0/gtars-python/py_src/gtars/models/__init__.pyi)
+- [Python 0.12.0 Region binding](https://github.com/databio/gtars/blob/gtars-python-v0.12.0/gtars-python/src/models/region.rs)
+- [Python 0.12.0 RegionSet binding](https://github.com/databio/gtars/blob/gtars-python-v0.12.0/gtars-python/src/models/region_set.rs)
+- [Python 0.12.0 genomic-distribution stubs](https://github.com/databio/gtars/blob/gtars-python-v0.12.0/gtars-python/py_src/gtars/genomic_distributions/__init__.pyi)
 - [Gtars model guide](https://docs.bedbase.org/gtars/regionSet/)

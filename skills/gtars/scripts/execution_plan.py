@@ -26,14 +26,14 @@ from _common import (
 
 
 TOOL = "gtars-execution-plan"
-GTARS_CLI_VERSION = "0.10.0"
-GTARS_PYTHON_VERSION = "0.10.0"
+GTARS_CLI_VERSION = "0.11.0"
+GTARS_PYTHON_VERSION = "0.12.0"
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description=(
-            "Validate local inputs and emit a fixed Gtars 0.10 execution plan. "
+            "Validate local inputs and emit a fixed Gtars CLI 0.11 execution plan. "
             "The helper never imports gtars or runs a subprocess."
         )
     )
@@ -304,8 +304,8 @@ def build_plan(args: argparse.Namespace) -> tuple[dict, int]:
         }
     else:
         if not args.barcode and args.scoring_mode == "atac":
-            # gtars-scoring 0.5.2 in the CLI 0.10.0 lockfile constructs its
-            # right-cut query with end < start. Do not green-light those counts.
+            # gtars-scoring 0.5.2 in the CLI 0.10.0 and 0.11.0 lockfiles constructs
+            # its right-cut query with end < start. Do not green-light those counts.
             errors["upstream_atac_right_cut_interval_invalid"] = 1
         fragment = add_bed(_require(args.query, "--query"), "fragments")
         add_bed(_require(args.universe, "--universe"), "consensus")

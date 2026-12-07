@@ -1,7 +1,8 @@
 # Coverage, uniwig, and bigWig
 
-Source-reviewed against `gtars-cli==0.10.0` / `gtars-uniwig==0.9.0` on
-**2026-10-01**; CLI/Rust templates were not executed in this audit. Published
+Source-reviewed against `gtars-cli==0.11.0` / `gtars-uniwig==0.10.0` on
+**2026-12-07**; CLI/Rust templates were not executed in this audit. Between
+uniwig 0.9.0 and 0.10.0 only BAM QC changed (see below). Published
 crate source takes precedence when older guide examples differ.
 
 ## Distinguish two meanings of coverage
@@ -11,7 +12,7 @@ crate source takes precedence when older guide examples differ.
 - `gtars uniwig` creates positional signal tracks (WIG, NPY, bedGraph, bigWig,
   and limited BAM-derived outputs).
 
-Python 0.10.0 does not export `gtars.uniwig`. Old examples using
+Python 0.12.0 (like 0.10.0) does not export `gtars.uniwig`. Old examples using
 `gtars.uniwig.coverage_from_bed`, `coverage.normalize()`, `smooth()`,
 `call_peaks()`, or `to_bigwig()` are not current APIs.
 
@@ -96,7 +97,7 @@ shifts and ChIP fragment-body counts are not interchangeable.
 
 ## Streaming mode
 
-For large **BED** input, CLI 0.10.0 exposes a streaming processor. Memory still
+For large **BED** input, CLI 0.11.0 exposes a streaming processor. Memory still
 depends on the operation and interval distribution; pilot representative data:
 
 ```bash
@@ -133,8 +134,16 @@ Library-complexity metrics are a subcommand:
 gtars uniwig bamqc \
   --input aligned.bam \
   --output bamqc.tsv \
-  --threads 1
+  --threads 1 \
+  --min-mapq 30
 ```
+
+CLI 0.11.0 (`gtars-uniwig` 0.10.0) adds `--min-mapq`, default 0, which counts
+every read as PEPATAC's `bamQC.py` does. CLI 0.10.0 always excluded reads with
+MAPQ below 30 (ENCODE's `samtools view -q 30` prefilter). Reads with MAPQ 255
+(not available) always pass. NRF/PBC1/PBC2 values from the two defaults are not
+comparable; record the threshold. In Rust, `compute_bam_qc`,
+`compute_bam_qc_parallel`, and `run_bam_qc` gained a `min_mapq: u8` argument.
 
 Parallel BAM QC (`--threads >1`) requires a `.bai` index. Bound BAM size, index
 size, decompression work, threads, and output. Metrics NRF/PBC1/PBC2 are technical
@@ -175,7 +184,7 @@ Enable only uniwig:
 
 ```toml
 [dependencies]
-gtars = { version = "=0.10.0", default-features = false, features = ["uniwig"] }
+gtars = { version = "=0.11.0", default-features = false, features = ["uniwig"] }
 ```
 
 The wrapper re-exports `gtars_uniwig` as `gtars::uniwig`. The primary batch
@@ -215,11 +224,12 @@ streaming `OutputFormat`.
 - Start with one thread and one small synthetic contig. Increase only after
   measuring peak RSS, temporary disk, throughput, and deterministic equivalence.
 
-## Official sources (accessed 2026-10-01)
+## Official sources (accessed 2026-12-07)
 
 - [Gtars uniwig module guide](https://docs.bedbase.org/gtars/uniwig/)
-- [CLI uniwig parser at gtars-v0.10.0](https://github.com/databio/gtars/blob/gtars-v0.10.0/gtars-cli/src/uniwig/cli.rs)
-- [CLI uniwig handler at gtars-v0.10.0](https://github.com/databio/gtars/blob/gtars-v0.10.0/gtars-cli/src/uniwig/handlers.rs)
-- [Rust uniwig 0.9.0 source](https://github.com/databio/gtars/tree/gtars-v0.10.0/gtars-uniwig)
+- [CLI uniwig parser at gtars-cli-v0.11.0](https://github.com/databio/gtars/blob/gtars-cli-v0.11.0/gtars-cli/src/uniwig/cli.rs)
+- [CLI uniwig handler at gtars-cli-v0.11.0](https://github.com/databio/gtars/blob/gtars-cli-v0.11.0/gtars-cli/src/uniwig/handlers.rs)
+- [Rust uniwig 0.10.0 source](https://github.com/databio/gtars/tree/gtars-uniwig-v0.10.0/gtars-uniwig)
+- [gtars-uniwig v0.10.0 release notes](https://github.com/databio/gtars/releases/tag/gtars-uniwig-v0.10.0)
 - [UCSC bedGraph format](https://genome.ucsc.edu/goldenPath/help/bedgraph.html)
 - [UCSC BigWig format](https://genome.ucsc.edu/goldenPath/help/bigWig.html)
