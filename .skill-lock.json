@@ -726,9 +726,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/K-Dense-AI/scientific-agent-skills.git",
       "skillPath": "skills/polars/SKILL.md",
-      "skillFolderHash": "be8f4cf97d92e52ec0e7e1293aa4e989b7b15b58",
+      "skillFolderHash": "f7ce6ef388aa9764de240bd602efb1208a92a754",
       "installedAt": "2026-05-20T16:00:52.620Z",
-      "updatedAt": "2026-05-20T16:00:52.620Z"
+      "updatedAt": "2026-12-07T14:44:38.000Z"
     },
     "polars-bio": {
       "source": "K-Dense-AI/scientific-agent-skills",
