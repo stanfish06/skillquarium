@@ -17,7 +17,7 @@ providers:
   - id: anthropic:messages:claude-sonnet-5-5
     label: claude # display name in results
     config:
-      temperature: 0
+      max_tokens: 1024 # Sonnet 5.5 rejects temperature/top_p/top_k
 
 defaultTest: # shared across all tests
   assert:

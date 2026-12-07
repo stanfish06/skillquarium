@@ -6169,8 +6169,8 @@
       "id": "skill-health-1461-chatanthropic-model",
       "issue": 1461,
       "source": "langchain-ai/langchain-skills",
-      "find": "ChatAnthropic(model=\"claude-sonnet-4-5\"",
-      "replace": "ChatAnthropic(model=\"claude-sonnet-5-5\""
+      "find": "ChatAnthropic(model=\"claude-sonnet-4-5\", temperature=0)",
+      "replace": "ChatAnthropic(model=\"claude-sonnet-5-5\", max_tokens=4096)"
     }
   ],
   "langchain-middleware": [
@@ -6214,6 +6214,14 @@
       "source": "promptfoo/promptfoo",
       "find": "anthropic:messages:claude-sonnet-4-6",
       "replace": "anthropic:messages:claude-sonnet-5-5"
+    },
+    {
+      "id": "skill-health-1461-cheatsheet-no-sampling",
+      "issue": 1461,
+      "source": "promptfoo/promptfoo",
+      "file": "references/cheatsheet.md",
+      "find": "  - id: anthropic:messages:claude-sonnet-4-6\n    label: claude # display name in results\n    config:\n      temperature: 0\n",
+      "replace": "  - id: anthropic:messages:claude-sonnet-5-5\n    label: claude # display name in results\n    config:\n      max_tokens: 1024 # Sonnet 5.5 rejects temperature/top_p/top_k\n"
     },
     {
       "id": "skill-health-1461-cheatsheet-provider-id",
