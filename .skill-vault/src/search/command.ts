@@ -7,7 +7,7 @@ import type { EvalReport } from "./evalSet";
 import { runEval } from "./evalSet";
 import { destroyFinder, type FuzzyRanker, fffRanker } from "./fff";
 import { loadGraph } from "./graph";
-import { type GrepHit, grepSkills } from "./grep";
+import { type GrepHit, grepSkills, outputShapeFlag } from "./grep";
 import { type HybridResult, type QueryDeps, type QueryOptions, runQuery, SIGNAL_ORDER } from "./query";
 import { loadVectorIndex, type VectorIndex } from "./vectors";
 
@@ -44,7 +44,8 @@ Results are grouped by skill, after a header with the total match and skill coun
               many were left out. With --json the array is capped the same way and the
               trailer goes to stderr.
   -- flags    passed to ripgrep before the pattern, e.g. \`grep uv -- -w\` to match uv as a
-              whole word instead of inside "Vancouver".`;
+              whole word instead of inside "Vancouver". Flags that change rg's output shape
+              (-l, -c, --json, -N, -A/-B/-C, ...) are refused, since grep reads path:line:text.`;
 
 interface QueryArgs extends QueryOptions {
   text: string;
@@ -226,6 +227,13 @@ const grepRun: Command = async (args, ctx) => {
   let limit: number;
   try {
     ({ pattern, limit } = parseGrepArgs(head));
+    const shape = outputShapeFlag(rgArgs);
+    if (shape !== undefined) {
+      throw new UsageError(
+        `rg flag ${shape} changes rg's output away from path:line:text rows, which grep needs; ` +
+          "run rg directly for that output",
+      );
+    }
   } catch (e) {
     if (!(e instanceof UsageError)) throw e;
     ctx.err(`skillquarium grep: ${e.message}`);

@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { destroyFinder } from "../../src/search/fff";
-import { grepSkills } from "../../src/search/grep";
+import { grepSkills, outputShapeFlag } from "../../src/search/grep";
 
 const root = mkdtempSync(join(tmpdir(), "sq-grep-"));
 
@@ -77,3 +77,26 @@ test("the fff fallback follows its cursor past the first page", async () => {
     rmSync(paged, { recursive: true, force: true });
   }
 });
+
+test("outputShapeFlag finds shape flags, alone or in a short cluster, and skips flag values", () => {
+  expect(outputShapeFlag(["-w", "-i"])).toBeUndefined();
+  expect(outputShapeFlag(["-l"])).toBe("-l");
+  expect(outputShapeFlag(["-il"])).toBe("-l (in -il)");
+  expect(outputShapeFlag(["--count=1"])).toBe("--count=1");
+  expect(outputShapeFlag(["--no-line-number"])).toBe("--no-line-number");
+  expect(outputShapeFlag(["--json"])).toBe("--json");
+  // -g takes a value, so the l in "-gl" and the "-l"-looking glob are not flags.
+  expect(outputShapeFlag(["-g", "-l*"])).toBeUndefined();
+  expect(outputShapeFlag(["-glob"])).toBeUndefined();
+  expect(outputShapeFlag(["-m", "1", "-c"])).toBe("-c");
+});
+
+// The library path, when a caller skips the command's flag check.
+test.skipIf(!Bun.which("rg"))(
+  "rg output that parses to no rows is an error, not an empty result",
+  async () => {
+    await expect(grepSkills(root, "Harmony", { rgArgs: ["-l"] })).rejects.toThrow(
+      "rg matched, but its output could not be read as path:line:text rows (rg flags: -l)",
+    );
+  },
+);

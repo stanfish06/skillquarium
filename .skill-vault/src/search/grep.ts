@@ -19,6 +19,54 @@ export interface GrepOptions {
 const RG_FLAGS = ["--with-filename", "--line-number", "--no-heading", "-S"];
 const FFF_PAGE_SIZE = 500;
 
+/**
+ * rg flags that change its output away from `path:line:text` rows: listing files or counts,
+ * dropping the path or line number, JSON, headings, and context rows. parseRg would discard
+ * every such row, so a real match would read as "no matches".
+ */
+const SHAPE_LONG = new Set([
+  "--files-with-matches",
+  "--files-without-match",
+  "--count",
+  "--count-matches",
+  "--json",
+  "--no-line-number",
+  "--no-filename",
+  "--null",
+  "--heading",
+  "--files",
+  "--type-list",
+  "--passthru",
+  "--after-context",
+  "--before-context",
+  "--context",
+]);
+const SHAPE_SHORT = new Set(["l", "L", "c", "N", "I", "0", "A", "B", "C"]);
+/** Short rg flags that take a value: the rest of a cluster after one of these is that value. */
+const VALUED_SHORT = new Set(["A", "B", "C", "d", "e", "E", "f", "g", "j", "m", "M", "r", "t", "T"]);
+
+/** The first rg flag in `rgArgs` that changes the output shape, as written, or undefined. */
+export function outputShapeFlag(rgArgs: string[]): string | undefined {
+  for (let i = 0; i < rgArgs.length; i++) {
+    const arg = rgArgs[i] ?? "";
+    if (arg.startsWith("--")) {
+      if (SHAPE_LONG.has(arg.split("=")[0] ?? "")) return arg;
+      continue;
+    }
+    if (!arg.startsWith("-") || arg.length < 2) continue;
+    // A short cluster such as -il: letters until one that takes a value.
+    for (let j = 1; j < arg.length; j++) {
+      const flag = arg[j] ?? "";
+      if (SHAPE_SHORT.has(flag)) return arg === `-${flag}` ? arg : `-${flag} (in ${arg})`;
+      if (VALUED_SHORT.has(flag)) {
+        if (j === arg.length - 1) i++; // its value is the next argument
+        break;
+      }
+    }
+  }
+  return undefined;
+}
+
 /** `skills/<id>/<rest>` -> `<id>`; anything outside skills/ is not a skill hit. */
 function skillOf(file: string): string | null {
   const parts = file.split("/");
@@ -95,5 +143,11 @@ export async function grepSkills(root: string, pattern: string, opts: GrepOption
   // rg exits 1 for no matches and 2 for a real failure; 127 is the shell-less spawn of a missing rg.
   if (code === 127) return ordered(await fffGrep(root, pattern));
   if (code >= 2) throw new Error(`rg exited ${code}: ${stderr.trim().split("\n")[0] ?? ""}`);
-  return ordered(parseRg(stdout));
+  const hits = parseRg(stdout);
+  // rg found something that is not a path:line:text row under skills/; never call that "no matches".
+  if (code === 0 && hits.length === 0 && stdout.trim()) {
+    const flags = opts.rgArgs?.length ? ` (rg flags: ${opts.rgArgs.join(" ")})` : "";
+    throw new Error(`rg matched, but its output could not be read as path:line:text rows${flags}`);
+  }
+  return ordered(hits);
 }

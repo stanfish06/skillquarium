@@ -184,3 +184,20 @@ test("grep rejects a --limit that is not a whole number", async () => {
   expect(await main(["--root", grepVault(), "grep", "needle", "--limit", "-1"], c.overrides)).toBe(2);
   expect(c.err[0]).toContain("--limit needs a whole number");
 });
+
+// #1507: these flags made rg print rows parseRg drops, so a present skill read as "no matches".
+test.each<[string[]]>([[["-l"]], [["-il"]], [["--count"]], [["-C", "2"]], [["--files-with-matches"]]])(
+  "grep refuses the output-shape flag %p instead of reporting no matches",
+  async (rgArgs) => {
+    const c = capture();
+    expect(await main(["--root", grepVault(), "grep", "needle", "--", ...rgArgs], c.overrides)).toBe(2);
+    expect(c.err[0]).toContain("changes rg's output away from path:line:text rows");
+    expect(c.err.join("\n")).not.toContain("no matches");
+  },
+);
+
+test("grep still passes flags that keep the row shape", async () => {
+  const c = capture();
+  expect(await main(["--root", grepVault(), "grep", "NEEDLE", "--", "-i", "-w"], c.overrides)).toBe(0);
+  expect(c.out[0]).toBe("6 matches in 3 skills");
+}, 20_000);
