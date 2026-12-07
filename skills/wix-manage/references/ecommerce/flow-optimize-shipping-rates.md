@@ -13,8 +13,8 @@ references:
 # Flow: Optimize Shipping Rates
 
 > **Before executing this skill**, read these referenced skills with `ReadFullDocsArticle`:
-> - [Guardrail: Rate Pricing Sanity](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/guardrail-rate-pricing-sanity)
-> - [Setup: Shipping Rates](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/setup-shipping-rates)
+> - [Guardrail: Rate Pricing Sanity](guardrail-rate-pricing-sanity.md)
+> - [Setup: Shipping Rates](setup-shipping-rates.md)
 
 Analyzes the site's catalog price distribution and current shipping rate structure to determine if the rate strategy is optimal. Recommends and applies changes when flat rates should become tiered, when tier gaps exist, or when per-item penalties are harming conversion.
 
@@ -27,9 +27,9 @@ Analyzes the site's catalog price distribution and current shipping rate structu
 
 ## Required APIs
 
-- [Query Shipping Options](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/api-shipping#query-shipping-options)
-- [Update Shipping Option](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/api-shipping#update-shipping-option)
-- [Create Shipping Option](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/api-shipping#create-shipping-option)
+- [Query Shipping Options](api-shipping.md#query-shipping-options)
+- [Update Shipping Option](api-shipping.md#update-shipping-option)
+- [Create Shipping Option](api-shipping.md#create-shipping-option)
 
 ---
 
@@ -360,4 +360,4 @@ Verify:
 
 ## References
 
-- [API: Shipping Delivery](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/api-shipping)
+- [API: Shipping Delivery](api-shipping.md)

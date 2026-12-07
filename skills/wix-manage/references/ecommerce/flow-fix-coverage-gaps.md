@@ -13,8 +13,8 @@ references:
 # Flow: Fix Shipping Coverage Gaps
 
 > **Before executing this skill**, read these referenced skills with `ReadFullDocsArticle`:
-> - [Guardrail: Shipping Health](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/guardrail-shipping-health)
-> - [Setup: Shipping Regions](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/setup-shipping-regions)
+> - [Guardrail: Shipping Health](guardrail-shipping-health.md)
+> - [Setup: Shipping Regions](setup-shipping-regions.md)
 
 Detects delivery regions where customers cannot see any shipping options at checkout and creates standard shipping to fill the gaps. A coverage gap is a HIGH priority blocking issue -- customers in affected destinations literally cannot complete a purchase.
 
@@ -26,9 +26,9 @@ Detects delivery regions where customers cannot see any shipping options at chec
 
 ## Required APIs
 
-- [Query Delivery Profiles](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/api-shipping#query-delivery-profiles)
-- [Query Shipping Options](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/api-shipping#query-shipping-options)
-- [Create Shipping Option](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/api-shipping#create-shipping-option)
+- [Query Delivery Profiles](api-shipping.md#query-delivery-profiles)
+- [Query Shipping Options](api-shipping.md#query-shipping-options)
+- [Create Shipping Option](api-shipping.md#create-shipping-option)
 
 ---
 
@@ -296,4 +296,4 @@ Use the same request from Step 2 and verify the count now covers all active, non
 
 ## References
 
-- [API: Shipping Delivery](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/api-shipping)
+- [API: Shipping Delivery](api-shipping.md)

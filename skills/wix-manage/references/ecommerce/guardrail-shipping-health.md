@@ -10,7 +10,7 @@ references:
 # Guardrail: Shipping Health
 
 > **Related skills**:
-> - [Troubleshoot: Checkout Delivery Drop-off](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/troubleshoot-checkout-delivery-dropoff)
+> - [Troubleshoot: Checkout Delivery Drop-off](troubleshoot-checkout-delivery-dropoff.md)
 
 ## When to use
 
