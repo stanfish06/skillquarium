@@ -113,6 +113,10 @@ class RAGSignature(dspy.Signature):
     context = dspy.InputField(desc="relevant passages")
     answer = dspy.OutputField(desc="answer based on context")
 
+# dspy.Retrieve queries the retrieval model set with dspy.configure(rm=...);
+# without one it raises "No RM is loaded." The custom modules below rely on this too.
+dspy.configure(rm=dspy.ColBERTv2(url="http://<colbert-host>:<port>/<index>"))  # your ColBERTv2 server
+
 # Combine retrieval + reasoning
 retriever = dspy.Retrieve(k=3)  # Retrieve top 3 passages
 rag = dspy.ChainOfThought(RAGSignature)

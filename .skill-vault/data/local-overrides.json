@@ -266,6 +266,15 @@
       "replace": "FROM node:22-alpine"
     }
   ],
+  "dspy": [
+    {
+      "id": "retrieve-needs-rm",
+      "issue": 842,
+      "source": "bobmatnyc/claude-mpm-skills",
+      "find": "    answer = dspy.OutputField(desc=\"answer based on context\")\n\n# Combine retrieval + reasoning\n",
+      "replace": "    answer = dspy.OutputField(desc=\"answer based on context\")\n\n# dspy.Retrieve queries the retrieval model set with dspy.configure(rm=...);\n# without one it raises \"No RM is loaded.\" The custom modules below rely on this too.\ndspy.configure(rm=dspy.ColBERTv2(url=\"http://<colbert-host>:<port>/<index>\"))  # your ColBERTv2 server\n\n# Combine retrieval + reasoning\n"
+    }
+  ],
   "alphagenome-single-variant-analysis": [
     {
       "id": "filter-protein-coding-real-name",
