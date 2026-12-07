@@ -222,6 +222,36 @@
       "replace": "references/id_mapping_databases.md"
     }
   ],
+  "v0-dev": [
+    {
+      "id": "v0-dev-cli-package-now-sdk",
+      "issue": 1473,
+      "source": "openai/plugins",
+      "find": "### Component Integration CLI (`v0` package)",
+      "replace": "### Component Integration CLI (legacy `v0` 2.x package)\n\n> **Warning:** since 3.0.0 (2026-07-30), npm `v0` is the API SDK with no executable, so `npx v0@latest init` / `add` (here and below) no longer run this CLI. Its last release was `v0@2.2.5` (2024-07-11)."
+    },
+    {
+      "id": "v0-dev-sdk-v1-scope-note",
+      "issue": 1473,
+      "source": "openai/plugins",
+      "find": "### Installation\n\n```bash\nnpm install v0-sdk\n```",
+      "replace": "> **Version scope:** the SDK and AI-tools examples here target the v0 API v1 packages `v0-sdk` 0.16.x and `@v0-sdk/ai-tools` 0.3.x (peer `ai@^5`), not npm `v0` 3.0.0+ or `@v0-sdk/ai-tools` 3.0.0+ (API v2). Breaking changes verified in 4.0.3:\n>\n> - `import { v0, createV0Client } from 'v0'`; `createClient({ apiKey })` became `createV0Client({ auth })`.\n> - No `v0.projects` or `v0.deployments`; `v0.chats.sendMessage`, `getById`, `findVersions`, `getVersion`, `updateVersion`, and `downloadVersion` are gone. Use `v0.messages.send`, `v0.chats.get`, `v0.chats.getFiles` / `downloadFiles`, and `v0.chats.deploy`.\n> - Methods return `{ data, error }` objects.\n> - `@v0-sdk/ai-tools` exports only `v0Tools` and `v0ToolsByCategory`, keyed by operation name (`chatsCreate`, `messagesSend`, ...); `createChatTools`, `createProjectTools`, and `createDeploymentTools` were removed. 4.x requires `ai` 6 or 7.\n>\n> See [Migrating from v1 to v2](https://v0.app/docs/api/v2/guides/migrating-from-v1-to-v2).\n\n### Installation\n\n```bash\nnpm install v0-sdk@0.16\n```"
+    },
+    {
+      "id": "v0-dev-ai-tools-pin-0-3",
+      "issue": 1473,
+      "source": "openai/plugins",
+      "find": "npm install @v0-sdk/ai-tools ai\n",
+      "replace": "npm install @v0-sdk/ai-tools@0.3 ai@5\n"
+    },
+    {
+      "id": "v0-dev-ai-tools-granular-0-3-only",
+      "issue": 1473,
+      "source": "openai/plugins",
+      "find": "For granular control, import specific tool sets:",
+      "replace": "For granular control, import specific tool sets (0.3.x only; removed in 3.0.0):"
+    }
+  ],
   "vercel-api": [
     {
       "id": "rest-auth-curl-v10-projects",

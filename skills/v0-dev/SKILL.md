@@ -43,7 +43,9 @@ v0 transforms prompts into working React/Next.js code. It supports 6M+ developer
 
 ## CLI Usage
 
-### Component Integration CLI (`v0` package)
+### Component Integration CLI (legacy `v0` 2.x package)
+
+> **Warning:** since 3.0.0 (2026-07-30), npm `v0` is the API SDK with no executable, so `npx v0@latest init` / `add` (here and below) no longer run this CLI. Its last release was `v0@2.2.5` (2024-07-11).
 
 Install and pull v0-generated components into your Next.js project:
 
@@ -99,10 +101,19 @@ npx create-v0-sdk-app@latest --template v0-clone
 
 ## v0 SDK (Programmatic API)
 
+> **Version scope:** the SDK and AI-tools examples here target the v0 API v1 packages `v0-sdk` 0.16.x and `@v0-sdk/ai-tools` 0.3.x (peer `ai@^5`), not npm `v0` 3.0.0+ or `@v0-sdk/ai-tools` 3.0.0+ (API v2). Breaking changes verified in 4.0.3:
+>
+> - `import { v0, createV0Client } from 'v0'`; `createClient({ apiKey })` became `createV0Client({ auth })`.
+> - No `v0.projects` or `v0.deployments`; `v0.chats.sendMessage`, `getById`, `findVersions`, `getVersion`, `updateVersion`, and `downloadVersion` are gone. Use `v0.messages.send`, `v0.chats.get`, `v0.chats.getFiles` / `downloadFiles`, and `v0.chats.deploy`.
+> - Methods return `{ data, error }` objects.
+> - `@v0-sdk/ai-tools` exports only `v0Tools` and `v0ToolsByCategory`, keyed by operation name (`chatsCreate`, `messagesSend`, ...); `createChatTools`, `createProjectTools`, and `createDeploymentTools` were removed. 4.x requires `ai` 6 or 7.
+>
+> See [Migrating from v1 to v2](https://v0.app/docs/api/v2/guides/migrating-from-v1-to-v2).
+
 ### Installation
 
 ```bash
-npm install v0-sdk
+npm install v0-sdk@0.16
 ```
 
 ### Authentication
@@ -255,7 +266,7 @@ const { text } = await generateText({
 Use v0's full capabilities as tools within an AI SDK agent:
 
 ```bash
-npm install @v0-sdk/ai-tools ai
+npm install @v0-sdk/ai-tools@0.3 ai@5
 ```
 
 ```ts
@@ -270,7 +281,7 @@ const result = await generateText({
 })
 ```
 
-For granular control, import specific tool sets:
+For granular control, import specific tool sets (0.3.x only; removed in 3.0.0):
 
 ```ts
 import { createChatTools, createProjectTools, createDeploymentTools } from '@v0-sdk/ai-tools'
