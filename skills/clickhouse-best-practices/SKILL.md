@@ -58,7 +58,7 @@ If your system dispatches ClickHouse tasks to specialized subagents:
 
 **Read these rule files in order:**
 
-1. `rules/schema-pk-plan-before-creation.md` - ORDER BY is immutable
+1. `rules/schema-pk-plan-before-creation.md` - ORDER BY cannot be reordered after creation
 2. `rules/schema-pk-cardinality-order.md` - Column ordering in keys
 3. `rules/schema-pk-prioritize-filters.md` - Filter column inclusion
 4. `rules/schema-types-native-types.md` - Proper type selection
@@ -180,7 +180,7 @@ Structure your response as follows:
 
 ### Schema Design - Primary Key (CRITICAL)
 
-- `schema-pk-plan-before-creation` - Plan ORDER BY before table creation (immutable)
+- `schema-pk-plan-before-creation` - Plan ORDER BY before table creation (cannot be reordered later)
 - `schema-pk-cardinality-order` - Order columns low-to-high cardinality
 - `schema-pk-prioritize-filters` - Include frequently filtered columns
 - `schema-pk-filter-on-orderby` - Query filters must use ORDER BY prefix
