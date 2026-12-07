@@ -4,6 +4,7 @@ import { z } from "zod";
 import { discoverSkills, isInstallableExtra } from "../catalog";
 import type { Command } from "../cli";
 import { EMBED_DIR, readManifest, vectorGaps } from "../embed/store";
+import { scanSkillLinks } from "./links";
 import type { Graph } from "./types";
 import type { EmbedState, LexiconTerms, ValidateDeps } from "./validate";
 import { failed, renderReport, validateGraph } from "./validate";
@@ -12,7 +13,8 @@ import { graphPath } from "./write";
 export const help = `usage: skillquarium [--json] validate
 
 Check vault/graph/graph.json against the shape constraints (P1-P8), the competency
-questions (CQ1-CQ8) and the embedding manifest.
+questions (CQ1-CQ8) and the embedding manifest, and check that relative links in skill
+markdown resolve (P9, a warning).
 
 Exit 1 only on a FAIL row; WARN and NOT_YET are reported and pass. Exit 2 when there
 is no graph to check.`;
@@ -57,6 +59,7 @@ export function loadDeps(root: string): ValidateDeps {
     retrievable: new Set(Object.entries(levels).flatMap(([k, v]) => (v.retrievable ? [k] : []))),
     lexicon,
     embeddings: loadEmbedState(root),
+    links: scanSkillLinks(root),
   };
 }
 
