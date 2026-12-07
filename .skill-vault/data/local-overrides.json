@@ -584,6 +584,26 @@
       "replace": "Source references:\n- https://vite.dev/blog/announcing-vite8\n- https://vite.dev/blog/announcing-vite8-beta"
     }
   ],
+  "web-3d-asset-pipeline": [
+    {
+      "id": "blender-gltf-manual-link",
+      "issue": 1476,
+      "source": "openai/plugins",
+      "file": "references/web-3d-asset-pipeline.md",
+      "find": "https://docs.blender.org/manual/en/latest/addons/import_export/scene_gltf2.html",
+      "replace": "https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html"
+    }
+  ],
+  "web-game-foundations": [
+    {
+      "id": "blender-gltf-manual-link",
+      "issue": 1476,
+      "source": "openai/plugins",
+      "file": "references/web-3d-asset-pipeline.md",
+      "find": "https://docs.blender.org/manual/en/latest/addons/import_export/scene_gltf2.html",
+      "replace": "https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html"
+    }
+  ],
   "protobuf": [
     {
       "id": "buf-yaml-above-proto-dir",
@@ -6391,6 +6411,36 @@
       "file": "references/cheatsheet.md",
       "find": "anthropic:messages:claude-sonnet-4-6",
       "replace": "anthropic:messages:claude-sonnet-5-5"
+    }
+  ],
+  "game-studio": [
+    {
+      "id": "blender-gltf-manual-link",
+      "issue": 1476,
+      "source": "openai/plugins",
+      "file": "references/web-3d-asset-pipeline.md",
+      "find": "https://docs.blender.org/manual/en/latest/addons/import_export/scene_gltf2.html",
+      "replace": "https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html"
+    }
+  ],
+  "react-three-fiber-game": [
+    {
+      "id": "blender-gltf-manual-link",
+      "issue": 1476,
+      "source": "openai/plugins",
+      "file": "references/web-3d-asset-pipeline.md",
+      "find": "https://docs.blender.org/manual/en/latest/addons/import_export/scene_gltf2.html",
+      "replace": "https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html"
+    }
+  ],
+  "three-webgl-game": [
+    {
+      "id": "blender-gltf-manual-link",
+      "issue": 1476,
+      "source": "openai/plugins",
+      "file": "references/web-3d-asset-pipeline.md",
+      "find": "https://docs.blender.org/manual/en/latest/addons/import_export/scene_gltf2.html",
+      "replace": "https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html"
     }
   ]
 }
