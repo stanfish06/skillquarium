@@ -187,7 +187,7 @@ OpenRewrite can automate the entire namespace migration:
 <plugin>
     <groupId>org.openrewrite.maven</groupId>
     <artifactId>rewrite-maven-plugin</artifactId>
-    <version>5.42.0</version>
+    <version>6.46.1</version> <!-- last release on Maven Central; newer releases need the authenticated Code Genome Project repository, see docs.openrewrite.org/running-recipes/getting-started -->
     <configuration>
         <activeRecipes>
             <recipe>org.openrewrite.java.migrate.jakarta.JavaxMigrationToJakarta</recipe>
@@ -197,7 +197,7 @@ OpenRewrite can automate the entire namespace migration:
         <dependency>
             <groupId>org.openrewrite.recipe</groupId>
             <artifactId>rewrite-migrate-java</artifactId>
-            <version>2.26.0</version>
+            <version>3.42.0</version> <!-- built on rewrite 8.89.0, the same core as plugin 6.46.1 -->
         </dependency>
     </dependencies>
 </plugin>
