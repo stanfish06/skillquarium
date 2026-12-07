@@ -19,6 +19,7 @@ created: 2026-10-24
 ## Related skills
 
 - [netlify-edge-functions](../../notes/hosting-edge-platforms/netlify-edge-functions.md) — Guide for writing Netlify Edge Functions
+- [upstash-qstash-js](../../notes/hosting-edge-platforms/upstash-qstash-js.md) — Work with the @upstash/qstash TypeScript/JavaScript SDK, an HTTP-based message queue, task scheduler, and background job system for serverless and edge runtimes (Next.js, Vercel...
 
 %% ---8<--- personal notes below are preserved on re-run ---8<--- %%
 

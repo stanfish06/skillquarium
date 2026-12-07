@@ -1110,6 +1110,8 @@
         "vercel-queues",
         "vercel-services",
         "vercel-storage",
+        "upstash-redis-js",
+        "upstash-qstash-js",
         "workers-best-practices",
         "wrangler"
       ]
@@ -1771,6 +1773,8 @@
     "swr": "web-automation-frontend",
     "turbopack": "web-automation-frontend",
     "turborepo": "web-automation-frontend",
+    "nx-workspace": "web-automation-frontend",
+    "cypress-author": "web-automation-frontend",
     "ui-toolkit": "web-automation-frontend",
     "v0-dev": "web-automation-frontend",
     "web-perf": "web-automation-frontend",
