@@ -1,6 +1,6 @@
 # Polars Data I/O Guide
 
-Polars 1.44.2 I/O patterns. Local CSV, Parquet, JSON, IPC, Excel, SQLite, and
+Polars 2.2.0 I/O patterns. Local CSV, Parquet, JSON, IPC, Excel, SQLite, and
 Arrow/pandas/NumPy conversions are covered by bounded native tests. Cloud providers,
 BigQuery, ConnectorX/ADBC, and remote databases below are illustrative, documentation-
 verified integrations, not authenticated end-to-end checks. See [review.md](review.md).
@@ -22,7 +22,7 @@ df = pl.read_csv(
     "data.csv",
     separator=",",
     has_header=True,
-    columns=["col1", "col2"],  # Select specific columns
+    columns=["col1", "col2"],  # Columns to read, returned in this order
     n_rows=1000,  # Parser limit; multithreading may exceed it; head(1000) caps output
     skip_rows=10,  # Skip records before parsing the header; respects CSV quoting
     schema_overrides={"col1": pl.Int64, "col2": pl.String},  # Specify types
@@ -457,8 +457,8 @@ df = pl.DataFrame(data, schema=["name", "age"], orient="row")
 
 ## Streaming Large Files
 
-Streaming reduces intermediate memory. `collect` still materializes its full
-output in RAM; use a `sink_*` terminal directly on the LazyFrame for large output.
+Streaming reduces intermediate memory and is the default engine for a lazy
+`collect()` in Polars 2.x. `collect` still materializes its full output in RAM; use a `sink_*` terminal directly on the LazyFrame for large output.
 Some operators maintain large state or fall back to in-memory execution:
 
 ```python
@@ -546,8 +546,9 @@ df = pl.read_csv(
 df.write_parquet("output.parquet", compression="snappy")  # Fast
 df.write_parquet("output.parquet", compression="zstd")    # Better compression
 
-# 3. CSV uses its thread pool by default; n_threads is an optional upper limit.
-df = pl.read_csv("data.csv", n_threads=2)
+# 3. read_csv no longer accepts n_threads (removed in 2.0). To cap Polars' thread
+#    pool for the whole process, set POLARS_MAX_THREADS before importing polars.
+df = pl.read_csv("data.csv")
 
 # 4. Read multiple files in parallel
 lf = pl.scan_parquet("data/*.parquet")  # Automatic parallel read
@@ -577,8 +578,11 @@ else:
 
 ## Schema Management
 
-A sampled schema does not prove later rows conform. A full CSV `schema` must
-match file column order; `schema_overrides` only overrides selected inferred types.
+A sampled schema does not prove later rows conform. Since Polars 2.0 a CSV `schema`
+is matched to the header by name and the file's column order is kept; extra file
+columns raise unless `extra_columns="ignore"`, and `missing_columns="insert"` adds
+absent ones. `schema_overrides` only overrides selected inferred types; its list
+form must cover every column.
 Keep IDs with leading zeros as String. Reject duplicate raw CSV headers before
 parsing because readers can rename them. Count parse failures, nulls, NaNs, and
 nonfinite floats; validate units, time zones, and sample-key uniqueness separately.
@@ -616,7 +620,8 @@ with pl.SQLContext(observations=observations.lazy(), eager=False) as ctx:
 result = query.collect().sort("sample_id")
 ```
 
-The default result is a LazyFrame; `eager=True` collects it. Register inputs
+The default result is a LazyFrame; `eager=True` collects it, on the streaming
+engine by default in 2.x. Register inputs
 explicitly rather than relying on discovery of globals. Polars SQL is not an exact
 replacement for a provider's SQL dialect. Validate null, order, and aggregate
 semantics against the expression equivalent when migrating a query.

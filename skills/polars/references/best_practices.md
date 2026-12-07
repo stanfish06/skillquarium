@@ -1,6 +1,6 @@
 # Polars Best Practices and Performance Guide
 
-Polars 1.44.2 patterns. Fragments use illustrative inputs; native regression coverage
+Polars 2.2.0 patterns (1.x differences are listed in SKILL.md). Fragments use illustrative inputs; native regression coverage
 and official sources are recorded in [review.md](review.md).
 
 ## Performance Optimization
@@ -81,7 +81,8 @@ df = df.with_columns(
 
 ### 4. Use Streaming for Very Large Data
 
-Use streaming to reduce intermediate memory; it is not a memory cap.
+In Polars 2.x a plain `collect()` already runs on the streaming engine. Use
+streaming to reduce intermediate memory; it is not a memory cap.
 `collect(engine="streaming")` still returns one in-memory DataFrame. High-cardinality
 groups, joins, or unsupported operations may need large state or fall back to the
 in-memory engine. Inspect the plan and measure actual peak RSS on representative data:

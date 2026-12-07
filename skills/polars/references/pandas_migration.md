@@ -1,6 +1,7 @@
 # Pandas to Polars Migration Guide
 
-Migration patterns reviewed with Polars 1.44.2 and pandas 3.0.6. Fragments require
+Migration patterns reviewed with Polars 1.44.2 and pandas 3.0.6, and re-checked
+with Polars 2.2.0 and pandas 3.1.2. Fragments require
 matching input columns; see [review.md](review.md) for tested behavior and limits.
 
 ## Core Conceptual Differences

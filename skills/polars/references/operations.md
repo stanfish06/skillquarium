@@ -1,6 +1,6 @@
 # Polars Operations Reference
 
-Polars 1.44.2 operation patterns. Fragments assume `import polars as pl` and a
+Polars 2.2.0 operation patterns. Fragments assume `import polars as pl` and a
 DataFrame with the named columns; they are illustrative unless instantiated in the
 local recipe tests described in [review.md](review.md).
 
@@ -149,7 +149,7 @@ df.group_by("department", "location").agg(
     pl.col("salary").sum()
 )
 
-# Maintain order
+# Maintain order (group order is otherwise arbitrary in every engine)
 df.group_by("category", maintain_order=True).agg(
     pl.col("value").sum()
 )
@@ -397,7 +397,7 @@ df.sort(
 
 ### When/Then/Otherwise
 
-Polars 1.44 masks unused input rows for elementwise branches and may skip uniform
+Polars 1.44+ (re-checked on 2.2.0) masks unused input rows for elementwise branches and may skip uniform
 branches. Older API docstrings still say every branch always executes; do not rely
 on that older claim. This is not a Python short-circuit guarantee for arbitrary
 expressions: missing columns and out-of-bounds gathers can still fail. Use `pl.lit`

@@ -3,11 +3,11 @@ name: polars
 description: High-performance DataFrame library for Python ETL, analytics, and pandas migration. It supports expression-based data manipulation with lazy query optimization, parallel execution, streaming out-of-core processing, Arrow interoperability, and optional GPU execution.
 license: https://github.com/pola-rs/polars/blob/main/LICENSE
 allowed-tools: Read
-compatibility: Requires Python 3.10+ for Polars 1.44.2. Install with uv pip install; optional extras enable Excel, database, cloud, pandas/NumPy, and GPU integrations.
+compatibility: Requires Python 3.11+ for Polars 2.2.0. Install with uv pip install; optional extras enable Excel, database, cloud, pandas/NumPy, and GPU integrations.
 metadata:
-  version: "1.4"
-  last-reviewed: "2026-10-01"
-  upstream-version: "1.44.2"
+  version: "1.5"
+  last-reviewed: "2026-12-07"
+  upstream-version: "2.2.0"
   skill-author: K-Dense Inc.
 ---
 
@@ -17,7 +17,8 @@ metadata:
 
 Polars is a columnar DataFrame library for Python and Rust with Arrow interoperability. Work with Polars' expression-based API, lazy evaluation framework, and high-performance data manipulation capabilities for efficient data processing, pandas migration, and data pipeline optimization.
 
-Reviewed against the official stable documentation and native Polars 1.44.2. Local
+Reviewed against the official stable documentation and native Polars 1.44.2, then
+re-checked on Polars 2.2.0 (see "Polars 2.x defaults and coming from 1.x"). Local
 regression tests cover the corrected APIs and scientific failure cases; cloud, GPU,
 BigQuery, and remote database recipes are illustrative and require provider setup.
 Fragments using undefined columns, paths, or `...` require adaptation to the dataset.
@@ -26,15 +27,18 @@ Fragments using undefined columns, paths, or `...` require adaptation to the dat
 
 ### Installation and Basic Usage
 
-Install the current stable Polars release verified during this refresh:
+Install the current stable Polars release verified during this refresh (Python 3.11+):
 ```bash
-uv pip install "polars==1.44.2"
+uv pip install "polars==2.2.0"
 ```
 
 Install optional integrations only when needed:
 ```bash
-uv pip install "polars[excel,database,fsspec,pandas,numpy]==1.44.2"
+uv pip install "polars[excel,database,fsspec,pandas,numpy]==2.2.0"
 ```
+
+Polars 2.0 changed engine, row-order, and API defaults. Read
+"Polars 2.x defaults and coming from 1.x" below before upgrading 1.x code.
 
 Basic DataFrame creation and operations:
 ```python
@@ -91,7 +95,7 @@ result = df.filter(pl.col("age") > 25)  # Executes immediately
 ```python
 lf = pl.scan_csv("file.csv")  # Builds a plan; schema inference can read the source
 result = lf.filter(pl.col("age") > 25).select("name", "age")
-df = result.collect()  # Now executes optimized query
+df = result.collect()  # Executes the optimized plan; streaming engine by default in 2.x
 ```
 
 **When to use lazy:**
@@ -262,7 +266,16 @@ df1.join(df2, on="id", how="left")
 
 # Join on different column names
 df1.join(df2, left_on="user_id", right_on="id")
+
+# Keep the left frame's row order explicitly
+df1.join(df2, on="id", how="left", maintain_order="left")
 ```
+
+`join` promises no row order unless `maintain_order` is set (default `"none"`). In
+Polars 2.x a lazy join collected with the default streaming engine no longer keeps
+the left order that the 1.x in-memory engine happened to keep; eager
+`DataFrame.join` still runs in memory. Set `maintain_order` or sort by stable keys
+whenever order matters.
 
 ### Concatenation
 Stack DataFrames:
@@ -270,7 +283,8 @@ Stack DataFrames:
 # Vertical (stack rows)
 pl.concat([df1, df2], how="vertical")
 
-# Horizontal (add columns)
+# Horizontal (add columns): "horizontal" raises on unequal heights in 2.x;
+# "horizontal_extend" pads the shorter frame with nulls
 pl.concat([df1, df2], how="horizontal_extend")
 
 # Diagonal (union with different schemas)
@@ -344,11 +358,13 @@ For comprehensive migration guide, load `references/pandas_migration.md`.
    - Use `.map_elements()` only when necessary
    - Prefer native Polars operations
 
-3. **Use streaming to reduce intermediate memory:**
+3. **Streaming is the default lazy engine in Polars 2.x:**
    ```python
-   lf.collect(engine="streaming")
+   lf.collect()                    # engine="auto" resolves to streaming in 2.x
+   lf.collect(engine="streaming")  # explicit, same engine
+   lf.collect(engine="in-memory")  # opt back into the in-memory engine
    ```
-   The returned DataFrame still must fit memory. Use `lf.sink_parquet("output.parquet")`
+   Streaming reduces intermediate memory, but the returned DataFrame still must fit memory. Use `lf.sink_parquet("output.parquet")`
    for a direct file output; some operations still need substantial memory.
 
 4. **Let the optimizer push down filters and projections:**
@@ -398,11 +414,47 @@ For additional best practices and patterns, load `references/best_practices.md`.
   lags, rolling windows, and as-of joins; choose an as-of tolerance in real units.
 - Multiple expressions in one `with_columns` read the same input schema. Chain
   contexts when one new column depends on another. `when` is not a Python
-  short-circuit guarantee: 1.44 masks unused rows in elementwise branches, but
+  short-circuit guarantee: 1.44+ (re-checked on 2.2.0) masks unused rows in elementwise branches, but
   missing columns and non-elementwise out-of-bounds operations can still fail.
-- Compare eager and streaming results on a bounded fixture with
+- Compare `collect(engine="in-memory")` and streaming results on a bounded fixture with
   `polars.testing.assert_frame_equal`, sorting by stable identifiers when order is
   immaterial. Successful execution is not validation of the scientific assumptions.
+
+## Polars 2.x defaults and coming from 1.x
+
+Polars 2.0.0 (2026-10-06) is a breaking release; this skill targets 2.2.0. The points
+below follow the official [2.0 upgrade guide](https://docs.pola.rs/releases/upgrade/2/)
+and were reproduced by running this skill's examples on 1.44.2 and 2.2.0.
+
+- **Lazy `collect()` uses the streaming engine.** `engine="auto"` now resolves to
+  streaming for `LazyFrame.collect`/`collect_async` and for SQL with `eager=True`.
+  Eager `DataFrame` methods still use the in-memory engine. To restore the 1.x
+  default, pass `collect(engine="in-memory")`, call
+  `pl.Config.set_engine_affinity("in-memory")`, or set `POLARS_ENGINE_AFFINITY=in-memory`.
+- **Row order is guaranteed only where requested.** The streaming engine may reorder
+  `join`, `group_by`, `unpivot`, and similar output. On 2.2.0 a lazy left join did not
+  keep the left order that 1.44.2 kept, and `maintain_order="left"` restored it. Use
+  `join(..., maintain_order="left")`, `group_by(..., maintain_order=True)`, or an
+  explicit `sort` on stable keys when downstream code depends on order.
+- **`pl.concat(..., how="horizontal")` requires equal heights** and raises `ShapeError`
+  otherwise; `how="horizontal_extend"` pads. Passing `strict=True` is deprecated.
+- **`explode` drops empty lists by default** (`empty_as_null=False`); pass
+  `empty_as_null=True` to keep one null row per empty list.
+- **CSV reading:** `read_csv` runs `scan_csv(...).collect()`. It no longer accepts
+  `n_threads`, `batch_size`, `sample_size`, or `rechunk`; `columns=[...]` keeps the
+  requested order; a `schema` is matched to header names and extra file columns raise
+  unless `extra_columns="ignore"`; headerless columns are named from `column_0`.
+- **Removed 1.x APIs now raise:** `collect(streaming=True)` (use `engine="streaming"`),
+  `LazyFrame.profile()`, `melt` (use `unpivot`), `with_row_count` (use
+  `with_row_index`), `group_by(...).count()` and argument-less `pl.count()` (use
+  `len`), `join(join_nulls=...)` (use `nulls_equal`), and `read_ipc(memory_map=...)`.
+  `cut`/`qcut` are deprecated in favour of `bin_intervals`/`bin_quantiles`.
+- **Silent dtype changes:** a signed integer combined with `UInt64` now yields `Int128`
+  instead of `Float64`; `is_in` raises instead of casting lossily; casting strings to
+  `Time` raises (parse with `str.to_time`).
+
+To stay on 1.x, pin `polars==1.44.2` (Python 3.10+) and treat the points above as the
+upgrade checklist.
 
 ## Resources
 

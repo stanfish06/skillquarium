@@ -275,10 +275,13 @@ print(result.explain())  # Shows optimized plan
 
 ### Streaming Mode
 
-Process data larger than memory:
+Process data larger than memory. Since Polars 2.0, `collect()` resolves
+`engine="auto"` to the streaming engine, which does not guarantee row order for
+joins, `group_by`, or `unpivot`; set `maintain_order` or `sort` when order matters,
+or opt out with `collect(engine="in-memory")`:
 
 ```python
-# Enable streaming for very large datasets
+# Explicit engine; plain collect() uses the same engine by default in 2.x
 lf = pl.scan_csv("very_large.csv")
 result = lf.filter(pl.col("age") > 25).collect(engine="streaming")
 ```

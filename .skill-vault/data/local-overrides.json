@@ -2768,6 +2768,255 @@
       "replace": "The script requires a name. If the user did not give one, run\n`python3 $PLUGIN_ROOT/skills/mixpanelyst/scripts/auth_manager.py session` and use\n`account.name`.\n\nRun: `python3 $PLUGIN_ROOT/skills/mixpanelyst/scripts/auth_manager.py account test <name>`\n"
     }
   ],
+  "polars": [
+    {
+      "id": "polars2-frontmatter",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "compatibility: Requires Python 3.10+ for Polars 1.44.2. Install with uv pip install; optional extras enable Excel, database, cloud, pandas/NumPy, and GPU integrations.\nmetadata:\n  version: \"1.4\"\n  last-reviewed: \"2026-10-01\"\n  upstream-version: \"1.44.2\"",
+      "replace": "compatibility: Requires Python 3.11+ for Polars 2.2.0. Install with uv pip install; optional extras enable Excel, database, cloud, pandas/NumPy, and GPU integrations.\nmetadata:\n  version: \"1.5\"\n  last-reviewed: \"2026-12-07\"\n  upstream-version: \"2.2.0\""
+    },
+    {
+      "id": "polars2-review-scope",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "Reviewed against the official stable documentation and native Polars 1.44.2. Local\nregression tests",
+      "replace": "Reviewed against the official stable documentation and native Polars 1.44.2, then\nre-checked on Polars 2.2.0 (see \"Polars 2.x defaults and coming from 1.x\"). Local\nregression tests"
+    },
+    {
+      "id": "polars2-install",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "Install the current stable Polars release verified during this refresh:\n```bash\nuv pip install \"polars==1.44.2\"\n```\n\nInstall optional integrations only when needed:\n```bash\nuv pip install \"polars[excel,database,fsspec,pandas,numpy]==1.44.2\"\n```",
+      "replace": "Install the current stable Polars release verified during this refresh (Python 3.11+):\n```bash\nuv pip install \"polars==2.2.0\"\n```\n\nInstall optional integrations only when needed:\n```bash\nuv pip install \"polars[excel,database,fsspec,pandas,numpy]==2.2.0\"\n```\n\nPolars 2.0 changed engine, row-order, and API defaults. Read\n\"Polars 2.x defaults and coming from 1.x\" below before upgrading 1.x code."
+    },
+    {
+      "id": "polars2-lazy-collect-comment",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "df = result.collect()  # Now executes optimized query",
+      "replace": "df = result.collect()  # Executes the optimized plan; streaming engine by default in 2.x"
+    },
+    {
+      "id": "polars2-join-order",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "# Join on different column names\ndf1.join(df2, left_on=\"user_id\", right_on=\"id\")\n```\n",
+      "replace": "# Join on different column names\ndf1.join(df2, left_on=\"user_id\", right_on=\"id\")\n\n# Keep the left frame's row order explicitly\ndf1.join(df2, on=\"id\", how=\"left\", maintain_order=\"left\")\n```\n\n`join` promises no row order unless `maintain_order` is set (default `\"none\"`). In\nPolars 2.x a lazy join collected with the default streaming engine no longer keeps\nthe left order that the 1.x in-memory engine happened to keep; eager\n`DataFrame.join` still runs in memory. Set `maintain_order` or sort by stable keys\nwhenever order matters.\n"
+    },
+    {
+      "id": "polars2-concat-horizontal",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "# Horizontal (add columns)\npl.concat([df1, df2], how=\"horizontal_extend\")",
+      "replace": "# Horizontal (add columns): \"horizontal\" raises on unequal heights in 2.x;\n# \"horizontal_extend\" pads the shorter frame with nulls\npl.concat([df1, df2], how=\"horizontal_extend\")"
+    },
+    {
+      "id": "polars2-streaming-default",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "3. **Use streaming to reduce intermediate memory:**\n   ```python\n   lf.collect(engine=\"streaming\")\n   ```\n   The returned DataFrame still must fit memory.",
+      "replace": "3. **Streaming is the default lazy engine in Polars 2.x:**\n   ```python\n   lf.collect()                    # engine=\"auto\" resolves to streaming in 2.x\n   lf.collect(engine=\"streaming\")  # explicit, same engine\n   lf.collect(engine=\"in-memory\")  # opt back into the in-memory engine\n   ```\n   Streaming reduces intermediate memory, but the returned DataFrame still must fit memory."
+    },
+    {
+      "id": "polars2-when-masking",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "guarantee: 1.44 masks unused rows",
+      "replace": "guarantee: 1.44+ (re-checked on 2.2.0) masks unused rows"
+    },
+    {
+      "id": "polars2-section",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "- Compare eager and streaming results on a bounded fixture with\n  `polars.testing.assert_frame_equal`, sorting by stable identifiers when order is\n  immaterial. Successful execution is not validation of the scientific assumptions.\n\n## Resources\n",
+      "replace": "- Compare `collect(engine=\"in-memory\")` and streaming results on a bounded fixture with\n  `polars.testing.assert_frame_equal`, sorting by stable identifiers when order is\n  immaterial. Successful execution is not validation of the scientific assumptions.\n\n## Polars 2.x defaults and coming from 1.x\n\nPolars 2.0.0 (2026-10-06) is a breaking release; this skill targets 2.2.0. The points\nbelow follow the official [2.0 upgrade guide](https://docs.pola.rs/releases/upgrade/2/)\nand were reproduced by running this skill's examples on 1.44.2 and 2.2.0.\n\n- **Lazy `collect()` uses the streaming engine.** `engine=\"auto\"` now resolves to\n  streaming for `LazyFrame.collect`/`collect_async` and for SQL with `eager=True`.\n  Eager `DataFrame` methods still use the in-memory engine. To restore the 1.x\n  default, pass `collect(engine=\"in-memory\")`, call\n  `pl.Config.set_engine_affinity(\"in-memory\")`, or set `POLARS_ENGINE_AFFINITY=in-memory`.\n- **Row order is guaranteed only where requested.** The streaming engine may reorder\n  `join`, `group_by`, `unpivot`, and similar output. On 2.2.0 a lazy left join did not\n  keep the left order that 1.44.2 kept, and `maintain_order=\"left\"` restored it. Use\n  `join(..., maintain_order=\"left\")`, `group_by(..., maintain_order=True)`, or an\n  explicit `sort` on stable keys when downstream code depends on order.\n- **`pl.concat(..., how=\"horizontal\")` requires equal heights** and raises `ShapeError`\n  otherwise; `how=\"horizontal_extend\"` pads. Passing `strict=True` is deprecated.\n- **`explode` drops empty lists by default** (`empty_as_null=False`); pass\n  `empty_as_null=True` to keep one null row per empty list.\n- **CSV reading:** `read_csv` runs `scan_csv(...).collect()`. It no longer accepts\n  `n_threads`, `batch_size`, `sample_size`, or `rechunk`; `columns=[...]` keeps the\n  requested order; a `schema` is matched to header names and extra file columns raise\n  unless `extra_columns=\"ignore\"`; headerless columns are named from `column_0`.\n- **Removed 1.x APIs now raise:** `collect(streaming=True)` (use `engine=\"streaming\"`),\n  `LazyFrame.profile()`, `melt` (use `unpivot`), `with_row_count` (use\n  `with_row_index`), `group_by(...).count()` and argument-less `pl.count()` (use\n  `len`), `join(join_nulls=...)` (use `nulls_equal`), and `read_ipc(memory_map=...)`.\n  `cut`/`qcut` are deprecated in favour of `bin_intervals`/`bin_quantiles`.\n- **Silent dtype changes:** a signed integer combined with `UInt64` now yields `Int128`\n  instead of `Float64`; `is_in` raises instead of casting lossily; casting strings to\n  `Time` raises (parse with `str.to_time`).\n\nTo stay on 1.x, pin `polars==1.44.2` (Python 3.10+) and treat the points above as the\nupgrade checklist.\n\n## Resources\n"
+    },
+    {
+      "id": "polars2-core-streaming",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/core_concepts.md",
+      "find": "### Streaming Mode\n\nProcess data larger than memory:\n\n```python\n# Enable streaming for very large datasets",
+      "replace": "### Streaming Mode\n\nProcess data larger than memory. Since Polars 2.0, `collect()` resolves\n`engine=\"auto\"` to the streaming engine, which does not guarantee row order for\njoins, `group_by`, or `unpivot`; set `maintain_order` or `sort` when order matters,\nor opt out with `collect(engine=\"in-memory\")`:\n\n```python\n# Explicit engine; plain collect() uses the same engine by default in 2.x"
+    },
+    {
+      "id": "polars2-bp-header",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/best_practices.md",
+      "find": "Polars 1.44.2 patterns. Fragments",
+      "replace": "Polars 2.2.0 patterns (1.x differences are listed in SKILL.md). Fragments"
+    },
+    {
+      "id": "polars2-bp-streaming",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/best_practices.md",
+      "find": "Use streaming to reduce intermediate memory; it is not a memory cap.\n`collect(engine=\"streaming\")` still returns one in-memory DataFrame.",
+      "replace": "In Polars 2.x a plain `collect()` already runs on the streaming engine. Use\nstreaming to reduce intermediate memory; it is not a memory cap.\n`collect(engine=\"streaming\")` still returns one in-memory DataFrame."
+    },
+    {
+      "id": "polars2-io-header",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/io_guide.md",
+      "find": "Polars 1.44.2 I/O patterns.",
+      "replace": "Polars 2.2.0 I/O patterns."
+    },
+    {
+      "id": "polars2-io-columns-order",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/io_guide.md",
+      "find": "    has_header=True,\n    columns=[\"col1\", \"col2\"],  # Select specific columns",
+      "replace": "    has_header=True,\n    columns=[\"col1\", \"col2\"],  # Columns to read, returned in this order"
+    },
+    {
+      "id": "polars2-io-n-threads",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/io_guide.md",
+      "find": "# 3. CSV uses its thread pool by default; n_threads is an optional upper limit.\ndf = pl.read_csv(\"data.csv\", n_threads=2)",
+      "replace": "# 3. read_csv no longer accepts n_threads (removed in 2.0). To cap Polars' thread\n#    pool for the whole process, set POLARS_MAX_THREADS before importing polars.\ndf = pl.read_csv(\"data.csv\")"
+    },
+    {
+      "id": "polars2-io-streaming",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/io_guide.md",
+      "find": "Streaming reduces intermediate memory. `collect` still materializes its full\noutput in RAM;",
+      "replace": "Streaming reduces intermediate memory and is the default engine for a lazy\n`collect()` in Polars 2.x. `collect` still materializes its full output in RAM;"
+    },
+    {
+      "id": "polars2-io-schema",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/io_guide.md",
+      "find": "A sampled schema does not prove later rows conform. A full CSV `schema` must\nmatch file column order; `schema_overrides` only overrides selected inferred types.",
+      "replace": "A sampled schema does not prove later rows conform. Since Polars 2.0 a CSV `schema`\nis matched to the header by name and the file's column order is kept; extra file\ncolumns raise unless `extra_columns=\"ignore\"`, and `missing_columns=\"insert\"` adds\nabsent ones. `schema_overrides` only overrides selected inferred types; its list\nform must cover every column."
+    },
+    {
+      "id": "polars2-io-sql-eager",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/io_guide.md",
+      "find": "The default result is a LazyFrame; `eager=True` collects it.",
+      "replace": "The default result is a LazyFrame; `eager=True` collects it, on the streaming\nengine by default in 2.x."
+    },
+    {
+      "id": "polars2-ops-header",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/operations.md",
+      "find": "Polars 1.44.2 operation patterns.",
+      "replace": "Polars 2.2.0 operation patterns."
+    },
+    {
+      "id": "polars2-ops-maintain-order",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/operations.md",
+      "find": "# Maintain order\ndf.group_by(\"category\", maintain_order=True)",
+      "replace": "# Maintain order (group order is otherwise arbitrary in every engine)\ndf.group_by(\"category\", maintain_order=True)"
+    },
+    {
+      "id": "polars2-ops-when-masking",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/operations.md",
+      "find": "Polars 1.44 masks unused input rows",
+      "replace": "Polars 1.44+ (re-checked on 2.2.0) masks unused input rows"
+    },
+    {
+      "id": "polars2-tf-header",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/transformations.md",
+      "find": "Polars 1.44.2 patterns. Fragments",
+      "replace": "Polars 2.2.0 patterns. Fragments"
+    },
+    {
+      "id": "polars2-tf-join-order",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/transformations.md",
+      "find": "Request `maintain_order=\"left\"` or sort by explicit keys when order matters.",
+      "replace": "Request `maintain_order=\"left\"` or sort by explicit keys whenever order matters. The\ndefault `maintain_order=\"none\"` promises no order, and since Polars 2.0 a lazy join\ncollected on the default streaming engine does not keep the left order that 1.x\nin-memory joins happened to keep."
+    },
+    {
+      "id": "polars2-tf-concat-horizontal",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/transformations.md",
+      "find": "In 1.44.2, `how=\"horizontal\"` also pads but is\ndeprecated toward an equal-height contract; `strict` is transitional/deprecated.",
+      "replace": "Since Polars 2.0, `how=\"horizontal\"` raises\n`ShapeError` on unequal heights instead of padding, and passing `strict` is deprecated."
+    },
+    {
+      "id": "polars2-tf-pivot-version",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/transformations.md",
+      "find": "In 1.44.2, `LazyFrame.pivot` is available",
+      "replace": "In Polars 2.2.0 (as in 1.44), `LazyFrame.pivot` is available"
+    },
+    {
+      "id": "polars2-tf-unpivot-order",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/transformations.md",
+      "find": "general expression. Sort the result explicitly if a particular row order is needed.",
+      "replace": "general expression. Sort the result explicitly if a particular row order is needed:\nsince Polars 2.0 a lazy `unpivot` collected on the streaming engine interleaves the\nrows of each index value instead of emitting one variable block after another."
+    },
+    {
+      "id": "polars2-tf-explode-default",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/transformations.md",
+      "find": "The default changes in\nPolars 2.0.",
+      "replace": "Since Polars 2.0 the\ndefault is `False`."
+    },
+    {
+      "id": "polars2-pd-header",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/pandas_migration.md",
+      "find": "Migration patterns reviewed with Polars 1.44.2 and pandas 3.0.6.",
+      "replace": "Migration patterns reviewed with Polars 1.44.2 and pandas 3.0.6, and re-checked\nwith Polars 2.2.0 and pandas 3.1.2."
+    },
+    {
+      "id": "polars2-review-target",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/review.md",
+      "find": "Reviewed 2026-10-01. Targets Polars 1.44.2 (Python >=3.10), using its published",
+      "replace": "Reviewed 2026-10-01 for Polars 1.44.2 (Python >=3.10) and re-checked 2026-12-07\nfor Polars 2.2.0 (Python >=3.11; see the final section), using the published"
+    },
+    {
+      "id": "polars2-review-collect",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/review.md",
+      "find": "honors engine affinity and otherwise uses in-memory execution in 1.44.2.",
+      "replace": "honors engine affinity and otherwise uses in-memory execution in 1.44.2 and\n  streaming execution from 2.0."
+    },
+    {
+      "id": "polars2-review-concat",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/review.md",
+      "find": "In 1.44.2 the\n  compatibility wrapper still pads `horizontal` with a deprecation warning, even\n  though the API description already describes the forthcoming equal-height\n  contract. `strict=True` works in this release but is transitional.",
+      "replace": "In 1.44.2 the\n  compatibility wrapper still padded `horizontal` with a deprecation warning; 2.0\n  made `horizontal` raise on unequal heights and deprecated `strict`."
+    },
+    {
+      "id": "polars2-review-recheck",
+      "issue": 1097,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/review.md",
+      "find": "they are not complete stand-alone programs. No real research dataset was used.\n",
+      "replace": "they are not complete stand-alone programs. No real research dataset was used in\neither review.\n\n## Polars 2.2.0 re-check (2026-12-07)\n\nSources: the [2.0 upgrade guide](https://docs.pola.rs/releases/upgrade/2/) and the\n[py-2.0.0](https://github.com/pola-rs/polars/releases/tag/py-2.0.0),\n[py-2.1.0](https://github.com/pola-rs/polars/releases/tag/py-2.1.0), and\n[py-2.2.0](https://github.com/pola-rs/polars/releases/tag/py-2.2.0) release notes.\nRun on Linux x86-64 with Python 3.11.2, PyArrow 26.0.1, pandas 3.1.2, NumPy 2.4.6,\nSQLAlchemy 2.1.10, fastexcel 0.22.0, and XlsxWriter 3.3.5, against both 1.44.2\nand 2.2.0:\n\n- Every Python block in this skill, statement by statement on small fixtures. The\n  only new 2.2.0 failure was `read_csv(n_threads=...)`, which 2.0 removed. Eager\n  `group_by`/`unique` output order also varied between two runs of the same\n  version, so it is not a 2.x change.\n- The recipe suite described above: all 22 pass on 1.44.2. On 2.2.0, two fail only\n  on removed parameters (`read_csv(n_threads=...)`, `read_ipc(memory_map=...)`), and\n  `concat(strict=True)` emits a deprecation warning.\n- Targeted checks: a plain `collect()` runs the streaming engine and eager methods\n  do not; a 2-million-row lazy left join keeps the left order on 1.44.2 but not on\n  2.2.0, and `maintain_order=\"left\"` or `Config.set_engine_affinity(\"in-memory\")`\n  restores it; the upgrade guide's lazy `unpivot` reordering reproduces;\n  `concat(how=\"horizontal\")`, `explode`, CSV `schema`/`columns`/headerless naming,\n  the removed APIs, the `Int128` supertype, and string-to-`Time` casts behave as\n  the guide states.\n\nGPU, cloud object stores, remote databases, BigQuery, and throughput or peak memory\nwere not re-checked on 2.2.0.\n"
+    }
+  ],
   "scanpy": [
     {
       "id": "docs-1-13-restructure-pin-links-1",

@@ -1,6 +1,6 @@
 # Polars Data Transformations
 
-Polars 1.44.2 patterns. Fragments require the named input columns; see
+Polars 2.2.0 patterns. Fragments require the named input columns; see
 [review.md](review.md) for the bounded native checks and untested integrations.
 
 ## Joins
@@ -55,7 +55,10 @@ large streaming join, and test the selected engine.
 
 Null keys do not match unless `nulls_equal=True` (formerly `join_nulls`). Full joins
 retain both key columns by default; choose `coalesce=True` if merged keys are wanted.
-Request `maintain_order="left"` or sort by explicit keys when order matters.
+Request `maintain_order="left"` or sort by explicit keys whenever order matters. The
+default `maintain_order="none"` promises no order, and since Polars 2.0 a lazy join
+collected on the default streaming engine does not keep the left order that 1.x
+in-memory joins happened to keep.
 
 ### Join Syntax Variations
 
@@ -205,8 +208,8 @@ result = pl.concat([df1, df2], how="horizontal_extend")
 ```
 
 **Note:** Horizontal concat aligns by row position and pads shorter frames with nulls
-with `how="horizontal_extend"`. In 1.44.2, `how="horizontal"` also pads but is
-deprecated toward an equal-height contract; `strict` is transitional/deprecated.
+with `how="horizontal_extend"`. Since Polars 2.0, `how="horizontal"` raises
+`ShapeError` on unequal heights instead of padding, and passing `strict` is deprecated.
 Validate heights explicitly when needed; a keyed join is safer for sample alignment. `vertical` requires matching schemas; the `*_relaxed`
 variants coerce to a common supertype, so inspect the result dtype.
 
@@ -266,7 +269,7 @@ pivoted = df.pivot(
 # 2023-02  | 120 | 160
 ```
 
-In 1.44.2, `LazyFrame.pivot` is available with required `on_columns`, which declares
+In Polars 2.2.0 (as in 1.44), `LazyFrame.pivot` is available with required `on_columns`, which declares
 the output categories before execution (the API is unstable):
 
 ```python
@@ -318,7 +321,9 @@ pivoted = df.pivot(
 ## Unpivoting/Melting (Long Format)
 
 Use column names or selectors (`import polars.selectors as cs`) for `on`, not a
-general expression. Sort the result explicitly if a particular row order is needed.
+general expression. Sort the result explicitly if a particular row order is needed:
+since Polars 2.0 a lazy `unpivot` collected on the streaming engine interleaves the
+rows of each index value instead of emitting one variable block after another.
 
 Convert multiple columns into rows (opposite of pivot).
 
@@ -377,8 +382,8 @@ unpivoted = df.unpivot(
 ## Exploding (Unnesting Lists)
 
 Convert list columns into multiple rows. Choose `empty_as_null` explicitly: `True`
-retains an empty-list record as one null, `False` drops it. The default changes in
-Polars 2.0. `keep_nulls=True` separately preserves null lists. Check both policies
+retains an empty-list record as one null, `False` drops it. Since Polars 2.0 the
+default is `False`. `keep_nulls=True` separately preserves null lists. Check both policies
 against the experimental-unit counts.
 
 ### Basic Explode

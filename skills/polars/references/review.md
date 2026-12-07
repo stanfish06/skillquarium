@@ -1,6 +1,7 @@
 # Polars review and execution scope
 
-Reviewed 2026-10-01. Targets Polars 1.44.2 (Python >=3.10), using its published
+Reviewed 2026-10-01 for Polars 1.44.2 (Python >=3.10) and re-checked 2026-12-07
+for Polars 2.2.0 (Python >=3.11; see the final section), using the published
 Python wheel, public release notes, and official stable API/user documentation.
 The native recipe suite ran on macOS ARM64, Python 3.13.3, with PyArrow 25.0.1,
 pandas 3.0.6, NumPy 2.5.3, SQLAlchemy 2.1.1, fastexcel 0.21.0, XlsxWriter 3.2.9.
@@ -19,7 +20,8 @@ These are a tested combination, not minimum versions for every integration.
   [lazy API](https://docs.pola.rs/api/python/stable/reference/lazyframe/index.html):
   `engine="streaming"`, materialized output versus direct sinks, lazy schema I/O,
   optimizer boundaries and memory limitations. `collect` defaults to `auto`, which
-  honors engine affinity and otherwise uses in-memory execution in 1.44.2. GPU
+  honors engine affinity and otherwise uses in-memory execution in 1.44.2 and
+  streaming execution from 2.0. GPU
   needs compatible NVIDIA/CUDA hardware and `cudf-polars`; it is not tested here.
 - [Join](https://docs.pola.rs/api/python/stable/reference/dataframe/api/polars.DataFrame.join.html),
   [as-of join](https://docs.pola.rs/api/python/stable/reference/dataframe/api/polars.DataFrame.join_asof.html),
@@ -28,9 +30,8 @@ These are a tested combination, not minimum versions for every integration.
   cardinality, null policy, sorting/tolerance, row alignment, declared pivot levels.
 - [Concat](https://docs.pola.rs/api/python/stable/reference/api/polars.concat.html):
   use `horizontal_extend` to intentionally pad shorter inputs. In 1.44.2 the
-  compatibility wrapper still pads `horizontal` with a deprecation warning, even
-  though the API description already describes the forthcoming equal-height
-  contract. `strict=True` works in this release but is transitional. Validate
+  compatibility wrapper still padded `horizontal` with a deprecation warning; 2.0
+  made `horizontal` raise on unequal heights and deprecated `strict`. Validate
   heights and sample IDs explicitly instead of relying on a changing default.
 - [I/O index](https://docs.pola.rs/api/python/stable/reference/io.html),
   [Excel](https://docs.pola.rs/api/python/stable/reference/api/polars.read_excel.html),
@@ -69,4 +70,33 @@ ConnectorX/ADBC, and BigQuery examples were checked against documentation and
 signatures, not authenticated services. Their credentials, driver installation,
 network access, permissions, and provider costs require deployment-specific
 validation. Example fragments with undefined inputs or `...` are illustrative;
-they are not complete stand-alone programs. No real research dataset was used.
+they are not complete stand-alone programs. No real research dataset was used in
+either review.
+
+## Polars 2.2.0 re-check (2026-12-07)
+
+Sources: the [2.0 upgrade guide](https://docs.pola.rs/releases/upgrade/2/) and the
+[py-2.0.0](https://github.com/pola-rs/polars/releases/tag/py-2.0.0),
+[py-2.1.0](https://github.com/pola-rs/polars/releases/tag/py-2.1.0), and
+[py-2.2.0](https://github.com/pola-rs/polars/releases/tag/py-2.2.0) release notes.
+Run on Linux x86-64 with Python 3.11.2, PyArrow 26.0.1, pandas 3.1.2, NumPy 2.4.6,
+SQLAlchemy 2.1.10, fastexcel 0.22.0, and XlsxWriter 3.3.5, against both 1.44.2
+and 2.2.0:
+
+- Every Python block in this skill, statement by statement on small fixtures. The
+  only new 2.2.0 failure was `read_csv(n_threads=...)`, which 2.0 removed. Eager
+  `group_by`/`unique` output order also varied between two runs of the same
+  version, so it is not a 2.x change.
+- The recipe suite described above: all 22 pass on 1.44.2. On 2.2.0, two fail only
+  on removed parameters (`read_csv(n_threads=...)`, `read_ipc(memory_map=...)`), and
+  `concat(strict=True)` emits a deprecation warning.
+- Targeted checks: a plain `collect()` runs the streaming engine and eager methods
+  do not; a 2-million-row lazy left join keeps the left order on 1.44.2 but not on
+  2.2.0, and `maintain_order="left"` or `Config.set_engine_affinity("in-memory")`
+  restores it; the upgrade guide's lazy `unpivot` reordering reproduces;
+  `concat(how="horizontal")`, `explode`, CSV `schema`/`columns`/headerless naming,
+  the removed APIs, the `Int128` supertype, and string-to-`Time` casts behave as
+  the guide states.
+
+GPU, cloud object stores, remote databases, BigQuery, and throughput or peak memory
+were not re-checked on 2.2.0.
