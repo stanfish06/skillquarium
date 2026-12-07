@@ -22586,7 +22586,7 @@
   {
    "key": "transformers",
    "name": "transformers",
-   "description": "Hugging Face Transformers for loading Hub models, running pipeline inference, text generation, and Trainer fine-tuning on NLP, vision, audio, and multimodal tasks. Use when working with AutoModel, pipelines, tokenizers, or TrainingArguments\u2014not for general ML outside the Transformers library.",
+   "description": "Hugging Face Transformers for loading Hub models, running pipeline inference, text generation, and Trainer fine-tuning on NLP, vision, audio, and multimodal tasks. Applies when working with AutoModel, pipelines, tokenizers, generation configs, or TrainingArguments within Transformers.",
    "directory": "skills/transformers",
    "category": "ml-ai",
    "claude_enabled": null,

@@ -4,11 +4,11 @@
   "skills": 2280,
   "expert_profiles": 503,
   "nodes": 2353,
-  "edges": 17100,
+  "edges": 17104,
   "generic_names_blocked": 32,
-  "tier1_edges": 5092,
+  "tier1_edges": 5093,
   "tier2_edges": 806,
-  "alias_edges": 4763,
+  "alias_edges": 4764,
   "discipline_edges": 599,
   "ambiguous_aliases": 36,
   "artifact_edges": 544,
@@ -20,13 +20,13 @@
   "orphan_count": 123,
   "orphan_rate": 0.0539,
   "by_provenance": {
-   "EXTRACTED": 16314,
+   "EXTRACTED": 16318,
    "ASSERTED": 668,
    "INFERRED": 118
   },
   "by_relation": {
    "in_domain": 2280,
-   "references": 13490,
+   "references": 13494,
    "in_discipline": 599,
    "touches": 544,
    "has_step": 69,
@@ -31165,7 +31165,7 @@
    "id": "transformers",
    "type": "Skill",
    "label": "transformers",
-   "description": "Hugging Face Transformers for loading Hub models, running pipeline inference, text generation, and Trainer fine-tuning on NLP, vision, audio, and multimodal tasks. Use when working with AutoModel, pipelines, tokenizers, or TrainingArguments—not for general ML outside the Transformers library.",
+   "description": "Hugging Face Transformers for loading Hub models, running pipeline inference, text generation, and Trainer fine-tuning on NLP, vision, audio, and multimodal tasks. Applies when working with AutoModel, pipelines, tokenizers, generation configs, or TrainingArguments within Transformers.",
    "source": "skills/transformers/SKILL.md",
    "aliases": [],
    "uses": 0,
@@ -78175,6 +78175,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "esm named in torchdrug/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "esm",
+   "rel": "references",
+   "dst": "transformers",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "esm named in transformers/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -127617,6 +127626,15 @@
   {
    "src": "optimize-for-gpu",
    "rel": "references",
+   "dst": "transformers",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of optimize-for-gpu appears in transformers/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "optimize-for-gpu",
+   "rel": "references",
    "dst": "vllm-deploy-simple",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -173346,6 +173364,15 @@
   {
    "src": "transformers",
    "rel": "references",
+   "dst": "esm",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "esm named in transformers/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "transformers",
+   "rel": "references",
    "dst": "geniml",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -173440,6 +173467,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "transformers named in neo4j-agent-memory-skill/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "transformers",
+   "rel": "references",
+   "dst": "optimize-for-gpu",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of optimize-for-gpu appears in transformers/SKILL.md",
    "status": "accepted"
   },
   {
