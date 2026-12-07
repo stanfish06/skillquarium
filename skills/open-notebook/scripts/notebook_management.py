@@ -50,7 +50,7 @@ def delete_notebook(notebook_id, delete_sources=False):
 
 
 def link_source_to_notebook(notebook_id, source_id):
-    """Associate a source; verify membership before repeatedly linking it."""
+    """Associate a source. v1.15.0+ skips an existing link; older servers may not."""
     return request_json("POST", f"/notebooks/{record_path(notebook_id)}"
                         f"/sources/{record_path(source_id)}")
 

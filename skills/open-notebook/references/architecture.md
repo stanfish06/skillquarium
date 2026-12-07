@@ -1,9 +1,9 @@
 # Open Notebook Architecture
 
-Reviewed 2026-09-30 using
-[application wiring](https://github.com/lfnovo/open-notebook/blob/v1.14.0/api/main.py),
-[storage paths](https://github.com/lfnovo/open-notebook/blob/v1.14.0/open_notebook/config.py),
-and [source installation](https://github.com/lfnovo/open-notebook/blob/v1.14.0/docs/1-INSTALLATION/from-source.md).
+Reviewed 2026-12-07 for v1.16.0 using
+[application wiring](https://github.com/lfnovo/open-notebook/blob/v1.16.0/api/main.py),
+[storage paths](https://github.com/lfnovo/open-notebook/blob/v1.16.0/open_notebook/config.py),
+and [source installation](https://github.com/lfnovo/open-notebook/blob/v1.16.0/docs/1-INSTALLATION/from-source.md).
 These are source-level findings, not live deployment verification.
 
 ## Runtime components
@@ -49,36 +49,41 @@ The context builder can skip individual unavailable records without failing.
 
 Ask searches the knowledge base with an embedding model and uses strategy, answer,
 and final-answer language models. It can return JSON or an SSE stream depending on
-the route. The release v1.14.0 Search/Ask API is global. Current main adds notebook
-scoping; a field silently ignored by an older server cannot enforce that boundary.
+the route. Since v1.15.0, Search and Ask take an optional notebook scope
+(`notebook_id`/`notebook_ids`); v1.14.0 and older are global and silently ignore
+those fields, so a scope sent to an older server cannot enforce that boundary.
 
 ## Podcasts and persistence
 
 Podcast jobs combine an episode profile, one multi-speaker profile, supplied
 content, language models for scripts, and speech models for audio. They create an
 episode and audio under `/app/data/podcasts` in the container. A retry of a failed
-episode deletes its record/audio and starts a new job. Inspect the returned job
-result for the new episode ID.
+episode starts a new job, then deletes the failed record/audio (v1.16.0). Inspect
+the returned job result for the new episode ID.
 
 Back up SurrealDB **and** `/app/data`, which contains uploads, podcasts, SQLite
-checkpoints, and caches. Stored provider keys use the server's
-`OPEN_NOTEBOOK_ENCRYPTION_KEY`; changing or losing it can make credentials unreadable.
-This is not encryption of every stored document.
+checkpoints, and caches. Stored provider keys are Fernet-encrypted with a key derived
+from the server's `OPEN_NOTEBOOK_ENCRYPTION_KEY` (PBKDF2-HMAC-SHA256 since v1.15.0);
+changing or losing it can make credentials unreadable. This is not encryption of
+every stored document.
 
 ## Data boundaries
 
 Self-hosted storage and local AI inference are separate choices. Cloud models,
 embedding providers, transcription, speech, or external extraction services can
-receive research content. Source ingestion can also fetch public URLs from the
-server. Use only intended source URLs and inspect the selected provider for each
-stage. The password middleware is instance-wide bearer-password protection; it
-does not create per-notebook user permissions.
+receive research content. Source ingestion can also fetch URLs from the server.
+Since v1.15.1 the worker refuses link-local and cloud-metadata destinations on every
+redirect hop, but private and loopback addresses remain reachable. Use only intended
+source URLs and inspect the selected provider for each stage. The password middleware
+is instance-wide bearer-password protection; it does not create per-notebook user
+permissions. Without a password, v1.16.0 limits browser CORS to localhost and the
+API's own host name, which is not authentication for non-browser clients.
 
 ## Source navigation
 
 | Upstream location | Responsibility |
 | --- | --- |
-| `api/main.py`, `api/auth.py` | Router mounting, middleware, password checks |
+| `api/main.py`, `api/auth.py`, `api/cors.py` | Router mounting, middleware, password checks, CORS defaults |
 | `api/models.py`, `api/routers/` | Request/response schemas and endpoints |
 | `api/podcast_service.py` | Podcast submission and job-result contract |
 | `open_notebook/domain/` | Notebook/source/note records and relationships |

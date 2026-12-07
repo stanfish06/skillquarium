@@ -1,9 +1,11 @@
 # Open Notebook Configuration Guide
 
-Reviewed against [v1.14.0 Compose](https://github.com/lfnovo/open-notebook/blob/v1.14.0/docker-compose.yml),
-[current environment reference](https://github.com/lfnovo/open-notebook/blob/3127f14ea9dbb519f0e4ddc64a0742ca644ba6ef/docs/5-CONFIGURATION/environment-reference.md),
-and [source installation](https://github.com/lfnovo/open-notebook/blob/v1.14.0/docs/1-INSTALLATION/from-source.md)
-on 2026-09-30. Commands below are illustrative deployment examples; no containers
+Reviewed against [v1.16.0 Compose](https://github.com/lfnovo/open-notebook/blob/v1.16.0/docker-compose.yml),
+[`.env.example`](https://github.com/lfnovo/open-notebook/blob/v1.16.0/.env.example),
+[environment reference](https://github.com/lfnovo/open-notebook/blob/v1.16.0/docs/5-CONFIGURATION/environment-reference.md),
+[security guide](https://github.com/lfnovo/open-notebook/blob/v1.16.0/docs/5-CONFIGURATION/security.md),
+and [source installation](https://github.com/lfnovo/open-notebook/blob/v1.16.0/docs/1-INSTALLATION/from-source.md)
+on 2026-12-07. Commands below are illustrative deployment examples; no containers
 or authenticated provider calls were launched for this review.
 
 ## Docker deployment and persistence
@@ -16,16 +18,28 @@ these tags can change. Do not replace the database with an arbitrary `latest` ma
 
 ```bash
 curl --fail --location --output docker-compose.yml \
-  https://raw.githubusercontent.com/lfnovo/open-notebook/v1.14.0/docker-compose.yml
+  https://raw.githubusercontent.com/lfnovo/open-notebook/v1.16.0/docker-compose.yml
 ```
 
-The downloaded file contains a **literal** encryption-key placeholder. Replace it
-in the file, or change that environment entry to
-`OPEN_NOTEBOOK_ENCRYPTION_KEY=${OPEN_NOTEBOOK_ENCRYPTION_KEY:?Set a key}` and supply
-the variable through your deployment's secret mechanism. A shell export alone
-cannot override a literal Compose environment entry. Add the password to the
-application environment if authentication is needed; it is not in the default
-Compose application environment automatically.
+The v1.16.0 file interpolates four variables, normally from a `.env` file in the
+same directory: `OPEN_NOTEBOOK_ENCRYPTION_KEY` (fallback: the public placeholder
+`change-me-to-a-secret-string`), `OPEN_NOTEBOOK_PASSWORD` (fallback: empty, so
+authentication is off), and `SURREAL_USER`/`SURREAL_PASSWORD` (fallback `root`).
+There is no `env_file:`, so other `.env` entries never reach the container; add
+them to the `open_notebook` service's `environment:` block or a
+`docker-compose.override.yml`. Generate the key and password separately, for
+example with `openssl rand -hex 32`, and keep `.env` out of version control:
+
+```text
+OPEN_NOTEBOOK_ENCRYPTION_KEY=<generated-key>
+OPEN_NOTEBOOK_PASSWORD=<different-generated-password>
+```
+
+To fail fast instead of falling back to the placeholder, change that entry to
+`OPEN_NOTEBOOK_ENCRYPTION_KEY=${OPEN_NOTEBOOK_ENCRYPTION_KEY:?Set a key}`.
+Docker secrets are supported through `OPEN_NOTEBOOK_ENCRYPTION_KEY_FILE` and
+`OPEN_NOTEBOOK_PASSWORD_FILE`, which take precedence. Apply changes with
+`docker compose up -d`; `docker compose restart` keeps the old environment.
 
 ```bash
 docker compose up -d
@@ -33,8 +47,9 @@ docker compose logs --tail=100 open_notebook
 docker compose stop
 ```
 
-Application UI/API ports are 8502/5055. For a local-only installation bind them to
-`127.0.0.1`; use HTTPS and authenticated access when operating remotely. The upstream
+Application UI/API ports are 8502/5055 and the shipped file publishes them on all
+interfaces. For a local-only installation bind them to `127.0.0.1`; use HTTPS and
+authenticated access when operating remotely. The upstream
 SurrealDB debug port binds to loopback, while the application reaches it on the
 Compose network. Use matching database credentials for both services.
 
@@ -52,8 +67,10 @@ Preserving only uploads loses podcast files and chat checkpoints.
 
 | Variable | Scope and meaning |
 | --- | --- |
-| `OPEN_NOTEBOOK_ENCRYPTION_KEY` | Server secret for stored provider credentials. Keep unchanged and back it up separately; it does not encrypt source documents. `_FILE` supports Docker secrets. |
-| `OPEN_NOTEBOOK_PASSWORD` | Optional server instance password. API uses `Authorization: Bearer <password>`. Authentication is disabled if unset. `_FILE` is supported server-side. |
+| `OPEN_NOTEBOOK_ENCRYPTION_KEY` | Server secret for stored provider credentials, stretched with PBKDF2-HMAC-SHA256 since v1.15.0. Use a generated high-entropy value, keep it unchanged, and back it up separately; it does not encrypt source documents. The public placeholder triggers a startup warning and UI banner (v1.16.0). `_FILE` supports Docker secrets. |
+| `OPEN_NOTEBOOK_PASSWORD` | Optional server instance password. API uses `Authorization: Bearer <password>`, UTF-8 encoded. Authentication is disabled if unset, and v1.16.0 logs a warning. `_FILE` is supported server-side. |
+| `CORS_ORIGINS` | Comma-separated browser origins allowed to call the API. Unset in v1.16.0: any origin with a password; without one, only localhost and pages on the API's own host name. An explicit value, including `*`, replaces the default. Restart the API after changes. |
+| `ESPERANTO_LLM_TIMEOUT` | Seconds per language-model call on API and worker; 180 since v1.15.0 (Ollama previously waited indefinitely). Keep below 600, the web UI's limit. |
 | `SURREAL_URL` | Compose connection `ws://surrealdb:8000/rpc`. |
 | `SURREAL_USER`, `SURREAL_PASSWORD` | Must match database service; local upstream defaults are root/root. `SURREAL_PASS` is not the variable. |
 | `SURREAL_NAMESPACE`, `SURREAL_DATABASE` | Upstream Compose values `open_notebook`. |
@@ -127,7 +144,7 @@ connection test is not a reason to delete an existing credential automatically.
 
 ## Ollama and local processing
 
-Use upstream's [Ollama Compose example](https://github.com/lfnovo/open-notebook/blob/v1.14.0/examples/docker-compose-ollama.yml)
+Use upstream's [Ollama Compose example](https://github.com/lfnovo/open-notebook/blob/v1.16.0/examples/docker-compose-ollama.yml)
 for a matching network and volume definition. A provider URL such as
 `http://ollama:11434` works only when that service name exists on the application's
 network. A model server on the Docker host needs the appropriate host route rather
@@ -142,7 +159,9 @@ is ingested or a podcast is generated.
 ## Running from source
 
 Docker is a convenient deployment, not a mandatory application runtime. Follow
-upstream's source installation and its lockfile for interpreter/dependency versions.
+upstream's source installation and its lockfile for interpreter/dependency versions;
+at v1.16.0 that means Python 3.11.5 or later but below 3.13, and Node.js 22.12+.
+A source install loads the whole root `.env` into the API and worker.
 Its documented setup uses `uv sync`, a SurrealDB service, a Next.js frontend, and
 separate API/worker processes. In the upstream checkout, after configuring `.env`:
 
@@ -178,3 +197,37 @@ To restore, stop the services, preserve the current directories, restore the arc
 into the same Compose directory, and use the same encryption key and compatible
 image/database versions before starting. Test restoration on a separate deployment.
 A database-only export is insufficient for files and SQLite conversation state.
+
+## Upgrading from v1.14.0
+
+Upgrade to v1.16.0 (or at least the v1.15.1 security release). Back up both data
+directories and keep the encryption key before pulling new images; migrations
+24–28 run automatically on first start (26–28 arrive with v1.16.0).
+
+1. **Compose secrets.** The v1.16.0 file reads the key and password from `.env`.
+   If you edited the key line in an older Compose file, copy that value into `.env`
+   or keep your edited file; otherwise it falls back to the placeholder and stored
+   credentials no longer decrypt. Move a password set in the old `environment:`
+   block into `.env` as well.
+2. **Credential encryption.** Existing credentials keep decrypting; new or edited ones
+   use the PBKDF2 `pbkdf2v1:` format. To rewrite the old ones, take a database backup,
+   then call the one-shot endpoint as a single admin while nobody edits credentials:
+
+   ```bash
+   curl --fail -X POST http://localhost:5055/api/credentials/migrate-encryption \
+     -H "Authorization: Bearer $OPEN_NOTEBOOK_PASSWORD"   # omit if no password
+   ```
+
+   Read `migrated`, `skipped`, and `errors`; a credential that cannot be decrypted is
+   left untouched and listed in `errors`. Re-running is harmless. **Downgrade:**
+   versions before v1.15.0 cannot read `pbkdf2v1:` values, including credentials
+   created or edited on v1.15.0+ without the migration, so rolling back requires
+   restoring the pre-upgrade backup.
+3. **Removed endpoint.** `POST /api/commands/jobs` returns 405 since v1.15.1; call the
+   specific endpoints instead. Job status reads are unchanged.
+4. **Source safety.** Link sources (and their redirects) targeting link-local or
+   cloud-metadata addresses, and files outside the uploads directory, now fail
+   permanently. Private and loopback hosts, such as a local Ollama, remain allowed.
+5. **CORS without a password.** If the UI and API are served on different host names,
+   set a password or `CORS_ORIGINS`, or browser calls fail.
+6. **Model timeouts.** Slow local models may need a larger `ESPERANTO_LLM_TIMEOUT`.
