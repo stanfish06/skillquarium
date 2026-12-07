@@ -9669,6 +9669,14 @@
       "file": "references/chunk-cli.md"
     },
     {
+      "id": "auth-step-no-gh",
+      "issue": 824,
+      "source": "openai/plugins",
+      "find": "4. Authenticate dependencies you plan to use:\n```bash\ngh auth status\nchunk auth login\n```",
+      "replace": "4. Authenticate:\n```bash\nchunk auth login\nchunk auth status\n```",
+      "file": "references/chunk-cli.md"
+    },
+    {
       "id": "windows-install",
       "issue": 824,
       "source": "openai/plugins",

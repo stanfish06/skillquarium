@@ -29,10 +29,10 @@ chunk --help
 ```bash
 chunk completion install
 ```
-4. Authenticate dependencies you plan to use:
+4. Authenticate:
 ```bash
-gh auth status
 chunk auth login
+chunk auth status
 ```
 
 ## Quick-Start Commands
