@@ -49,10 +49,10 @@ Strategy reference for extracting citations from documents. Used by Workflow 2 (
 ## Resolution Priority
 
 For each extracted reference:
-1. DOI → `get_paper_by_doi` or `search_crossref`
-2. PMID → `pubmed_fetch_articles`
-3. arXiv ID → `search_arxiv`
-4. Title + first author → `pubmed_search_articles` or `search_crossref`
+1. DOI → `get_paper_by_id(id=<doi>, id_type="doi")`
+2. PMID → `get_paper_by_id(id=<pmid>, id_type="pmid")` or `pubmed_fetch_articles`
+3. arXiv ID → `get_paper_by_id(id=<arxiv_id>, id_type="arxiv")`
+4. Title + first author → `search_papers(query="<title> <first author>", sources=["crossref", "pubmed"])` or `pubmed_lookup_citation`
 5. Citation key only (unresolvable from .bib) → `manual_needed`
 
 ## Classification Labels

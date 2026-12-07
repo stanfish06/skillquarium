@@ -9,7 +9,7 @@
 3. Construct Boolean query: MeSH terms + keywords.
    See [Query Construction](../search-strategy.md#query-construction) for templates.
 4. Optionally spell-check query with `pubmed_spell_check`.
-5. Execute via `pubmed_search_articles`.
+5. Execute via `search_papers(query=<boolean query>, sources=["pubmed"])`; the query string is passed to PubMed unchanged, so MeSH tags such as `[MeSH Terms]` keep working.
 
 ## Output
 
