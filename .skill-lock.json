@@ -1328,10 +1328,10 @@
       "source": "currents-dev/playwright-best-practices-skill",
       "sourceType": "github",
       "sourceUrl": "https://github.com/currents-dev/playwright-best-practices-skill.git",
-      "skillPath": "SKILL.md",
-      "skillFolderHash": "ef329e7e65149918e1ff0eed2cf7d2e6e6f9eb5b",
+      "skillPath": "playwright-best-practices/SKILL.md",
+      "skillFolderHash": "65ed9f36bf8b264bbf825533120c72cfc0931571",
       "installedAt": "2026-06-09T19:25:59.885Z",
-      "updatedAt": "2026-06-09T19:25:59.885Z"
+      "updatedAt": "2026-12-07T21:09:57.000Z"
     },
     "vercel-composition-patterns": {
       "source": "vercel-labs/agent-skills",
