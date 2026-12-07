@@ -598,11 +598,12 @@ Establish documented procedures for rework including:
 - FDA 21 CFR Part 820 has been harmonized with ISO 13485:2016
 - Renamed to QMSR (Quality Management System Regulation)
 - The QS regulation's DMR, DHF and DHR record types and terms are not retained; FDA maps their
-  content to ISO 13485 records (QMSR final rule, 89 FR 7496, 7507-7508, response to Comment 31):
+  content largely to separate ISO 13485 records (QMSR final rule, 89 FR 7496, 7507-7508, response to Comment 31):
   - Former DMR content (product specifications; procedures for manufacturing, measuring,
     monitoring and servicing; installation requirements) → Medical Device File (Clause 4.2.3)
   - Former DHF → design and development file (Clause 7.3.10)
-  - Former DHR → medical device or batch record (Clause 7.5.1)
+  - Former DHR → medical device or batch record (Clause 7.5.1); under 21 CFR 820.35(c) the UDI
+    must also be recorded for each device or batch
 - These stay separate records. Where legacy file names are kept during transition,
   cross-reference them to the ISO 13485 records
 

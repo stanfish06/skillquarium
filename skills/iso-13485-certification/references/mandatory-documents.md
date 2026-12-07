@@ -598,9 +598,9 @@ Organizations must define the "lifetime" of their medical devices and establish 
 
 ## Transition from DMR/DHF/DHR under FDA QMSR
 
-The QMSR (effective February 2, 2026) does not retain the QS regulation's DMR, DHF and DHR record types. FDA maps their content to separate ISO 13485 records, not to a single unified file (QMSR final rule, 89 FR 7496, 7507-7508, response to Comment 31):
+The QMSR (effective February 2, 2026) does not retain the QS regulation's DMR, DHF and DHR record types. FDA maps their content largely to separate ISO 13485 records, not to a single unified file (examples in the QMSR final rule, 89 FR 7496, 7507-7508, response to Comment 31):
 - **DMR** (Device Master Record) → **Medical Device File** (Clause 4.2.3): product specifications; procedures for manufacturing, measuring, monitoring and servicing; installation requirements. The final design output in the design and development file is its starting point.
 - **DHF** (Design History File) → **design and development file** (Clause 7.3.10): contains or references the records needed to show compliance with design and development requirements.
-- **DHR** (Device History Record) → **medical device or batch record** (Clause 7.5.1).
+- **DHR** (Device History Record) → **medical device or batch record** (Clause 7.5.1); under 21 CFR 820.35(c) the UDI must also be recorded for each device or batch.
 
 Keep these records distinct. Where legacy file names are retained during transition, cross-reference them to the ISO 13485 records.

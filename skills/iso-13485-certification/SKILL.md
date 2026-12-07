@@ -287,9 +287,11 @@ This skill helps medical device manufacturers prepare comprehensive documentatio
 5. Procedures for purchasing, manufacturing, servicing
 6. Procedures for measuring and monitoring
 7. Installation requirements (if applicable)
-8. Risk management file(s)
-9. Verification and validation information
-10. Design and development file(s) (when applicable)
+
+The MDF may also reference, but not absorb, these separate records (not listed in Clause 4.2.3 a–f):
+- Risk management file(s)
+- Verification and validation information
+- Design and development file(s) (Clause 7.3.10)
 
 **Process:**
 
@@ -436,7 +438,7 @@ This skill helps medical device manufacturers prepare comprehensive documentatio
    - FDA 21 CFR Part 820 harmonized with ISO 13485
    - Now called QMSR (effective Feb 2, 2026)
    - Key change: the DMR, DHF and DHR record types and terms are not retained; FDA maps
-     their content to separate ISO 13485 records: DMR → Medical Device File (4.2.3),
+     their content largely to separate ISO 13485 records (examples in Comment 31): DMR → Medical Device File (4.2.3),
      DHF → design and development file (7.3.10), DHR → medical device or batch record (7.5.1)
 
 2. **Review current documentation:**
@@ -447,7 +449,7 @@ This skill helps medical device manufacturers prepare comprehensive documentatio
 3. **Update strategy:**
    - Update references from QSR to QMSR
    - Map each legacy file to its ISO 13485 record (DMR → MDF, DHF → design and development
-     file, DHR → device or batch records); keep design and production history out of the MDF
+     file, DHR → device or batch records); the MDF may reference the design and development file, but do not merge design history or device/batch records into it
    - Add any missing ISO 13485 requirements
    - Maintain backward compatibility during transition
 
