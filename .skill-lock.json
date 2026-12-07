@@ -3428,9 +3428,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/pydantic/skills.git",
       "skillPath": "skills/logfire-instrumentation/SKILL.md",
-      "skillFolderHash": "effbe3c4030902d43284da4aa546cc2e531a5cdd",
+      "skillFolderHash": "bf0d739a904ecc2baffbde7fb6dacd8e10cf1bb3",
       "installedAt": "2026-07-21T11:27:04.645Z",
-      "updatedAt": "2026-10-17T10:40:22.419Z"
+      "updatedAt": "2026-12-07T16:00:00.000Z"
     },
     "logfire-query": {
       "source": "pydantic/skills",

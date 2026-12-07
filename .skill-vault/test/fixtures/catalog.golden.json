@@ -11883,7 +11883,7 @@
   {
    "key": "logfire-instrumentation",
    "name": "logfire-instrumentation",
-   "description": "Add Pydantic Logfire observability to application code \u2014 traces, logs, metrics, and AI/agent spans. Use when the user asks to add or configure Logfire, observability, tracing, logging, or monitoring; maximize useful telemetry; or understand what an app is doing. Supports Python, JavaScript/TypeScript, Rust, and major AI agent frameworks including Pydantic AI, OpenAI Agents SDK, Claude Agent SDK, LangChain, LangGraph, CrewAI, AutoGen, and Google ADK. For infrastructure-only monitoring (hosts, Docker, Kubernetes, databases, or cloud metrics with no app-code changes), use `logfire-infrastructure`. For evaluating AI/agent behavior against test datasets, use `logfire-evals`.",
+   "description": "Add Pydantic Logfire observability to application code \u2014 traces, logs, metrics, and AI/agent spans. Use when the user asks to add or configure Logfire, observability, tracing, logging, or monitoring; maximize useful telemetry; or understand what an app is doing. Supports Python, JavaScript/TypeScript, Rust, and major AI agent frameworks. For browser RUM/errors/session replay use `logfire-frontend`; for infrastructure-only monitoring use `logfire-infrastructure`; for evaluations use `logfire-evals`.",
    "directory": "skills/logfire-instrumentation",
    "category": "analytics-engineering",
    "claude_enabled": null,
