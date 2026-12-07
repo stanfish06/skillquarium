@@ -6,9 +6,9 @@ Background reference for deterministic server-side Zoom automation and resource 
 
 Expert guidance for building server-side integrations with the Zoom REST API. This API provides 600+ endpoints for managing meetings, users, webinars, recordings, reports, and all Zoom platform resources programmatically.
 
-**Official Documentation**: https://developers.zoom.us/api-hub/
-**API Hub Reference**: https://developers.zoom.us/api-hub/meetings/
-**OpenAPI Inventories**: `https://developers.zoom.us/api-hub/<domain>/methods/endpoints.json`
+**Official Documentation**: https://developers.zoom.us/docs/api/
+**Meetings API Reference**: https://developers.zoom.us/docs/api/meetings/
+**OpenAPI Inventories**: `https://developers.zoom.us/api/zoap/<domain>/methods/` (all domains: https://developers.zoom.us/.well-known/api-catalog)
 
 ## Quick Links
 
@@ -304,7 +304,7 @@ This skill includes comprehensive guides organized by category:
 
 ## Resources
 
-- **API Reference**: https://developers.zoom.us/api-hub/
+- **API Reference**: https://developers.zoom.us/docs/api/
 - **GraphQL Playground**: https://nws.zoom.us/graphql/playground
 - **Postman Collection**: https://marketplace.zoom.us/docs/api-reference/postman
 - **Developer Forum**: https://devforum.zoom.us/

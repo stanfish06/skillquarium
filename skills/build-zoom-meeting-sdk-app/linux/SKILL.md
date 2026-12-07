@@ -137,7 +137,7 @@ yum install -y cmake gcc gcc-c++ \
 1. **Zoom Meeting SDK App** (Client ID & Secret) → [Create at Marketplace](https://marketplace.zoom.us/)
 2. **JWT Token** → Generate from Client ID/Secret
 3. **For External Meetings**: OBF token OR ZAK token → [Get via REST API](../references/bot-authentication.md)
-4. **For Raw Recording**: Meeting Recording Token (optional) → [Get via API](https://developers.zoom.us/docs/meeting-sdk/apis/#operation/meetingLocalRecordingJoinToken)
+4. **For Raw Recording**: Meeting Recording Token (optional) → [Get via API](https://developers.zoom.us/docs/api/meetings/)
 
 ## Quick Start
 
@@ -288,7 +288,7 @@ if (can_record == SDKERR_SUCCESS) {
 **Ways to get permission**:
 1. Bot is host/co-host
 2. Host grants recording permission
-3. Use `recording_token` parameter (get via [REST API](https://developers.zoom.us/docs/meeting-sdk/apis/#operation/meetingLocalRecordingJoinToken))
+3. Use `recording_token` parameter (get via [REST API](https://developers.zoom.us/docs/api/meetings/))
 4. Use `app_privilege_token` (OBF) when joining
 
 ### GLib Main Loop Required

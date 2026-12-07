@@ -586,4 +586,4 @@ curl -X POST "$WEBHOOK_BASE_URL/webhook" \
 
 - [Using Webhooks](https://developers.zoom.us/docs/api/webhooks/)
 - [Webhook Sample App](https://github.com/zoom/webhook-sample-node.js)
-- [Event Reference](https://developers.zoom.us/docs/api/rest/webhook-reference/)
+- [Event Reference](https://developers.zoom.us/docs/api/webhooks/)

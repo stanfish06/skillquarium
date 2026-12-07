@@ -4,7 +4,7 @@ Authoritative endpoint inventory for Team Chat. This file mirrors the official Z
 
 ## Canonical Source
 
-- OpenAPI JSON: https://developers.zoom.us/api-hub/team-chat/methods/endpoints.json
+- OpenAPI JSON: https://developers.zoom.us/api/zoap/chat/methods/
 - Base URL: `https://api.zoom.us/v2`
 - Authentication details: [authentication.md](authentication.md)
 
