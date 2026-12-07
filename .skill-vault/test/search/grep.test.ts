@@ -93,6 +93,9 @@ test("outputShapeFlag finds shape flags, alone or in a short cluster, and skips 
   expect(outputShapeFlag(["--replace", "-c"])).toBeUndefined();
   expect(outputShapeFlag(["--glob", "-l*", "--count"])).toBe("--count");
   expect(outputShapeFlag(["--replace=-c", "-l"])).toBe("-l");
+  expect(outputShapeFlag(["-p"])).toBe("-p");
+  expect(outputShapeFlag(["--quiet"])).toBe("--quiet");
+  expect(outputShapeFlag(["-iq"])).toBe("-q (in -iq)");
 });
 
 // The library path, when a caller skips the command's flag check.

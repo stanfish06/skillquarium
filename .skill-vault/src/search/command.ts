@@ -45,7 +45,7 @@ Results are grouped by skill, after a header with the total match and skill coun
               trailer goes to stderr.
   -- flags    passed to ripgrep before the pattern, e.g. \`grep uv -- -w\` to match uv as a
               whole word instead of inside "Vancouver". Flags that change rg's output shape
-              (-l, -c, --json, -N, -A/-B/-C, ...) are refused, since grep reads path:line:text.`;
+              (-l, -c, --json, -N, -p, -q, -A/-B/-C, ...) are refused, since grep reads path:line:text.`;
 
 interface QueryArgs extends QueryOptions {
   text: string;

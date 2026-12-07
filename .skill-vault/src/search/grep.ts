@@ -21,7 +21,7 @@ const FFF_PAGE_SIZE = 500;
 
 /**
  * rg flags that change its output away from `path:line:text` rows: listing files or counts,
- * dropping the path or line number, JSON, headings, and context rows. parseRg would discard
+ * dropping the path or line number, JSON, headings, quiet mode, and context rows. parseRg would discard
  * every such row, so a real match would read as "no matches".
  */
 const SHAPE_LONG = new Set([
@@ -37,11 +37,14 @@ const SHAPE_LONG = new Set([
   "--files",
   "--type-list",
   "--passthru",
+  "--pretty",
+  "--quiet",
   "--after-context",
   "--before-context",
   "--context",
 ]);
-const SHAPE_SHORT = new Set(["l", "L", "c", "N", "I", "0", "A", "B", "C"]);
+// -p is --pretty (implies --heading); -q prints nothing, which would read as "no matches".
+const SHAPE_SHORT = new Set(["l", "L", "c", "N", "I", "0", "p", "q", "A", "B", "C"]);
 /** Short rg flags that take a value: the rest of a cluster after one of these is that value. */
 const VALUED_SHORT = new Set(["A", "B", "C", "d", "e", "E", "f", "g", "j", "m", "M", "r", "t", "T"]);
 /** Long rg flags that take a value; written `--flag value`, the value is the next argument. */
