@@ -37,10 +37,10 @@ The library is distributed as IIFE and exposes a global `GrafanaFaroWebSdk`:
 
 ```html
 <!-- Web SDK -->
-<script src="https://unpkg.com/@grafana/faro-web-sdk@latest/dist/library/faro-web-sdk.iife.js"></script>
+<script src="https://unpkg.com/@grafana/faro-web-sdk@latest/dist/bundle/faro-web-sdk.iife.js"></script>
 
 <!-- Web Tracing (optional) -->
-<script src="https://unpkg.com/@grafana/faro-web-tracing@latest/dist/library/faro-web-tracing.iife.js"></script>
+<script src="https://unpkg.com/@grafana/faro-web-tracing@latest/dist/bundle/faro-web-tracing.iife.js"></script>
 
 <script>
   const { initializeFaro, getWebInstrumentations } = GrafanaFaroWebSdk;

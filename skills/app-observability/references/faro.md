@@ -34,7 +34,7 @@ faro.api.pushEvent('button_click', { button: 'checkout' });
 ## CDN setup
 
 ```html
-<script src="https://unpkg.com/@grafana/faro-web-sdk@latest/dist/library/faro-web-sdk.iife.js"></script>
+<script src="https://unpkg.com/@grafana/faro-web-sdk@latest/dist/bundle/faro-web-sdk.iife.js"></script>
 <script>
   const { initializeFaro, getWebInstrumentations } = GrafanaFaroWebSdk;
   initializeFaro({
