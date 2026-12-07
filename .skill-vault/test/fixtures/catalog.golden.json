@@ -3466,6 +3466,17 @@
    "error": null
   },
   {
+   "key": "clerk-setup",
+   "name": "clerk-setup",
+   "description": "Set up Clerk authentication in any project with the Clerk plugin, the Clerk CLI, and official framework quickstarts. Use when adding Clerk, initializing Clerk, scaffolding a new app with Clerk, or migrating an existing authentication system to Clerk.",
+   "directory": "skills/clerk-setup",
+   "category": "security-auditing",
+   "claude_enabled": null,
+   "codex_enabled": null,
+   "state": "local",
+   "error": null
+  },
+  {
    "key": "clickhouse-architecture-advisor",
    "name": "clickhouse-architecture-advisor",
    "description": "Use when designing ClickHouse architectures, selecting between ingestion or modeling patterns, or translating best practices into workload-specific system designs. Complements clickhouse-best-practices with decision frameworks and explicit provenance labels.",
@@ -4505,6 +4516,17 @@
    "description": "Convert .NET projects and solutions (.sln, .slnx) to NuGet Central Package Management (CPM) using Directory.Packages.props. USE FOR: converting to CPM, centralizing or aligning NuGet package versions across multiple projects, inlining MSBuild version properties from Directory.Build.props into Directory.Packages.props, resolving version conflicts or mismatches across a solution or repository, updating or bumping or syncing package versions across projects. Also activate when packages are out of sync, drifting, or inconsistent -- even without the user mentioning CPM. Provides baseline build capture, version conflict resolution, build validation with binlog comparison, and a structured post-conversion report. DO NOT USE FOR: packages.config projects (must migrate to PackageReference first) or repositories that already have CPM fully enabled.",
    "directory": "skills/convert-to-cpm",
    "category": "dotnet-development",
+   "claude_enabled": null,
+   "codex_enabled": null,
+   "state": "local",
+   "error": null
+  },
+  {
+   "key": "convex-expert",
+   "name": "convex-expert",
+   "description": "Convex backend specialist. Use this agent for any code inside a `convex/` directory \u2014 function definitions, schemas, indexes, queries, mutations, actions, HTTP endpoints, cron jobs, file storage, auth wiring, and component installation. Knows the object-form function syntax, validator patterns, resource limits, and component ecosystem that generic Claude routinely gets wrong.",
+   "directory": "skills/convex-expert",
+   "category": "hosting-edge-platforms",
    "claude_enabled": null,
    "codex_enabled": null,
    "state": "local",
@@ -21819,6 +21841,17 @@
    "description": "Syzkaller syzlang syntax basics for describing ioctl syscalls",
    "directory": "skills/syzlang-ioctl-basics",
    "category": "security-auditing",
+   "claude_enabled": null,
+   "codex_enabled": null,
+   "state": "local",
+   "error": null
+  },
+  {
+   "key": "tailscale",
+   "name": "tailscale",
+   "description": "Guide for installing, configuring, and managing Tailscale, headscale, and the Tailscale product family. Covers core mesh VPN (exit nodes, subnet routers, access controls, SSH, MagicDNS), Docker and Kubernetes integration, CI/CD pipelines, ephemeral nodes, infrastructure access, site-to-site networking, app connectors, Aperture (AI/LLM gateway for governance, cost control, usage visibility), device posture, MDM, SCIM provisioning, SSH and kubectl session recording, tsrecorder, Taildrop, Tailscale Serve, Funnel, and building Go applications that embed Tailscale via the tsnet library. Use when someone asks about Tailscale networking, mesh VPN, VPN replacement, containers, Kubernetes operator, CI/CD runners, device management, session recording, audit logging, LLM API access, AI cost control, file sharing, exposing internal services, or writing a Go program that joins a tailnet as its own device \u2014 even when they describe the scenario without naming the product.",
+   "directory": "skills/tailscale",
+   "category": "cloud-devops",
    "claude_enabled": null,
    "codex_enabled": null,
    "state": "local",
