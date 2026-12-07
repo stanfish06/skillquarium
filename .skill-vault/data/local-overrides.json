@@ -4032,6 +4032,15 @@
       "replace": "## Basic Usage\n\nUse Node's `IncomingMessage` / `ServerResponse` handler contract. `serve(handler)`\nreturns a request listener; attach it to an HTTP server and start listening:\n\n```js\n// server.js\nconst { createServer } = require('node:http')\nconst { serve } = require('micro')\n\nconst handler = (req, res) => 'Hello, World!'\nconst server = createServer(serve(handler))\nserver.listen(3000, '127.0.0.1')\n```\n\nRun the programmatic server with:\n\n```bash\nnode server.js\n```\n\nOr export a Node handler for the Micro CLI:\n\n```js\n// index.js\nmodule.exports = (req, res) => {\n  res.end('Hello, World!')\n}\n```\n\nRun the exported handler with:\n\n```bash\nnpx micro index.js\n```\n"
     }
   ],
+  "migrate-xunit-to-xunit-v3": [
+    {
+      "id": "library-projects-use-extensibility-core",
+      "issue": 1114,
+      "source": "dotnet/skills",
+      "find": "    - `xunit.extensibility.core` and `xunit.extensibility.execution` → `xunit.v3.extensibility.core` (if both are referenced in a project consolidate to only a single entry as the two packages are merged)\n\n2. Query",
+      "replace": "    - `xunit.extensibility.core` and `xunit.extensibility.execution` → `xunit.v3.extensibility.core` (if both are referenced in a project consolidate to only a single entry as the two packages are merged)\n\n    The `xunit` → `xunit.v3` and `xunit.core` → `xunit.v3.core` mappings apply only to runnable test projects. Both packages bring in a build target that fails any project whose `OutputType` is not `Exe` (\"If this is not a test project, reference xunit.v3.extensibility.core instead\"). For a test library (shared test-support or extension code that stays a library, including `netstandard2.0`), replace `xunit`/`xunit.core` with `xunit.v3.extensibility.core`, plus `xunit.v3.assert` only if it uses `Assert` and `xunit.analyzers` only if it needs the analyzers. Every runnable test project that consumes such a library must reference `xunit.v3` directly; it no longer gets the framework through the library.\n\n2. Query"
+    }
+  ],
   "landing-page-design": [
     {
       "id": "narrow-description",
