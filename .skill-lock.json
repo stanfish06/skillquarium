@@ -13098,6 +13098,42 @@
       "skillFolderHash": "a869ca83270acf031ebb8ffff4b664d62d5d9b0f",
       "installedAt": "2026-12-07T14:50:53.752Z",
       "updatedAt": "2026-12-07T14:50:53.752Z"
+    },
+    "cypress-author": {
+      "source": "cypress-io/ai-toolkit",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cypress-io/ai-toolkit.git",
+      "skillPath": "skills/cypress-author/SKILL.md",
+      "skillFolderHash": "e19b10393ab54d2470fe86ed48b5e7598e365370",
+      "installedAt": "2026-12-07T14:52:48.597Z",
+      "updatedAt": "2026-12-07T14:52:48.597Z"
+    },
+    "nx-workspace": {
+      "source": "nrwl/nx-ai-agents-config",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/nrwl/nx-ai-agents-config.git",
+      "skillPath": "skills/nx-workspace/SKILL.md",
+      "skillFolderHash": "3046585aae6baaf7d6e7f436aeb37908df733535",
+      "installedAt": "2026-12-07T14:52:50.184Z",
+      "updatedAt": "2026-12-07T14:52:50.184Z"
+    },
+    "upstash-redis-js": {
+      "source": "upstash/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/upstash/skills.git",
+      "skillPath": "skills/upstash-redis-js/SKILL.md",
+      "skillFolderHash": "50c6d723f572314d3b36a3b368d02596f4e3865a",
+      "installedAt": "2026-12-07T14:52:51.963Z",
+      "updatedAt": "2026-12-07T14:52:51.963Z"
+    },
+    "upstash-qstash-js": {
+      "source": "upstash/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/upstash/skills.git",
+      "skillPath": "skills/upstash-qstash-js/SKILL.md",
+      "skillFolderHash": "854d4b5bc1be1b2d08efab7a0d91073e185c9ced",
+      "installedAt": "2026-12-07T14:52:53.305Z",
+      "updatedAt": "2026-12-07T14:52:53.305Z"
     }
   },
   "dismissed": {
