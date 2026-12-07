@@ -270,8 +270,13 @@ This skill helps medical device manufacturers prepare comprehensive documentatio
 
 **What is an MDF:**
 - File for each medical device type or family
-- Replaces separate DHF, DMR, DHR (per FDA QMSR harmonization)
-- Contains all documentation about the device
+- Under FDA's QMSR, holds the former DMR content (product specifications; manufacturing,
+  measuring, monitoring and servicing procedures; installation requirements). It does not
+  absorb the former DHF (now the design and development file, Clause 7.3.10) or DHR (now the
+  medical device or batch record, Clause 7.5.1); see the QMSR final rule, 89 FR 7496,
+  7507-7508, response to Comment 31
+- Contains or references the documents listed below; it can reference other records
+  rather than duplicate them
 
 **Required contents per ISO 13485 Clause 4.2.3:**
 
@@ -430,7 +435,9 @@ This skill helps medical device manufacturers prepare comprehensive documentatio
 1. **Explain changes:**
    - FDA 21 CFR Part 820 harmonized with ISO 13485
    - Now called QMSR (effective Feb 2, 2026)
-   - Key change: Medical Device File replaces DHF/DMR/DHR
+   - Key change: the DMR, DHF and DHR record types and terms are not retained; FDA maps
+     their content to separate ISO 13485 records: DMR → Medical Device File (4.2.3),
+     DHF → design and development file (7.3.10), DHR → medical device or batch record (7.5.1)
 
 2. **Review current documentation:**
    - Identify documents referencing QSR
@@ -439,14 +446,15 @@ This skill helps medical device manufacturers prepare comprehensive documentatio
 
 3. **Update strategy:**
    - Update references from QSR to QMSR
-   - Consolidate DHF/DMR/DHR into Medical Device Files
+   - Map each legacy file to its ISO 13485 record (DMR → MDF, DHF → design and development
+     file, DHR → device or batch records); keep design and production history out of the MDF
    - Add any missing ISO 13485 requirements
    - Maintain backward compatibility during transition
 
 4. **Create transition plan:**
    - Update Quality Manual
    - Update MDF procedure
-   - Reorganize device history files
+   - Cross-reference legacy DMR/DHF/DHR names to the new records where they are kept during transition
    - Train personnel on changes
 
 ### Scenario 5: Preparing for Certification Audit

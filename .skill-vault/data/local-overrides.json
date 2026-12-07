@@ -10303,6 +10303,52 @@
       "replace": "Use when designing a chart, map, plot or dashboard (D3, ggplot2, Matplotlib, geopandas, plotly, Vega…) where published examples would help choose its form, annotation, palette or layout. Searches"
     }
   ],
+  "iso-13485-certification": [
+    {
+      "id": "qmsr-mdf-scope",
+      "issue": 1329,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "- Replaces separate DHF, DMR, DHR (per FDA QMSR harmonization)\n- Contains all documentation about the device\n",
+      "replace": "- Under FDA's QMSR, holds the former DMR content (product specifications; manufacturing,\n  measuring, monitoring and servicing procedures; installation requirements). It does not\n  absorb the former DHF (now the design and development file, Clause 7.3.10) or DHR (now the\n  medical device or batch record, Clause 7.5.1); see the QMSR final rule, 89 FR 7496,\n  7507-7508, response to Comment 31\n- Contains or references the documents listed below; it can reference other records\n  rather than duplicate them\n"
+    },
+    {
+      "id": "qmsr-scenario-key-change",
+      "issue": 1329,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "   - Key change: Medical Device File replaces DHF/DMR/DHR\n",
+      "replace": "   - Key change: the DMR, DHF and DHR record types and terms are not retained; FDA maps\n     their content to separate ISO 13485 records: DMR → Medical Device File (4.2.3),\n     DHF → design and development file (7.3.10), DHR → medical device or batch record (7.5.1)\n"
+    },
+    {
+      "id": "qmsr-scenario-map-not-consolidate",
+      "issue": 1329,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "   - Consolidate DHF/DMR/DHR into Medical Device Files\n",
+      "replace": "   - Map each legacy file to its ISO 13485 record (DMR → MDF, DHF → design and development\n     file, DHR → device or batch records); keep design and production history out of the MDF\n"
+    },
+    {
+      "id": "qmsr-scenario-cross-reference",
+      "issue": 1329,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "find": "   - Reorganize device history files\n",
+      "replace": "   - Cross-reference legacy DMR/DHF/DHR names to the new records where they are kept during transition\n"
+    },
+    {
+      "id": "qmsr-requirements-mapping",
+      "issue": 1329,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/iso-13485-requirements.md",
+      "find": "- Medical Device File (MDF) replaces separate DHF, DMR, and DHR\n- Organizations should prepare for transition to unified documentation approach\n",
+      "replace": "- The QS regulation's DMR, DHF and DHR record types and terms are not retained; FDA maps their\n  content to ISO 13485 records (QMSR final rule, 89 FR 7496, 7507-7508, response to Comment 31):\n  - Former DMR content (product specifications; procedures for manufacturing, measuring,\n    monitoring and servicing; installation requirements) → Medical Device File (Clause 4.2.3)\n  - Former DHF → design and development file (Clause 7.3.10)\n  - Former DHR → medical device or batch record (Clause 7.5.1)\n- These stay separate records. Where legacy file names are kept during transition,\n  cross-reference them to the ISO 13485 records\n"
+    },
+    {
+      "id": "qmsr-mandatory-docs-mapping",
+      "issue": 1329,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/mandatory-documents.md",
+      "find": "## Transition to Medical Device File (MDF)\n\nWith FDA QMSR harmonization (effective February 2, 2026), organizations should prepare for transitioning from separate files to a unified Medical Device File (MDF) that replaces:\n- **DHF** (Design History File)\n- **DMR** (Device Master Record)\n- **DHR** (Device History Record)\n\nThe MDF approach aligns with ISO 13485:2016 requirements and provides a more unified documentation structure.",
+      "replace": "## Transition from DMR/DHF/DHR under FDA QMSR\n\nThe QMSR (effective February 2, 2026) does not retain the QS regulation's DMR, DHF and DHR record types. FDA maps their content to separate ISO 13485 records, not to a single unified file (QMSR final rule, 89 FR 7496, 7507-7508, response to Comment 31):\n- **DMR** (Device Master Record) → **Medical Device File** (Clause 4.2.3): product specifications; procedures for manufacturing, measuring, monitoring and servicing; installation requirements. The final design output in the design and development file is its starting point.\n- **DHF** (Design History File) → **design and development file** (Clause 7.3.10): contains or references the records needed to show compliance with design and development requirements.\n- **DHR** (Device History Record) → **medical device or batch record** (Clause 7.5.1).\n\nKeep these records distinct. Where legacy file names are retained during transition, cross-reference them to the ISO 13485 records."
+    }
+  ],
   "ios-debugger-agent": [
     {
       "id": "mobilebuildmcp-description",
