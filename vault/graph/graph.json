@@ -1,32 +1,32 @@
 {
  "schema_version": 1,
  "metrics": {
-  "skills": 2284,
+  "skills": 2286,
   "expert_profiles": 503,
-  "nodes": 2357,
-  "edges": 17128,
+  "nodes": 2359,
+  "edges": 17136,
   "generic_names_blocked": 32,
-  "tier1_edges": 5103,
+  "tier1_edges": 5105,
   "tier2_edges": 805,
-  "alias_edges": 4769,
+  "alias_edges": 4770,
   "discipline_edges": 599,
   "ambiguous_aliases": 36,
   "artifact_edges": 544,
   "asserted_edges": 0,
   "recipes": 7,
   "observations": 0,
-  "mean_skill_degree": 5.95,
+  "mean_skill_degree": 5.94,
   "median_skill_degree": 4,
-  "orphan_count": 124,
-  "orphan_rate": 0.0543,
+  "orphan_count": 125,
+  "orphan_rate": 0.0547,
   "by_provenance": {
-   "EXTRACTED": 16342,
+   "EXTRACTED": 16350,
    "ASSERTED": 668,
    "INFERRED": 118
   },
   "by_relation": {
-   "in_domain": 2284,
-   "references": 13514,
+   "in_domain": 2286,
+   "references": 13520,
    "in_discipline": 599,
    "touches": 544,
    "has_step": 69,
@@ -9587,6 +9587,36 @@
    "source": "skills/efo-ontology-skill/SKILL.md",
    "aliases": [
     "efo ontology skill"
+   ],
+   "uses": 0,
+   "successes": 0,
+   "success_rate": null,
+   "last_used": null,
+   "deprecated": false
+  },
+  {
+   "id": "elasticsearch-esql",
+   "type": "Skill",
+   "label": "elasticsearch-esql",
+   "description": "> Execute ES|QL (Elasticsearch Query Language) queries, use when the user wants to query Elasticsearch data, analyze logs, aggregate metrics, explore data, or create charts and dashboards from ES|QL results.",
+   "source": "skills/elasticsearch-esql/SKILL.md",
+   "aliases": [
+    "elasticsearch esql"
+   ],
+   "uses": 0,
+   "successes": 0,
+   "success_rate": null,
+   "last_used": null,
+   "deprecated": false
+  },
+  {
+   "id": "elasticsearch-index-design",
+   "type": "Skill",
+   "label": "elasticsearch-index-design",
+   "description": "> Design and review Elasticsearch index mappings for stated access patterns: correct field types, text+keyword multi-fields, doc_values tuning, mapping-explosion avoidance, and explicit shard settings. Use when creating a new index, reviewing a mapping for storage or query performance, fixing wrong field types, or when the user asks which type to use for search, filter, sort, or aggregation on a field.",
+   "source": "skills/elasticsearch-index-design/SKILL.md",
+   "aliases": [
+    "elasticsearch index design"
    ],
    "uses": 0,
    "successes": 0,
@@ -74449,6 +74479,51 @@
    "status": "accepted"
   },
   {
+   "src": "elasticsearch-esql",
+   "rel": "in_domain",
+   "dst": "domain:analytics-engineering",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "elasticsearch-esql",
+   "rel": "references",
+   "dst": "grafana-oss",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of grafana-oss appears in elasticsearch-esql/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "elasticsearch-esql",
+   "rel": "references",
+   "dst": "prometheus",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "prometheus named in elasticsearch-esql/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "elasticsearch-esql",
+   "rel": "references",
+   "dst": "promql",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "promql named in elasticsearch-esql/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "elasticsearch-index-design",
+   "rel": "in_domain",
+   "dst": "domain:analytics-engineering",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
    "src": "electric-machines-engineer",
    "rel": "in_discipline",
    "dst": "discipline:engineering-technology",
@@ -89980,6 +90055,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "curated alias of grafana-oss appears in dpm-finder/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "grafana-oss",
+   "rel": "references",
+   "dst": "elasticsearch-esql",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of grafana-oss appears in elasticsearch-esql/SKILL.md",
    "status": "accepted"
   },
   {
@@ -137784,6 +137868,15 @@
   {
    "src": "prometheus",
    "rel": "references",
+   "dst": "elasticsearch-esql",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "prometheus named in elasticsearch-esql/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "prometheus",
+   "rel": "references",
    "dst": "fleet-management",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -138274,6 +138367,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "promql named in database-observability/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "promql",
+   "rel": "references",
+   "dst": "elasticsearch-esql",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "promql named in elasticsearch-esql/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -188958,6 +189060,7 @@
   "dotnet-pinvoke",
   "earnings-prep",
   "edit-article",
+  "elasticsearch-index-design",
   "encode-skill",
   "epigraphdb-skill",
   "eqtl-catalogue-skill",
