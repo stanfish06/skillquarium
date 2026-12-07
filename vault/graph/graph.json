@@ -15182,7 +15182,7 @@
    "id": "ios-debugger-agent",
    "type": "Skill",
    "label": "ios-debugger-agent",
-   "description": "Build, run, and debug iOS apps on Simulator with XcodeBuildMCP. Use when launching an app, inspecting simulator UI or logs, or diagnosing runtime behavior.",
+   "description": "Build, run, and debug iOS apps on Simulator with MobileBuildMCP (formerly XcodeBuildMCP). Use when launching an app, inspecting simulator UI or logs, or diagnosing runtime behavior.",
    "source": "skills/ios-debugger-agent/SKILL.md",
    "aliases": [
     "ios debugger agent"

@@ -14,7 +14,7 @@ created: 2026-08-07
 # ios-debugger-agent
 
 > [!info] What it does
-> Build, run, and debug iOS apps on Simulator with XcodeBuildMCP. Use when launching an app, inspecting simulator UI or logs, or diagnosing runtime behavior.
+> Build, run, and debug iOS apps on Simulator with MobileBuildMCP (formerly XcodeBuildMCP). Use when launching an app, inspecting simulator UI or logs, or diagnosing runtime behavior.
 
 **Source:** [skills/ios-debugger-agent/SKILL.md](../../../skills/ios-debugger-agent/SKILL.md)  ·  **Domain:** [Mobile & Native App Development](../../maps/mobile-native-dev.md)  ·  **Table:** [skills.base](../../skills.base)  ·  **Index:** [Skills Index](../../index.md)
 
