@@ -10,7 +10,7 @@ Troubleshooting guide for Zoom RTMS.
 | Duplicate connections | Slow webhook response | Respond 200 immediately |
 | No data received | Wrong media type | Check media_type bitmask |
 | Connection closes | Missing heartbeat | Respond to msg_type 12 |
-| Segmentation fault | Old Node.js | Upgrade to 20.3.0+ |
+| Segmentation fault | Old Node.js | Upgrade to 22.20.0+ or 24.5.0+ |
 
 ## Connection Issues
 
@@ -250,7 +250,7 @@ Treat `STREAM_CLOSE_RESP` as acknowledgement, then continue with local cleanup.
 
 **Problem**: App crashes with segmentation fault
 
-**Cause**: Node.js version < 20.3.0
+**Cause**: Node.js older than 22.20.0, or 24.0-24.4 (`@zoom/rtms` supports 22.20.0+, 24.5.0+, and 26). On Linux, a Node.js without OpenSSL 3.5+ makes `join()` throw an error naming the required versions.
 
 **Solution**:
 ```bash

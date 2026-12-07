@@ -41,7 +41,7 @@ rtms.onWebhookEvent(({ event, payload }) => {
     }
   });
 
-  client.onAudioData((buffer, timestamp, metadata) => {
+  client.onAudioData((buffer, size, timestamp, metadata) => {
     // Send audio to Deepgram
     connection.send(buffer);
   });
@@ -86,7 +86,7 @@ rtms.onWebhookEvent(({ event, payload }) => {
     }
   });
 
-  client.onAudioData((buffer, timestamp, metadata) => {
+  client.onAudioData((buffer, size, timestamp, metadata) => {
     transcriber.sendAudio(buffer);
   });
 
@@ -121,7 +121,7 @@ rtms.onWebhookEvent(({ event, payload }) => {
     channel: 1         // Mono
   });
 
-  client.onAudioData(async (buffer, timestamp, metadata) => {
+  client.onAudioData(async (buffer, size, timestamp, metadata) => {
     // Accumulate audio
     audioBuffer = Buffer.concat([audioBuffer, buffer]);
 
@@ -156,7 +156,7 @@ rtms.onWebhookEvent(({ event, payload }) => {
 
   const client = new rtms.Client();
 
-  client.onTranscriptData((buffer, timestamp, metadata) => {
+  client.onTranscriptData((buffer, size, timestamp, metadata) => {
     const text = buffer.toString('utf8');
     transcripts.push({
       speaker: metadata.userName,
@@ -257,7 +257,7 @@ rtms.onWebhookEvent(({ event, payload }) => {
   const client = new rtms.Client();
   let recentTranscripts = [];
 
-  client.onTranscriptData(async (buffer, timestamp, metadata) => {
+  client.onTranscriptData(async (buffer, size, timestamp, metadata) => {
     const text = buffer.toString('utf8');
     recentTranscripts.push(text);
 
@@ -310,7 +310,7 @@ rtms.onWebhookEvent(({ event, payload }) => {
     duration: 20       // 20ms chunks
   });
 
-  client.onAudioData((buffer, timestamp, metadata) => {
+  client.onAudioData((buffer, size, timestamp, metadata) => {
     if (lastTimestamp !== null) {
       const gap = timestamp - lastTimestamp;
 
@@ -373,7 +373,7 @@ rtms.onWebhookEvent(({ event, payload }) => {
   let srtIndex = 1;
   let startTimestamp = null;
 
-  client.onTranscriptData((buffer, timestamp, metadata) => {
+  client.onTranscriptData((buffer, size, timestamp, metadata) => {
     const text = buffer.toString('utf8');
     const userName = metadata.userName;
 
