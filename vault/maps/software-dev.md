@@ -115,7 +115,7 @@ created: 2026-06-13
 - [prisma-database-setup](../notes/software-dev/prisma-database-setup.md) — Deprecated compatibility name for prisma-orm-setup
 - [prisma-driver-adapter-implementation](../notes/software-dev/prisma-driver-adapter-implementation.md) — Required reference for Prisma ORM 7 SQL driver adapter work
 - [prisma-mongodb-upgrade](../notes/software-dev/prisma-mongodb-upgrade.md) — Decision and migration guide for Prisma ORM MongoDB projects on v6, which have no upgrade path to v7
-- [prisma-orm-setup](../notes/software-dev/prisma-orm-setup.md) — Set up Prisma ORM in an application, connect its database, or troubleshoot the connection of an existing Prisma 6, 7, or 8 app
+- [prisma-orm-setup](../notes/software-dev/prisma-orm-setup.md) — Set up Prisma ORM in an application, connect its database, or troubleshoot the connection of an existing Prisma 6, 7, or 8 app, including a `DATABASE_URL` that is missing, a...
 - [prisma-postgres](../notes/software-dev/prisma-postgres.md) — Deprecated compatibility name for prisma-postgres-setup
 - [prisma-postgres-setup](../notes/software-dev/prisma-postgres-setup.md) — Obtain or reuse a Prisma Postgres database and connect an application
 - [prisma-postgres-upgrade](../notes/software-dev/prisma-postgres-upgrade.md) — Upgrade a PostgreSQL app from Prisma ORM 6 or 7 straight to Prisma 8 in one pass, keeping the existing schema.prisma, database and data

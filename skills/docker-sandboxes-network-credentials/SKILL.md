@@ -115,10 +115,11 @@ Do not use this skill when:
   the matching kit/binding declares.
   ```bash
   sbx secret set github                       # interactive prompt
-  printf '%s' 'YOUR_ANTHROPIC_API_KEY' | sbx secret set anthropic
   ```
-  Prefer the interactive prompt so the value never lands in shell history.
-  The user supplies the value; never read it from their environment, files,
+  Prefer the interactive prompt so the value never lands in shell history,
+  and have the user run it in their own terminal. The user supplies the
+  value; never put it in a command you run (it would pass through your
+  context and transcript), and never read it from their environment, files,
   or other tools' credential stores on their behalf.
   **Storing a secret does not grant network access.** Egress is governed
   separately by `sbx policy`; check the target domain in the intended scope
@@ -176,8 +177,11 @@ Do not use this skill when:
   to pull private template images and kit artifacts. **Unlike service
   secrets, registry credentials are host-only by default: they authenticate
   pulls on the host and are never injected into any sandbox.**
+  `--registry` only reads the token from stdin, so hand the command to the
+  user to run in their own terminal; `read -rs` (bash/zsh) keeps the token
+  off screen and out of shell history:
   ```bash
-  printf '%s' 'YOUR_REGISTRY_TOKEN' | sbx secret set --registry ghcr.io --password-stdin
+  read -rs REGISTRY_TOKEN && printf '%s' "$REGISTRY_TOKEN" | sbx secret set --registry ghcr.io --password-stdin; unset REGISTRY_TOKEN
   ```
 - **`--all-sandboxes` and `--sandbox` widen this differently — do not
   confuse them:**
@@ -188,8 +192,8 @@ Do not use this skill when:
     only**.
   - Neither flag: host-pulls-only, injected nowhere.
   ```bash
-  printf '%s' 'YOUR_REGISTRY_TOKEN' | sbx secret set --all-sandboxes --registry ghcr.io --password-stdin
-  printf '%s' 'YOUR_REGISTRY_TOKEN' | sbx secret set --sandbox my-sandbox --registry ghcr.io --password-stdin
+  read -rs REGISTRY_TOKEN && printf '%s' "$REGISTRY_TOKEN" | sbx secret set --all-sandboxes --registry ghcr.io --password-stdin; unset REGISTRY_TOKEN
+  read -rs REGISTRY_TOKEN && printf '%s' "$REGISTRY_TOKEN" | sbx secret set --sandbox my-sandbox --registry ghcr.io --password-stdin; unset REGISTRY_TOKEN
   ```
 - For a registry whose Bearer auth endpoint lives on a different hostname
   than the registry itself, pass `--registry-auth-endpoint` naming the exact

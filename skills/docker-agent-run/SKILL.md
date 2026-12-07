@@ -92,6 +92,11 @@ Do not use this skill when:
   docker agent alias add code myorg/notion-expert
   docker agent run code
   ```
+- A registry reference (`myorg/coder`) runs its publisher's config: its
+  instructions, toolsets, MCP servers and commands. For an agent someone
+  else publishes, have the user review it first (`docker agent share pull`,
+  see `docker-agent-deploy`) and pin it to a digest (`name@sha256:...`) so
+  the reviewed version is the one that runs.
 - For a local run with no agent argument, `docker agent run` discovers
   `docker-agent.yaml`, then `docker-agent.yml`, then `docker-agent.hcl` in
   the current directory (first match wins). Only if none exists does it

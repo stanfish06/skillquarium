@@ -4,9 +4,9 @@
   "skills": 2277,
   "expert_profiles": 503,
   "nodes": 2350,
-  "edges": 17089,
+  "edges": 17091,
   "generic_names_blocked": 32,
-  "tier1_edges": 5090,
+  "tier1_edges": 5091,
   "tier2_edges": 805,
   "alias_edges": 4762,
   "discipline_edges": 599,
@@ -20,13 +20,13 @@
   "orphan_count": 122,
   "orphan_rate": 0.0536,
   "by_provenance": {
-   "EXTRACTED": 16303,
+   "EXTRACTED": 16305,
    "ASSERTED": 668,
    "INFERRED": 118
   },
   "by_relation": {
    "in_domain": 2277,
-   "references": 13482,
+   "references": 13484,
    "in_discipline": 599,
    "touches": 544,
    "has_step": 69,
@@ -24020,7 +24020,7 @@
    "id": "prisma-orm-setup",
    "type": "Skill",
    "label": "prisma-orm-setup",
-   "description": "Set up Prisma ORM in an application, connect its database, or troubleshoot the connection of an existing Prisma 6, 7, or 8 app. Defaults new applications to Prisma ORM 8 and loads the package-owned prisma-8 skill; keeps existing Prisma 6/7 apps on their version with provider references for PostgreSQL, MySQL, SQLite, SQL Server, CockroachDB, MongoDB, and Prisma Postgres.",
+   "description": "Set up Prisma ORM in an application, connect its database, or troubleshoot the connection of an existing Prisma 6, 7, or 8 app, including a `DATABASE_URL` that is missing, a placeholder, or unreachable. Defaults new applications to Prisma ORM 8 and loads the package-owned prisma-8 skill; keeps existing Prisma 6/7 apps on their version with provider references for PostgreSQL, MySQL, SQLite, SQL Server, CockroachDB, MongoDB, and Prisma Postgres.",
    "source": "skills/prisma-orm-setup/SKILL.md",
    "aliases": [
     "prisma orm setup"
@@ -65411,6 +65411,15 @@
   {
    "src": "databricks-genie-agents",
    "rel": "references",
+   "dst": "gmail",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "gmail named in databricks-genie-agents/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "databricks-genie-agents",
+   "rel": "references",
    "dst": "google-drive",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -88428,6 +88437,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "curated alias of alerting-irm appears in gmail/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "gmail",
+   "rel": "references",
+   "dst": "databricks-genie-agents",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "gmail named in databricks-genie-agents/SKILL.md body",
    "status": "accepted"
   },
   {

@@ -77,6 +77,7 @@ docker compose build
 docker compose up -d
 docker compose ps   # All services should show "healthy" or "running"
 
-# Clean up
-docker compose down -v
+# Clean up (keeps named volumes such as the database's data; `down -v` would
+# delete them irreversibly, so add it only with the user's explicit confirmation)
+docker compose down
 ```
