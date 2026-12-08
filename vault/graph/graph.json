@@ -4,10 +4,10 @@
   "skills": 2286,
   "expert_profiles": 503,
   "nodes": 2359,
-  "edges": 17135,
+  "edges": 17127,
   "generic_names_blocked": 32,
-  "tier1_edges": 5105,
-  "tier2_edges": 805,
+  "tier1_edges": 5102,
+  "tier2_edges": 804,
   "alias_edges": 4770,
   "discipline_edges": 599,
   "ambiguous_aliases": 36,
@@ -20,13 +20,13 @@
   "orphan_count": 125,
   "orphan_rate": 0.0547,
   "by_provenance": {
-   "EXTRACTED": 16349,
+   "EXTRACTED": 16341,
    "ASSERTED": 668,
    "INFERRED": 118
   },
   "by_relation": {
    "in_domain": 2286,
-   "references": 13518,
+   "references": 13510,
    "in_discipline": 599,
    "touches": 545,
    "has_step": 69,
@@ -7454,7 +7454,7 @@
    "id": "databricks-pipelines",
    "type": "Skill",
    "label": "databricks-pipelines",
-   "description": "Spark Declarative Pipelines (formerly DLT) in Python or SQL: streaming tables, materialized views, expectations, Auto CDC, Auto Loader, and pipeline settings. Also covers continuous mode, run-as, parameters, rewind, views, sinks and ForEachBatch, append flows, pipeline setup, migrating from legacy DLT, cluster keys, streaming state, and dedup or windowed aggregations. Also file ingestion from volumes, cloud storage, SFTP, Google Drive, SharePoint or OneDrive and document parsing; debugging failed, slow, or flaky updates from the update history; migrating dbt or Informatica projects to SDP; authoring community connectors; and Python unit testing and notebook refactoring.",
+   "description": "Spark Declarative Pipelines (formerly DLT) in Python or SQL: streaming tables, materialized views, expectations, Auto CDC, Auto Loader, and pipeline settings. Also covers continuous mode, run-as, parameters, rewind, views, sinks and ForEachBatch, append flows, pipeline setup, migrating from legacy DLT, cluster keys, streaming state, and dedup or windowed aggregations. Also file ingestion from volumes, cloud storage, SFTP, Google Drive, SharePoint or OneDrive and document parsing; debugging failed, slow, or flaky updates from the update history; migrating dbt or Informatica projects to SDP; and Python unit testing and notebook refactoring.",
    "source": "skills/databricks-pipelines/SKILL.md",
    "aliases": [
     "databricks pipelines"
@@ -24361,7 +24361,7 @@
    "id": "promptfoo-provider-setup",
    "type": "Skill",
    "label": "promptfoo-provider-setup",
-   "description": "> Connect Promptfoo to a model, live HTTP API, local Python/JavaScript provider, or app code. Use for request/auth mapping, response parsing, OpenAPI setup, and connection smoke tests. Use promptfoo-evals for broader eval coverage and promptfoo-redteam-setup for attack selection.",
+   "description": "> Connect Promptfoo to a model, live HTTP API, local Python/JavaScript provider, or app code. Use for local-only YAML setup, request/auth mapping, HTTP errors and guardrail flags, response parsing, OpenAPI setup, and connection smoke tests. Use promptfoo-evals for broader eval coverage, promptfoo-redteam-setup for attack selection, and promptfoo-enterprise-target for saving or managing Enterprise team targets.",
    "source": "skills/promptfoo-provider-setup/SKILL.md",
    "aliases": [
     "promptfoo provider setup"
@@ -24391,7 +24391,7 @@
    "id": "promptfoo-redteam-setup",
    "type": "Skill",
    "label": "promptfoo-redteam-setup",
-   "description": "> Create or refine a Promptfoo redteam config and generate probes from target behavior, code, or OpenAPI evidence. Use for purpose, trust boundaries, plugins, strategies, and grading guidance. Use promptfoo-provider-setup for connection work and promptfoo-redteam-run for an existing scan.",
+   "description": "> Create or refine a Promptfoo red team scan from an application, code or docs. Check for promptfoo-enterprise MCP to choose promptfoo-enterprise-target and promptfoo-enterprise-scan-template or local YAML with promptfoo-provider-setup. Use for purpose, trust boundaries, plugins, strategies and probe generation. Use promptfoo-redteam-run to execute an existing scan.",
    "source": "skills/promptfoo-redteam-setup/SKILL.md",
    "aliases": [
     "promptfoo redteam setup"
@@ -37351,15 +37351,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "curated alias of alerting-irm appears in computer-hardware-engineer/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "alerting-irm",
-   "rel": "references",
-   "dst": "core",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of alerting-irm appears in core/SKILL.md",
    "status": "accepted"
   },
   {
@@ -51315,6 +51306,15 @@
   {
    "src": "caveman",
    "rel": "references",
+   "dst": "promptfoo-redteam-setup",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of caveman appears in promptfoo-redteam-setup/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "caveman",
+   "rel": "references",
    "dst": "qa",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -61728,15 +61728,6 @@
   {
    "src": "core",
    "rel": "references",
-   "dst": "alerting-irm",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of alerting-irm appears in core/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "core",
-   "rel": "references",
    "dst": "browser-use",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -61764,24 +61755,6 @@
   {
    "src": "core",
    "rel": "references",
-   "dst": "dogfood",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "dogfood named in core/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "core",
-   "rel": "references",
-   "dst": "electron",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "electron named in core/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "core",
-   "rel": "references",
    "dst": "glycobiologist",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -61804,15 +61777,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "core referenced in code/link context in pavement-engineer/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "core",
-   "rel": "references",
-   "dst": "slack",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "slack named in core/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -72123,15 +72087,6 @@
   {
    "src": "dogfood",
    "rel": "references",
-   "dst": "core",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "dogfood named in core/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "dogfood",
-   "rel": "references",
    "dst": "email",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -74764,15 +74719,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "electron named in connectomics-scientist/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "electron",
-   "rel": "references",
-   "dst": "core",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "electron named in core/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -138255,6 +138201,15 @@
   {
    "src": "promptfoo-redteam-setup",
    "rel": "references",
+   "dst": "caveman",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of caveman appears in promptfoo-redteam-setup/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "promptfoo-redteam-setup",
+   "rel": "references",
    "dst": "llm-agent-security-redteam",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -138277,15 +138232,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "promptfoo-redteam-setup named in promptfoo-redteam-run/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "promptfoo-redteam-setup",
-   "rel": "references",
-   "dst": "verification",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "verification referenced in code/link context in promptfoo-redteam-setup/SKILL.md",
    "status": "accepted"
   },
   {
@@ -163860,15 +163806,6 @@
   {
    "src": "slack",
    "rel": "references",
-   "dst": "core",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "slack named in core/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "slack",
-   "rel": "references",
    "dst": "databricks-genie-agents",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -182998,15 +182935,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "verification referenced in code/link context in phoenix-cli/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "verification",
-   "rel": "references",
-   "dst": "promptfoo-redteam-setup",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "verification referenced in code/link context in promptfoo-redteam-setup/SKILL.md",
    "status": "accepted"
   },
   {

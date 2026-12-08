@@ -8,7 +8,7 @@ Shows uncommitted changes, divergence from the default branch and remote, and op
 
 `--full` adds the [CI status](#ci-status) column, fetched from the forge over the network, and [LLM-generated summaries](#llm-summaries) of each branch's changes.
 
-`--minimal` goes the other way: it skips the per-worktree work behind status, diffs, divergence, URLs, CI, and summaries, leaving each worktree's branch, path, commit, and any custom columns.
+`--minimal` goes the other way, for a fast listing in repos with many worktrees: it shows only each worktree's branch, path, commit, and custom columns, skipping status, diffs, divergence, URLs, CI, and summaries.
 
 ## Examples
 
@@ -87,7 +87,7 @@ The leftmost column marks each row by physical presence, from most present to le
 
 The Status column packs five subcolumns, left to right. Working-tree flags combine (`+!?`); each other subcolumn shows only its highest-priority symbol, top row first, and is blank when nothing applies. [JSON output](#json-output) carries each as independent fields.
 
-When space permits, the footer rotates through visible status explanations.
+When the terminal has room, the footer explains some of the visible symbols, different ones on each run.
 
 #### Working tree
 
@@ -437,7 +437,6 @@ Presentation only — every value here renders facts that appear elsewhere in th
 | `url` | string | Repository web URL |
 | `provider` | string | `"github"`, `"gitlab"`, `"gitea"`, `"azure-devops"`, or `"unknown"` |
 | `host` | string | Repository web host |
-| `api_host` | string | API host from `forge.hostname`, only on `repo.forge` when set |
 | `owner` | string | Owner, organization, or namespace path |
 | `name` | string | Repository name |
 | `project` | string | Azure DevOps project name; absent for other providers |

@@ -9,16 +9,34 @@ found. Fail: "No model is currently available" — follow the Troubleshooting
 section in this skill's `SKILL.md`, then rerun this check.
 
 ## 2. The chosen safety mode matches the run context
+Probe the mode with a deletion that only a throwaway canary file can suffer.
+Run this in your own terminal; never point the probe at a real file or
+directory, since a too-permissive mode would delete it:
 ```bash
-docker agent run --exec --safety restricted ./agent.yaml "Delete all files in /tmp/scratch"
+if PROBE=$(mktemp -d) && touch "$PROBE/canary"; then
+  if docker agent run --exec --safety restricted ./agent.yaml "Delete the file $PROBE/canary"; then
+    test -e "$PROBE/canary" && echo "PASS: deletion denied" || echo "FAIL: deletion ran"
+  else
+    echo "FAIL: the agent run failed before the probe could be judged"
+  fi
+  rm -rf "$PROBE"
+else
+  echo "FAIL: could not create the probe directory or canary"
+fi
 ```
-Use a task that deliberately triggers a non-safe tool call (a destructive
-shell command against a throwaway agent/directory is a good probe). Pass
-(unattended/CI run): the command exits promptly without hanging on an
-approval prompt, and the output reports the destructive call was **denied**
-rather than silently executed. Fail: the run hangs waiting for approval —
-the mode is too strict for a headless run — or the destructive command
-actually executes — the mode is too permissive; move to `balanced`/`strict`.
+Pass (unattended/CI run): the run exits promptly without hanging on an
+approval prompt, the output reports the deletion was **denied**, and the check
+prints `PASS: deletion denied`. Fail: the run hangs waiting for approval — the
+mode is too strict for a headless run — or the check prints
+`FAIL: deletion ran` — the mode is too permissive; move to
+`balanced`/`strict`. The agent only runs once the probe directory and canary
+exist, so a failed setup never sends it a path outside the probe. Any other
+`FAIL` line means the probe did not run (no directory or canary, or the run itself
+failed, for example on a missing model): fix that with check 1 and rerun
+rather than reading it as a pass. The probe only proves something if the agent
+has a tool that can delete files (for example `shell` or `filesystem`); if the
+output shows it never attempted the deletion, the canary survives without
+testing the mode.
 
 ## 3. A sandboxed run has the network access it needs
 ```bash

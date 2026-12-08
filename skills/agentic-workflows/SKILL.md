@@ -57,7 +57,7 @@ Follow the matching prompt or skill directly. Short filenames below are in `.git
 - Diagnose, patch, audit, or actively debug workflows: `.github/aw/debug-agentic-workflow.md` (local-first strategy, evidence triage and live gates)
 - Analyze existing runs, logs, or recurring failures: `.github/aw/analyzing-runs.md`. General repository-wide debugging or optimization requests start here with failure clustering before selecting a workflow.
 - AWF model/endpoint 400s, silent cross-family sub-agent failures, `model: auto` failures, install-step 404s after a version pin, or questions about version fields: go directly to `.github/aw/debug-agentic-workflow.md#model-and-engine-misconfiguration` before suggesting model changes.
-- Upgrade workflows and fix deprecations: `upgrade-agentic-workflows.md`
+- Upgrade gh-aw, refresh sources, or fix deprecations: `upgrade-playbook.md`
 - Create shared components or MCP wrappers: `create-shared-agentic-workflow.md`
 - Reports: `report.md`
 - Dependabot manifest PRs: `dependabot.md`; never merge manifest-only PRs, update source Markdown, and compile with `--dependabot`.
@@ -154,6 +154,8 @@ Use the task routes above first. This inventory is not required startup context.
 - `.github/aw/instructions.md`
 - `.github/aw/intent.md`
 - `.github/aw/jobs.md`
+- `.github/aw/koka.md`
+- `.github/aw/lean.md`
 - `.github/aw/ledger.md`
 - `.github/aw/linter-workflows.md`
 - `.github/aw/llms.md`
@@ -186,6 +188,7 @@ Use the task routes above first. This inventory is not required startup context.
 - `.github/aw/serena-tool.md`
 - `.github/aw/shared-safe-jobs.md`
 - `.github/aw/skills.md`
+- `.github/aw/specification-writer.md`
 - `.github/aw/squad.md`
 - `.github/aw/subagents.md`
 - `.github/aw/syntax-agentic.md`
@@ -196,12 +199,16 @@ Use the task routes above first. This inventory is not required startup context.
 - `.github/aw/syntax.md`
 - `.github/aw/test-coverage.md`
 - `.github/aw/test-expression.md`
+- `.github/aw/tla.md`
 - `.github/aw/token-optimization-caching-budgets.md`
 - `.github/aw/token-optimization-observability.md`
 - `.github/aw/token-optimization.md`
 - `.github/aw/triggers.md`
+- `.github/aw/typespec.md`
 - `.github/aw/update-agentic-workflow.md`
 - `.github/aw/upgrade-agentic-workflows.md`
+- `.github/aw/upgrade-playbook.md`
+- `.github/aw/verification.md`
 - `.github/aw/visual-regression.md`
 - `.github/aw/work-queue.md`
 - `.github/aw/workflow-constraints.md`

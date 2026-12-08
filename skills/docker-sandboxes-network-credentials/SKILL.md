@@ -114,8 +114,17 @@ Do not use this skill when:
   secret; the proxy substitutes the real value on requests to the domains
   the matching kit/binding declares.
   ```bash
-  sbx secret set github                       # interactive prompt
+  sbx secret set github                       # global by default: every sandbox can use it
+  sbx secret set github --sandbox my-sandbox  # scoped to one sandbox
   ```
+  A service secret is **global by default** — available to every sandbox —
+  so add `--sandbox NAME` whenever only one sandbox should authenticate
+  with it; when recommending a scoped secret, say explicitly that without
+  the flag it would be global. And when explaining this flow, qualify the
+  exposure guarantee:
+  sentinel masking keeps the raw value out of the sandbox **unless** the
+  kit uses OAuth passthrough (see below), so never promise unconditionally
+  that the agent cannot see the token.
   Prefer the interactive prompt so the value never lands in shell history,
   and have the user run it in their own terminal. The user supplies the
   value; never put it in a command you run (it would pass through your

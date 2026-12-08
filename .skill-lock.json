@@ -1275,9 +1275,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/agent-browser.git",
       "skillPath": "skill-data/core/SKILL.md",
-      "skillFolderHash": "e18e1dd8ee91cd184dc075c33ce44366fe30cec2",
+      "skillFolderHash": "fd6486af28190bb7fabc77ab263efd952880c22f",
       "installedAt": "2026-06-09T19:25:40.383Z",
-      "updatedAt": "2026-12-06T15:37:59.609Z"
+      "updatedAt": "2026-12-08T18:16:33.736Z"
     },
     "dogfood": {
       "source": "vercel-labs/agent-browser",
@@ -8792,9 +8792,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/max-sixty/worktrunk.git",
       "skillPath": "skills/worktrunk/SKILL.md",
-      "skillFolderHash": "4d96357a6ecb801aaa3a9fd58469c410a488ba77",
+      "skillFolderHash": "5dd2372d79f265d647fc294c7d530ce0016b7be7",
       "installedAt": "2026-08-13T09:15:09.693Z",
-      "updatedAt": "2026-12-06T15:38:22.023Z"
+      "updatedAt": "2026-12-08T18:16:53.355Z"
     },
     "ast-grep": {
       "source": "ast-grep/agent-skill",
@@ -8819,9 +8819,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/github/gh-aw.git",
       "skillPath": ".github/skills/agentic-workflows/SKILL.md",
-      "skillFolderHash": "8e5004517a099d9ff2c46319a0cf80ca3767f4ae",
+      "skillFolderHash": "bb38cf7d6a548ee376e1679f84fadf509cf8af92",
       "installedAt": "2026-08-17T03:21:27.911Z",
-      "updatedAt": "2026-12-07T19:11:33.596Z"
+      "updatedAt": "2026-12-08T18:17:12.667Z"
     },
     "reverse-skill-router": {
       "source": "zhaoxuya520/reverse-skill",
@@ -9536,9 +9536,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/Imbad0202/academic-research-skills.git",
       "skillPath": "academic-paper-reviewer/SKILL.md",
-      "skillFolderHash": "6905f5eadae47890c84c8cb1c7bf97e5a5b6d051",
+      "skillFolderHash": "6378397f7f8a4278a65f2d5da9735c5c43b96475",
       "installedAt": "2026-08-21T01:50:31.549Z",
-      "updatedAt": "2026-12-02T02:15:52.026Z"
+      "updatedAt": "2026-12-08T18:17:15.485Z"
     },
     "academic-pipeline": {
       "source": "Imbad0202/academic-research-skills",
@@ -9554,9 +9554,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/Imbad0202/academic-research-skills.git",
       "skillPath": "deep-research/SKILL.md",
-      "skillFolderHash": "a21bf8cf8c37d683399b7980212fa0a67c6c2ee2",
+      "skillFolderHash": "1d471d04c06a4d345215b6f9f7acc7c39adecddb",
       "installedAt": "2026-08-21T01:50:31.555Z",
-      "updatedAt": "2026-11-27T16:37:27.699Z"
+      "updatedAt": "2026-12-08T18:17:19.606Z"
     },
     "prisma-cli": {
       "source": "prisma/skills",
@@ -10561,9 +10561,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-jobs/SKILL.md",
-      "skillFolderHash": "ed34af6897c9504704967acb74781eb396d68964",
+      "skillFolderHash": "44f4df22242b5480d8eb0dfde81730ed2c71f375",
       "installedAt": "2026-08-23T17:20:36.160Z",
-      "updatedAt": "2026-12-04T14:47:54.615Z"
+      "updatedAt": "2026-12-08T18:17:24.186Z"
     },
     "databricks-lakebase": {
       "source": "databricks/databricks-agent-skills",
@@ -10624,9 +10624,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-pipelines/SKILL.md",
-      "skillFolderHash": "5945bbc75a1d87efbe726097678093caf07a8bb5",
+      "skillFolderHash": "a3bce1206638973befaf00341b392cdba77477e1",
       "installedAt": "2026-08-23T17:20:36.191Z",
-      "updatedAt": "2026-12-07T19:12:01.444Z"
+      "updatedAt": "2026-12-08T18:17:28.486Z"
     },
     "databricks-python-sdk": {
       "source": "databricks/databricks-agent-skills",
@@ -10696,9 +10696,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-zerobus-ingest/SKILL.md",
-      "skillFolderHash": "67e2733065127548e4b52fc05875fb07d35271d5",
+      "skillFolderHash": "9abfa67f01aac40213a5e94b323b447adec18842",
       "installedAt": "2026-08-23T17:20:36.222Z",
-      "updatedAt": "2026-12-04T14:48:00.177Z"
+      "updatedAt": "2026-12-08T18:17:31.082Z"
     },
     "neo4j-agent-memory-skill": {
       "source": "neo4j-contrib/neo4j-skills",
@@ -11283,27 +11283,27 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/promptfoo/promptfoo.git",
       "skillPath": "plugins/promptfoo/skills/promptfoo-provider-setup/SKILL.md",
-      "skillFolderHash": "06256991dcdae90072f28dbc09cf381ff5f45bec",
+      "skillFolderHash": "9b7497b7e93e4da5d853ecde04d861819060883c",
       "installedAt": "2026-08-23T17:22:18.829Z",
-      "updatedAt": "2026-10-10T12:51:37.157Z"
+      "updatedAt": "2026-12-08T18:17:55.077Z"
     },
     "promptfoo-redteam-setup": {
       "source": "promptfoo/promptfoo",
       "sourceType": "github",
       "sourceUrl": "https://github.com/promptfoo/promptfoo.git",
       "skillPath": "plugins/promptfoo/skills/promptfoo-redteam-setup/SKILL.md",
-      "skillFolderHash": "9f3b62975f2a989bc3f0ada651c9c3ba4d6a7ccd",
+      "skillFolderHash": "b16c1512dc123a07cfd00bc1e26ae1062e7fb2c2",
       "installedAt": "2026-08-23T17:22:36.994Z",
-      "updatedAt": "2026-10-10T12:51:41.320Z"
+      "updatedAt": "2026-12-08T18:18:06.036Z"
     },
     "promptfoo-redteam-run": {
       "source": "promptfoo/promptfoo",
       "sourceType": "github",
       "sourceUrl": "https://github.com/promptfoo/promptfoo.git",
       "skillPath": "plugins/promptfoo/skills/promptfoo-redteam-run/SKILL.md",
-      "skillFolderHash": "3941175adac0165014e7bf7ac394c9978292fe52",
+      "skillFolderHash": "39ef3098e9e6237f2ac7fd877b507b1b12d5215e",
       "installedAt": "2026-08-23T17:22:56.025Z",
-      "updatedAt": "2026-10-10T12:51:46.154Z"
+      "updatedAt": "2026-12-08T18:18:14.606Z"
     },
     "browser-use": {
       "source": "browser-use/browser-use",
@@ -11987,18 +11987,18 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/docker/skills.git",
       "skillPath": "skills/docker-agent-run/SKILL.md",
-      "skillFolderHash": "46e4ad37c8fc0c73e18570ddbd07fdc4e55bdf63",
+      "skillFolderHash": "33835c722a02d1d2000f6f125f4af386780f27da",
       "installedAt": "2026-09-25T17:57:41.722Z",
-      "updatedAt": "2026-12-07T19:12:18.772Z"
+      "updatedAt": "2026-12-08T18:18:22.095Z"
     },
     "docker-build-strategies": {
       "source": "docker/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/docker/skills.git",
       "skillPath": "skills/docker-build-strategies/SKILL.md",
-      "skillFolderHash": "635f5972f72a0bb18f4c2176d346ad726cd91308",
+      "skillFolderHash": "ea03a1f11163a5697c301fb1a01ccf4309251f84",
       "installedAt": "2026-09-25T17:57:41.727Z",
-      "updatedAt": "2026-12-07T19:12:19.899Z"
+      "updatedAt": "2026-12-08T18:18:23.504Z"
     },
     "docker-compose-patterns": {
       "source": "docker/skills",
@@ -12059,9 +12059,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/docker/skills.git",
       "skillPath": "skills/docker-sandboxes-network-credentials/SKILL.md",
-      "skillFolderHash": "e0d60e72e20bbc0a7a9ead066bc7c054068b60d2",
+      "skillFolderHash": "7a096e7ea97ef137b8e896fe11bf7eb0c8b02062",
       "installedAt": "2026-09-25T17:57:41.770Z",
-      "updatedAt": "2026-12-07T19:12:25.890Z"
+      "updatedAt": "2026-12-08T18:18:24.796Z"
     },
     "pnpm": {
       "source": "antfu/skills",

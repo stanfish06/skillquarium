@@ -5338,7 +5338,7 @@
   {
    "key": "databricks-pipelines",
    "name": "databricks-pipelines",
-   "description": "Spark Declarative Pipelines (formerly DLT) in Python or SQL: streaming tables, materialized views, expectations, Auto CDC, Auto Loader, and pipeline settings. Also covers continuous mode, run-as, parameters, rewind, views, sinks and ForEachBatch, append flows, pipeline setup, migrating from legacy DLT, cluster keys, streaming state, and dedup or windowed aggregations. Also file ingestion from volumes, cloud storage, SFTP, Google Drive, SharePoint or OneDrive and document parsing; debugging failed, slow, or flaky updates from the update history; migrating dbt or Informatica projects to SDP; authoring community connectors; and Python unit testing and notebook refactoring.",
+   "description": "Spark Declarative Pipelines (formerly DLT) in Python or SQL: streaming tables, materialized views, expectations, Auto CDC, Auto Loader, and pipeline settings. Also covers continuous mode, run-as, parameters, rewind, views, sinks and ForEachBatch, append flows, pipeline setup, migrating from legacy DLT, cluster keys, streaming state, and dedup or windowed aggregations. Also file ingestion from volumes, cloud storage, SFTP, Google Drive, SharePoint or OneDrive and document parsing; debugging failed, slow, or flaky updates from the update history; migrating dbt or Informatica projects to SDP; and Python unit testing and notebook refactoring.",
    "directory": "skills/databricks-pipelines",
    "category": "analytics-engineering",
    "claude_enabled": null,
@@ -17603,7 +17603,7 @@
   {
    "key": "promptfoo-provider-setup",
    "name": "promptfoo-provider-setup",
-   "description": "Connect Promptfoo to a model, live HTTP API, local Python/JavaScript provider, or app code. Use for request/auth mapping, response parsing, OpenAPI setup, and connection smoke tests. Use promptfoo-evals for broader eval coverage and promptfoo-redteam-setup for attack selection.",
+   "description": "Connect Promptfoo to a model, live HTTP API, local Python/JavaScript provider, or app code. Use for local-only YAML setup, request/auth mapping, HTTP errors and guardrail flags, response parsing, OpenAPI setup, and connection smoke tests. Use promptfoo-evals for broader eval coverage, promptfoo-redteam-setup for attack selection, and promptfoo-enterprise-target for saving or managing Enterprise team targets.",
    "directory": "skills/promptfoo-provider-setup",
    "category": "ml-ai",
    "claude_enabled": null,
@@ -17625,7 +17625,7 @@
   {
    "key": "promptfoo-redteam-setup",
    "name": "promptfoo-redteam-setup",
-   "description": "Create or refine a Promptfoo redteam config and generate probes from target behavior, code, or OpenAPI evidence. Use for purpose, trust boundaries, plugins, strategies, and grading guidance. Use promptfoo-provider-setup for connection work and promptfoo-redteam-run for an existing scan.",
+   "description": "Create or refine a Promptfoo red team scan from an application, code or docs. Check for promptfoo-enterprise MCP to choose promptfoo-enterprise-target and promptfoo-enterprise-scan-template or local YAML with promptfoo-provider-setup. Use for purpose, trust boundaries, plugins, strategies and probe generation. Use promptfoo-redteam-run to execute an existing scan.",
    "directory": "skills/promptfoo-redteam-setup",
    "category": "ml-ai",
    "claude_enabled": null,

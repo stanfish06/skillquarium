@@ -3,7 +3,8 @@
 These commands mutate persistent daemon state and the credential store. This
 runbook is an unexecuted, user-run procedure. Use an isolated, unique
 `--app-name` (≤20 characters) on **every** `sbx` invocation, and NEVER use
-real production secret values while testing — use throwaway strings. This
+real production secret values while testing — use the random throwaway
+value the shell generates below, which no command prints. This
 runbook never runs `sbx policy reset` against the default daemon; where it
 needs a policy store, it initializes one from scratch on its own isolated
 `--app-name`.
@@ -14,6 +15,7 @@ shared authentication, not scoped by the isolated app. Run in one shell.
 ```bash
 APP="p-$(date +%s)-$$"  # fresh suffix, at most 20 characters
 WORK=$(mktemp -d)
+TEST_SECRET=$(openssl rand -hex 16)  # throwaway value, never echoed
 ```
 
 ## 1. Initialize and inspect the global policy
@@ -62,12 +64,21 @@ Pass: both checks report **allowed**; the global allow rule is unchanged.
 ## 4. Confirm secret listing redaction and the shell agent sentinel
 
 ```bash
-printf 'throwaway-test-value' | sbx --app-name "$APP" secret set anthropic --sandbox policy-check
+printf '%s' "$TEST_SECRET" | sbx --app-name "$APP" secret set anthropic --sandbox policy-check
 sbx --app-name "$APP" secret ls --sandbox policy-check --json
+if listing=$(sbx --app-name "$APP" secret ls --sandbox policy-check --service anthropic --json) \
+    && printf '%s' "$listing" | grep -q anthropic; then
+  printf '%s' "$listing" | grep -qF "$TEST_SECRET" && echo "FAIL: value listed" || echo "value redacted"
+else
+  echo "FAIL: could not list the anthropic secret"
+fi
 sbx --app-name "$APP" exec policy-check sh -c 'test "$(printenv ANTHROPIC_API_KEY; echo x)" = "$(printf "proxy-managed\nx")"'
 ```
-Pass: `secret ls` lists metadata without the value, and the shell agent's
-Anthropic environment variable is exactly the sentinel (the `x` marker keeps
+Pass: `secret ls` lists metadata without the value, and the redaction check
+prints `value redacted` (it lists the `anthropic` entry first, so a failed or
+empty listing prints a `FAIL` line instead of passing, and it never prints the
+value). The shell agent's Anthropic environment variable is exactly the
+sentinel (the `x` marker keeps
 trailing newlines, which command substitution would otherwise drop). This does not test
 outbound header substitution or OAuth response masking. In particular, it
 does not establish a no-exposure guarantee for OAuth passthrough agents.
@@ -75,8 +86,8 @@ does not establish a no-exposure guarantee for OAuth passthrough agents.
 ## 5. Confirm registry credential storage scopes
 
 ```bash
-printf 'throwaway-token' | sbx --app-name "$APP" secret set --registry ghcr.io --password-stdin
-printf 'throwaway-token' | sbx --app-name "$APP" secret set --sandbox policy-check --registry ghcr.io --password-stdin
+printf '%s' "$TEST_SECRET" | sbx --app-name "$APP" secret set --registry ghcr.io --password-stdin
+printf '%s' "$TEST_SECRET" | sbx --app-name "$APP" secret set --sandbox policy-check --registry ghcr.io --password-stdin
 sbx --app-name "$APP" secret ls --json
 ```
 Pass: two distinct registry entries are listed — one host-only (no
@@ -113,4 +124,5 @@ sbx --app-name "$APP" secret rm --all --force
 sbx --app-name "$APP" rm --force policy-check
 sbx --app-name "$APP" daemon stop
 rm -rf "$WORK"
+unset TEST_SECRET
 ```

@@ -80,7 +80,7 @@ created: 2026-06-13
 - [promptfoo-evals](../notes/ml-ai/promptfoo-evals.md) — Write, refine, run, and QA promptfoo evaluation suites: promptfooconfig.yaml, prompts, providers, vars, tests, assertions, model-graded rubrics, transforms, datasets, exports, and CI...
 - [promptfoo-provider-setup](../notes/ml-ai/promptfoo-provider-setup.md) — Connect Promptfoo to a model, live HTTP API, local Python/JavaScript provider, or app code
 - [promptfoo-redteam-run](../notes/ml-ai/promptfoo-redteam-run.md) — Execute, inspect, and rerun an existing Promptfoo redteam scan
-- [promptfoo-redteam-setup](../notes/ml-ai/promptfoo-redteam-setup.md) — Create or refine a Promptfoo redteam config and generate probes from target behavior, code, or OpenAPI evidence
+- [promptfoo-redteam-setup](../notes/ml-ai/promptfoo-redteam-setup.md) — Create or refine a Promptfoo red team scan from an application, code or docs
 - [pufferlib](../notes/ml-ai/pufferlib.md) — Version-aware guidance for PufferLib reinforcement-learning environments, vectorization, policies, PuffeRL training, evaluation, and safe checkpoint review
 - [pufferlib-v2](../notes/ml-ai/pufferlib-v2.md) — PufferLib 2.x reinforcement learning workflows for the Dec 2024 API generation
 - [pufferlib-v3](../notes/ml-ai/pufferlib-v3.md) — PufferLib 3.x reinforcement learning workflows for the Jun 2025 API generation
