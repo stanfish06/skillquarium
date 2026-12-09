@@ -8,7 +8,7 @@ description: Generates, optimizes, and validates Cypher 25 queries for Neo4j 202
   Does NOT cover DB administration or server ops — use neo4j-cli-tools-skill.
   Does NOT cover Cypher on the relate embedded engine — use the relate skill.
 compatibility: Neo4j >= 2025.06 for Cypher 25 (CYPHER 25 prefix, match modes); omit the prefix below 2025.06
-version: 1.0.33
+version: 1.0.34
 ---
 
 ## When to Use
@@ -301,7 +301,7 @@ ORDER BY collaborations DESC
 | `n.$key` dynamic property | `n[$key]` |
 | `SET n:$label` | `SET n:$($label)` |
 | `ZONED DATETIME >= date(...)` → 0 rows | Use `datetime(...)` or `.year` accessor |
-| ISO string with `Z` suffix stored/compared as UTC | **`Z` ≠ UTC in Neo4j** — `Z` is parsed as an offset, not the UTC timezone; planner and range indexes treat them differently. Explicitly coerce: `datetime({datetime: datetime('2025-09-10T03:43:00Z'), timezone: 'UTC'})` ([neo4j#13519](https://github.com/neo4j/neo4j/issues/13519)) |
+| ISO string with `Z` suffix stored/compared as UTC | **`Z` ≠ UTC in Neo4j** — `Z` is parsed as an offset, not the UTC timezone; planner and range indexes treat them differently. Explicitly coerce: `datetime({datetime: datetime('2025-09-10T03:43:00Z'), timezone: 'UTC'})` ([neo4j#13519](https://github.com/neo4j/neo4j/issues/13519)); 2026.11+: compare with `IS BEFORE` / `IS AFTER` / `IS SAME INSTANT` (instant semantics, ignores zone/offset) |
 | `FOREACH ... RETURN` | `UNWIND ... RETURN` |
 
 Full trap table → [references/syntax-traps.md](references/syntax-traps.md)
@@ -372,6 +372,9 @@ Default to 2025.06-safe features when version unknown. Cypher 25 and the `CYPHER
 | `toString()`, `toStringList()`, `toStringOrNull()` on `LIST`, `MAP`, `NODE`, `RELATIONSHIP`, `PATH` (`toString()` rejects typed lists like `[1,2]` or `collect(x)` at compile time — use `toStringOrNull()` or a `LIST<ANY>`/parameter) | 2026.09 | convert scalar components individually, then `string.join()` |
 | Map addition `map1 + map2` (merge maps) | 2026.10 (Aura Oct 2026) | `apoc.map.merge(map1, map2)` |
 | `db.schema.visualization(estimate => false)` — scans data, drops count-store ghost relationships (slower) | 2026.10 | call without args; verify rel combos with `MATCH (a:A)-[:R]->(b:B) RETURN count(*) LIMIT 1` |
+| `coll.hasAllOf(list, subset)`, `coll.hasAnyOf(l1, l2)`, `coll.hasNoneOf(l1, l2)` — set-membership tests, ternary `null` | 2026.11 | `all(x IN subset WHERE x IN list)` / `any(...)` / `none(...)` |
+| `coll.zip(l1, l2, ...)` → `[[l1[0], l2[0]], ...]`; shorter lists padded with `null` | 2026.11 | `[i IN range(0, size(l1)-1) \| [l1[i], l2[i]]]` |
+| Chronological operators `IS [NOT] BEFORE`, `IS [NOT] AFTER`, `IS [NOT] SAME INSTANT` (by instant, zone-independent), `IS [NOT] SAME REPRESENTATION` (same as `=`) | 2026.11 | `<`, `>`, `=` after normalizing zone: `datetime({datetime: d, timezone: 'UTC'})` |
 
 ---
 

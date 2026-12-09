@@ -4,11 +4,11 @@
   "skills": 2286,
   "expert_profiles": 503,
   "nodes": 2359,
-  "edges": 17127,
+  "edges": 17131,
   "generic_names_blocked": 32,
-  "tier1_edges": 5102,
-  "tier2_edges": 804,
-  "alias_edges": 4770,
+  "tier1_edges": 5103,
+  "tier2_edges": 803,
+  "alias_edges": 4773,
   "discipline_edges": 599,
   "ambiguous_aliases": 36,
   "artifact_edges": 545,
@@ -20,13 +20,13 @@
   "orphan_count": 125,
   "orphan_rate": 0.0547,
   "by_provenance": {
-   "EXTRACTED": 16341,
+   "EXTRACTED": 16345,
    "ASSERTED": 668,
    "INFERRED": 118
   },
   "by_relation": {
    "in_domain": 2286,
-   "references": 13510,
+   "references": 13514,
    "in_discipline": 599,
    "touches": 545,
    "has_step": 69,
@@ -20178,7 +20178,7 @@
    "id": "neo4j-genai-plugin-skill",
    "type": "Skill",
    "label": "neo4j-genai-plugin-skill",
-   "description": "Use Neo4j GenAI Plugin ai.text.* functions and procedures for in-Cypher embedding generation, text completion, structured output, chat, tokenization, and batch ingestion. Covers ai.text.embed(), ai.text.embedBatch(), ai.text.completion(), ai.text.structuredCompletion(), ai.text.aggregateCompletion(), ai.text.chat(), ai.text.tokenCount(), ai.text.chunkByTokenLimit(), ai.file.embedBatch(), ai.image.embed() / ai.image.embedBatch() image embeddings, and provider configuration for OpenAI, Azure OpenAI, VertexAI, and Amazon Bedrock. Requires CYPHER 25. Replaces deprecated genai.vector.encode(). Use when writing pure-Cypher GraphRAG, embedding nodes in-graph, generating structured maps from prompts, or calling LLMs inside Cypher queries. Does NOT handle neo4j-graphrag Python library pipelines — use neo4j-graphrag-skill. Does NOT handle vector index creation/search — use neo4j-vector-index-skill.",
+   "description": "Use Neo4j GenAI Plugin ai.text.* functions and procedures for in-Cypher embedding generation, text completion, structured output, chat, tokenization, and batch ingestion. Covers ai.text.embed(), ai.text.embedBatch(), ai.text.completion(), ai.text.structuredCompletion(), ai.text.aggregateCompletion(), ai.text.chat(), ai.text.tokenCount(), ai.text.chunkByTokenLimit(), ai.file.embedBatch(), ai.text.classify() / score() / predicate() / decide() LLM judgments with probabilities, ai.image.embed() / ai.image.embedBatch() image embeddings, and provider configuration for OpenAI, Azure OpenAI, VertexAI, and Amazon Bedrock. Requires CYPHER 25. Replaces deprecated genai.vector.encode(). Use when writing pure-Cypher GraphRAG, embedding nodes in-graph, generating structured maps from prompts, or calling LLMs inside Cypher queries. Does NOT handle neo4j-graphrag Python library pipelines — use neo4j-graphrag-skill. Does NOT handle vector index creation/search — use neo4j-vector-index-skill.",
    "source": "skills/neo4j-genai-plugin-skill/SKILL.md",
    "aliases": [
     "neo4j genai plugin skill"
@@ -20268,7 +20268,7 @@
    "id": "neo4j-mcp-skill",
    "type": "Skill",
    "label": "neo4j-mcp-skill",
-   "description": "Use when installing, configuring, or troubleshooting the official Neo4j MCP server (neo4j/mcp) — connecting Claude Code, Claude Desktop, Cursor, Windsurf, VS Code, Kiro, or other MCP-compatible editors to a Neo4j database via stdio or HTTP transport. Covers the four MCP tools (get-schema, read-cypher, write-cypher, list-gds-procedures), read-only mode, and multi-database configuration. Does NOT cover writing Cypher queries via those tools — use neo4j-cypher-skill. Does NOT cover agent memory — use neo4j-agent-memory-skill. Does NOT cover Aura instance provisioning — use neo4j-aura-provisioning-skill.",
+   "description": "Use when installing, configuring, or troubleshooting the official Neo4j MCP server (neo4j/mcp) — connecting Claude Code, Claude Desktop, Cursor, Windsurf, VS Code, Kiro, or other MCP-compatible editors to a Neo4j database via stdio or HTTP transport. Covers the four MCP tools (get-schema, read-cypher, write-cypher, list-gds-procedures), read-only mode, and multi-database configuration. Does NOT cover writing Cypher queries via those tools — use neo4j-cypher-skill. Does NOT cover agent memory — use neo4j-agent-memory-skill. Does NOT cover Aura instance provisioning — use neo4j-aura-provisioning-skill. Does NOT cover Laravel Boost integration — use neo4j-laravel-boost-skill.",
    "source": "skills/neo4j-mcp-skill/SKILL.md",
    "aliases": [
     "neo4j mcp skill"
@@ -27938,7 +27938,7 @@
    "id": "security-audit",
    "type": "Skill",
    "label": "security-audit",
-   "description": "Security guidance and vulnerability review for codebases, APIs, services, CLI tools, libraries, and daemons. Use for security questions, focused reviews, vulnerability research, security audits, or pen tests. Run the complete workflow only for explicit codebase audit or pen-test requests, full/comprehensive/end-to-end reviews, or requested report artifacts.",
+   "description": "Security guidance and vulnerability review for codebases, APIs, services, CLI tools, libraries, and daemons. Use for security questions, focused reviews, vulnerability research, security audits, pen tests, or the security review of one change (a diff, branch, merge request, or pull request, in a session or in CI). Run a full audit only for explicit codebase audit or pen-test requests, full/comprehensive/end-to-end reviews, or requested report artifacts.",
    "source": "skills/security-audit/SKILL.md",
    "aliases": [
     "security audit"
@@ -52764,6 +52764,15 @@
   {
    "src": "check-pr",
    "rel": "references",
+   "dst": "security-audit",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of check-pr appears in security-audit/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "check-pr",
+   "rel": "references",
    "dst": "setup-matt-pocock-skills",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -69000,6 +69009,15 @@
   {
    "src": "design-md-library",
    "rel": "references",
+   "dst": "roast-my-chart",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of design-md-library appears in roast-my-chart/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "design-md-library",
+   "rel": "references",
    "dst": "scientific-critical-thinking",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -78526,6 +78544,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "incremental-build named in eval-performance/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "eval-performance",
+   "rel": "references",
+   "dst": "playwright-cli",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "eval-performance named in playwright-cli/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -134718,6 +134745,15 @@
   {
    "src": "playwright-cli",
    "rel": "references",
+   "dst": "eval-performance",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "eval-performance named in playwright-cli/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "playwright-cli",
+   "rel": "references",
    "dst": "replayio",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -148632,15 +148668,6 @@
   {
    "src": "research",
    "rel": "references",
-   "dst": "security-audit",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "research referenced in code/link context in security-audit/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "research",
-   "rel": "references",
    "dst": "wayfinder",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -150445,6 +150472,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "d3 named in roast-my-chart/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "roast-my-chart",
+   "rel": "references",
+   "dst": "design-md-library",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of design-md-library appears in roast-my-chart/SKILL.md",
    "status": "accepted"
   },
   {
@@ -159783,6 +159819,15 @@
   {
    "src": "security-audit",
    "rel": "references",
+   "dst": "check-pr",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of check-pr appears in security-audit/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "security-audit",
+   "rel": "references",
    "dst": "ci-cd-and-automation",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -159814,15 +159859,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "security-audit named in modern-python/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "security-audit",
-   "rel": "references",
-   "dst": "research",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "research referenced in code/link context in security-audit/SKILL.md",
    "status": "accepted"
   },
   {

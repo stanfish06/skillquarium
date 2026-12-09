@@ -71,10 +71,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/emilkowalski/skills.git",
       "skillPath": "skills/ask-emil/SKILL.md",
-      "skillFolderHash": "2e56dd6173cb4f0f9e13c69d0c4d4eb80d6f5404",
+      "skillFolderHash": "925efa85fdaea5a1f09de5b877e4ea7b1c294f9c",
       "rewriteRefs": true,
       "installedAt": "2026-11-25T12:38:55.162Z",
-      "updatedAt": "2026-12-03T07:11:27.679Z"
+      "updatedAt": "2026-12-09T20:52:05.615Z"
     },
     "emil-ask-sonner": {
       "upstreamName": "ask-sonner",

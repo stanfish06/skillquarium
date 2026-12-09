@@ -8,7 +8,7 @@ description: Programmatic security management in Neo4j — RBAC/ABAC, user lifec
   — use neo4j-cypher-skill. Does NOT handle cluster ops or backups — use neo4j-cli-tools-skill.
   Property-level security and ABAC require Enterprise Edition.
 allowed-tools: Bash WebFetch
-version: 1.0.14
+version: 1.0.15
 ---
 
 ## When to Use
@@ -345,13 +345,20 @@ CREATE AUTH RULE onCallRule
     AND time.transaction('UTC').hour >= 9;
 ```
 
+Custom auth plugins [2026.11+]: tags assigned by authorization plugins listed in `dbms.security.abac.authorization_providers` → `abac.plugin.user_tags() :: LIST<STRING>` (union across all listed plugins; cannot isolate one plugin; `[]` if none supply tags):
+```cypher
+CREATE AUTH RULE pluginAdminRule
+  SET CONDITION 'admin' IN abac.plugin.user_tags();
+GRANT ROLE admin TO AUTH RULE pluginAdminRule;
+```
+
 ❌ Never condition on tag absence: `NOT ('restricted' IN abac.native.user_tags())` — any user created without tags satisfies it, escalating privileges.
 ✅ Require presence of a tag: `'unrestricted' IN abac.native.user_tags()`.
 
 **Notes:**
 - Missing claims evaluate to NULL → rule condition false → role not granted
 - Rules apply immediately to existing sessions when claims are already loaded
-- OIDC claims via `abac.oidc.user_attribute()`; native user tags via `abac.native.user_tags()` [2026.06+]. LDAP has no accessor function — tag the LDAP user's native user object instead
+- OIDC claims via `abac.oidc.user_attribute()`; native user tags via `abac.native.user_tags()` [2026.06+]; plugin-supplied tags via `abac.plugin.user_tags()` [2026.11+]. All `abac.*` functions valid only in `CREATE`/`ALTER AUTH RULE` conditions (plus `abac.native.user_tags()` in `IN` predicates of property-based `GRANT`) — direct call in a query fails. LDAP has no accessor function — tag the LDAP user's native user object instead
 - User-defined functions rejected in PBAC property-rule predicates [2026.06+]
 - Infinigraph (sharded property databases) supports PBAC `READ` only, granted on the virtual database [2026.07+, not on Aura] — see [references/privilege-reference.md](references/privilege-reference.md)
 

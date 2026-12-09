@@ -153,6 +153,7 @@ Most Bedrock models via the Converse API. Same keys as `'bedrock-nova'` (`model`
 | `ai.text.completion`, `aggregateCompletion`, `aggregateStructuredCompletion` | `openai`, `azure-openai`, `vertexai`, `bedrock`, `bedrock-nova`, `bedrock-titan` |
 | `ai.text.structuredCompletion` | `openai`, `azure-openai`, `vertexai`, `bedrock` |
 | `ai.text.chat` | `openai`, `azure-openai` |
+| `ai.text.classify`, `score`, `predicate`, `decide` [2026.11] | `openai`, `azure-openai`, `typesafe` (`token`, `model`), `vertexai`, `bedrock` |
 | `ai.text.tokenCount` | `openai` (default), `vertexai`, `bedrock` |
 
 Confirm at runtime with each function's `.providers()` procedure (below; also `ai.text.structuredCompletion.providers()`).
@@ -178,6 +179,12 @@ CYPHER 25
 CALL ai.text.completion.providers()
 YIELD name, requiredConfigType, optionalConfigType
 RETURN name;
+
+// Classify / score / predicate / decide providers [2026.11]
+CYPHER 25
+CALL ai.text.decide.providers()
+YIELD name, requiredConfigType, optionalConfigType, defaultConfig
+RETURN name, requiredConfigType;
 
 // Chat providers
 CYPHER 25
