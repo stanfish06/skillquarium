@@ -17,7 +17,8 @@ versions are projections of it, not forks.
 
 **Reference implementation:** [`references/version-layer.ts`](references/version-layer.ts) is a
 dependency-free TypeScript version of the layer described below, with its own checks
-(`bun references/version-layer.ts`). Port it rather than designing from scratch.
+(from this skill's folder: `bun references/version-layer.ts`). Port it rather than designing
+from scratch.
 
 ## The model
 
@@ -26,7 +27,7 @@ request ──► resolve version ──► upgrade request params ──► cor
             (header > app > account pin)   (oldest change first)            │
                                                                             ▼
 response ◄── downgrade response, newest change first, down to the resolved version
-events   ◄── stored in current shape, rendered at each destination's version on delivery
+events   ◄── stored with the version they were built at, rendered down to each destination's version
 ```
 
 ## 1. Version identifiers
@@ -99,11 +100,13 @@ upgrades, oldest first.
 
 Rules:
 
-- **Each module assumes its input is the shape right after its own change.** Never make a
-  module defensive about later changes. Ordering takes care of them.
+- **Each transform assumes exactly one input shape.** A response downgrade receives the shape
+  right after its change. A request upgrade receives the shape right before it (the email
+  upgrade reads `email_address`, not `email`). Never make a module defensive about other
+  changes; ordering takes care of them.
 - **Lossy downgrades pick the least-wrong old value.** If you replace `verified: boolean` with
   a `status` enum that has a new `pending` value, the old shape gets `verified: false` for
-  `pending`. Write that mapping in the description.
+  `pending`. Put that mapping in the description, which is what users read in the changelog.
 - **Side effects get a flag, not a transform.** When a change alters behavior, mark it
   `has_side_effects` and branch in core code with `isActive(change, version)`. Every such
   check is permanent maintenance cost, so keep them rare. Stripe calls these the hard case.
@@ -117,8 +120,15 @@ Rules:
 
 ## 5. Webhooks and events
 
-- Store events in the current shape. Render each payload at delivery time with the same
-  modules used for responses.
+- Store each event with the version its payload was built at (`data_version`, the latest
+  version when the event was created). Render it for a destination by applying the same
+  modules used for responses, from `data_version` down to the destination's version. Never
+  render from "latest": an event queued or retried across a breaking release would go through
+  a module written for a shape it doesn't have, and lose fields.
+- A destination newer than a stored payload can't be served by downgrades. Destination
+  versions are fixed at creation and events are built at the latest version, so this happens
+  only for events created before the destination existed. Either skip those, or migrate stored
+  payloads when a breaking change ships.
 - An event destination's version is set when the destination is created and can't change
   afterward. To move to a new version, create a second endpoint at the new version, run both,
   then disable the old one. Without an explicit version, use the account's default.
@@ -171,9 +181,16 @@ works the same at any cadence.
   after an upgrade.
 - **Retiring old versions is your own policy.** Stripe's guidance doesn't cover it. The model
   makes old versions cheap but not free: Stripe expects to retire them eventually and
-  reserves `/v1/` path versioning for a full break. Before retiring a version, measure who
-  still calls it from the version logs, notify those accounts, then delete modules from the
-  oldest end. The modules make the cost of each old version visible.
+  reserves `/v1/` path versioning for a full break. The modules make the cost of each old
+  version visible. To retire a version:
+  1. Find every consumer of it: accounts pinned to it, request logs naming it, and event
+     destinations created at it. A destination can receive events for months without its
+     account making an API call, so request logs alone miss it.
+  2. Notify those accounts, then move their pins and migrate or disable their destinations.
+  3. For each side-effect change you are about to delete, remove its `isActive()` branches
+     from core code first and keep only the new behavior. The reference `isActive()` throws on
+     an unknown change ID, so a missed branch fails tests instead of shipping.
+  4. Delete modules from the oldest end.
 
 ## Workflows
 

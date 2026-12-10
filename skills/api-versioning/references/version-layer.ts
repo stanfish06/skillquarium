@@ -18,9 +18,9 @@ interface VersionChange {
   description: string;
   /** Resource types whose shape this change touches. */
   resources: string[];
-  /** Current shape -> the shape before this change. Must assume its input is exactly the shape right after the change. */
+  /** Shape right after this change -> shape right before it. */
   downgradeResponse?: (resource: string, obj: Json) => Json;
-  /** Request params in the shape before this change -> the shape after it. */
+  /** Request params in the shape right before this change -> shape right after it. */
   upgradeRequest?: (resource: string, params: Json) => Json;
   /** Behaviour that a payload transform can't express; core code branches on isActive(). Keep these rare. */
   hasSideEffects?: boolean;
@@ -54,9 +54,10 @@ const VERSIONS: [Version, VersionChange[]][] = [
     [
       {
         id: "customer_status_enum",
-        description: "Customer `verified` (boolean) is replaced by `status`: `verified`, `unverified`, or `pending`.",
+        description:
+          "Customer `verified` (boolean) is replaced by `status`: `verified`, `unverified`, or `pending`. Older versions render `pending` as `verified: false`.",
         resources: ["customer"],
-        // `pending` has no old equivalent, so it renders as false: pick the old value that is least wrong and say so in the changelog.
+        // `pending` has no old equivalent: pick the least-wrong old value and state it in the description
         downgradeResponse: (_r, { status, ...rest }) => ({ ...rest, verified: status === "verified" }),
       },
     ],
@@ -82,15 +83,20 @@ export function pinOnFirstRequest(account: { version?: Version }): Version {
   return account.version;
 }
 
-/** Changes newer than `target`, newest first. */
-function changesAfter(target: Version): VersionChange[] {
-  return VERSIONS.filter(([v]) => dateOf(v) > dateOf(target)).flatMap(([, cs]) => cs);
+/** Changes newer than `target` and no newer than `upTo`, newest first. */
+function changesAfter(target: Version, upTo: Version = LATEST): VersionChange[] {
+  return VERSIONS.filter(([v]) => dateOf(v) > dateOf(target) && dateOf(v) <= dateOf(upTo)).flatMap(([, cs]) => cs);
 }
 
-/** Render a current-shape object at `target` by walking back through every newer change. */
-export function renderResponse(resource: string, obj: Json, target: Version): Json {
+/**
+ * Render an object built at version `from` (default: the current shape) at `target`
+ * by walking back through every change between them.
+ */
+export function renderResponse(resource: string, obj: Json, target: Version, from: Version = LATEST): Json {
+  // downgrades only go backward; a payload older than its destination needs a migration, not a render
+  if (dateOf(target) > dateOf(from)) throw new Error(`cannot render a ${from} payload at newer version ${target}`);
   let out = obj;
-  for (const c of changesAfter(target)) {
+  for (const c of changesAfter(target, from)) {
     if (c.downgradeResponse && c.resources.includes(resource)) out = c.downgradeResponse(resource, out);
   }
   return out;
@@ -105,16 +111,26 @@ export function upgradeRequest(resource: string, params: Json, from: Version): J
   return out;
 }
 
-/** True when `version` includes change `id`; core code uses this only for hasSideEffects changes. */
+/**
+ * True when `version` includes change `id`; core code uses this only for hasSideEffects changes.
+ * Throws for an unknown id, so a gate left behind after its module is retired fails loudly in tests.
+ */
 export function isActive(id: string, version: Version): boolean {
   const entry = VERSIONS.find(([, cs]) => cs.some((c) => c.id === id));
   if (!entry) throw new Error(`unknown version change ${id}`);
   return dateOf(version) >= dateOf(entry[0]);
 }
 
-/** Events are stored in the current shape and rendered per destination at delivery time. */
-export function renderEvent(event: { type: string; object: string; data: Json }, endpointVersion: Version): Json {
-  return { ...event, api_version: endpointVersion, data: renderResponse(event.object, event.data, endpointVersion) };
+/**
+ * Events store the version their payload was built at (`data_version`) and render down from it,
+ * so an event queued before a breaking release still renders correctly after it.
+ */
+export function renderEvent(
+  event: { type: string; object: string; data: Json; data_version: Version },
+  endpointVersion: Version,
+): Json {
+  const data = renderResponse(event.object, event.data, endpointVersion, event.data_version);
+  return { type: event.type, object: event.object, api_version: endpointVersion, data };
 }
 
 /** The changelog is generated from the registry, so it can't drift from behaviour. */
@@ -157,8 +173,23 @@ if (import.meta.main) {
   assert.equal(isActive("no_auto_receipts", "2025-04-01.alder"), false);
   assert.equal(isActive("no_auto_receipts", LATEST), true);
   // events render at the endpoint's pinned version
-  const evt = renderEvent({ type: "customer.updated", object: "customer", data: current }, "2025-03-01.alder");
+  const evt = renderEvent(
+    { type: "customer.updated", object: "customer", data: current, data_version: LATEST },
+    "2025-03-01.alder",
+  );
   assert.deepEqual(evt.data, { id: "cus_123", status: "pending", email_address: "a@example.com" });
+  // an event stored before the email rename keeps its fields when retried after the rename ships
+  const queued = { id: "cus_9", email_address: "c@example.com", status: "verified" };
+  const retried = renderEvent(
+    { type: "customer.created", object: "customer", data: queued, data_version: "2025-04-01.alder" },
+    "2024-09-01.acorn",
+  );
+  assert.deepEqual(retried.data, { id: "cus_9", email_address: "c@example.com", verified: true });
+  // a destination newer than the stored payload can't be served by downgrades
+  assert.throws(
+    () => renderEvent({ type: "customer.created", object: "customer", data: queued, data_version: "2025-04-01.alder" }, LATEST),
+    /cannot render/,
+  );
 
   console.log(changelog());
   console.log("\nall checks passed");
