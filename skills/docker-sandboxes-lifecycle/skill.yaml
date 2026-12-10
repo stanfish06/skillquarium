@@ -1,6 +1,6 @@
 schema: v1
 id: docker-sandboxes-lifecycle
-version: 0.1.1
+version: 0.1.2
 title: 'Docker Sandboxes: Local Lifecycle & Workspace Isolation'
 description: Create, reattach to, and tear down local `sbx` sandboxes; choose workspace bind-mount vs --clone isolation.
 owns:
@@ -12,7 +12,7 @@ owns:
   - sbx-prune
   - sbx-exec
   - sbx-cp
-  - sbx-ports
+  - sbx-port
   - sandbox-workspace-clone-mode
 use_when:
   - The user wants to start, reattach to, stop, or remove a local sbx sandbox.

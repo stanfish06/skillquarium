@@ -6,9 +6,9 @@
   "nodes": 2359,
   "edges": 17131,
   "generic_names_blocked": 32,
-  "tier1_edges": 5103,
-  "tier2_edges": 803,
-  "alias_edges": 4773,
+  "tier1_edges": 5102,
+  "tier2_edges": 804,
+  "alias_edges": 4772,
   "discipline_edges": 599,
   "ambiguous_aliases": 36,
   "artifact_edges": 545,
@@ -8679,7 +8679,7 @@
    "id": "docker-sandboxes-lifecycle",
    "type": "Skill",
    "label": "docker-sandboxes-lifecycle",
-   "description": "Use this skill when creating, running, reattaching to, listing, stopping, or removing Docker Sandboxes (the standalone `sbx` CLI that runs AI coding agents in isolated microVMs), even if the user just says they want to \"run claude in a sandbox\", \"isolate an agent from my repo\", \"give an agent its own git clone\", or \"clean up old sandboxes\". Covers `sbx run`/`sbx create` (including the built-in agents claude, codex, cursor, devin, docker-agent, gemini, opencode, shell), workspace bind-mount vs `--clone` isolation, additional read-only workspaces, reattaching by `--name`, `sbx ls`/`stop`/`rm`/`prune`, `sbx exec`, `sbx cp`, and `sbx ports`.",
+   "description": "Use this skill when creating, running, reattaching to, listing, stopping, or removing Docker Sandboxes (the standalone `sbx` CLI that runs AI coding agents in isolated microVMs), even if the user just says they want to \"run claude in a sandbox\", \"isolate an agent from my repo\", \"give an agent its own git clone\", or \"clean up old sandboxes\". Covers `sbx run`/`sbx create` (including the built-in agents claude, codex, copilot, cursor, devin, docker-agent, droid, kiro, opencode, shell), workspace bind-mount vs `--clone` isolation, additional read-only workspaces, reattaching by `--name`, `sbx ls`/`stop`/`rm`/`prune`, `sbx exec`, `sbx cp`, and `sbx port`.",
    "source": "skills/docker-sandboxes-lifecycle/SKILL.md",
    "aliases": [
     "docker sandboxes lifecycle"
@@ -24947,7 +24947,7 @@
    "id": "pulumi-upgrade-provider",
    "type": "Skill",
    "label": "pulumi-upgrade-provider",
-   "description": "Automate Pulumi provider repo upgrades with the `upgrade-provider` tool. Use when upgrading a pulumi provider repository to a new upstream version, running `upgrade-provider`, and addressing its common failure modes like patch conflicts or missing module mappings.",
+   "description": "> Automate Pulumi bridged provider repository upgrades with `upgrade-provider`, review the local result, and submit the upgrade PR. Use when bumping a Pulumi provider repo to a new upstream Terraform provider release or Terraform bridge version, running or retrying `upgrade-provider`, or fixing upgrade blockers such as upstream patch conflicts, interrupted `pulumi/patch-checkout` state, SDKv2-to-Plugin-Framework migrations, missing resource/module mappings in `tfgen`, `go get` / ignored `replace` directive errors (`unknown revision v0.0.0`), duplicate `.NET` SDK files, or `TODO` placeholders in `provider/replacements.json`. Do NOT use for upgrading a provider SDK dependency inside a user's Pulumi IaC program (use skill `provider-upgrade`), or for general Go dependency updates, SDK-only changes, or provider bug fixes unrelated to an upstream or bridge upgrade.",
    "source": "skills/pulumi-upgrade-provider/SKILL.md",
    "aliases": [
     "pulumi upgrade provider"
@@ -40978,6 +40978,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "ast-grep named in devcontainer-setup/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "ast-grep",
+   "rel": "references",
+   "dst": "template",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "template referenced in code/link context in ast-grep/SKILL.md",
    "status": "accepted"
   },
   {
@@ -78544,15 +78553,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "incremental-build named in eval-performance/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "eval-performance",
-   "rel": "references",
-   "dst": "playwright-cli",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "eval-performance named in playwright-cli/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -134745,15 +134745,6 @@
   {
    "src": "playwright-cli",
    "rel": "references",
-   "dst": "eval-performance",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "eval-performance named in playwright-cli/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "playwright-cli",
-   "rel": "references",
    "dst": "replayio",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -170650,6 +170641,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "template",
+   "rel": "references",
+   "dst": "ast-grep",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "template referenced in code/link context in ast-grep/SKILL.md",
    "status": "accepted"
   },
   {

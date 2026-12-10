@@ -87,7 +87,7 @@ created: 2026-06-13
 - [pulumi-migrate-from-discovered-stack](../notes/cloud-devops/pulumi-migrate-from-discovered-stack.md) — Migrate a CloudFormation or ARM stack into a Pulumi stack, sourced from a stack that Pulumi Cloud's Discovery feature has already found and exposed via the discovered-stacks API
 - [pulumi-neo-handoff](../notes/cloud-devops/pulumi-neo-handoff.md) — Hand off the current thread to a new Pulumi Neo task as a one-way transfer
 - [pulumi-terraform-to-pulumi](../notes/cloud-devops/pulumi-terraform-to-pulumi.md) — Migrate Terraform/OpenTofu projects to Pulumi, including translating HCL source code and/or importing Terraform state into a Pulumi stack
-- [pulumi-upgrade-provider](../notes/cloud-devops/pulumi-upgrade-provider.md) — Automate Pulumi provider repo upgrades with the `upgrade-provider` tool
+- [pulumi-upgrade-provider](../notes/cloud-devops/pulumi-upgrade-provider.md) — Automate Pulumi bridged provider repository upgrades with `upgrade-provider`, review the local result, and submit the upgrade PR
 - [pyroscope](../notes/cloud-devops/pyroscope.md) — Continuously profile applications with Grafana Pyroscope and read the result as flame graphs
 - [ray](../notes/cloud-devops/ray.md) — Distributed Python compute with Ray — @ray.remote tasks/actors for cluster-scale parallelism, Ray Data for large-batch preprocessing, Ray Train for distributed model training...
 - [shipping-and-launch](../notes/cloud-devops/shipping-and-launch.md) — Prepares production launches. Use when preparing to deploy to production
