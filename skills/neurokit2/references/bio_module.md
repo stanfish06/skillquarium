@@ -2,6 +2,7 @@
 
 Checked **2026-10-01** against NeuroKit2 0.2.13 stable source/runtime
 and the official Bio API/examples.
+Re-checked **2026-12-07** against 0.3.0 runtime/source and its NEWS.
 
 ## What `bio_process()` does—and does not do
 
@@ -55,7 +56,7 @@ contained prefixed ECG/RSP/SCR keys, method metadata, and one `sampling_rate`; i
 not support:
 
 ```python
-bio_info["ECG"]["ECG_R_Peaks"]  # wrong for stable 0.2.13
+bio_info["ECG"]["ECG_R_Peaks"]  # wrong in 0.2.13 and 0.3.0
 ```
 
 Use:
@@ -241,10 +242,10 @@ Multimodal convergence does not prove a latent state, diagnosis, or causal mecha
 Use `bio_*` for research/education only—not patient, worker, driver, athlete, or device
 monitoring and not medical-device validation.
 
-## Sources checked 2026-10-01
+## Sources checked 2026-10-01 (release items 2026-12-07)
 
 - [Official Bio API](https://neuropsychology.github.io/NeuroKit/functions/bio.html)
 - [Official custom Bio example](https://neuropsychology.github.io/NeuroKit/examples/bio_custom/bio_custom.html)
-- [Stable v0.2.13 `bio_process` source](https://github.com/neuropsychology/NeuroKit/blob/v0.2.13/neurokit2/bio/bio_process.py)
+- [Stable v0.3.0 `bio_process` source](https://github.com/neuropsychology/NeuroKit/blob/v0.3.0/neurokit2/bio/bio_process.py)
 - [NeuroKit2 main paper](https://doi.org/10.3758/s13428-020-01516-y)
 - [Grossman & Taylor (2007), RSA interpretation](https://doi.org/10.1016/j.biopsycho.2005.11.014)

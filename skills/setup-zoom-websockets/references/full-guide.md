@@ -30,7 +30,7 @@ Background reference for persistent Zoom event streams. Prefer workflow routing 
 - Account ID, Client ID, and Client Secret
 - WebSocket subscription with events enabled
 
-> **Need help with S2S OAuth?** See the **[zoom-oauth](../zoom-oauth/SKILL.md)** skill for complete authentication flows.
+> **Need help with S2S OAuth?** See the **[zoom-oauth](../../zoom-oauth/SKILL.md)** skill for complete authentication flows.
 
 > **Start troubleshooting fast:** Use the **[5-Minute Runbook](../RUNBOOK.md)** before deep debugging.
 

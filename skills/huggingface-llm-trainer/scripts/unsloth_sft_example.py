@@ -11,7 +11,7 @@
 # ]
 # ///
 """
-Fine-tune LLMs using Unsloth optimizations for ~60% less VRAM and 2x faster training.
+Fine-tune LLMs using Unsloth optimizations for ~70% less VRAM and 2x faster training.
 
 Supports epoch-based or step-based training with optional eval split.
 Default model: LFM2.5-1.2B-Instruct (Liquid Foundation Model).
@@ -487,7 +487,7 @@ if __name__ == "__main__":
         print("=" * 70)
         print("\nFine-tune language models with optional train/eval split.")
         print("\nFeatures:")
-        print("  - ~60% less VRAM with Unsloth optimizations")
+        print("  - ~70% less VRAM with Unsloth optimizations")
         print("  - 2x faster training vs standard methods")
         print("  - Epoch-based or step-based training")
         print("  - Optional evaluation to detect overfitting")

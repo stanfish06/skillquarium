@@ -3,7 +3,7 @@
 ## Upgrade Strategy
 
 Use the standard upgrade workflow:
-- [../zoom-general/references/sdk-upgrade-workflow.md](../zoom-general/references/sdk-upgrade-workflow.md)
+- [../../zoom-general/references/sdk-upgrade-workflow.md](../../zoom-general/references/sdk-upgrade-workflow.md)
 
 ## Compatibility Risks
 

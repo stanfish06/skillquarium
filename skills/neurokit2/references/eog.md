@@ -2,6 +2,7 @@
 
 Checked **2026-10-01** against NeuroKit2 0.2.13 stable source/runtime
 and the official EOG API/example.
+Re-checked **2026-12-07** against 0.3.0 runtime/source and its NEWS.
 
 ## Scope and orientation
 
@@ -16,7 +17,7 @@ separate validated methods.
 
 ## Optional MNE default
 
-`eog_peaks()` and `eog_findpeaks()` default to `method="mne"`. In the core 0.2.13
+`eog_peaks()` and `eog_findpeaks()` default to `method="mne"`. In the core 0.3.0
 installation, MNE is optional; the default can therefore raise an ImportError. Either
 add MNE at a reviewed exact version to the project lock or choose a core method:
 
@@ -61,8 +62,8 @@ blink_markers, blink_info = nk.eog_peaks(
 )
 ```
 
-The 0.2.13 `eog_peaks()` docstring return section says array, while its tagged source
-returns `(signals, info)`. The pinned source/runtime is authoritative for stable work.
+The `eog_peaks()` docstring return section (unchanged in 0.3.0) says array, while its
+source returns `(signals, info)`. The pinned source/runtime is authoritative for stable work.
 
 Stable cleaning methods include `neurokit`, `agarwal2019`, `mne`, `brainstorm`, and
 `kong1998`. Peak methods include `neurokit`, `mne`, `brainstorm`, and `blinker`.
@@ -145,10 +146,10 @@ complete validated correction pipeline here. With MNE:
 
 Avoid circularly selecting correction settings to maximize an experimental result.
 
-## Sources checked 2026-10-01
+## Sources checked 2026-10-01 (release items 2026-12-07)
 
 - [Official EOG API](https://neuropsychology.github.io/NeuroKit/functions/eog.html)
 - [Official EOG example](https://neuropsychology.github.io/NeuroKit/examples/eog_analyze/eog_analyze.html)
-- [Stable v0.2.13 EOG source](https://github.com/neuropsychology/NeuroKit/tree/v0.2.13/neurokit2/eog)
+- [Stable v0.3.0 EOG source](https://github.com/neuropsychology/NeuroKit/tree/v0.3.0/neurokit2/eog)
 - [Kleifges et al. (2017), BLINKER](https://doi.org/10.3389/fnins.2017.00012)
 - [Keil et al. (2014), EEG/MEG reporting guidance](https://doi.org/10.1111/psyp.12147)

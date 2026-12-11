@@ -109,6 +109,7 @@ response_cache:
 response_cache:
   enabled: true
   debug: false  # Set true only in dev — exposes cache data to Apollo Sandbox
+  private_queries_buffer_size: 2048  # LRU buffer for private query tracking (default: 2048)
   invalidation:
     listen: 127.0.0.1:4000  # Bind to loopback — never expose publicly in production
     path: /invalidation
@@ -132,6 +133,34 @@ response_cache:
         enabled: false  # Disable caching for a specific subgraph
       products:
         ttl: 10m  # Override TTL per subgraph
+        redis:
+          urls: ["${env.PRODUCTS_REDIS_URL:-redis://products-cache:6379}"]
+```
+
+### Connector response caching
+
+Cache responses from REST API connectors (Router v2.19.0+). Each connector source can have its own TTL and Redis configuration.
+
+`connector.all.cache_key_headers` is required: the router refuses to start without it. List every request header the REST API varies its response on, such as `Authorization` or a tenant header. A header left out makes different callers share one cached response, which can leak one user's data to another. An empty list (`[]`) is valid only when the response is the same for every caller.
+
+```yaml
+response_cache:
+  enabled: true
+  connector:
+    all:
+      enabled: true
+      ttl: 30s
+      cache_key_headers:               # required; every header the REST API varies on
+        - Authorization
+      redis:
+        urls: ["${env.CACHE_REDIS_URL:-redis://localhost:6379}"]
+      invalidation:
+        enabled: false
+    sources:
+      products.rest:
+        ttl: 5m
+        cache_key_headers:
+          - Accept-Language             # vary cache by language
         redis:
           urls: ["${env.PRODUCTS_REDIS_URL:-redis://products-cache:6379}"]
 ```
@@ -298,6 +327,8 @@ By cache tag:
 [{"kind": "cache_tag", "subgraphs": ["accounts"], "cache_tag": "user-42"}]
 ```
 
+For connector-specific invalidation formats, see [Connector invalidation](#connector-invalidation) below.
+
 **curl example:**
 
 ```bash
@@ -309,6 +340,55 @@ curl --request POST \
 ```
 
 Response: `{"count": 1}` — the number of invalidated Redis keys.
+
+### Connector invalidation
+
+For Apollo Connectors, the invalidation endpoint supports connector-specific request formats. Connector sources are identified using the `subgraph_name.source_name` format.
+
+By connector source (all cached data from a source):
+```json
+[{"kind": "connector", "source": "products.my_rest_api"}]
+```
+
+By entity type in a connector source (use `"source"` instead of `"subgraph"`):
+```json
+[{"kind": "type", "source": "products.my_rest_api", "type": "Product"}]
+```
+
+By cache tag in connector sources (use `"sources"` instead of `"subgraphs"`):
+```json
+[{"kind": "cache_tag", "sources": ["products.my_rest_api"], "cache_tag": "product-42"}]
+```
+
+### Invalidation indexes
+
+By default, every subgraph with active invalidation maintains all three Redis indexes (`subgraph`, `type`, `cache_tag`). At very high cache volumes, opt out of unused indexes to reduce per-insert Redis work. Disabling an index means invalidation requests of that kind return `400`. Enabling a previously-disabled index does not retroactively index existing entries — flush Redis first to populate it fully.
+
+```yaml
+response_cache:
+  enabled: true
+  invalidation:
+    listen: "127.0.0.1:3000"
+    path: "/invalidation"
+  subgraph:
+    all:
+      enabled: true
+      invalidation:
+        enabled: true
+        shared_key: "${env.INVALIDATION_SHARED_KEY}"
+        indexes:            # each field defaults to true
+          subgraph: false   # don't maintain the by-subgraph index
+          type: false       # don't maintain the by-type index
+          # cache_tag omitted → keeps default of true
+    subgraphs:
+      products:
+        invalidation:
+          enabled: true
+          indexes:
+            subgraph: false
+            type: true
+            cache_tag: true
+```
 
 ### Programmatic cache tags from subgraph responses
 
@@ -335,6 +415,57 @@ If tags depend on runtime data (not entity keys or field args), set them in the 
     "extensions": {"apolloCacheTags": ["homepage", "featured"]}
   }
   ```
+
+### CDN invalidation (v2.17.0+)
+
+Emit cache tags as HTTP response headers so CDN edge caches (Cloudflare, Fastly) can purge entries when data changes. Works independently of Redis invalidation.
+
+```yaml
+response_cache:
+  enabled: true
+  cdn_invalidation:
+    enabled: true
+    header_name: "Cache-Tag"       # default; use "Surrogate-Key" for Fastly
+    header_delimiter: ","          # default; use " " for Fastly
+    max_bytes: 16384               # default 16KB (matches Cloudflare limit)
+    experimental_on_overflow: truncate  # "truncate" (default) or "drop"
+  subgraph:
+    all:
+      enabled: true
+      redis:
+        urls: ["${env.CACHE_REDIS_URL:-redis://localhost:6379}"]
+```
+
+Three tiers of labels are emitted in order of granularity: subgraph (`subgraph-{name}`), type (`type-{subgraph}-{Type}`), and tag (from `@cacheTag` values). Labels are packed coarsest-first; the finest-grained labels are truncated if `max_bytes` is exceeded.
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `enabled` | `false` | Whether to emit the header on supergraph responses |
+| `header_name` | `"Cache-Tag"` | Name of the header the router emits. Use `"Surrogate-Key"` for Fastly |
+| `header_delimiter` | `","` | Delimiter between labels. Use `" "` for Fastly |
+| `max_bytes` | `16384` | Maximum size in bytes of the joined header value |
+| `experimental_on_overflow` | `truncate` | `truncate` or `drop`. When the header exceeds `max_bytes`, `truncate` drops the finest-grained labels; `drop` omits the header entirely. Experimental — may change in a future release |
+
+When using `drop`, configure your CDN to bypass caching when the header is absent — otherwise untagged responses are cached with no way to invalidate them.
+
+### `private_queries_buffer_size`
+
+Controls the LRU buffer size for tracking which queries returned private responses. Increase if you have many distinct private queries:
+
+```yaml
+response_cache:
+  enabled: true
+  private_queries_buffer_size: 4096  # default: 2048
+```
+
+### `include_cache_control_header_on_router_response`
+
+Controls whether the router includes a `Cache-Control` header on client responses. Defaults to `true`.
+
+```yaml
+response_cache:
+  include_cache_control_header_on_router_response: false  # suppress Cache-Control on client responses
+```
 
 ## Customization
 

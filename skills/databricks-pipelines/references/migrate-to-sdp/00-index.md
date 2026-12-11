@@ -2,7 +2,7 @@
 
 The `migrate-to-sdp` skill is source-pluggable. The Research, Generate, and
 Validate-Repair phase docs are source-agnostic; per-source knowledge lives under
-`references/migrate-to-sdp/sources/<source>/`.
+`references/sources/<source>/`.
 
 ## Detect the source
 
@@ -22,8 +22,9 @@ ETL source this project is.
 
 | source_type   | Pack root                         | Status    |
 | ------------- | --------------------------------- | --------- |
-| `dbt`         | `references/migrate-to-sdp/sources/dbt/`         | Available |
-| `informatica` | `references/migrate-to-sdp/sources/informatica/` | Available |
+| `dbt`         | `references/sources/dbt/`         | Available |
+| `informatica` | `references/sources/informatica/` | Available |
 
 Future source types (Snowflake, Hive metastore, etc.) appear here as additional
-rows.
+rows. For how to author a new source pack, see `references/sources/README.md` —
+a developer guide that is not loaded into the agent at runtime.

@@ -43,7 +43,6 @@ created: 2026-06-10
 - [genmol-nim](../../notes/drug-discovery-chem/genmol-nim.md) — Generate novel drug-like molecules using the GenMol NIM microservice
 - [kermt-monitor](../../notes/drug-discovery-chem/kermt-monitor.md) — Check progress for a detached KERMT run (pretrain, finetune, or any kermt_run_detached invocation)
 - [kermt-setup](../../notes/drug-discovery-chem/kermt-setup.md) — Bootstrap the KERMT agent environment — verify host docker + nvidia-container-toolkit, build the kermt:latest image from the repo's Dockerfile if it doesn't yet exist, and run a GPU...
-- [logfire-instrumentation](../../notes/analytics-engineering/logfire-instrumentation.md) — Add Pydantic Logfire observability to application code — traces, logs, metrics, and AI/agent spans
 - [mcp-csharp-publish](../../notes/dotnet-development/mcp-csharp-publish.md) — Publish and deploy C# MCP servers. Covers NuGet packaging for stdio servers, Docker containerization for HTTP servers, Azure Container Apps and App Service deployment, and publishing...
 - [modal](../../notes/cloud-devops/modal.md) — Modal is a serverless cloud platform for running Python on demand, including on-demand GPUs
 - [modern-web-guidance](../../notes/web-automation-frontend/modern-web-guidance.md) — Search tool for modern web development best practices
@@ -57,6 +56,7 @@ created: 2026-06-10
 - [proteinmpnn-nim](../../notes/drug-discovery-chem/proteinmpnn-nim.md) — Run ProteinMPNN inverse folding via NVIDIA NIM to design protein sequences for a target backbone
 - [render-docker](../../notes/hosting-edge-platforms/render-docker.md) — Builds and deploys Docker containers on Render—Dockerfiles, multi-stage builds, Blueprint Docker fields, private registries, layer caching, and platform constraints
 - [rfdiffusion-nim](../../notes/drug-discovery-chem/rfdiffusion-nim.md) — Run RFDiffusion protein backbone design via NVIDIA NIM
+- [tailscale](../../notes/cloud-devops/tailscale.md) — Guide for installing, configuring, and managing Tailscale, headscale, and the Tailscale product family
 - [zoom-video-sdk-linux](../../notes/saas-platforms/zoom-video-sdk-linux.md) — Zoom Video SDK for Linux - C++ headless bots, raw audio/video capture/injection, Qt/GTK integration, Docker support
 
 %% ---8<--- personal notes below are preserved on re-run ---8<--- %%

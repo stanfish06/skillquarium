@@ -4,14 +4,16 @@ description: Use Neo4j GenAI Plugin ai.text.* functions and procedures for in-Cy
   embedding generation, text completion, structured output, chat, tokenization, and
   batch ingestion. Covers ai.text.embed(), ai.text.embedBatch(), ai.text.completion(),
   ai.text.structuredCompletion(), ai.text.aggregateCompletion(), ai.text.chat(),
-  ai.text.tokenCount(), ai.text.chunkByTokenLimit(), and provider configuration for
+  ai.text.tokenCount(), ai.text.chunkByTokenLimit(), ai.file.embedBatch(),
+  ai.text.classify() / score() / predicate() / decide() LLM judgments with probabilities,
+  ai.image.embed() / ai.image.embedBatch() image embeddings, and provider configuration for
   OpenAI, Azure OpenAI, VertexAI, and Amazon Bedrock. Requires CYPHER 25. Replaces
   deprecated genai.vector.encode(). Use when writing pure-Cypher GraphRAG, embedding
   nodes in-graph, generating structured maps from prompts, or calling LLMs inside
   Cypher queries. Does NOT handle neo4j-graphrag Python library pipelines — use
   neo4j-graphrag-skill. Does NOT handle vector index creation/search — use
   neo4j-vector-index-skill.
-version: 1.0.8
+version: 1.0.10
 status: active
 allowed-tools: Bash WebFetch
 ---
@@ -19,9 +21,12 @@ allowed-tools: Bash WebFetch
 ## When to Use
 - Generating embeddings inside Cypher without external Python (`ai.text.embed()`)
 - Batch-embedding nodes/chunks during ingestion (`ai.text.embedBatch()`)
+- Chunking + embedding a local/remote text file in one call (`ai.file.embedBatch()`)
+- Embedding images for visual similarity search (`ai.image.embed()`, `ai.image.embedBatch()`)
 - Calling LLMs directly in Cypher for completions or GraphRAG (`ai.text.completion()`)
 - Extracting structured JSON maps from LLM inside Cypher (`ai.text.structuredCompletion()`)
 - Aggregating LLM summaries over grouped rows (`ai.text.aggregateCompletion()`)
+- Classifying, scoring, or filtering rows by LLM judgment with probabilities (`ai.text.classify()`, `ai.text.score()`, `ai.text.predicate()`, `ai.text.decide()`)
 - Stateful chat sessions in Cypher (`ai.text.chat()`)
 - Counting tokens or chunking text by token limit (`ai.text.tokenCount()`, `ai.text.chunkByTokenLimit()`)
 
@@ -118,6 +123,43 @@ CALL ai.text.embed.providers()
 YIELD name, requiredConfigType, optionalConfigType, defaultConfig
 RETURN name, requiredConfigType
 ```
+
+### Embed file — read + chunk + embed [2026.05]
+
+```cypher
+CYPHER 25
+CALL ai.file.embedBatch(
+  'https://example.com/document.txt',   // or 'file:///document.txt' (self-managed only)
+  'openai',
+  { token: $openaiKey, model: 'text-embedding-3-small' },
+  512                                    // tokenCountLimit; null (default) = whole file as one resource
+) YIELD index, resource, vector
+MERGE (c:Chunk {file: 'document.txt', index: index})
+SET c.text = resource, c.embedding = toFloatList(vector)
+```
+
+Signature: `ai.file.embedBatch(file, provider, configuration = {}, tokenCountLimit = null) :: (index, resource, vector)`; `resource` = chunk text. Sources: http/https/ftp (credentials in URL allowed; redirects followed unless protocol changes) or `file:///` (not on Aura; resolved against `server.directories.import`; needs `dbms.security.allow_csv_import_from_file_urls=true`). Requires LOAD privilege.
+
+### Image embed [2026.06]
+
+```cypher
+CYPHER 25
+MATCH (p:Product) WHERE p.imagePath IS NOT NULL AND p.imageEmbedding IS NULL
+WITH collect(p) AS products
+CALL ai.image.embedBatch(
+  [x IN products | 'file://' + x.imagePath],
+  'bedrock-titan',
+  { region: 'us-east-1', accessKeyId: $awsKeyId, secretAccessKey: $awsSecret, model: 'amazon.titan-embed-image-v1' }
+) YIELD index, vector
+WITH products[index] AS p, vector
+SET p.imageEmbedding = toFloatList(vector)
+```
+
+- `ai.image.embed(resource, provider, configuration = {}) :: VECTOR` — single image; `CALL ai.image.embedBatch(resources, provider, configuration = {}) YIELD index, resource, vector`
+- `resource` = base64 image bytes, `file:///path`, or http/https/ftp URL; batch `resource` column returns resolved base64 bytes
+- Providers: `vertexai` (`model: 'multimodalembedding@001'`, `project`, `region`, `token`/`apiKey`; optional `maxBatchSize`) and `bedrock-titan` only — no OpenAI/Azure
+- Discover config: `CALL ai.image.embed.providers() YIELD name, requiredConfigType, optionalConfigType, defaultConfig`
+- Store image vectors in separate property + vector index (dimensions = image model output); never mix with text-model vectors in one index
 
 ---
 
@@ -232,6 +274,39 @@ RETURN ai.text.aggregateStructuredCompletion(
 
 ---
 
+## Classify, Score, Predicate, Decide [2026.11]
+
+| Function | Returns | Second arg |
+|---|---|---|
+| `ai.text.classify(input, choices, provider, configuration = {})` | `MAP {choice, confidence, probabilities}` | list of choices, or map `{choice: description}` |
+| `ai.text.score(input, levels, provider, configuration = {})` | `MAP {score, confidence, probabilities}`; `score` FLOAT, 0 = lowest level, fractional = between levels | LIST ordered lowest first; describe level with single-entry map `[{Low: '...'}, {High: '...'}]` — never a map (unordered) |
+| `ai.text.predicate(input, condition, provider, configuration = {})` | `FLOAT` probability condition true | yes/no question or statement |
+| `ai.text.decide(input, questions, provider, configuration = {})` | `MAP` question label → answer | map `{label: {type, instructions, ...}}` |
+
+```cypher
+CYPHER 25
+MATCH (t:Ticket) WHERE t.category IS NULL AND t.body IS NOT NULL
+WITH t, ai.text.decide(t.body, {
+  category: { type: 'choice', instructions: 'Which team should handle this ticket?',
+              choices: { billing: 'Payments, invoices, refunds.', tech: 'Bugs, outages, errors.', sales: 'Pricing, upgrades.' } },
+  urgent:   { type: 'predicate', instructions: 'Does the customer report a production outage?' },
+  severity: { type: 'score', instructions: 'How severe is the issue?', levels: ['Low', 'Medium', 'High'] }
+}, 'openai', { token: $openaiKey, model: $model }) AS d
+WHERE d.category.confidence > 0.7
+SET t.category = d.category.choice, t.urgent = d.urgent.probability > 0.8, t.severity = d.severity.score
+```
+
+- `classify`/`score`/`predicate` = `decide` with one question. Several judgments on same input → one `decide` call (one request; cheaper, faster)
+- `decide` answers: `{type: 'choice', choice, confidence, probabilities}`, `{type: 'predicate', probability}`, `{type: 'score', score, confidence, probabilities}`
+- `predicate` returns FLOAT — threshold in `WHERE prob > 0.8`; never treat as BOOLEAN
+- Override default classify/score instruction: `instructions` key in configuration
+- `criteria: {true: '...', false: '...'}` (predicate config or predicate question) — rejected by `openai`/`azure-openai`; use `typesafe`, `vertexai`, `bedrock`
+- Providers: `openai`, `azure-openai`, `typesafe` (provider-computed probabilities); `vertexai`, `bedrock` (model-reported via structured output — less calibrated; omitted options get 0; `chatHistory` ignored). `typesafe` keys: `token`, `model`
+- `null` input → `null`, no request. Empty/duplicate choices or levels, missing `type`/`instructions`, unknown `criteria` key → error naming the question, before any request
+- Discover config: `CALL ai.text.decide.providers() YIELD name, requiredConfigType, optionalConfigType, defaultConfig`
+
+---
+
 ## Chat [2025.12]
 
 Supported providers: `openai` and `azure-openai` only.
@@ -334,6 +409,7 @@ Before bulk writes:
 - [ ] `genai.vector.encode()` replaced with `ai.text.embed()` [2025.11+]
 - [ ] Chat sessions: store returned `chatId` for continuation; only openai/azure-openai supported
 - [ ] Structured output schema uses `additionalProperties: false` to prevent hallucination keys
+- [ ] Multiple judgments on same text batched into one `ai.text.decide()`; `predicate` result thresholded, `confidence` checked before writing
 
 ---
 

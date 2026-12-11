@@ -13,7 +13,7 @@ Official docs:
 - If the user needs embedded softphone behavior in a web app, use Smart Embed ([examples/smart-embed-postmessage-bridge.md](../examples/smart-embed-postmessage-bridge.md)).
 - If the user needs call records, analytics, or automation, use Phone REST API and webhooks ([references/deprecations-and-migrations.md](../references/deprecations-and-migrations.md)).
 - If the user needs click-to-dial/SMS launch from external UI, use URI schemes (`zoomphonecall://`, `zoomphonesms://`).
-- If the user mixes Zoom Phone and Contact Center, chain with [../build-zoom-contact-center-app/SKILL.md](../build-zoom-contact-center-app/SKILL.md).
+- If the user mixes Zoom Phone and Contact Center, chain with [../../build-zoom-contact-center-app/SKILL.md](../../build-zoom-contact-center-app/SKILL.md).
 
 ## Quick Links
 
@@ -59,10 +59,10 @@ See [scenarios/high-level-scenarios.md](../scenarios/high-level-scenarios.md) fo
 
 ## Chaining
 
-- OAuth setup/token lifecycle: [../zoom-oauth/SKILL.md](../zoom-oauth/SKILL.md)
-- Phone and account resources via REST: [../build-zoom-rest-api-app/SKILL.md](../build-zoom-rest-api-app/SKILL.md)
-- Event delivery and signature validation: [../setup-zoom-webhooks/SKILL.md](../setup-zoom-webhooks/SKILL.md)
-- Contact Center blended journey: [../build-zoom-contact-center-app/SKILL.md](../build-zoom-contact-center-app/SKILL.md)
+- OAuth setup/token lifecycle: [../../zoom-oauth/SKILL.md](../../zoom-oauth/SKILL.md)
+- Phone and account resources via REST: [../../build-zoom-rest-api-app/SKILL.md](../../build-zoom-rest-api-app/SKILL.md)
+- Event delivery and signature validation: [../../setup-zoom-webhooks/SKILL.md](../../setup-zoom-webhooks/SKILL.md)
+- Contact Center blended journey: [../../build-zoom-contact-center-app/SKILL.md](../../build-zoom-contact-center-app/SKILL.md)
 
 ## Environment Variables
 

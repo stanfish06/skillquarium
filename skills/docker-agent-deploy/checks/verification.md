@@ -1,15 +1,24 @@
 # Verification Runbook for serving, sharing, and evaluating
 
 ## 1. A server binds where and how you intend
+Use a random throwaway token, held in a variable that no command prints:
 ```bash
-docker agent serve mcp ./agent.yaml --http --listen 127.0.0.1:9090 --auth-token "$TOKEN" &
+TEST_TOKEN=$(openssl rand -hex 16)
+docker agent serve mcp ./agent.yaml --http --listen 127.0.0.1:9090 --auth-token "$TEST_TOKEN" &
+SERVER=$!
 sleep 1
 curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:9090/         # no token
-curl -s -o /dev/null -w "%{http_code}\n" -H "Authorization: Bearer $TOKEN" http://127.0.0.1:9090/
+curl -s -o /dev/null -w "%{http_code}\n" -H "Authorization: Bearer $TEST_TOKEN" http://127.0.0.1:9090/
+kill "$SERVER"; unset TEST_TOKEN
 ```
 Pass: the process reports it is listening on the given address; the request
-without the bearer token is rejected (non-2xx, typically 401), and the
-request with the correct token succeeds. Fail: it starts on a non-loopback
+without the bearer token returns 401, and the
+request with the correct token gets past authentication: it returns 405 for
+this plain `GET`, because the MCP endpoint only accepts `POST`. A 401/403 with
+the token means the token was refused, and `000` for either request means there
+was no HTTP response at all (the server is not running): that is a failed
+check, not an authentication pass.
+Fail: it starts on a non-loopback
 address without `--auth-token`/`--insecure-no-auth` set explicitly, or the
 unauthenticated request succeeds — stop it, add/fix authentication, and
 restart.
@@ -35,7 +44,8 @@ log files. Fail: "No model is currently available" inside the eval
 container — use `docker-agent-run` for local credential/model troubleshooting,
 then check the eval-specific boundary: credentials must be set in the invoking
 shell. Dedicated model keys are forwarded automatically; `GITHUB_TOKEN`/`GH_TOKEN`
-are not — pass the one your provider needs explicitly (e.g. `-e GITHUB_TOKEN`).
+are not — the user passes the one their provider needs from an env file they
+create (e.g. `--env-from-file YOUR_ENV_FILE`).
 
 ## 4. A regression gate actually gates
 ```bash

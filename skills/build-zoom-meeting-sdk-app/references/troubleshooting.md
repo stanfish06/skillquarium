@@ -117,7 +117,7 @@ body.meeting-active { background: #000 !important; }
 
 ## Collecting Logs
 
-See [SDK Logs & Troubleshooting](../zoom-general/references/sdk-logs-troubleshooting.md) for log collection.
+See [SDK Logs & Troubleshooting](../../zoom-general/references/sdk-logs-troubleshooting.md) for log collection.
 
 ## Getting Support
 

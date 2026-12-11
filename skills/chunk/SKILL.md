@@ -1,6 +1,6 @@
 ---
 name: chunk
-description: Use CircleCI Chunk for AI-assisted CI/CD work through either the Chunk web UI or the chunk-cli. Trigger this skill when users ask to set up Chunk, troubleshoot or fix failing builds with Chunk, configure Chunk environments, schedule/proactively run Chunk tasks, or use chunk-cli commands such as init, validate, build-prompt, auth, sandbox, task, and skill install.
+description: Use CircleCI Chunk for AI-assisted CI/CD work through either the Chunk web UI or the chunk-cli. Trigger this skill when users ask to set up Chunk, troubleshoot or fix failing builds with Chunk, configure Chunk environments, schedule/proactively run Chunk tasks, or use chunk-cli commands such as init, validate, auth, sidecar, task, factory, and skill install.
 ---
 
 # Chunk
@@ -13,7 +13,7 @@ Use this skill to choose the best Chunk workflow (UI or CLI), then execute it wi
 
 1. Classify the request path.
 - Use UI path for org setup, model-provider onboarding, fix buttons, or environment selection in the CircleCI app.
-- Use CLI path for terminal-based project setup, validation hooks, prompt/context generation, sandbox operations, or scripted task execution.
+- Use CLI path for terminal-based project setup, validation hooks, sidecar operations, or scripted task execution.
 - Use mixed path when users want UI setup plus CLI execution in the same flow.
 2. Gather minimum context.
 - Confirm repository/project, branch, and whether GitHub integration is in place.
@@ -30,7 +30,7 @@ Use this skill to choose the best Chunk workflow (UI or CLI), then execute it wi
 - Treat Chunk features as beta unless the user confirms otherwise.
 - Never expose or log secret values (API keys, tokens, bearer credentials).
 - Do not invent `chunk` subcommands or flags; stick to documented command families.
-- If sandbox features are requested, call out private preview status and any access gate.
+- If sidecar features are requested, confirm CircleCI auth and the organization ID first; sidecars are available to all CircleCI customers, including free plans.
 - If a task depends on org-level prerequisites (GitHub App install, org toggles, contexts), verify those first.
 
 ## Reference Map

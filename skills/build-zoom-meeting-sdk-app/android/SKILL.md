@@ -25,7 +25,7 @@ Use this skill when building Android apps with embedded Zoom meeting capabilitie
 
 - Use **default UI** first for first successful join/start validation.
 - Move to **custom UI** once auth, meeting state transitions, and permissions are stable.
-- For signature/JWT mistakes, chain with [../zoom-oauth/SKILL.md](../zoom-oauth/SKILL.md) and [../references/signature-playbook.md](../references/signature-playbook.md).
+- For signature/JWT mistakes, chain with [../../zoom-oauth/SKILL.md](../../zoom-oauth/SKILL.md) and [../references/signature-playbook.md](../references/signature-playbook.md).
 
 ## Key Sources
 

@@ -94,8 +94,8 @@ RTMS is a data pipeline that gives your app access to live media from Zoom meeti
 
 ## Prerequisites
 
-- **Node.js 20.3.0+** (24 LTS recommended) for JavaScript SDK
-- **Python 3.10+** for Python SDK
+- **Node.js 22.20.0+ or 24.5.0+** (26 LTS recommended) for JavaScript SDK
+- **Python 3.11+** for Python SDK
 - Zoom General App (for meetings/webinars) or Video SDK App (for Video SDK) with RTMS feature enabled
 - Webhook endpoint for RTMS events
 - Server to receive WebSocket streams
@@ -116,11 +116,11 @@ rtms.onWebhookEvent(({ event, payload }) => {
 
   const client = new rtms.Client();
 
-  client.onAudioData((data, timestamp, metadata) => {
+  client.onAudioData((data, size, timestamp, metadata) => {
     console.log(`Audio from ${metadata.userName}: ${data.length} bytes`);
   });
 
-  client.onTranscriptData((data, timestamp, metadata) => {
+  client.onTranscriptData((data, size, timestamp, metadata) => {
     const text = data.toString('utf8');
     console.log(`${metadata.userName}: ${text}`);
   });

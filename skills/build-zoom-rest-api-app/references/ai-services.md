@@ -4,9 +4,9 @@ Authoritative endpoint inventory for AI Services / Scribe. This file mirrors the
 
 ## Canonical Source
 
-- OpenAPI JSON: https://developers.zoom.us/api-hub/ai-services/methods/endpoints.json
+- OpenAPI JSON: https://developers.zoom.us/api/zoap/ai-services/methods/
 - Base URL: `https://api.zoom.us/v2`
-- Product skill: [../scribe/SKILL.md](../scribe/SKILL.md)
+- Product skill: [../../scribe/SKILL.md](../../scribe/SKILL.md)
 - Authentication details: [authentication.md](authentication.md)
 
 ## Notes

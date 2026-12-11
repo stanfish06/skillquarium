@@ -435,4 +435,4 @@ const token = await getServerToServerToken();
 - **OAuth Guide**: https://developers.zoom.us/docs/integrations/oauth/
 - **Server-to-Server OAuth**: https://developers.zoom.us/docs/internal-apps/s2s-oauth/
 - **Scopes Reference**: https://developers.zoom.us/docs/integrations/oauth-scopes/
-- **Migration Guide**: https://developers.zoom.us/docs/internal-apps/jwt-app-migration/
+- **Migration Guide**: https://developers.zoom.us/blog/jwt-deprecation-guide/

@@ -50,7 +50,7 @@ Do not include sensitive row values in a public bug report.
 
 ## Installation and Import Problems
 
-SHAP 0.52.0 requires Python 3.12+ and NumPy 2+.
+SHAP 0.54.1, like 0.52.0 and 0.53.0, requires Python 3.12+ and NumPy 2+. Since 0.53.0, Numba and llvmlite are no longer SHAP dependencies, and `shap[plots]` no longer installs plotting libraries: `matplotlib is not installed so plotting is not available!` means matplotlib was never installed explicitly. From 0.54.0, `shap.GPUTreeExplainer` raises `ImportError` ("requires an accelerator backend") until `shap[cuda]` installs the `shap-cuda` package.
 
 ```bash
 uv run python --version
@@ -207,9 +207,9 @@ Inspect `len(explainer.data)` or `len(explainer.masker.data)`. A bare 250-row fr
 
 ### Categorical splits
 
-Support differs across XGBoost, LightGBM, CatBoost, and scikit-learn categorical configurations. SHAP 0.49 added categorical-split support in the C++ library, and 0.52 tightened unsupported categorical handling in GPU/sklearn paths.
+Support differs across XGBoost, LightGBM, CatBoost, and scikit-learn categorical configurations. SHAP 0.49 added categorical-split support in the C++ library, and 0.52 tightened unsupported categorical handling in GPU/sklearn paths. 0.53.0 added LightGBM categorical GPU TreeSHAP.
 
-XGBoost 3.4.1 defaults `enable_categorical=True`. SHAP 0.52.0 rejects that flag in the interventional path even on an all-numeric fixture. For a new numeric-only model, construct it with `enable_categorical=False` and validate predictions/explanations. For actual categorical models, retain the schema and use a supported path-dependent/raw or model-agnostic workflow; changing the flag or arbitrary integer coding is not a general fix. Tiny 3.4.1 numeric fixtures passed raw, probability, log-loss, `predict_proba`, multiclass, and interaction checks.
+XGBoost 3.4.1 defaults `enable_categorical=True`. SHAP 0.52.0 rejected that flag in the interventional path even on an all-numeric fixture. Since 0.53.0, with XGBoost 3.3 or newer, SHAP ignores the default flag and raises `NotImplementedError` only when the booster reports categorical feature types (read from the 0.54.1 source, not re-run). For a new numeric-only model, constructing it with `enable_categorical=False` remains the portable choice; validate predictions/explanations. For actual categorical models, retain the schema and use a supported path-dependent/raw or model-agnostic workflow; changing the flag or arbitrary integer coding is not a general fix. On SHAP 0.52.0, tiny 3.4.1 numeric fixtures passed raw, probability, log-loss, `predict_proba`, multiclass, and interaction checks.
 
 If an error mentions categorical splits:
 
@@ -233,7 +233,7 @@ Prefer upgrading within the project's compatibility window.
 
 ### A small constant reconstruction offset
 
-For scikit-learn forests, prediction converts inputs to float32, but that alone does not guarantee native SHAP threshold parity: the 0.52.0 independent-tree implementation stores thresholds as float. The bundled seed-3/150-background-row configuration still has about a 2.8e-5 reconstruction offset after matching float32 inputs. Its baseline agrees with the model's background mean, so changing the baseline or subtracting that offset would conceal an attribution error. The report rejects this configuration. Use a separately validated model-agnostic explainer for the same output/background when exact tree reconstruction fails; do not silently switch the explanation game or relax tolerance.
+For scikit-learn forests, prediction converts inputs to float32, but that alone does not guarantee native SHAP threshold parity: the independent-tree implementation stores thresholds as float (0.52.0 through 0.54.1). The bundled seed-3/150-background-row configuration still has about a 2.8e-5 reconstruction offset after matching float32 inputs. Its baseline agrees with the model's background mean, so changing the baseline or subtracting that offset would conceal an attribution error. The report rejects this configuration. Use a separately validated model-agnostic explainer for the same output/background when exact tree reconstruction fails; do not silently switch the explanation game or relax tolerance.
 
 ### Missing values
 
@@ -455,6 +455,6 @@ Remove credentials, environment variables, private paths, and sensitive data.
 - Plot API: https://shap.readthedocs.io/en/latest/api.html#plots
 - SHAP GitHub issues: https://github.com/shap/shap/issues
 
-- Released source / upstream contract: https://github.com/shap/shap/blob/v0.52.0/shap/cext/tree_shap.h
+- Released source / upstream contract: https://github.com/shap/shap/blob/v0.54.1/shap/cext/tree_shap.h
 - Released source / upstream contract: https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html
 - XGBoost API (live docs may track a newer patch; native target here is 3.4.1): https://xgboost.readthedocs.io/en/stable/python/python_api.html

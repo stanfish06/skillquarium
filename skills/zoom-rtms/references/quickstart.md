@@ -4,7 +4,7 @@ Get started with Zoom Realtime Media Streams.
 
 ## Prerequisites
 
-1. **Node.js 20.3.0+** (24 LTS recommended)
+1. **Node.js 22.20.0+ or 24.5.0+** (26 LTS recommended)
 2. Zoom General App (for meetings/webinars), Video SDK App (for Video SDK), or approved Contact Center / RTMS integration for Zoom Contact Center Voice
 3. Webhook endpoint configured
 4. Server to handle WebSocket connections
@@ -106,19 +106,20 @@ rtms.onWebhookEvent(({ event, payload }) => {
 
   const client = new rtms.Client();
 
-  client.onAudioData((data, timestamp, metadata) => {
+  client.onAudioData((data, size, timestamp, metadata) => {
     console.log(`Audio from ${metadata.userName}`);
   });
 
-  client.onTranscriptData((data, timestamp, metadata) => {
+  client.onTranscriptData((data, size, timestamp, metadata) => {
     console.log(`${metadata.userName}: ${data}`);
   });
 
-  client.onChatData((data, timestamp, metadata) => {
+  // Chat messages (Linux RTMS SDK only; on macOS onChatData returns false and never fires)
+  client.onChatData((data, size, timestamp, metadata) => {
     console.log(`[Chat] ${metadata.userName}: ${data}`);
   });
 
-  client.onScreenShareData((data, timestamp, metadata) => {
+  client.onDeskshareData((data, size, timestamp, metadata) => {
     console.log(`Screen share from ${metadata.userName}`);
   });
 

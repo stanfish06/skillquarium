@@ -2,7 +2,7 @@
 
 All Zoom REST API requests require OAuth 2.0 authentication. This guide covers all supported OAuth flows and when to use each.
 
-> **Complete OAuth implementation guide:** See the **[zoom-oauth](../zoom-oauth/SKILL.md)** skill for full code examples, token storage, and production patterns.
+> **Complete OAuth implementation guide:** See the **[zoom-oauth](../../zoom-oauth/SKILL.md)** skill for full code examples, token storage, and production patterns.
 
 ## Flow Selection
 
@@ -292,4 +292,4 @@ The JWT app type on Zoom Marketplace is deprecated. This does **not** affect JWT
 - **OAuth Guide**: https://developers.zoom.us/docs/integrations/oauth/
 - **S2S OAuth**: https://developers.zoom.us/docs/internal-apps/s2s-oauth/
 - **Scopes Reference**: https://developers.zoom.us/docs/integrations/oauth-scopes/
-- **Full OAuth Skill**: See **[zoom-oauth](../zoom-oauth/SKILL.md)**
+- **Full OAuth Skill**: See **[zoom-oauth](../../zoom-oauth/SKILL.md)**

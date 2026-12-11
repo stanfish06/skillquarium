@@ -120,6 +120,6 @@ by upstream `usd-optimize`. The same package paths listed in the standalone
 section above contain the full operation reference. If GitHub raw fetch is
 available, the web URL below is acceptable for docs-only reads:
 
-- [https://github.com/NVIDIA-omniverse/usd-optimize/blob/main/.agents/operations/INVOCATION.md](https://github.com/NVIDIA-omniverse/usd-optimize/blob/main/.agents/operations/INVOCATION.md)
+- [https://github.com/NVIDIA-omniverse/usd-optimize/blob/v1.0.3/.agents/operations/INVOCATION.md](https://github.com/NVIDIA-omniverse/usd-optimize/blob/v1.0.3/.agents/operations/INVOCATION.md)
 
 Do not clone the source repo just to read docs.

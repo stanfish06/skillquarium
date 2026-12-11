@@ -166,5 +166,6 @@ CrewAI emits OpenTelemetry traces (via `opentelemetry-sdk`, bundled as a depende
 
 - Docs: https://docs.crewai.com/
 - Source: https://github.com/crewAIInc/crewAI
-- crewai-tools: https://github.com/crewAIInc/crewAI-tools
+- crewai-tools: https://github.com/crewAIInc/crewAI/tree/main/lib/crewai-tools (the standalone `crewAIInc/crewAI-tools` repo is archived; the package now lives in the crewAI monorepo and is released in lockstep with `crewai`, e.g. `crewai==1.15.50` pins `crewai-tools==1.15.50` for the `tools` extra)
+- Tools reference: https://docs.crewai.com/en/tools/overview
 - Learning platform: https://learn.crewai.com/

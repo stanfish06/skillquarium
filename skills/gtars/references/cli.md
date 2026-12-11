@@ -1,6 +1,9 @@
-# Command-line interface (`gtars-cli==0.10.0`)
+# Command-line interface (`gtars-cli==0.11.0`)
 
-Source-reviewed from the published 0.10.0 crate (commit `90141b6`) on **2026-10-01**.
+Source-reviewed from the published 0.11.0 crate (commit `ab6e58b`) on
+**2026-12-07**. Against 0.10.0, the CLI's own source changed only for `refget`
+and `uniwig bamqc`. The file reader in its locked `gtars-core` 0.5.8 detects gzip
+by magic bytes instead of the `.gz` extension.
 Commands below are illustrative templates; this audit did not compile the CLI.
 The package is `gtars-cli`; the installed binary is `gtars`.
 
@@ -11,7 +14,7 @@ Review the official crate/source, lock resolution, license, and build environmen
 before:
 
 ```bash
-cargo install gtars-cli --version 0.10.0 --locked
+cargo install gtars-cli --version 0.11.0 --locked
 gtars --version
 gtars --help
 ```
@@ -29,13 +32,13 @@ scoring uniwig bbcache igd fragsplit overlaprs genomicdist refget
 To build a reduced binary:
 
 ```bash
-cargo install gtars-cli --version 0.10.0 --locked \
+cargo install gtars-cli --version 0.11.0 --locked \
   --no-default-features --features "overlaprs,genomicdist"
 ```
 
-Feature availability controls subcommand availability. There is no 0.10.0 CLI
-`tokenizers` feature/subcommand. Do not copy an old `--all-features` binary's
-command assumptions into a reduced binary.
+Feature availability controls subcommand availability. There is no 0.11.0 (or
+0.10.0) CLI `tokenizers` feature/subcommand. Do not copy an old
+`--all-features` binary's command assumptions into a reduced binary.
 
 ## Global behavior
 
@@ -50,7 +53,7 @@ Tagged source defines no global `--threads`, `--memory-limit`, `--buffer-size`,
 options. Concurrency is command-specific.
 
 Before every real command, run the exact installed `--help`. This reference is
-pinned to 0.10.0; unversioned web documentation can drift.
+pinned to 0.11.0; unversioned web documentation can drift.
 
 ## `overlaprs`
 
@@ -66,7 +69,7 @@ Options:
 - `-q/--query PATH` (required);
 - `-u/--universe PATH` (required);
 - `-e/--backend bits|ailist` (handler default: `bits`);
-- `--streaming` is parsed but ignored by the v0.10.0 handler.
+- `--streaming` is parsed but ignored by the 0.10.0 and 0.11.0 handlers.
 
 Output is BED3 universe-hit coordinates to stdout, one row per overlap. It is not
 a count table and does not retain query IDs. See `overlap.md`.
@@ -120,8 +123,13 @@ BAM QC:
 gtars uniwig bamqc \
   --input aligned.bam \
   --output bamqc.tsv \
-  --threads 1
+  --threads 1 \
+  --min-mapq 30
 ```
+
+Since CLI 0.11.0, `--min-mapq` defaults to 0 (count every read); 0.10.0 always
+dropped reads with MAPQ below 30. Pass `--min-mapq 30` to reproduce 0.10.0 /
+ENCODE-style metrics, and record the value.
 
 BED streaming adds `--streaming` and supports only WIG/bedGraph output. Read
 `coverage.md` for all flags, sorting/bounds, BAM behavior, and resource limits.
@@ -275,7 +283,7 @@ gtars prep --fasta reference.fa [--output reference.fab]
 ```
 
 `prep` serializes local inputs into Gtars-specific binary formats. Treat these
-artifacts as versioned native data: hash inputs/outputs, record 0.10.0, reject
+artifacts as versioned native data: hash inputs/outputs, record 0.11.0, reject
 untrusted serialized files, and bound expansion/memory.
 
 ## `refget`
@@ -287,23 +295,30 @@ gtars refget build reference.fa reference-alt.fa.gz \
 ```
 
 Other options include `--file-list/-f`, `--raw`, `--force`,
-`--collection-alias NAMESPACE:ALIAS` (one FASTA only), and
+`--collection-alias NAMESPACE:ALIAS` (one FASTA only),
+`--standalone-file-limit N` (default 500000; `--force` does not lift it),
+`--packed`/`--pack-cap BYTES` (alpha packed layout), and
 `--lock-timeout SECONDS` (default 1800; 0 waits indefinitely).
-`--jobs 0` means automatic concurrency. Version 0.10.0 also provides:
+`--jobs 0` means automatic concurrency. Version 0.11.0 also provides:
 
 ```bash
 gtars refget lock-status refget-store
 gtars refget export --store refget-store --collection local:reference \
-  --names chr1 --output chr1.fa.gz --line-width 80
+  --names chr1 --label '{name}' --output chr1.fa.gz --line-width 80
+gtars refget verify refget-store --jobs 1 --json --output verify-report.json
 ```
 
-Export accepts a digest or collection alias; without `--collection` the store
-must contain exactly one collection. It loads the selected sequence bytes into
-RAM and overwrites the output path; bound selection and check output collisions.
-`.gz` enables gzip and line width 0 disables wrapping. `--force-alias` overwrites
+Export accepts a digest or collection alias (repeatable) or `--all`; without
+`--collection` or `--all` the store must contain exactly one collection. Without
+`--output` it streams to stdout. The default record label is the sequence digest
+(`{seq}`), unlike 0.10.0, so pass `--label '{name}'` to keep chromosome names. It
+overwrites an output path; bound selection and check output collisions. `.gz`
+enables gzip and line width 0 disables wrapping. `--force-alias` overwrites
 conflicting aliases; `--force-unlock` bypasses a writer lock and must never be
-used to solve normal contention from a live process. There are no `digest`,
-`verify`, or remote-query subcommands. See `refget.md`.
+used to solve normal contention from a live process. `verify` rehashes stored
+sequences (`--collection` or `--digest`, `--no-md5`, `--json`). `compact STORE`
+rewrites a packed (`--packed`) store; `--prune-unreferenced` is safe only with no
+other writer. There are no `digest` or remote-query subcommands. See `refget.md`.
 
 ## `bbcache`
 
@@ -327,7 +342,7 @@ There is no global thread flag:
 
 - batch uniwig `--threads/-p` defaults to 6;
 - `uniwig bamqc --threads/-t` defaults to 1; values above 1 need a BAM index;
-- `refget build --jobs/-j` defaults to 0 (auto);
+- `refget build --jobs/-j` and `refget verify --jobs/-j` default to 0 (auto);
 - other commands expose no documented thread setting.
 
 Set command-specific values explicitly. Also bound input bytes/records/files,
@@ -354,16 +369,16 @@ gtars overlaprs overlap/count/filter/subtract
 gtars uniwig generate
 gtars scoring score/batch
 gtars fragsplit split/cluster-split/filter
-gtars refget digest/verify
+gtars refget digest
 gtars --threads/--memory-limit/--verbose
 ```
 
-## Official sources (accessed 2026-10-01)
+## Official sources (accessed 2026-12-07)
 
-- [gtars-cli 0.10.0 crate](https://crates.io/crates/gtars-cli)
-- [Gtars v0.10.0 release](https://github.com/databio/gtars/releases/tag/gtars-v0.10.0)
-- [CLI main parser at v0.10.0](https://github.com/databio/gtars/blob/gtars-v0.10.0/gtars-cli/src/main.rs)
-- [Locked scoring implementation](https://github.com/databio/gtars/blob/gtars-v0.10.0/gtars-scoring/src/fragment_scoring.rs)
-- [CLI feature manifest at v0.10.0](https://github.com/databio/gtars/blob/gtars-v0.10.0/gtars-cli/Cargo.toml)
+- [gtars-cli 0.11.0 crate](https://crates.io/crates/gtars-cli/0.11.0)
+- [gtars-cli v0.11.0 release notes](https://github.com/databio/gtars/releases/tag/gtars-cli-v0.11.0)
+- [CLI main parser at v0.11.0](https://github.com/databio/gtars/blob/gtars-cli-v0.11.0/gtars-cli/src/main.rs)
+- [Locked scoring implementation](https://github.com/databio/gtars/blob/gtars-cli-v0.11.0/gtars-scoring/src/fragment_scoring.rs)
+- [CLI feature manifest at v0.11.0](https://github.com/databio/gtars/blob/gtars-cli-v0.11.0/gtars-cli/Cargo.toml)
 - [Official CLI guide](https://docs.bedbase.org/gtars/cli/)
 - [Official versioning policy](https://docs.bedbase.org/gtars/versioning/)

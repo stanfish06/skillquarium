@@ -22,7 +22,7 @@ Before interpreting an embedding, check finite coordinates, neighborhood retenti
 
 ### Installation
 
-Verified on 2026-10-01: **umap-learn 0.5.12** is the current stable release (April 2026). Requires Python 3.9+ and depends on `scikit-learn>=1.6`, `numba`, `pynndescent`, `numpy`, and `scipy`. Pin to a verified release:
+Verified on 2026-10-01 against **umap-learn 0.5.12** (April 2026), which requires Python 3.9+ and depends on `scikit-learn>=1.6`, `numba`, `pynndescent`, `numpy`, and `scipy`. A newer release, [0.6.0](https://github.com/lmcinnes/umap/releases/tag/release-0.6.0) (2026-11-10), requires Python 3.10+ and raises the floors to `numpy>=2.0`, `scipy>=1.13`, `numba>=0.60`, and `pynndescent>=0.7`. It keeps the 0.5.x layout pipeline by default but emits a `FutureWarning` when `compatibility_layout` is left unset, because a future release will switch the default to `compatibility_layout=False` (recursive initialization and the Adam optimizer, which produce different embeddings). The version-specific notes in this skill were checked on 0.5.12, so pin that release unless you re-verify them:
 
 ```bash
 uv pip install umap-learn==0.5.12
@@ -465,7 +465,7 @@ In standard UMAP, setting `random_state` forces `n_jobs=1`. `transform_seed` sep
 
 - [UMAP user guide](https://umap-learn.readthedocs.io/en/latest/)
 - [0.5.12 release notes](https://github.com/lmcinnes/umap/releases/tag/release-0.5.12)
-- [PyPI package](https://pypi.org/project/umap-learn/) (current stable: 0.5.12)
+- [PyPI package](https://pypi.org/project/umap-learn/) (latest: 0.6.0, released 2026-11-10; this skill is verified against 0.5.12)
 - [GitHub repository](https://github.com/lmcinnes/umap)
 
 ### references/

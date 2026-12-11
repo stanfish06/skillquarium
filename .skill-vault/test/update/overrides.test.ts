@@ -92,6 +92,47 @@ describe("local override mechanics", () => {
     expect(reportOverrides(result, false, { out: () => {}, err: () => {} })).toBe(1);
   });
 
+  test("an applied fix whose defect survives in a sibling .md file is incomplete, not a failure", () => {
+    const root = tempRoot();
+    writeSkill(root, "demo", "run docker compose config\n");
+    const refs = join(root, "skills", "demo", "references");
+    mkdirSync(refs, { recursive: true });
+    writeFileSync(join(refs, "b.md"), "docker-compose config\n", "utf8");
+    writeFileSync(join(refs, "a.md"), "also docker-compose config\n", "utf8");
+    writeFileSync(join(refs, "clean.md"), "docker compose config\n", "utf8");
+    writeFileSync(join(refs, "script.sh"), "docker-compose config\n", "utf8"); // not markdown
+    // Covered by its own entry with the same find, so it is that entry's to report.
+    writeFileSync(join(refs, "own.md"), "docker compose config\n", "utf8");
+    const overrides: Overrides = new Map([
+      [
+        "demo",
+        [
+          { id: "compose-v2", find: "docker-compose config", replace: "docker compose config" },
+          {
+            id: "compose-v2-own",
+            find: "docker-compose config",
+            replace: "docker compose config",
+            file: "references/own.md",
+          },
+        ],
+      ],
+    ]);
+
+    const result = applyOverrides(overrides, root, false);
+
+    expect(result.applied).toEqual(["demo/compose-v2", "demo/compose-v2-own"]);
+    expect(result.incomplete).toEqual([
+      "demo/compose-v2 — find text also in references/a.md, references/b.md",
+      "demo/compose-v2-own — find text also in references/a.md, references/b.md",
+    ]);
+    const err: string[] = [];
+    expect(reportOverrides(result, true, { out: () => {}, err: (l) => err.push(l) })).toBe(0);
+    expect(err).toEqual([
+      "  INCOMPLETE: demo/compose-v2 — find text also in references/a.md, references/b.md",
+      "  INCOMPLETE: demo/compose-v2-own — find text also in references/a.md, references/b.md",
+    ]);
+  });
+
   test("every occurrence of the defect is replaced", () => {
     const root = tempRoot();
     const path = writeSkill(root, "demo", "docker-compose config\nand docker-compose config\n");
@@ -109,6 +150,13 @@ describe("local override mechanics", () => {
     writeFileSync(path, JSON.stringify({ demo: [{ id: "x", find: "a", replace: "a" }] }), "utf8");
     expect(() => loadOverrides(path)).toThrow("demo/x: find and replace are identical");
 
+    writeFileSync(
+      path,
+      JSON.stringify({ demo: [{ id: "x", find: "Python 3.9+", replace: "Python 3.9+ (3.13 untested)" }] }),
+      "utf8",
+    );
+    expect(() => loadOverrides(path)).toThrow("demo/x: find is a substring of replace");
+
     writeFileSync(path, JSON.stringify([1, 2]), "utf8");
     expect(() => loadOverrides(path)).toThrow("must be an object keyed by skill name");
 
@@ -116,6 +164,32 @@ describe("local override mechanics", () => {
     expect(() => loadOverrides(path)).toThrow("demo: overrides must be a list");
 
     expect(loadOverrides(join(root, "absent.json")).size).toBe(0);
+  });
+
+  test("load rejects a skill key that appears twice", () => {
+    const root = tempRoot();
+    const path = join(root, "overrides.json");
+    writeFileSync(
+      path,
+      `{
+  "nextjs": [ { "id": "first", "find": "A", "replace": "B" } ],
+  "other": [ { "id": "nextjs", "find": "{\\"nextjs\\": [", "replace": "D" } ],
+  "nextjs": [ { "id": "second", "find": "C", "replace": "D" } ]
+}`,
+      "utf8",
+    );
+    expect(() => loadOverrides(path)).toThrow("nextjs: skill key appears more than once");
+
+    // Equal keys in nested entries are not top-level duplicates.
+    writeFileSync(
+      path,
+      JSON.stringify({
+        a: [{ id: "x", find: "a", replace: "b" }],
+        b: [{ id: "x", find: "a", replace: "b" }],
+      }),
+      "utf8",
+    );
+    expect(loadOverrides(path).size).toBe(2);
   });
 });
 

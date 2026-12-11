@@ -31,6 +31,8 @@ created: 2026-08-07
 - [durable-objects](../../notes/hosting-edge-platforms/durable-objects.md) — Create and review Cloudflare Durable Objects
 - [sandbox-sdk](../../notes/hosting-edge-platforms/sandbox-sdk.md) — Build sandboxed applications for secure code execution
 - [terraform](../../notes/cloud-devops/terraform.md) — Terraform and OpenTofu infrastructure-as-code (IaC) — declare cloud/SaaS resources in HCL, manage state with remote backends and locking, author and consume modules, and run the...
+- [upstash-qstash-js](../../notes/hosting-edge-platforms/upstash-qstash-js.md) — Work with the @upstash/qstash TypeScript/JavaScript SDK, an HTTP-based message queue, task scheduler, and background job system for serverless and edge runtimes (Next.js, Vercel...
+- [upstash-redis-js](../../notes/hosting-edge-platforms/upstash-redis-js.md) — Work with the @upstash/redis TypeScript/JavaScript SDK, a serverless HTTP-based Redis client for Next.js, Vercel, Cloudflare Workers, edge runtimes, and Node.js
 - [workers-best-practices](../../notes/hosting-edge-platforms/workers-best-practices.md) — Reviews and authors Cloudflare Workers code against production best practices
 - [wrangler](../../notes/hosting-edge-platforms/wrangler.md) — Cloudflare Workers CLI for deploying, developing, and managing Workers, KV, R2, D1, Vectorize, Hyperdrive, Workers AI, Containers, Queues, Workflows, Pipelines, and Secrets Store
 

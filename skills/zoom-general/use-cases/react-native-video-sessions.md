@@ -10,8 +10,8 @@ Use this flow for custom mobile video session products in React Native.
 
 ## Skill Chain
 
-1. [video-sdk/react-native](../build-zoom-video-sdk-app/SKILL.md)
-2. [zoom-oauth](../zoom-oauth/SKILL.md)
+1. [video-sdk/react-native](../../build-zoom-video-sdk-app/SKILL.md)
+2. [zoom-oauth](../../zoom-oauth/SKILL.md)
 
 ## Typical Flow
 
@@ -23,6 +23,6 @@ Use this flow for custom mobile video session products in React Native.
 
 ## References
 
-- [React Native Video SDK Skill](../build-zoom-video-sdk-app/SKILL.md)
-- [Lifecycle Workflow](../build-zoom-video-sdk-app/react-native/concepts/lifecycle-workflow.md)
-- [Session Join Pattern](../build-zoom-video-sdk-app/react-native/examples/session-join-pattern.md)
+- [React Native Video SDK Skill](../../build-zoom-video-sdk-app/SKILL.md)
+- [Lifecycle Workflow](../../build-zoom-video-sdk-app/react-native/concepts/lifecycle-workflow.md)
+- [Session Join Pattern](../../build-zoom-video-sdk-app/react-native/examples/session-join-pattern.md)

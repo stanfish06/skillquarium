@@ -3,12 +3,12 @@ name: llama-cpp
 description: Run GGUF language and embedding models locally with llama.cpp. Use for model and quant selection, CPU/Metal/CUDA builds, llama-server APIs, Hugging Face downloads, conversion, and diagnosing local inference failures.
 metadata:
   version: "1.0"
-  last-reviewed: "2026-10-24"
+  last-reviewed: "2026-12-07"
 ---
 
 # llama.cpp
 
-Examples target llama.cpp v0.7.0 (b11669). The HTTP smoke checker uses Python 3.11+.
+Examples target llama.cpp v1.1.1 (b12977). The HTTP smoke checker uses Python 3.11+.
 
 Use llama.cpp for local GGUF inference and its OpenAI-compatible server. Choose a
 model that fits the available memory and task; use a dedicated embedding model
@@ -38,7 +38,7 @@ cmake --build build --config Release -j 4 --target llama-server llama-cli llama-
 
 Metal is enabled by default on supported macOS builds. CUDA requires
 `-DGGML_CUDA=ON` at configure time; other backends have different prerequisites.
-Use the [build guide](https://github.com/ggml-org/llama.cpp/blob/v0.7.0/docs/build.md)
+Use the [build guide](https://github.com/ggml-org/llama.cpp/blob/v1.1.1/docs/build.md)
 for the selected backend. Binaries built above live in `build/bin/`.
 `--n-gpu-layers 0` forces CPU inference; offload layers only after device detection
 and a small successful request.
@@ -145,6 +145,6 @@ before adopting a smaller quant; avoid fixed claims about speed or quality.
 | Embedding route fails | Dedicated embedding architecture, pooling, context/batch limits and model dimension. |
 | Client cannot connect | Bind address, explicit port, base URL ending in `/v1`, authentication and proxy routing. |
 
-Use the [server reference](https://github.com/ggml-org/llama.cpp/blob/v0.7.0/tools/server/README.md)
+Use the [server reference](https://github.com/ggml-org/llama.cpp/blob/v1.1.1/tools/server/README.md)
 for endpoint payloads and flags, and the [GGUF Hub guide](https://huggingface.co/docs/hub/gguf-llamacpp)
 for model discovery. Check current primary documentation when using another build.

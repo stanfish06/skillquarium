@@ -27,6 +27,7 @@ created: 2026-07-24
 - [oncall-irm](../../notes/cloud-devops/oncall-irm.md) — Route alerts, run on-call rotations, and drive incidents in Grafana IRM / OnCall — integrations (Alertmanager / Grafana Alerting / generic webhook / PagerDuty), Jinja2 routing +...
 - [pulumi-migrate-from-discovered-stack](../../notes/cloud-devops/pulumi-migrate-from-discovered-stack.md) — Migrate a CloudFormation or ARM stack into a Pulumi stack, sourced from a stack that Pulumi Cloud's Discovery feature has already found and exposed via the discovered-stacks API
 - [pulumi-terraform-to-pulumi](../../notes/cloud-devops/pulumi-terraform-to-pulumi.md) — Migrate Terraform/OpenTofu projects to Pulumi, including translating HCL source code and/or importing Terraform state into a Pulumi stack
+- [pulumi-upgrade-provider](../../notes/cloud-devops/pulumi-upgrade-provider.md) — Automate Pulumi bridged provider repository upgrades with `upgrade-provider`, review the local result, and submit the upgrade PR
 - [synthetic-monitoring-checks](../../notes/cloud-devops/synthetic-monitoring-checks.md) — Author Grafana Cloud Synthetic Monitoring checks, with deep coverage of k6 scripted and browser checks: SM's single-VU/single-iteration execution model, assertions that actually fail...
 
 %% ---8<--- personal notes below are preserved on re-run ---8<--- %%

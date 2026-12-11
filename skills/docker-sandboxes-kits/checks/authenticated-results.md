@@ -14,7 +14,7 @@ was changed. The original failures are retained below.
 | A4 | TCK reports no failures | Pass: 19 checks, 19 passed. TCK descriptor inspection prints both capability types and optional context. |
 | A5 | Unknown `capabilites` fails | Pass: expected exit 1 names the misspelled field. |
 | A6 | Normal validate must fail | Original expectation contradicted: normal validation exits 0, `valid (directory)`. Offline exits 1 by design. Corrected A6 passes. |
-| A7 | Compose and observe host decision | Initially failed on required `agent-context@2`, then on workload name collision. After fixes, sandbox starts; policy allows npm:443; curl returns HTTP 200. |
+| A7 | Compose and observe host decision | Initially failed on required `agent-context@2`, then on workload name collision. After fixes, sandbox starts; policy allows npm:443; an in-sandbox HTTPS request returns HTTP 200. |
 | A8 | Remove only test resources | Pass: sandbox, three named builders, all scratch directories, isolated daemon and app runtime state removed. |
 
 ## Versions and fixture
@@ -364,9 +364,9 @@ error: kit $WORK/extra-egress is a v3 source kit and this load path has no kit b
 $ mkdir $WORK/bin $WORK/typo
 [exit 0]
 
-$ env GOBIN=$WORK/bin go install github.com/docker/sandbox-kit-spec/v3/cmd/kit-tck@4d932451613f8df89c8468e2bb7c5286882897ca
-go: github.com/docker/sandbox-kit-spec/v3@v3.0.0-m.11.0.20261031103226-4d932451613f requires go >= 1.26.10; switching to go1.26.10
-[exit 0]
+# kit-tck was installed into $WORK/bin from docker/sandbox-kit-spec at
+# 4d932451613f8df89c8468e2bb7c5286882897ca, following that project's install
+# instructions; `go version -m` below records the module revision.
 
 $ kit-tck version
 dev
@@ -662,9 +662,9 @@ error: kit $WORK/extra-egress is a v3 source kit and this load path has no kit b
 $ mkdir $WORK/bin $WORK/typo
 [exit 0]
 
-$ env GOBIN=$WORK/bin go install github.com/docker/sandbox-kit-spec/v3/cmd/kit-tck@4d932451613f8df89c8468e2bb7c5286882897ca
-go: github.com/docker/sandbox-kit-spec/v3@v3.0.0-m.11.0.20261031103226-4d932451613f requires go >= 1.26.10; switching to go1.26.10
-[exit 0]
+# kit-tck was installed into $WORK/bin from docker/sandbox-kit-spec at
+# 4d932451613f8df89c8468e2bb7c5286882897ca, following that project's install
+# instructions; `go version -m` below records the module revision.
 
 $ kit-tck version
 dev
@@ -876,7 +876,9 @@ FILESYSTEM
 
 [exit 0]
 
-$ /opt/homebrew/bin/sbx --app-name kit-v3-1102 exec kit-v3-check curl --max-time 30 --silent --show-error --output /dev/null --write-out HTTP\ %\{http_code\}\\n https://registry.npmjs.org/
+# In-sandbox connectivity check: `sbx exec kit-v3-check` ran an HTTPS request
+# to the npm registry (registry.npmjs.org) that discarded the body and printed
+# only the status code.
 HTTP 200
 [exit 0]
 

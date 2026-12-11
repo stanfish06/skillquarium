@@ -1,11 +1,11 @@
-# Migration to Qiskit 2.5 and Runtime 0.50
+# Migration to Qiskit 2.6 and Runtime 0.52
 
 Cloud authentication, QPU, session, and batch snippets are illustrative and were not executed in this refresh. Local evidence is listed in [sources.md](sources.md).
 Use this guide when adapting code written for Qiskit 0.x, Qiskit 1.x, or early Qiskit Runtime releases.
 
-## Runtime 0.50 client-side primitives
+## Runtime client-side primitives (0.50 and later)
 
-The top-level `qiskit_ibm_runtime.SamplerV2`/`EstimatorV2` and their aliases are deprecated, not removed. Replace their imports with:
+Runtime 0.50 deprecated the server-side `SamplerV2`/`EstimatorV2` implementations. Since Runtime 0.52, top-level `qiskit_ibm_runtime.Sampler`/`Estimator`, their `V2` aliases, and `SamplerOptions`/`EstimatorOptions` resolve to the client-side implementations and `options_models`. The deprecated server-side classes moved to `qiskit_ibm_runtime.server_side`, with options in `qiskit_ibm_runtime.options`. Unchanged top-level imports therefore switch implementation when upgrading to 0.52; recheck options and results. Runtime 0.52 also removed `dataclasses.asdict()` on option models and the deprecated `qiskit_ibm_runtime.utils` modules `estimator_pub_result`, `json`, and `noise_learner_result`; 0.51 deprecated `NoiseLearner` in favor of `NoiseLearnerV3`. These explicit imports work on 0.50 and later:
 
 ```python
 from qiskit_ibm_runtime.executor_sampler import Sampler
@@ -23,9 +23,9 @@ Do not upgrade an environment containing both old `qiskit-terra` and modern `qis
 uv venv --python 3.13 .venv-qiskit-2
 source .venv-qiskit-2/bin/activate
 uv pip install \
-  "qiskit==2.5.2" \
-  "qiskit-ibm-runtime==0.50.0" \
-  "qiskit-aer==0.17.2"
+  "qiskit==2.6.3" \
+  "qiskit-ibm-runtime==0.52.1" \
+  "qiskit-aer==0.18.4"
 ```
 
 Run:
@@ -36,7 +36,7 @@ python scripts/check_environment.py --require-runtime --require-aer
 
 ## High-Level API Map
 
-| Legacy pattern | Qiskit 2.5 pattern |
+| Legacy pattern | Qiskit 2.6 pattern |
 |---|---|
 | Install `qiskit-terra` | Install `qiskit` |
 | `from qiskit import Aer` | `from qiskit_aer import AerSimulator` |

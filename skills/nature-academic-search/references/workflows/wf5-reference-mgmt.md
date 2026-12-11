@@ -14,7 +14,7 @@
 
 ## 5b. BibTeX Generation
 
-1. DOI → `search_crossref` → format as BibTeX.
+1. DOI → `get_citation(id=<doi>, id_type="doi", style="bibtex")` (CrossRef content negotiation returns a BibTeX entry), or `get_paper_by_id` → format as BibTeX.
 2. PMID → `pubmed_fetch_articles` → format as BibTeX.
 3. Batch: process multiple IDs via `scripts/format-converter.py`.
 4. Clean: deduplicate by citation key, sort, validate required fields.

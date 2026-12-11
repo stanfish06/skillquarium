@@ -19,6 +19,7 @@ SCENARIOS = ROOT / ".github/aw/debug-scenarios.md"
 COMPILATION = ROOT / ".github/aw/debug-compilation.md"
 LIVE_TESTING = ROOT / ".github/aw/debug-live-testing.md"
 HEALTH = ROOT / ".github/aw/debug-workflow-health.md"
+TRIAGE = ROOT / ".github/aw/debug-evidence-triage.md"
 FIXTURES = json.loads((SKILL / "tests/fixtures.json").read_text())
 ANCHOR = "#model-and-engine-misconfiguration"
 
@@ -204,6 +205,14 @@ class GuidanceTests(unittest.TestCase):
             "\n## Phase 4:", 1
         )[0]
         evaluator = workflow.split("## agent: `persona-evaluator`\n", 1)[1]
+        frontmatter = workflow.split("---\n", 2)[1]
+        self.assertIn("id: pi", frontmatter)
+        self.assertIn("model-provider: github", frontmatter)
+        self.assertNotIn("id: claude", frontmatter)
+        self.assertIn("bare: true", frontmatter)
+        self.assertIn('"method": "pi-subagent-tool"', workflow)
+        self.assertIn("`subagent` tool", workflow)
+        self.assertNotIn("Claude Code sub-agent", workflow)
         for label, source in (("probe", probe), ("evaluator", evaluator)):
             with self.subTest(source=label):
                 self.assertIn("ambient", source)
@@ -220,7 +229,8 @@ class GuidanceTests(unittest.TestCase):
                 "gh aw compile <workflow-id>", "noop", "Default:",
             ),
             ".github/aw/debug-agentic-workflow.md": (
-                "Non-dry-run dispatch remains prohibited", "before execution or upload",
+                "Non-dry-run dispatch remains prohibited",
+                "before dispatching a modified workflow from a published feature branch",
                 "debug-security-review.md", "Report mode", "#collect-existing-evidence",
             ),
             ".github/skills/agentic-workflows/SKILL.md": (
@@ -234,6 +244,36 @@ class GuidanceTests(unittest.TestCase):
             for rule in required:
                 with self.subTest(path=name, rule=rule):
                     self.assertIn(rule, prefix)
+
+    def test_upgrade_playbook_is_routed_from_both_dispatchers_and_legacy_entries(self):
+        for path in (
+            ".github/skills/agentic-workflows/SKILL.md",
+            "pkg/cli/data/agentic_workflows_skill.md",
+        ):
+            prefix = (ROOT / path).read_bytes()[:7500].decode("utf-8", errors="ignore")
+            route = next(line for line in prefix.splitlines() if "fix deprecations:" in line)
+            with self.subTest(dispatcher=path):
+                self.assertIn("`upgrade-playbook.md`", route)
+        for name in ("upgrade-agentic-workflows.md", "update-agentic-workflow.md"):
+            with self.subTest(entry=name):
+                entry = (ROOT / ".github/aw" / name).read_bytes()[:7500].decode("utf-8")
+                self.assertIn("](upgrade-playbook.md)", entry)
+        fallback = json.loads((ROOT / "pkg/cli/data/agentic_workflows_fallback_aw_files.json").read_text())
+        self.assertIn("upgrade-playbook.md", fallback)
+
+    def test_upgrade_playbook_preserves_migration_and_verification_gates(self):
+        data = (ROOT / ".github/aw/upgrade-playbook.md").read_bytes()
+        self.assertLessEqual(len(data), 7500)
+        contract = normalized(data.decode("utf-8"))
+        for required in (
+            "`gh aw upgrade`", "`gh aw update [workflow-or-package]`", "`gh aw fix --write`",
+            "`--skip-extension-upgrade`", "`--no-merge`", "`--no-compile`",
+            "upstream-managed", "Do not invent Jira sites", "digest-protected connector plan",
+            "`model-routing: false`", "Do not describe partial compilation",
+            "explicitly requests a dry run", "exact non-secret errors",
+        ):
+            with self.subTest(rule=required):
+                self.assertIn(required, contract)
 
     def test_connector_creation_routes_to_spec_and_skill(self):
         skill = ROOT / ".github/skills/create-connector/SKILL.md"
@@ -278,7 +318,7 @@ class GuidanceTests(unittest.TestCase):
 
     def test_ad_hoc_recommendations_name_defaults_and_bound_targets(self):
         creator = normalized((ROOT / ".github/aw/create-agentic-workflow.md").read_text())
-        self.assertIn("For each material undefined term, propose and clearly label a reasonable `Default:`", creator)
+        self.assertIn("For other material undefined terms, label a reasonable `Default:`", creator)
         for contract in (
             "Verify config files named in the request",
             "if missing, do not guess; use `report_incomplete` if their absence prevents meaningful work",
@@ -299,12 +339,69 @@ class GuidanceTests(unittest.TestCase):
         self.assertIn("`opened` and process that event only when `github.event.issue.milestone != null`", triggers)
         self.assertIn("events-that-trigger-workflows#issues", triggers)
 
+    def test_persona_measurement_inputs_and_in_place_reports(self):
+        creator = (ROOT / ".github/aw/create-agentic-workflow.md").read_bytes()
+        contract = normalized(creator.split(b"<!-- instruction-prefix-end -->", 1)[0].decode("utf-8"))
+        self.assertIn("require measurement inputs (e.g. WCAG size classes)", contract)
+        self.assertIn("if missing, mark the scenario incomplete, never default the inputs", contract)
+        self.assertLessEqual(len(creator), 7986)
+
+        evaluation = normalized((ROOT / ".github/aw/create-agentic-workflow-evaluation.md").read_text())
+        self.assertIn("except missing measurement inputs", evaluation)
+        self.assertIn("scenario incomplete; never default them", evaluation)
+
+        report = normalized((ROOT / ".github/aw/report.md").read_text())
+        for required in (
+            "use `add-comment` or update its body in place with `update-issue`",
+            'target: "*"',
+            "required-labels: [weekly-report]",
+            'required-title-prefix: "Weekly Status:"',
+            "operation: replace-island",
+            "if no match exists",
+            "report ambiguity if multiple match",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, report)
+        safe_outputs = (ROOT / ".github/aw/safe-outputs.md").read_bytes()[:8000].decode("utf-8")
+        self.assertIn("`update-issue` scope keys `target`, `required-labels`, and `required-title-prefix`", safe_outputs)
+        self.assertIn("](safe-outputs-management.md)", safe_outputs)
+
     def test_pr_policy_checks_use_trusted_policy_sources(self):
         triggers = normalized((ROOT / ".github/aw/triggers.md").read_text())
         self.assertIn(
             "read the policy from the default branch or a CODEOWNERS-protected path, never the PR head",
             triggers,
         )
+
+    def test_trigger_prefix_and_milestone_tool_guidance(self):
+        triggers = (ROOT / ".github/aw/triggers.md").read_bytes()
+        self.assertIn(
+            b"By default, `pull_request` triggers block all forks and only allow PRs from the same repository.",
+            triggers[:8000],
+        )
+
+        mcp_tools = normalized((ROOT / ".github/aw/github-mcp-server-tools.md").read_text())
+        self.assertIn("do not expose a milestone list/read operation", mcp_tools)
+        self.assertIn("report milestone data unavailable", mcp_tools)
+
+        trigger_details = normalized(
+            (ROOT / ".github/aw/create-agentic-workflow-trigger-details.md").read_text()
+        )
+        for required in (
+            "an `issues: read` token",
+            "actions/github-script",
+            "github.paginate(github.rest.issues.listMilestones",
+            "github.rest.issues.listMilestones",
+            "each milestone's `due_on` value",
+            "do not infer them",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, trigger_details)
+
+        safe_outputs = (ROOT / ".github/aw/safe-outputs.md").read_bytes()[:8000].decode("utf-8")
+        self.assertIn("safe-outputs-content.md#create-pull-request-review-comment", safe_outputs)
+        content = (ROOT / ".github/aw/safe-outputs-content.md").read_text()
+        self.assertIn("- `create-pull-request-review-comment:`", content)
 
     def test_workflow_guidance_covers_deterministic_checks_outputs_and_pr_diffs(self):
         patterns = normalized((ROOT / ".github/aw/workflow-patterns.md").read_text())
@@ -323,8 +420,6 @@ class GuidanceTests(unittest.TestCase):
         for path, workflow_route in (
             (".github/skills/agentic-workflows/SKILL.md", "- Design workflows from scratch"),
             ("pkg/cli/data/agentic_workflows_skill.md", "- Design workflows from scratch"),
-            (".github/agents/agentic-workflows.md", "- **Creating new workflows**"),
-            ("pkg/cli/data/agentic_workflows_agent.md", "- **Creating new workflows**"),
         ):
             content = (ROOT / path).read_text()
             route = next(line for line in content.splitlines() if line.startswith("- ") and "Local SDLC issue bootstrap" in line)
@@ -333,14 +428,37 @@ class GuidanceTests(unittest.TestCase):
                 self.assertLessEqual(len(route.split()), 12)
                 self.assertIn(workflow_route, content)
 
-    def test_agent_lists_squad_after_workflow_routes(self):
-        for path in (".github/agents/agentic-workflows.md", "pkg/cli/data/agentic_workflows_agent.md"):
-            content = (ROOT / path).read_text()
-            section = content.split("## What This Agent Does\n", 1)[1].split("\nWorkflows may optionally include:", 1)[0]
-            routes = [line for line in section.splitlines() if line.startswith("- ")]
-            with self.subTest(agent=path):
-                self.assertTrue(routes[0].startswith("- **Creating new workflows**"))
-                self.assertTrue(routes[-1].startswith("- **Local SDLC issue bootstrap"))
+    def test_dispatcher_entry_prompt_contract_fits_prefix(self):
+        paths = (".github/skills/agentic-workflows/SKILL.md", "pkg/cli/data/agentic_workflows_skill.md")
+        for path in paths:
+            data = (ROOT / path).read_bytes()
+            marker = b"<!-- instruction-prefix-end -->"
+            prefix, found, _ = data.partition(marker)
+            with self.subTest(dispatcher=path):
+                self.assertTrue(found)
+                self.assertEqual(data.count(marker), 1)
+                self.assertLessEqual(len(prefix) + len(marker), 7500)
+                contract = normalized((prefix + marker).decode("utf-8"))
+                for required in (
+                    "Do not create/edit workflows unless requested",
+                    "Do not dispatch for evidence",
+                    "never bypass gates or retry authorization failures",
+                    "safe-outputs.md",
+                    "verification/output contract",
+                    "`noop`",
+                    "`report_incomplete`",
+                    "failure clustering",
+                    "debug-bootstrap.md",
+                    "resolved guidance repository/ref",
+                    "asciicharts.md",
+                    "never merge manifest-only PRs",
+                    "Bash is enabled by default",
+                    "`gh aw run` over",
+                    "also load `.github/aw/work-queue.md` after the primary prompt",
+                    "Use only authorized tools/credentials",
+                    "never expose secrets",
+                ):
+                    self.assertIn(required, contract)
 
     def test_squad_is_discoverable_from_instructions_and_pattern_router(self):
         for path in (
@@ -578,7 +696,7 @@ class GuidanceTests(unittest.TestCase):
     def test_specialized_guides_keep_links_and_legacy_anchors(self):
         self.assertEqual(heading_anchor("3. Audit the Supplied Run"), "3-audit-the-supplied-run")
         for source in (
-            SCENARIOS, COMPILATION, LIVE_TESTING, HEALTH, DEBUG_GUIDE, EVIDENCE_GUIDE,
+            SCENARIOS, COMPILATION, LIVE_TESTING, HEALTH, DEBUG_GUIDE, EVIDENCE_GUIDE, TRIAGE,
             ROOT / ".github/aw/analyzing-runs.md",
         ):
             for link in re.findall(r"\]\(([^)]+)\)", source.read_text()):
@@ -598,6 +716,15 @@ class GuidanceTests(unittest.TestCase):
             legacy_section = DEBUG_GUIDE.read_text().split(f"## {heading}\n", 1)[1].split("\n## ", 1)[0]
             self.assertIn(f"]({target})", legacy_section)
             self.assertLessEqual(len(legacy_section.split()), 65)
+        for heading, target in (
+            ("Collect Existing Evidence", "debug-evidence-triage.md#collect-existing-evidence"),
+            ("Identify the First Failing Boundary", "debug-evidence-triage.md#identify-the-first-failing-boundary"),
+        ):
+            legacy_section = DEBUG_GUIDE.read_text().split(f"## {heading}\n", 1)[1].split("\n## ", 1)[0]
+            self.assertIn(f"]({target})", legacy_section)
+            self.assertLessEqual(len(legacy_section.split()), 80)
+            self.assertIn(f"## {heading}\n", TRIAGE.read_text())
+        self.assertLessEqual(DEBUG_GUIDE.stat().st_size, 12000)
         self.assertIn("](debug-workflow-health.md)", (ROOT / ".github/aw/analyzing-runs.md").read_text())
 
     def test_debug_policy_has_explicit_owners_and_requested_scopes(self):
@@ -626,9 +753,10 @@ class GuidanceTests(unittest.TestCase):
 
     def test_fix_gate_allows_compile_evidence_before_final_review(self):
         strategy = DEBUG_GUIDE.read_text().split("4. **Fix and gate.**", 1)[1].split("\n5. ", 1)[0]
-        self.assertLess(strategy.index("trusted compile-only validation"), strategy.index("Review current source"))
+        self.assertLess(strategy.index("trusted compile-only validation"), strategy.index("review current source"))
         self.assertIn("source and emitted locks together", strategy)
-        self.assertIn("before execution or upload", strategy)
+        self.assertIn("before dispatching a modified workflow from a published feature branch", strategy)
+        self.assertIn("Editing, compilation and local reproduction do not require that gate", strategy)
         self.assertNotIn("then compile current source", strategy)
 
     def test_live_testing_is_lazy_and_legacy_headings_remain_routers(self):
@@ -642,12 +770,13 @@ class GuidanceTests(unittest.TestCase):
             self.assertIn(f"](debug-live-testing.md#{anchor})", legacy)
             self.assertLessEqual(len(legacy.split()), 100)
             self.assertIn(f"## {heading}\n", guide)
+        normalized_guide = normalized(guide)
         for required in (
             "exact reviewed branch",
             "current source/lock hashes",
             "declared credential sources and flows",
             "default to one run",
-            "without repeated human approval",
+            "does not cover other dispatches",
             "Any compiler security warning revokes it",
             "a later clean compile does not reinstate it",
             "Dispatch timeout/no run ID",
@@ -656,7 +785,7 @@ class GuidanceTests(unittest.TestCase):
             "cancel only when authorized",
             "A branch is not an isolated test environment",
         ):
-            self.assertIn(required, guide)
+            self.assertIn(required, normalized_guide)
         self.assertNotIn("Dispatch timeout/no run ID |", DEBUG_GUIDE.read_text())
 
     def test_unmodified_default_branch_runs_do_not_require_dry_run(self):
@@ -701,8 +830,8 @@ class GuidanceTests(unittest.TestCase):
         self.assertIn("](debug-compilation.md)", compile_rules)
         self.assertNotIn("warnings are errors", compile_rules)
         self.assertIn("Low-severity/informational notices are not blanket failures", compile_rules)
-        self.assertIn("debug-security-review.md#session-authorization", run_rules)
-        self.assertIn("without repeated human approval", run_rules)
+        self.assertIn("branch-dispatch security gate", run_rules)
+        self.assertIn("does not apply to ordinary editing", run_rules)
         self.assertIn("--ref REVIEWED_REF", run_section)
         self.assertNotIn("--ref main", run_section)
         evidence_section = EVIDENCE_GUIDE.read_text().split("### Diagnostic and Development Compilation\n", 1)[1].split("\n## ", 1)[0]
@@ -743,8 +872,6 @@ class GuidanceTests(unittest.TestCase):
         for path in (
             SKILL / "SKILL.md",
             ROOT / "pkg/cli/data/agentic_workflows_skill.md",
-            ROOT / ".github/agents/agentic-workflows.md",
-            ROOT / "pkg/cli/data/agentic_workflows_agent.md",
         ):
             with self.subTest(router=path):
                 text = path.read_text()
@@ -752,10 +879,9 @@ class GuidanceTests(unittest.TestCase):
                 self.assertIn("only in a matching checkout", text)
                 self.assertIn("target repository's", text)
                 self.assertNotIn("not available locally", text)
-                if path.name in ("agentic-workflows.md", "agentic_workflows_agent.md"):
-                    self.assertNotIn("Use the MCP tool `agentic-workflows` when running", text)
-                    self.assertNotIn("--ref main", text)
-                    self.assertIn("gh aw logs [workflow-name] --repo HOST/OWNER/REPO", text)
+                self.assertNotIn("Use the MCP tool `agentic-workflows` when running", text)
+                self.assertNotIn("--ref main", text)
+                self.assertIn("gh aw logs [workflow-name] --repo HOST/OWNER/REPO", text)
         bootstrap = BOOTSTRAP.read_text()
         self.assertIn("use the guidance owner/repository/ref", bootstrap)
         self.assertIn("continue available read-only diagnosis", bootstrap)
@@ -792,9 +918,10 @@ class GuidanceTests(unittest.TestCase):
         guide = COMPILATION.read_text()
         for required in (
             "debug-agentic-workflow.md",
-            "debug-security-review.md#compile-only-validation",
+            "branch-dispatch security gate",
             "must emit locks",
-            "restore only the compiler's",
+            "Restore only this",
+            "never reset the worktree",
             "native `shellcheck`",
             "medium-or-higher or unclassified findings fail",
             "pre_compile_lock_files",
@@ -857,7 +984,7 @@ class GuidanceTests(unittest.TestCase):
         self.assertNotIn("failure_pass_complete", (ROOT / ".github/aw/analyzing-runs.md").read_text())
 
     def test_initial_and_specialized_guides_fit_full_file_api_reads(self):
-        for path in (BOOTSTRAP, DEBUG_GUIDE, SCENARIOS, COMPILATION, LIVE_TESTING, HEALTH, EVIDENCE_GUIDE):
+        for path in (BOOTSTRAP, DEBUG_GUIDE, SCENARIOS, COMPILATION, LIVE_TESTING, HEALTH, EVIDENCE_GUIDE, TRIAGE):
             with self.subTest(path=path.name):
                 self.assertLessEqual(path.stat().st_size, 20000)
         self.assertLessEqual(len(SCENARIOS.read_text().split()), 800)
@@ -866,8 +993,6 @@ class GuidanceTests(unittest.TestCase):
         for path in (
             SKILL / "SKILL.md",
             ROOT / "pkg/cli/data/agentic_workflows_skill.md",
-            ROOT / ".github/agents/agentic-workflows.md",
-            ROOT / "pkg/cli/data/agentic_workflows_agent.md",
         ):
             with self.subTest(router=path):
                 text = path.read_text()
@@ -924,7 +1049,7 @@ class GuidanceTests(unittest.TestCase):
             self.assertIn(required, guide[capability:install])
 
     def test_session_search_uses_parent_run_not_job_url(self):
-        guide = DEBUG_GUIDE.read_text()
+        guide = TRIAGE.read_text()
         commands = re.findall(r"gh aw audit ([^\n`]*--search[^\n`]+)", guide)
         self.assertTrue(commands)
         for command in commands:
@@ -1001,7 +1126,7 @@ class GuidanceTests(unittest.TestCase):
         self.assertLessEqual(len(guide.split()), 1600)
 
     def test_canonical_audits_preserve_bootstrap_run_identity(self):
-        guide = DEBUG_GUIDE.read_text()
+        guide = TRIAGE.read_text()
         evidence = guide.split("## Collect Existing Evidence\n", 1)[1].split("\n## ", 1)[0]
         self.assertIn("do not reduce it to a bare ID", evidence)
         self.assertIn("including", evidence)
@@ -1052,12 +1177,12 @@ class GuidanceTests(unittest.TestCase):
                 if path and not path.startswith("https://"):
                     self.assertTrue((EVIDENCE_GUIDE.parent / path).is_file())
 
-    def test_debug_inventory_preserves_all_debug_named_markdown(self):
+    def test_debug_inventory_preserves_workflow_debugging_references(self):
         inventory = BOOTSTRAP.read_text().split("## Debugging Entry Point Inventory\n", 1)[1]
         links = re.findall(r"\]\(([^)#]+)(?:#[^)]*)?\)", inventory)
         documented = {(BOOTSTRAP.parent / link).resolve() for link in links}
         candidates = [ROOT / "debug.md"]
-        for directory in (".github/aw", ".github/workflows/shared", "docs", "scratchpad", ".changeset"):
+        for directory in (".github/aw", ".github/workflows/shared", "docs/src/content/docs", "docs/adr", "scratchpad", ".changeset"):
             candidates.extend((ROOT / directory).rglob("*debug*.md"))
         for path in candidates:
             with self.subTest(path=path.relative_to(ROOT)):
@@ -1076,15 +1201,9 @@ class GuidanceTests(unittest.TestCase):
         for path in (
             SKILL / "SKILL.md",
             ROOT / "pkg/cli/data/agentic_workflows_skill.md",
-            ROOT / ".github/agents/agentic-workflows.md",
-            ROOT / "pkg/cli/data/agentic_workflows_agent.md",
         ):
             with self.subTest(router=path):
                 self.assertIn("https://raw.githubusercontent.com/github/gh-aw/main/.github/aw/debug-bootstrap.md", path.read_text())
-        self.assertEqual(
-            (ROOT / ".github/agents/agentic-workflows.md").read_text(),
-            (ROOT / "pkg/cli/data/agentic_workflows_agent.md").read_text(),
-        )
         template = (ROOT / "pkg/cli/data/agentic_workflows_skill.md").read_text()
         installed = (SKILL / "SKILL.md").read_text()
         before, after = template.split("{{AW_FILE_LIST}}")
@@ -1269,19 +1388,19 @@ class GuidanceTests(unittest.TestCase):
                 self.assertIn(required, variant)
 
     def test_live_test_branch_notification(self):
-        for path in (
-            DEBUG_GUIDE,
-            ROOT / ".github/aw/debug-security-review.md",
-        ):
-            with self.subTest(path=path):
-                text = path.read_text()
-                self.assertRegex(text, r"[Nn]otify the user before")
-                self.assertRegex(text, r"published feature branch")
-                self.assertRegex(text, r"required to live test")
-                self.assertIn("exact", text)
-                self.assertIn("commit", text)
-                self.assertIn("A draft PR is recommended, not required,", text)
-                self.assertIn("and a merge is not required.", text)
+        strategy = DEBUG_GUIDE.read_text()
+        self.assertRegex(strategy, r"Notify the user before")
+        self.assertIn("published feature branch", strategy)
+        self.assertIn("required to live test", strategy)
+        self.assertIn("exact", strategy)
+        self.assertIn("commit", strategy)
+        self.assertIn("A draft PR is recommended, not required,", strategy)
+        self.assertIn("and a merge is not required.", normalized(strategy))
+        gate = (ROOT / ".github/aw/debug-security-review.md").read_text()
+        self.assertIn("only when dispatching a modified agentic workflow from a published", normalized(gate))
+        self.assertIn("published feature branch", gate)
+        self.assertIn("A draft PR is recommended, not required,", gate)
+        self.assertIn("and a merge is not required.", normalized(gate))
 
     def test_merge_guard_rechecks_current_pr_state(self):
         guide = (ROOT / ".github/aw/debug-playbook.md").read_text()
@@ -1404,21 +1523,26 @@ class GuidanceTests(unittest.TestCase):
                 self.assertIn(required, guide)
         routing = DEBUG_GUIDE.read_text()
         for required in (
-            "key_findings[].code", "playbook_url",
-            'gh aw audit "$RUN_URL" --no-baseline --timeout 2m --output AUDIT_DIR --json',
             "model_unavailable", "model_availability_unknown",
-            "cached `gh aw models`", "consolidated", "partial JSON",
+            "cached `gh aw models`", "consolidated",
         ):
             with self.subTest(routing=required):
                 self.assertIn(required, routing)
-        self.assertNotIn("debug-model-not-available.md", routing)
+        triage = TRIAGE.read_text()
+        for required in (
+            "key_findings[].code", "playbook_url",
+            'gh aw audit "$RUN_URL" --no-baseline --timeout 2m --output AUDIT_DIR --json',
+            "consolidated", "partial JSON",
+        ):
+            with self.subTest(triage=required):
+                self.assertIn(required, triage)
+        for text in (routing, triage):
+            self.assertNotIn("debug-model-not-available.md", text)
 
     def test_public_instruction_download_fallback(self):
         for path in (
             SKILL / "SKILL.md",
             ROOT / "pkg/cli/data/agentic_workflows_skill.md",
-            ROOT / ".github/agents/agentic-workflows.md",
-            ROOT / "pkg/cli/data/agentic_workflows_agent.md",
         ):
             with self.subTest(path=path):
                 text = path.read_text()
@@ -1438,10 +1562,9 @@ class GuidanceTests(unittest.TestCase):
     def test_analyzing_runs_routes_and_evidence_contract(self):
         guide = (ROOT / ".github/aw/analyzing-runs.md").read_text()
         router = (SKILL / "SKILL.md").read_text()
+        embedded_router = (ROOT / "pkg/cli/data/agentic_workflows_skill.md").read_text()
         overlay = (ROOT / ".github/aw/instructions.md").read_text()
-        agent = (ROOT / ".github/agents/agentic-workflows.md").read_text()
-        embedded_agent = (ROOT / "pkg/cli/data/agentic_workflows_agent.md").read_text()
-        for text in (router, overlay, agent, embedded_agent):
+        for text in (router, overlay, embedded_router):
             self.assertIn("analyzing-runs.md", text)
             self.assertIn("failure clustering", text)
         for required in (
@@ -1492,13 +1615,27 @@ class GuidanceTests(unittest.TestCase):
         self.assertIn("Remove `edit` and other write-capable tools", checklist)
         self.assertIn("use `safe-outputs.add-comment`", checklist)
 
+    def test_persona_evaluation_guidance_fits_and_stays_isolated(self):
+        creator = (ROOT / ".github/aw/create-agentic-workflow.md").read_bytes()
+        self.assertLessEqual(len(creator), 8000)
+        text = creator.decode("utf-8")
+        self.assertIn("Except for persona evaluation, read these required references", text)
+        self.assertIn("Except for persona evaluation, load the optional target repository overlay", text)
+        ad_hoc = text.split("## Ad Hoc Evaluation Mode\n", 1)[1].split(
+            "\n### Invocation Surface", 1
+        )[0]
+        self.assertIn("Use routed guidance and the tested skill", ad_hoc)
+        self.assertIn("never read `AGENTS.md`, other skills or git state", ad_hoc)
+        self.assertIn("## Final Steps", text)
+        self.assertIn("Compilation does not execute", text)
+
     def test_persona_rotation_finishes_remaining_personas(self):
         explorer = (ROOT / ".github/workflows/agent-persona-explorer.md").read_text()
         self.assertIn("If 1 or 2 remain, select those before resetting", explorer)
         self.assertIn("If the updated list now contains all 9 personas, reset to an empty list", explorer)
         labels = re.search(r"^    labels: (\[.*\])$", explorer.split("\n---", 1)[0], re.MULTILINE)
         self.assertIsNotNone(labels)
-        self.assertTrue({"agent-research", "cookie"}.issubset(json.loads(labels.group(1))))
+        self.assertTrue({"agent-research", "scooby-snack"}.issubset(json.loads(labels.group(1))))
         self.assertNotIn("If fewer than 3 remain, reset", explorer)
 
     def test_security_reporting_omits_empty_findings_tables(self):
@@ -1536,16 +1673,15 @@ class GuidanceTests(unittest.TestCase):
             "two evidence-backed YES votes", "two-affirmative-vote requirement",
         ):
             self.assertNotIn(obsolete, gate)
-        for path in (
-            EVIDENCE_GUIDE,
-            ROOT / ".github/skills/review-agentic-workflows/SKILL.md",
-        ):
-            with self.subTest(path=path):
-                text = path.read_text()
-                self.assertIn("debug-security-review.md#single-reviewer", text)
-                self.assertIn(
-                    "debug-security-review.md#annotated-markdown-change-overview", text
-                )
+        self.assertIn("debug-security-review.md#single-reviewer", EVIDENCE_GUIDE.read_text())
+        self.assertIn(
+            "dispatching a modified workflow from a published feature branch",
+            normalized((ROOT / ".github/skills/review-agentic-workflows/SKILL.md").read_text()),
+        )
+        self.assertNotIn(
+            "debug-security-review.md#single-reviewer",
+            (ROOT / ".github/skills/review-agentic-workflows/SKILL.md").read_text(),
+        )
 
     def test_security_review_plans_for_same_reviewer_followups(self):
         gate = (ROOT / ".github/aw/debug-security-review.md").read_text()
@@ -1556,18 +1692,18 @@ class GuidanceTests(unittest.TestCase):
         self.assertIn("synchronous or one-shot", reviewer)
         self.assertIn("does not guarantee follow-up support", reviewer)
         self.assertIn("compiler output before requesting review", reviewer)
-        self.assertIn("Changed code still needs review before execution", reviewer)
+        self.assertIn("Changed code still needs review before modified-branch dispatch", reviewer)
         self.assertIn("without repeating unchanged coverage", reviewer)
         self.assertIn("cannot receive a required follow-up", reviewer)
         self.assertIn("do not apply it to later changes", reviewer)
-        self.assertIn("no unreviewed execution or upload", reviewer)
+        self.assertIn("do not dispatch the modified workflow branch", reviewer)
 
     def test_security_review_explains_tooling_gaps_without_claiming_defects(self):
         gate = (ROOT / ".github/aw/debug-security-review.md").read_text()
         reporting = gate.split("### Explain Blocked or Unavailable Debugging\n", 1)[1]
         self.assertIn("name the failed capability and the unreviewed delta", reporting)
         self.assertIn("does not accept follow-up messages", reporting)
-        self.assertIn("No code defect was found; upload remains blocked", reporting)
+        self.assertIn("No code defect was found; modified-branch dispatch remains blocked", reporting)
         self.assertIn("identify that mistake rather than implying the code is", reporting)
 
     def test_security_review_consumption_budget_and_safety_contract(self):
@@ -1576,12 +1712,16 @@ class GuidanceTests(unittest.TestCase):
         self.assertLessEqual(len(gate.encode()), 14500)
         for heading in (
             "Dry-Run Dangerous Features", "Agent Ownership", "Session Authorization",
-            "Runtime Readiness Is Not a Review Gate", "Compile-Only Validation",
-            "Capture Session Intent First", "Evidence", "Single Reviewer",
+            "Runtime Readiness Is Not a Review Gate", "Capture Dispatch Intent First",
+            "Evidence", "Single Reviewer",
             "Binary Questions", "Decision", "User-Visible Result",
         ):
             with self.subTest(heading=heading):
                 self.assertIn(f"## {heading}\n", gate)
+        self.assertNotIn("## Compile-Only Validation\n", gate)
+        compilation = COMPILATION.read_text()
+        self.assertIn("snapshot contents", compilation)
+        self.assertIn("never reset the worktree", compilation)
         questions = gate.split("## Binary Questions\n", 1)[1].split(
             "\n## Decision", 1
         )[0]
@@ -1597,14 +1737,39 @@ class GuidanceTests(unittest.TestCase):
         for required in (
             "Any compiler security warning revokes the grant immediately",
             "A clean compile alone cannot restore approval",
-            "never combine `--dry-run` with `--no-emit`",
-            "Never reset the worktree or overwrite concurrent edits",
-            "a diagnostic-lock verdict cannot cover a different live lock",
+            "modified-branch dispatch",
             "PASS grants no dispatch",
-            "Additional user authorization\n  cannot replace review",
+            "Additional user authorization cannot replace review",
         ):
             with self.subTest(safety_contract=required):
                 self.assertIn(required, gate)
+
+    def test_security_gate_is_limited_to_agentic_workflow_branch_dispatch(self):
+        gate = (ROOT / ".github/aw/debug-security-review.md").read_text()
+        scope = gate.split("# Modified-Workflow Branch Dispatch Security Gate\n", 1)[1].split(
+            "\n## ", 1
+        )[0]
+        for required in (
+            "modified agentic workflow", "authored gh-aw Markdown", "generated `.lock.yml`",
+            "ordinary GitHub Actions YAML", "standalone scripts",
+            "still review reachable imports and code", "other applicable security and authorization rules",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, normalized(scope))
+        for excluded in (
+            "authoring", "editing", "ordinary review", "compilation",
+            "local reproduction", "unmodified default-branch",
+        ):
+            with self.subTest(excluded=excluded):
+                self.assertIn(excluded, scope)
+        security_skill = normalized((ROOT / ".github/skills/developer-security/SKILL.md").read_text())
+        self.assertIn("only when dispatching a modified agentic workflow", security_skill)
+        self.assertIn("not ordinary GitHub Actions YAML or standalone scripts", security_skill)
+        strategy = DEBUG_GUIDE.read_text()
+        self.assertIn("editing, compilation and local reproduction do not require that gate", normalized(strategy).lower())
+        live = LIVE_TESTING.read_text()
+        self.assertIn("This gate is not required for authoring, editing, compilation,", live)
+        self.assertIn("or an unmodified default-branch dispatch", live)
 
     def test_customer_case_remedy_order(self):
         case = FIXTURES["model_mismatch"]
@@ -1707,8 +1872,9 @@ class GuidanceTests(unittest.TestCase):
             "(debug-model-engine-misconfiguration.md)", checklist(full)
         )
         for section in ("Collect Existing Evidence", "Identify the First Failing Boundary"):
-            content = full.split(f"## {section}\n", 1)[1].split("\n## ", 1)[0]
-            self.assertIn(ANCHOR, content)
+            for text in (full, TRIAGE.read_text()):
+                content = text.split(f"## {section}\n", 1)[1].split("\n## ", 1)[0]
+                self.assertIn(ANCHOR, content)
         self.assertIn(f"debug-agentic-workflow.md{ANCHOR}", BOOTSTRAP.read_text())
 
     def test_docs_merged_example_labels_search_best_effort(self):

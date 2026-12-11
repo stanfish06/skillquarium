@@ -2,6 +2,7 @@
 
 Checked **2026-10-01** against NeuroKit2 0.2.13 stable runtime/source,
 the official EMG API, and human surface-EMG guidance.
+Re-checked **2026-12-07** against 0.3.0 runtime/source and its NEWS.
 
 ## Acquisition contract
 
@@ -19,7 +20,7 @@ hardware, and contraction history. It is not a direct universal force scale.
 signals, info = nk.emg_process(emg, sampling_rate=1000)
 ```
 
-Pinned 0.2.13 default columns:
+Pinned 0.3.0 default columns (same as 0.2.13):
 
 ```text
 EMG_Raw, EMG_Clean, EMG_Amplitude,
@@ -33,7 +34,7 @@ EMG_Activity, EMG_Onsets, EMG_Offsets
 
 ```python
 clean = nk.emg_clean(emg, sampling_rate=1000, method="biosppy")
-amplitude = nk.emg_amplitude(clean)
+amplitude = nk.emg_amplitude(clean, sampling_rate=1000)
 ```
 
 Important stable details:
@@ -41,16 +42,16 @@ Important stable details:
 - `emg_clean()` currently offers `biosppy` and `none`.
 - The BioSPPy path uses a fourth-order 100 Hz high-pass Butterworth filter followed by
   constant detrending.
-- `emg_amplitude()` takes only the cleaned vector; it has no `sampling_rate` argument
-  in 0.2.13.
+- `emg_amplitude(emg_cleaned, sampling_rate=1000)` gained `sampling_rate` in 0.3.0,
+  and `emg_process()` now forwards it (#1211).
 
-The last point is a scientific constraint: its private envelope routine defaults to
-1000 Hz (10–400 Hz band-pass, rectification, 8 Hz low-pass), and the public wrapper
-does not forward the acquisition rate. `emg_process(..., sampling_rate=500)` changes
-cleaning/detection timing but still computes that envelope as if sampled at 1000 Hz.
-The example above uses 1000 Hz. At other rates, implement and validate an explicit
-envelope with the actual rate or use a justified resampling workflow; do not report
-the hard-coded nominal cutoffs as the physical cutoffs of that recording.
+The envelope is a TKEO, a 10–400 Hz band-pass, rectification, and an 8 Hz low-pass.
+In 0.3.0 the band-pass drops its 400 Hz upper edge when that is at or above Nyquist,
+leaving a 10 Hz high-pass. Pass the true rate: the default is still 1000 Hz. 0.2.13
+always filtered as if sampled at 1000 Hz, so `EMG_Amplitude` and threshold
+activations computed there at any other rate differ from 0.3.0 and are not
+comparable (synthetic 500 Hz probe: activity fraction 0.360 → 0.331; 1000 Hz was
+identical).
 
 A 100 Hz high-pass may be unsuitable for some surface-EMG endpoints and impossible at
 low sampling rates. Do not treat the package default as a universal acquisition
@@ -81,15 +82,15 @@ activity_signals, activity_info = nk.emg_activation(
     sampling_rate=1000,
     method="threshold",
     threshold="default",
-    duration_min=50,  # samples: 50 ms at 1000 Hz in stable 0.2.13
+    duration_min=50,  # samples: 50 ms at 1000 Hz in 0.2.13 and 0.3.0
 )
 ```
 
 Return order is `(activity_signals, info)`. The DataFrame has same-length
 `EMG_Activity`, `EMG_Onsets`, and `EMG_Offsets`; the dict contains event indices.
-An explicit `duration_min` is passed to sample-count event filtering in stable
-0.2.13; the docstring incorrectly says seconds. Only `"default"` converts 0.05 seconds
-using the supplied rate. Pass `round(minimum_seconds * sampling_rate)` for an explicit
+An explicit `duration_min` is passed to sample-count event filtering in 0.2.13 and
+0.3.0 (`emg_activation.py` is unchanged); the docstring incorrectly says seconds.
+Only `"default"` converts 0.05 seconds using the supplied rate. Pass `round(minimum_seconds * sampling_rate)` for an explicit
 minimum. `size` is seconds for `biosppy`, but samples for `silva`; Silva's
 `threshold_size` is also samples. Verify detected run lengths at the chosen rate.
 
@@ -160,14 +161,15 @@ monitoring, prosthetic control safety, rehabilitation decisions, or sleep scorin
 Those require endpoint-specific acquisition, algorithms, standards, and independent
 validation.
 
-## Sources checked 2026-10-01
+## Sources checked 2026-10-01 (release items 2026-12-07)
 
 - [Official EMG API](https://neuropsychology.github.io/NeuroKit/functions/emg.html)
-- [Stable v0.2.13 EMG source](https://github.com/neuropsychology/NeuroKit/tree/v0.2.13/neurokit2/emg)
+- [Stable v0.3.0 EMG source](https://github.com/neuropsychology/NeuroKit/tree/v0.3.0/neurokit2/emg)
 - [Fridlund & Cacioppo (1986), human EMG guidelines](https://pubmed.ncbi.nlm.nih.gov/3809364/)
 - [Hermens et al. (2000), SENIAM sensor/placement recommendations](https://doi.org/10.1016/S1050-6411(00)00027-4)
 - [Blumenthal et al. (2005), startle eyeblink EMG guidelines](https://doi.org/10.1111/j.1469-8986.2005.00271.x)
 
-- [Stable `emg_activation.py` implementation](https://github.com/neuropsychology/NeuroKit/blob/v0.2.13/neurokit2/emg/emg_activation.py)
+- [Stable `emg_activation.py` implementation](https://github.com/neuropsychology/NeuroKit/blob/v0.3.0/neurokit2/emg/emg_activation.py)
 
-- [Stable `emg_amplitude.py` implementation](https://github.com/neuropsychology/NeuroKit/blob/v0.2.13/neurokit2/emg/emg_amplitude.py)
+- [Stable `emg_amplitude.py` implementation](https://github.com/neuropsychology/NeuroKit/blob/v0.3.0/neurokit2/emg/emg_amplitude.py)
+- [EMG sampling-rate fix (#1211)](https://github.com/neuropsychology/NeuroKit/pull/1211)

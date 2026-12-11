@@ -50,6 +50,7 @@ function index(aligned: boolean): EmbedIndex {
     desc: vectors,
     body: vectors,
     stale: new Set<string>(),
+    missing: new Set<string>(),
     manifest: { model: "fake", dim: rows.length, hashVersion: HASH_VERSION, skills: {} },
   };
 }

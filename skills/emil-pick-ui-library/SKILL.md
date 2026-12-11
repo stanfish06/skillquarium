@@ -8,11 +8,11 @@ disable-model-invocation: true
 
 ## Initial Response
 
-When this skill is first invoked without a specific question, respond only with:
+If the user runs this skill on its own, with no request attached, reply only with:
 
 > I'm ready to pick the right library for your task, my picks come from Emil Kowalski's curated list.
 
-Do not provide any other information until the user asks a question.
+Otherwise, start on the request.
 
 A lookup skill. When invoked with a task ("I need toasts", "what should I use for drag and drop?"), match the task to the curated list below and recommend the library. These are deliberate, taste-driven picks — don't substitute alternatives outside this list unless the user asks for one or the task genuinely isn't covered.
 
@@ -32,7 +32,7 @@ A lookup skill. When invoked with a task ("I need toasts", "what should I use fo
 | Unstyled, accessible UI components (dialogs, popovers, menus, selects…) | [base-ui](https://base-ui.com) |
 | Command menus (⌘K palettes) | [cmdk](https://cmdk.paco.me) |
 | Toasts / notifications | [Sonner](https://sonner.emilkowal.ski) |
-| Drawers / bottom sheets | [Vaul](https://vaul.emilkowal.ski) |
+| Drawers / bottom sheets | [Base UI Drawer](https://base-ui.com/react/components/drawer) |
 | One-time password / verification code inputs | [input-otp](https://input-otp.rodz.dev) |
 | Customizable GUIs / control panels | [Leva](https://github.com/pmndrs/leva) |
 

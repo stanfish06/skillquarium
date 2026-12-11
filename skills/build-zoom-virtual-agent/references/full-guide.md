@@ -14,8 +14,8 @@ Official docs:
 
 ## Routing Guardrail
 
-- If the user is implementing Contact Center app surfaces inside Zoom client, chain with [../build-zoom-contact-center-app/SKILL.md](../build-zoom-contact-center-app/SKILL.md).
-- If the user needs backend knowledge-base CRUD or automation scripts, chain with [../build-zoom-rest-api-app/SKILL.md](../build-zoom-rest-api-app/SKILL.md) and [../zoom-oauth/SKILL.md](../zoom-oauth/SKILL.md).
+- If the user is implementing Contact Center app surfaces inside Zoom client, chain with [../../build-zoom-contact-center-app/SKILL.md](../../build-zoom-contact-center-app/SKILL.md).
+- If the user needs backend knowledge-base CRUD or automation scripts, chain with [../../build-zoom-rest-api-app/SKILL.md](../../build-zoom-rest-api-app/SKILL.md) and [../../zoom-oauth/SKILL.md](../../zoom-oauth/SKILL.md).
 - If the user asks only for website bot embed and campaign controls, stay on [web/SKILL.md](../web/SKILL.md).
 - If the user asks for mobile native wrappers around web chat, route to [android/SKILL.md](../android/SKILL.md) or [ios/SKILL.md](../ios/SKILL.md).
 
@@ -53,10 +53,10 @@ Platform skills:
 
 ## Chaining
 
-- Contact Center app/web/mobile patterns: [../build-zoom-contact-center-app/SKILL.md](../build-zoom-contact-center-app/SKILL.md)
-- OAuth app setup and tokens: [../zoom-oauth/SKILL.md](../zoom-oauth/SKILL.md)
-- API workflows for KB automation: [../build-zoom-rest-api-app/SKILL.md](../build-zoom-rest-api-app/SKILL.md)
-- Event-driven backend follow-up: [../setup-zoom-webhooks/SKILL.md](../setup-zoom-webhooks/SKILL.md)
+- Contact Center app/web/mobile patterns: [../../build-zoom-contact-center-app/SKILL.md](../../build-zoom-contact-center-app/SKILL.md)
+- OAuth app setup and tokens: [../../zoom-oauth/SKILL.md](../../zoom-oauth/SKILL.md)
+- API workflows for KB automation: [../../build-zoom-rest-api-app/SKILL.md](../../build-zoom-rest-api-app/SKILL.md)
+- Event-driven backend follow-up: [../../setup-zoom-webhooks/SKILL.md](../../setup-zoom-webhooks/SKILL.md)
 
 ## Operations
 

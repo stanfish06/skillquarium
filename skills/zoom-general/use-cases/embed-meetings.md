@@ -220,8 +220,8 @@ client.endMeeting();
 ## Native SDK (iOS/Android)
 
 For native mobile apps, see:
-- [Meeting SDK iOS](../build-zoom-meeting-sdk-app/references/ios.md)
-- [Meeting SDK Android](../build-zoom-meeting-sdk-app/references/android.md)
+- [Meeting SDK iOS](../../build-zoom-meeting-sdk-app/references/ios.md)
+- [Meeting SDK Android](../../build-zoom-meeting-sdk-app/references/android.md)
 
 ## Resources
 

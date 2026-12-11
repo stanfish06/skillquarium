@@ -15,35 +15,37 @@ Paths below are relative to the repository root.
 - `docs/yml/sbx_stop.yaml` — stops one or more sandboxes without removing
   them; retains state for restart with `sbx run`.
 - `docs/yml/sbx_exec.yaml` — starts a stopped sandbox before execution;
-  local exec flags `-i`, `-t`, `-d`, `-u`, `-w`, `-e`, `--env-file`, and
-  `--privileged`.
+  local exec flags `-i`, `-t`, `-u`, `-w`, `-e`, and `--env-file`.
 - `docs/yml/sbx_cp.yaml` — exactly one of SRC/DST must be `SANDBOX:PATH`;
   the other is local, and sandbox-to-sandbox copies are unsupported.
-- `docs/yml/sbx_ports.yaml` — lists ports or changes existing bindings with
-  `--publish`/`--unpublish`.
+- `docs/yml/sbx_port.yaml` — `sbx port ls`, `sbx port publish`, and
+  `sbx port unpublish` manage existing bindings. The older `sbx ports`
+  command is deprecated.
 - `docs/yml/sbx_create.yaml` / `docs/yml/sbx_run.yaml` — `-p`/`--publish`
   applies at creation only; run's flag explicitly says reattach ignores it
-  and directs users to `sbx ports`.
+  and directs users to `sbx port publish`.
 - `docs/yml/sbx_prune.yaml` — current, pinned-source usage text: `--filter until=TIMESTAMP` ("stopped before TIMESTAMP... RFC 3339 timestamp, Unix timestamp, or Go duration relative to now, e.g. until=168h"), not `since=`.
 
-## Captured standalone CLI help, cross-checked against an older installed build
+## Captured standalone CLI help, cross-checked against v0.56.0
 
-Installed `sbx` reports `v0.42.0-503-g951b7f6d7` (commit
-`951b7f6d7f6bb260fac15077b607109ffe8ae012`), older than the pinned source
-HEAD. Verified name/version with `sbx version`; captured with
-`sbx <cmd> --help` under an isolated `--app-name`, no daemon started.
+The v0.56.0 release binary's `sbx <cmd> --help` output was checked without
+starting a daemon. It differs from the older pinned source in several
+user-facing details, so current v0.56.0 help takes precedence here:
 
-- **`sbx prune --help` differs from the pinned source**: the installed
-  build's help still advertises `--filter since=DURATION` as the supported
-  filter syntax. The pinned source's `docs/yml/sbx_prune.yaml` (generated
-  from the same `--help` text at commit df5c96ba) instead documents
-  `--filter until=VALUE` (RFC 3339 / Unix timestamp / duration). This is an
-  explicit source-vs-installed-help difference: prefer `until=` per the
-  pinned source, and treat `since=` as a legacy alias an older installed
-  build may still show.
-- Every other command this skill covers (`create`, `run`, `ls`, `stop`,
-  `rm`, `exec`, `cp`, `ports`) showed no source-only difference between the
-  installed help and the pinned-source `docs/yml/*.yaml`.
+- `sbx run --help` lists `-d, --detach`; `--detached` is rejected.
+- The built-in agent list is `claude`, `codex`, `copilot`, `cursor`, `devin`,
+  `docker-agent`, `droid`, `kiro`, `opencode`, and `shell`; `gemini` is no
+  longer built in.
+- `sbx prune --help` supports only `--filter until=TIMESTAMP`; `since=` is
+  not a current spelling.
+- `sbx exec --help` lists `-i`, `-t`, `-u`, `-w`, `-e`, `--env-file`, and
+  `--no-progress`; it explicitly says exec sessions cannot detach and does
+  not list `--privileged`.
+- `sbx port ls`, `sbx port publish`, and `sbx port unpublish` are the current
+  port-management commands. `sbx ports` remains as a deprecated alias-like
+  command whose help directs users to `sbx port` subcommands.
+- `sbx create --help` and `sbx run --help` both state that `-p`/`--publish`
+  applies only at creation and is ignored on reattach.
 
 ## Not verified / explicitly excluded
 

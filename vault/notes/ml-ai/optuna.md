@@ -23,7 +23,7 @@ created: 2026-06-12
 
 ## Related skills
 
-- [databricks-ml-training](../../notes/analytics-engineering/databricks-ml-training.md) — Train ML models on Databricks. Use for: classification/regression/deep-learning (XGBoost, scikit-learn, LightGBM, PyTorch) with Optuna, @prod/@challenger aliases, batch scoring...
+- [databricks-ml-training](../../notes/analytics-engineering/databricks-ml-training.md) — Train ML models on Databricks, and build real-time ML end to end
 - [ray](../../notes/cloud-devops/ray.md) — Distributed Python compute with Ray — @ray.remote tasks/actors for cluster-scale parallelism, Ray Data for large-batch preprocessing, Ray Train for distributed model training...
 - [scikit-learn](../../notes/ml-ai/scikit-learn.md) — Supports machine learning in Python with scikit-learn
 

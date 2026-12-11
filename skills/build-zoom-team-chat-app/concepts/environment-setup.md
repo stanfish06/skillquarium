@@ -297,5 +297,5 @@ Before proceeding to development, verify:
 
 - [Zoom App Marketplace](https://marketplace.zoom.us/)
 - [OAuth Documentation](https://developers.zoom.us/docs/integrations/oauth/)
-- [Chatbot Documentation](https://developers.zoom.us/docs/team-chat/chatbot/extend/)
+- [Chatbot Documentation](https://developers.zoom.us/docs/chat/chatbot/extend/)
 - [Using Role Management](https://support.zoom.us/hc/en-us/articles/115001078646)

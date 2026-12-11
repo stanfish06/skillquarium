@@ -1,6 +1,6 @@
 # Unsloth: Fast Fine-Tuning with Memory Optimization
 
-**Unsloth** is a fine-tuning library that provides ~2x faster training and ~60% less VRAM usage for LLM training. It's particularly useful when working with limited GPU memory or when speed is critical.
+**Unsloth** is a fine-tuning library that provides ~2x faster training and ~70% less VRAM usage for LLM training. It's particularly useful when working with limited GPU memory or when speed is critical.
 
 - **GitHub**: [unslothai/unsloth](https://github.com/unslothai/unsloth)
 - **Docs**: [unsloth.ai/docs](https://unsloth.ai/docs)
@@ -12,7 +12,7 @@ Use Unsloth if instructed to do so, or one of the following use cases applies:
 | Use Case | Recommendation |
 |----------|----------------|
 | Standard text LLM fine-tuning | TRL is sufficient, but Unsloth is faster |
-| Limited GPU memory | **Use Unsloth** - 60% less VRAM |
+| Limited GPU memory | **Use Unsloth** - 70% less VRAM |
 | Need maximum speed | **Use Unsloth** - 2x faster |
 | Large models (>13B) | **Use Unsloth** - memory efficiency critical |
 
@@ -177,7 +177,7 @@ trainer.train()
 | LoRA setup | `PeftModel` / `LoraConfig` | `FastLanguageModel.get_peft_model()` |
 | VLM loading | Limited support | `FastVisionModel.from_pretrained()` |
 | VLM collator | Manual | `UnslothVisionDataCollator` |
-| Memory usage | Standard | ~60% less |
+| Memory usage | Standard | ~70% less |
 | Training speed | Standard | ~2x faster |
 
 ## VLM Dataset Format

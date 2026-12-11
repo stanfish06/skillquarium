@@ -14,7 +14,7 @@ created: 2026-08-09
 
 **Related maps:** [Cloud, Infra & MLOps](cloud-devops.md) | [SaaS & Vendor Platform Integrations](saas-platforms.md) | [Web Automation, Frontend & Design](web-automation-frontend.md) | [Software Development & Engineering](software-dev.md)
 
-## Skills (68)
+## Skills (71)
 
 - [building-ai-agent-on-cloudflare](../notes/hosting-edge-platforms/building-ai-agent-on-cloudflare.md) — Builds AI agents on Cloudflare using the Agents SDK with state management, real-time WebSockets, scheduled tasks, tool integration, and chat capabilities
 - [building-mcp-server-on-cloudflare](../notes/hosting-edge-platforms/building-mcp-server-on-cloudflare.md) — Builds remote MCP (Model Context Protocol) servers on Cloudflare Workers with tools, OAuth authentication, and production deployment
@@ -22,6 +22,7 @@ created: 2026-08-09
 - [circleci-cli](../notes/hosting-edge-platforms/circleci-cli.md) — Operate and troubleshoot CircleCI using the CircleCI CLI
 - [circleci-config](../notes/hosting-edge-platforms/circleci-config.md) — Optimize CircleCI configuration for speed, reliability, and maintainability
 - [cloudflare](../notes/hosting-edge-platforms/cloudflare.md) — Comprehensive Cloudflare platform skill covering Workers, Pages, storage (KV, D1, R2), AI (Workers AI, Vectorize, Agents SDK), networking (Tunnel, Spectrum), security (WAF, DDoS), and...
+- [convex-expert](../notes/hosting-edge-platforms/convex-expert.md) — Convex backend specialist. Use this agent for any code inside a `convex/` directory — function definitions, schemas, indexes, queries, mutations, actions, HTTP endpoints, cron jobs...
 - [cron-jobs](../notes/hosting-edge-platforms/cron-jobs.md) — Vercel Cron Jobs configuration and best practices
 - [deployments-cicd](../notes/hosting-edge-platforms/deployments-cicd.md) — Vercel deployment and CI/CD expert guidance
 - [durable-objects](../notes/hosting-edge-platforms/durable-objects.md) — Create and review Cloudflare Durable Objects
@@ -73,6 +74,8 @@ created: 2026-08-09
 - [supabase-postgres-best-practices](../notes/hosting-edge-platforms/supabase-postgres-best-practices.md) — Postgres performance optimization and best practices from Supabase
 - [telemetry](../notes/hosting-edge-platforms/telemetry.md) — Add and verify lightweight macOS runtime telemetry
 - [temporal-developer](../notes/hosting-edge-platforms/temporal-developer.md) — Develop, debug, and manage Temporal applications across Python, TypeScript, Go, Java, .NET, Ruby, and Rust
+- [upstash-qstash-js](../notes/hosting-edge-platforms/upstash-qstash-js.md) — Work with the @upstash/qstash TypeScript/JavaScript SDK, an HTTP-based message queue, task scheduler, and background job system for serverless and edge runtimes (Next.js, Vercel...
+- [upstash-redis-js](../notes/hosting-edge-platforms/upstash-redis-js.md) — Work with the @upstash/redis TypeScript/JavaScript SDK, a serverless HTTP-based Redis client for Next.js, Vercel, Cloudflare Workers, edge runtimes, and Node.js
 - [vercel-agent](../notes/hosting-edge-platforms/vercel-agent.md) — Vercel Agent guidance — AI-powered code review, incident investigation, and SDK installation
 - [vercel-api](../notes/hosting-edge-platforms/vercel-api.md) — Vercel app and REST API expert guidance
 - [vercel-cli](../notes/hosting-edge-platforms/vercel-cli.md) — Vercel CLI expert guidance. Use when deploying, managing environment variables, linking projects, viewing logs, querying metrics, managing domains, or interacting with the Vercel...

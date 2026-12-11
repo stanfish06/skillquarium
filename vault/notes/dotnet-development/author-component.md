@@ -24,7 +24,7 @@ created: 2026-07-21
 - [configure-auth](../../notes/dotnet-development/configure-auth.md) — Add authentication and authorization to a Blazor Web App, accounting for the app's render mode
 - [coordinate-components](../../notes/dotnet-development/coordinate-components.md) — Share state between components that don't have a direct parent-child parameter relationship, using cascading values, scoped services with change events, or CascadingValueSource via DI
 - [create-blazor-project](../../notes/dotnet-development/create-blazor-project.md) — Create a new ASP.NET Core web application or web site using Blazor
-- [fetch-and-send-data](../../notes/dotnet-development/fetch-and-send-data.md) — Call APIs, load data into components, and handle the async lifecycle in Blazor
+- [fetch-and-send-data](../../notes/dotnet-development/fetch-and-send-data.md) — Implement API calls and async request lifecycles in Blazor components
 - [plan-ui-change](../../notes/dotnet-development/plan-ui-change.md) — Plan complex Blazor UI features by decomposing them into focused components
 - [support-prerendering](../../notes/dotnet-development/support-prerendering.md) — Make interactive Blazor components work correctly with prerendering
 - [use-js-interop](../../notes/dotnet-development/use-js-interop.md) — Add, review, or fix JavaScript interop in Blazor components

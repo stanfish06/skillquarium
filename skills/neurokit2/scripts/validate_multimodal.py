@@ -323,7 +323,7 @@ def validate_manifest(
     if not bio_process_compatible:
         warnings.append(
             "do not pass these streams directly to bio_process(); NeuroKit2 "
-            "0.2.13 does not synchronize or automatically resample inputs"
+            "0.3.0 does not synchronize or automatically resample inputs"
         )
 
     return {

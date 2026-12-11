@@ -4,7 +4,7 @@ Authoritative endpoint inventory for Zoom Docs. This file mirrors the official Z
 
 ## Canonical Source
 
-- OpenAPI JSON: https://developers.zoom.us/api-hub/zoom-docs/methods/endpoints.json
+- OpenAPI JSON: https://developers.zoom.us/api/zoap/canvas/methods/ (the Zoom Docs endpoints are published in the Canvas API spec)
 - Base URL: `https://api.zoom.us/v2`
 - Authentication details: [authentication.md](authentication.md)
 

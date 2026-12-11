@@ -4,10 +4,10 @@ description: Organizes research with the self-hosted Open Notebook alternative t
 license: MIT
 compatibility: Requires a running Open Notebook backend and worker; Python 3.11+ with requests for bundled helpers. Docker Compose is the documented deployment option. Network access to the instance and any configured providers is required.
 metadata:
-  version: "1.5"
+  version: "1.6"
   skill-author: K-Dense Inc.
-  last-reviewed: "2026-09-30"
-  upstream-version: "1.14.0"
+  last-reviewed: "2026-12-07"
+  upstream-version: "1.16.0"
   openclaw:
     envVars:
       - name: OPEN_NOTEBOOK_URL
@@ -27,12 +27,21 @@ It supports several AI providers through Esperanto, full-text and vector search,
 custom transformations, and podcast generation with speaker profiles. Application
 storage is self-hosted; content sent to configured cloud models is not local-only.
 
-This skill targets the latest published release observed on 2026-09-30,
-[v1.14.0](https://github.com/lfnovo/open-notebook/releases/tag/v1.14.0).
-Request/response contracts were checked against its official source and current main
-commit `3127f14ea9dbb519f0e4ddc64a0742ca644ba6ef`. Bundled helpers have mocked HTTP
-regression tests; deployment, ingestion, and paid AI calls were not run against a
-live instance. Deployment and remote workflow examples are illustrative.
+This skill targets the latest published release observed on 2026-12-07,
+[v1.16.0](https://github.com/lfnovo/open-notebook/releases/tag/v1.16.0) (2026-11-29).
+Request/response contracts were checked against that tag's source (commit
+`556f25b4ee6b84352105ab22d2cef45077a442db`) and the v1.15.0, v1.15.1, and v1.16.0
+release notes. Bundled helpers were byte-compiled and exercised offline with mocked
+HTTP; deployment, ingestion, and paid AI calls were not run against a live instance.
+Deployment and remote workflow examples are illustrative.
+
+Do not deploy a release older than v1.15.1, a security release: it requires
+content-core 2.2.1+, which refuses link-local and cloud-metadata addresses on every
+URL redirect hop, and its worker enforces the uploads-directory and URL checks itself.
+v1.15.1 also removed the generic `POST /api/commands/jobs` endpoint (now 405);
+use the specific endpoints, such as `POST /api/sources` or `POST /api/podcasts/generate`.
+See [upgrading from v1.14.0](references/configuration.md#upgrading-from-v1140) for
+the credential-encryption migration and its downgrade caveat.
 
 ## Quick Start
 
@@ -44,16 +53,26 @@ SurrealDB v2 and the `lfnovo/open_notebook:v1-latest` application image. It moun
 
 ```bash
 curl --fail --location --output docker-compose.yml \
-  https://raw.githubusercontent.com/lfnovo/open-notebook/v1.14.0/docker-compose.yml
+  https://raw.githubusercontent.com/lfnovo/open-notebook/v1.16.0/docker-compose.yml
+# Creates .env only when absent; add the key by hand to an existing .env.
+test -e .env || (umask 077 && printf 'OPEN_NOTEBOOK_ENCRYPTION_KEY=%s\n' \
+  "$(openssl rand -hex 32)" > .env)
 ```
 
-Before starting, edit the downloaded Compose file: replace the literal
-`OPEN_NOTEBOOK_ENCRYPTION_KEY=change-me-to-a-secret-string` value, or change it to
-`${OPEN_NOTEBOOK_ENCRYPTION_KEY:?Set OPEN_NOTEBOOK_ENCRYPTION_KEY}` and supply that
-variable. Exporting a shell variable alone does **not** replace the upstream literal.
-Retain the key across restarts; it encrypts provider credentials, not source documents.
-Set `OPEN_NOTEBOOK_PASSWORD` in the application's container environment when password
-protection is wanted; clients then send `Authorization: Bearer <instance-password>`.
+The v1.16.0 Compose file reads `OPEN_NOTEBOOK_ENCRYPTION_KEY`, `OPEN_NOTEBOOK_PASSWORD`,
+`SURREAL_USER`, and `SURREAL_PASSWORD` from a `.env` file beside it. It only
+interpolates those four; other `.env` entries do not reach the container. Without a
+key in `.env`, it falls back to the public placeholder `change-me-to-a-secret-string`;
+the API then logs a warning and the UI shows a banner. Retain the key across restarts
+and back it up separately; it encrypts provider credentials, not source documents.
+When upgrading from an older Compose file whose key line you edited, copy that key
+into `.env` (or keep the edited file) before `docker compose up -d`, or stored
+credentials will not decrypt.
+
+Authentication is off until `OPEN_NOTEBOOK_PASSWORD` is set (in `.env`, a different
+generated value); clients then send `Authorization: Bearer <instance-password>`,
+UTF-8 encoded. The shipped file publishes ports 8502 and 5055 on all interfaces:
+without a password, bind them to `127.0.0.1` before other hosts can reach the machine.
 For a reproducible deployment, resolve and record an image digest; `v1-latest` moves.
 
 ```bash
@@ -65,7 +84,8 @@ docker compose logs --tail=100 open_notebook
 - Backend: `http://localhost:5055`; API base: `http://localhost:5055/api`
 - Instance contracts: `/docs`, `/redoc`, `/openapi.json`
 
-Source installation is also supported; it needs a separate processing worker.
+Source installation is also supported; at v1.16.0 it needs Python 3.11.5–3.12,
+Node.js 22.12+, and a separate processing worker.
 See [configuration](references/configuration.md) for persistence and provider setup.
 
 ### Configure AI providers
@@ -156,10 +176,13 @@ Send the returned **context object** to `/api/chat/execute` with `session_id` an
 `POST /api/search` uses `query`, `type="text"` or `"vector"`, `limit` (1–1000),
 `search_sources`, `search_notes`, and `minimum_score` (0–1, vector only).
 Read `total_count`, the returned-hit count rather than a corpus-wide total.
-On v1.14.0 search and Ask are global; sending unsupported `source_ids`/`note_ids`
-does not filter results. Main after v1.14.0 adds notebook scoping, but check the
-installed OpenAPI schema before relying on it. Use selected-source chat when
-scope must be guaranteed on the release API.
+Since v1.15.0, Search and Ask accept optional `notebook_id` and `notebook_ids`
+(max 50; the two are merged). Each must be an existing `notebook:<key>` ID: malformed
+IDs return 400, unknown notebooks 404, and an omitted or empty scope searches the
+whole knowledge base. v1.14.0 and older silently ignore these fields, as every
+version ignores `source_ids`/`note_ids`; confirm `notebook_ids` in the deployed
+`/openapi.json` before relying on scope (the bundled helpers check it when given a
+scope). Use selected-source chat when scope must be limited to particular sources.
 
 Ask requires `question`, `strategy_model`, `answer_model`, and `final_answer_model`
 with registered model record IDs, plus an embedding model. `/api/search/ask/simple`
@@ -182,6 +205,11 @@ for unsupported scientific claims before sharing it. See
 ## Environment Variables and Architecture
 
 `OPEN_NOTEBOOK_ENCRYPTION_KEY` belongs on the server; API clients do not need it.
+Since v1.15.0, credentials are encrypted with a PBKDF2-derived key in a versioned
+`pbkdf2v1:` format that older versions cannot read. With neither a password nor `CORS_ORIGINS` set, v1.16.0
+answers browser cross-origin requests only from localhost and pages on the API's own
+host name; set a password or list the UI origin in `CORS_ORIGINS` when a reverse
+proxy serves them on different host names. CORS is not authentication.
 `SURREAL_PASSWORD` (not `SURREAL_PASS`) configures the database password. Preserve
 both database and `/app/data`, including uploads, podcasts, and SQLite chat state.
 The backend uses FastAPI, SurrealDB, LangChain/LangGraph, and Esperanto; the UI uses

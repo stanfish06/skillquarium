@@ -12,7 +12,7 @@ RTMS bots are invisible read-only services that subscribe to meeting media strea
 - You're processing external meetings (with permission)
 - You want minimal resource usage
 
-**Alternative:** See [Meeting SDK Bot (Linux)](../build-zoom-meeting-sdk-app/linux/meeting-sdk-bot.md) for visible participant bots with full meeting control.
+**Alternative:** See [Meeting SDK Bot (Linux)](../../build-zoom-meeting-sdk-app/linux/meeting-sdk-bot.md) for visible participant bots with full meeting control.
 
 ## Architecture
 
@@ -693,4 +693,4 @@ main();
 - **RTMS SDK**: https://github.com/zoom/rtms
 - **Webhook Reference**: [../references/webhooks.md](../references/webhooks.md)
 - **Connection Architecture**: [../concepts/connection-architecture.md](../concepts/connection-architecture.md)
-- **Meeting SDK Bot Alternative**: [Meeting SDK Bot (Linux)](../build-zoom-meeting-sdk-app/linux/meeting-sdk-bot.md)
+- **Meeting SDK Bot Alternative**: [Meeting SDK Bot (Linux)](../../build-zoom-meeting-sdk-app/linux/meeting-sdk-bot.md)

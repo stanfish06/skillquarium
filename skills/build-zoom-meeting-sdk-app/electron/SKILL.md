@@ -34,8 +34,8 @@ Use this skill when building Electron desktop apps that embed Zoom Meeting SDK c
 ## Related Skills
 
 - [zoom-meeting-sdk](../SKILL.md)
-- [zoom-oauth](../zoom-oauth/SKILL.md)
-- [zoom-general](../zoom-general/SKILL.md)
+- [zoom-oauth](../../zoom-oauth/SKILL.md)
+- [zoom-general](../../zoom-general/SKILL.md)
 
 
 ## Merged from meeting-sdk/electron/SKILL.md

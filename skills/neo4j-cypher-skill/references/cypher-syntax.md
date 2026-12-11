@@ -320,7 +320,13 @@ head(list) / tail(list) / last(list)
 list[0..3]                                  // slice
 list + [newElement]
 coll.sort(list)                             // [2025.11] native — replaces apoc.coll.sort()
+coll.hasAllOf(list, subset)                 // [2026.11] every subset element in list; [] subset → true
+coll.hasAnyOf(list1, list2)                 // [2026.11] any list2 element in list1
+coll.hasNoneOf(list1, list2)                // [2026.11] no list2 element in list1; either list [] → true
+coll.zip([1, 2, 3], ['a', 'b'])             // [2026.11] [[1,'a'], [2,'b'], [3,null]]; ≥2 lists; any null list → null
 ```
+
+`coll.has*Of` use ternary logic: `null` element leaves match unknown → `null` (`coll.hasAllOf([1, 2], [1, null])` = `null`; `coll.hasAnyOf([1, 2], [1, null])` = `true`). Guard with `coalesce(..., false)` in `WHERE` when nulls possible. Duplicates in `subset` ignored.
 
 `2 IN [1, null, 3]` returns `null` — guard with `IS NOT NULL` before membership tests.
 
@@ -573,6 +579,20 @@ date.truncate('month', date())        // first day of current month
 ```
 
 Type rule: `ZONED DATETIME` properties must be compared with `datetime()` literals, not `date()` — mixing types returns 0 rows.
+
+**Chronological operators** [2026.11, Cypher 25] — compare by instant, not representation:
+```cypher
+RETURN datetime('2020-01-01T12:00Z') IS SAME INSTANT datetime('2020-01-01T13:00+01:00') AS sameInstant,       // true
+       datetime('2020-01-01T12:00Z') IS SAME REPRESENTATION datetime('2020-01-01T13:00+01:00') AS sameRepr   // false (same as =)
+
+MATCH (e:Event)
+WHERE e.startsAt IS AFTER datetime($from) AND e.startsAt IS NOT AFTER datetime($to)   // range index usable
+RETURN e.name, e.startsAt
+
+MATCH (e:Event)
+RETURN e.name, CASE e.startsAt WHEN IS BEFORE datetime($t) THEN 'before' WHEN IS SAME INSTANT datetime($t) THEN 'same' ELSE 'after' END AS position
+```
+Operands must share temporal type (`DATE`, `LOCAL TIME`, `TIME`, `LOCAL DATETIME`, `DATETIME`). Mismatched types (`DATE` vs `DATETIME`, numbers, `DURATION`): `IS BEFORE`/`IS AFTER` → `null`, `IS SAME INSTANT`/`IS SAME REPRESENTATION` → `false`. Non-zoned types: instant = representation.
 
 Duration components: `.years`, `.months`, `.days`, `.hours`, `.minutes`, `.seconds`. `duration.between(d1,d2).days` = days component after whole months: `2026-01-01` → `2026-03-15` gives `14`, not `73`. **Total** days: `duration.inDays(d1,d2).days` (`73`); `duration.inMonths`, `duration.inSeconds` same. `duration.between(d1,d2).inDays` errors.
 

@@ -2,6 +2,7 @@
 
 Checked **2026-10-01** against NeuroKit2 0.2.13 stable source/runtime,
 the official EEG/microstate APIs, and SPR EEG/MEG guidance.
+Re-checked **2026-12-07** against 0.3.0 runtime/source and its NEWS.
 
 ## Scope
 
@@ -131,7 +132,7 @@ out = nk.microstates_segment(
 ```
 
 Stable methods include `kmod`, `kmeans`, `kmedoids`, `pca`, `ica`, and `aahc`.
-The pinned 0.2.13 output dict included:
+The pinned 0.3.0 output dict (same keys as 0.2.13) included:
 
 ```text
 Microstates, Sequence, GEV, GEV_per_microstate, GFP,
@@ -140,6 +141,12 @@ Polarity, Info, Info_algorithm
 
 It did **not** use lowercase `maps`, `labels`, `gfp`, or `gev`. `Microstates` contains
 maps, and `Sequence` is the sample-wise class assignment.
+
+0.3.0 fixed microstate bugs (#1199): `method="ica"` ran PCA and `"aahc"` was not
+recognized; `train="all"`, precomputed GFP, standardization axis, MNE `Epochs`
+input, label/`GEV_per_microstate` remapping after reordering, backfitting scale,
+and first-lifetime counting were corrected. Segmentations, GEV, and static/dynamic
+summaries from 0.2.13 are not comparable with 0.3.0.
 
 ### Preparation and summaries
 
@@ -166,7 +173,8 @@ sequence, maps = nk.microstates_classify(
 )
 ```
 
-Its classification depends on channel ordering, so it is not a reliable substitute for
+0.3.0 adds `return_order=False`; with `True` it also returns the map order. Its
+classification depends on channel ordering, so it is not a reliable substitute for
 template matching with a defined montage.
 
 `microstates_findnumber()` returns `(optimal_number, scores_dataframe)`. Choosing a
@@ -193,12 +201,12 @@ Avoid frequency-band mental-state labels such as “beta = anxiety” or
 anesthesia control, seizure detection, or neurofeedback validation without a separate
 validated system and intended-use evidence.
 
-## Sources checked 2026-10-01
+## Sources checked 2026-10-01 (release items 2026-12-07)
 
 - [Official EEG API](https://neuropsychology.github.io/NeuroKit/functions/eeg.html)
 - [Official microstates API](https://neuropsychology.github.io/NeuroKit/functions/microstates.html)
-- [Stable v0.2.13 EEG source](https://github.com/neuropsychology/NeuroKit/tree/v0.2.13/neurokit2/eeg)
-- [Stable v0.2.13 microstates source](https://github.com/neuropsychology/NeuroKit/tree/v0.2.13/neurokit2/microstates)
+- [Stable v0.3.0 EEG source](https://github.com/neuropsychology/NeuroKit/tree/v0.3.0/neurokit2/eeg)
+- [Stable v0.3.0 microstates source](https://github.com/neuropsychology/NeuroKit/tree/v0.3.0/neurokit2/microstates)
 - [Keil et al. (2014), EEG/MEG publication guidelines](https://doi.org/10.1111/psyp.12147)
 - [Keil et al. (2022), frequency/time-frequency guidelines](https://doi.org/10.1111/psyp.14052)
 - [Michel & Koenig (2018), microstate review](https://doi.org/10.1016/j.neuroimage.2017.11.062)

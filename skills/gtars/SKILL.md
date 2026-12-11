@@ -2,11 +2,11 @@
 name: gtars
 description: Supports Gtars for local genomic interval models and set algebra, overlaps and counts, consensus and coverage, tokenization, fragment processing, and refget/BEDbase planning across Python, Rust, and the CLI.
 license: MIT
-compatibility: Python bindings require Python 3.10+ and gtars 0.10.0. The Rust meta-crate and gtars-cli are 0.10.0 and require a Rust toolchain supporting Edition 2024; upstream declares no rust-version. Bundled audit CLIs use only Python 3.10+ standard library and are local/network-free. Remote constructors, pretrained tokenizers, refget, and BEDbase caching require explicit network and storage approval.
+compatibility: Python bindings require Python 3.10+ and gtars 0.12.0. The Rust meta-crate and gtars-cli are 0.11.0 and require a Rust toolchain supporting Edition 2024; upstream declares no rust-version. Bundled audit CLIs use only Python 3.10+ standard library and are local/network-free. Remote constructors, pretrained tokenizers, refget, and BEDbase caching require explicit network and storage approval.
 allowed-tools: Read Write Edit Bash Glob
 metadata:
-  version: "1.5"
-  last-reviewed: "2026-10-01"
+  version: "1.6"
+  last-reviewed: "2026-12-07"
   skill-author: K-Dense Inc.
 ---
 
@@ -17,24 +17,34 @@ Gtars provides native Rust implementations, Python bindings, and a feature-gated
 bundled local inspectors; call upstream code only after the data contract,
 provenance, resource bounds, and side effects are explicit.
 
-## Verified snapshot (2026-10-01)
+## Verified snapshot (2026-12-07)
 
-- Published Python wheel: [`gtars==0.10.0`](https://pypi.org/project/gtars/0.10.0/),
-  released 2026-09-05, `Requires-Python >=3.10`; local examples were exercised
-  on Python 3.12 with synthetic intervals, fragments, and FASTA.
-- Rust meta-crate and CLI: [`gtars=0.10.0`](https://crates.io/crates/gtars/0.10.0)
-  and [`gtars-cli=0.10.0`](https://crates.io/crates/gtars-cli/0.10.0), released
-  2026-09-05. The binary is `gtars`; the wrapper's default feature set is empty.
-  Rust/CLI examples are source-reviewed templates, not compiled executions.
-- Direct [`gtars-refget=0.11.0`](https://crates.io/crates/gtars-refget/0.11.0)
-  was released 2026-09-22. Its Rust `list_sequences()` now returns a `Result`.
-  The wrapper requests refget 0.10.x; keep Cargo.lock because component
-  dependencies use compatible ranges, not exact pins.
-- A [`gtars-python-v0.11.0` Git tag](https://github.com/databio/gtars/releases/tag/gtars-python-v0.11.0)
-  exists, but PyPI still publishes 0.10.0. Do not assume that Git tags, Python
-  packages, components, or CLI versions coincide.
-- Published guides contain older examples. This review used the PyPI 0.10.0
-  source distribution/runtime, published CLI crate source, and current releases.
+- Published Python wheel: [`gtars==0.12.0`](https://pypi.org/project/gtars/0.12.0/),
+  released 2026-11-20, `Requires-Python >=3.10`; local examples were exercised
+  on Python 3.11 with synthetic intervals, fragments, and FASTA. PyPI went
+  0.10.0 -> 0.11.1 -> 0.11.2 -> 0.12.0; `gtars-python-v0.11.0` was tagged but
+  never published because its build failed.
+- Rust meta-crate and CLI: [`gtars=0.11.0`](https://crates.io/crates/gtars/0.11.0)
+  and [`gtars-cli=0.11.0`](https://crates.io/crates/gtars-cli/0.11.0), released
+  2026-11-20 from the same commit as Python 0.12.0. The binary is `gtars`; the
+  wrapper's default feature set is empty. Rust/CLI examples are source-reviewed
+  templates, not compiled executions.
+- The 0.11.0 wrapper and CLI depend on `gtars-refget` 0.12 and `gtars-uniwig`
+  0.10; the Python 0.12.0 wheel bundles refget 0.12.0. Keep Cargo.lock because
+  component dependencies use compatible ranges, not exact pins.
+- The Python, Rust, CLI, and component version numbers differ within one release
+  ([release notes](https://github.com/databio/gtars/releases/tag/gtars-python-v0.12.0)).
+  Do not assume that Git tags, Python packages, components, or CLI versions
+  coincide.
+- Changes since 0.10.0 that affect this skill: refget `export_fasta` was
+  rewritten and now labels FASTA records by digest (`SQ.…`) by default; refget
+  stores gained `verify`, an alpha packed layout, and a 500,000-file limit for
+  standalone stores; CLI `uniwig bamqc` no longer drops reads with MAPQ below 30
+  unless `--min-mapq 30` is passed. Python 0.11.2 fixed refget stores that
+  returned or stored some IUPAC letters incorrectly; see `references/refget.md`.
+- Published guides contain older examples. This review used the PyPI 0.12.0
+  wheel/runtime, published CLI 0.11.0 crate source, and release notes from
+  0.10.0 through 0.12.0.
 
 The `license: MIT` field covers this skill. Published `gtars` crates declare MIT,
 while the GitHub repository currently displays BSD-2-Clause at the root; verify
@@ -57,16 +67,16 @@ After that review, create an isolated Python environment:
 
 ```bash
 uv venv --python 3.11 .venv-gtars
-uv pip install --dry-run --python .venv-gtars/bin/python "gtars==0.10.0"
-uv pip install --python .venv-gtars/bin/python "gtars==0.10.0"
+uv pip install --dry-run --python .venv-gtars/bin/python "gtars==0.12.0"
+uv pip install --python .venv-gtars/bin/python "gtars==0.12.0"
 .venv-gtars/bin/python -c \
-  "import gtars; assert gtars.__version__ == '0.10.0'; print(gtars.__version__)"
+  "import gtars; assert gtars.__version__ == '0.12.0'; print(gtars.__version__)"
 ```
 
 For the source-reviewed CLI release (installation template, not run in this audit):
 
 ```bash
-cargo install gtars-cli --version 0.10.0 --locked
+cargo install gtars-cli --version 0.11.0 --locked
 gtars --version
 gtars --help
 ```
@@ -76,14 +86,14 @@ only required features; retain Cargo.lock for transitive versions:
 
 ```toml
 [dependencies]
-gtars = { version = "=0.10.0", default-features = false, features = [
+gtars = { version = "=0.11.0", default-features = false, features = [
   "core", "overlaprs", "uniwig", "tokenizers", "refget"
 ] }
 ```
 
-Use `gtars-refget = "=0.11.0"` directly only when the newer direct component API is
-required and compatibility has been tested. Do not replace these pins with a Git
-branch or an unreviewed release.
+Add `gtars-refget = "=0.12.0"` directly only when you need the component API
+itself; it is the same refget minor the 0.11.0 wrapper uses. Do not replace these
+pins with a Git branch or an unreviewed release.
 
 ## Genomic data contract
 
@@ -176,16 +186,17 @@ rows = consensus([query, universe])
 # rows: [{"chr": ..., "start": ..., "end": ..., "count": ...}, ...]
 ```
 
-The [consensus algorithm in the 0.10.0 release](https://github.com/databio/gtars/blob/gtars-v0.10.0/gtars-genomicdist/src/consensus.rs)
-counts input sets touching a merged union component, not support at every base.
-For example, `[0,10)` and `[5,15)` yield `[0,15)` with count 2, although its
-edges have one-set support. Do not describe a count-filtered consensus as
-basewise replicate agreement; use a support-segmenting method when that is the
-scientific requirement.
+The [consensus algorithm in the 0.11.0 release](https://github.com/databio/gtars/blob/gtars-v0.11.0/gtars-genomicdist/src/consensus.rs)
+(unchanged since 0.10.0) counts input sets touching a merged union component,
+not support at every base. For example, `[0,10)` and `[5,15)` yield `[0,15)`
+with count 2, although its edges have one-set support (rechecked on Python
+0.12.0). Do not describe a count-filtered consensus as basewise replicate
+agreement; use a support-segmenting method when that is the scientific
+requirement.
 
-Signal-track generation is **not** exposed as `gtars.uniwig` in Python 0.10.0;
-use the reviewed CLI or Rust API. `RegionSet.coverage()` is a base-pair set metric,
-not a WIG/bigWig generator.
+Signal-track generation is **not** exposed as `gtars.uniwig` in Python 0.12.0
+(or 0.10.0); use the reviewed CLI or Rust API. `RegionSet.coverage()` is a
+base-pair set metric, not a WIG/bigWig generator.
 
 Coverage tracks, overlap counts, and consensus are separate analysis outputs.
 Do not feed a smoothed signal into interval consensus or interpret a consensus
@@ -213,9 +224,11 @@ argument. Obtain explicit approval, fetch an immutable revision through a review
 mechanism, verify checksums, then pass the local snapshot directory. See
 `references/tokenizers.md`.
 
-Python 0.10.0 refget batch imports return `ImportReport`, not a list; read
-`report.collections` and its per-run counters. The CLI adds `refget export` and
-`refget lock-status`; see `references/refget.md`.
+Python refget batch imports return `ImportReport`, not a list (checked on 0.10.0
+and 0.12.0); read `report.collections` and its per-run counters. The CLI has
+`refget build`, `export`, and `lock-status`; CLI 0.11.0 adds `verify` and `compact`.
+Since 0.12.0, `export_fasta` labels records by digest unless you pass
+`label="{name}"` (CLI: `-l '{name}'`); see `references/refget.md`.
 
 For refget, prefer `RefgetStore.in_memory()` or `RefgetStore.open_local(path)`.
 `open_remote(cache_path, remote_url)` contacts a remote service, creates/uses a
@@ -264,7 +277,8 @@ All six helpers reject URLs, traversal, symlinks, and special files; apply byte,
 record, file, coordinate, and worker caps; use no network or gtars import; and
 write no output files. Plans contain fixed argv templates and never launch them.
 The fragment-score planner rejects the source-confirmed invalid right-cut query
-in the CLI 0.10.0 default ATAC mode; see `references/cli.md` before choosing
+in the CLI 0.11.0 default ATAC mode (`gtars-scoring` 0.5.2, unchanged
+since CLI 0.10.0); see `references/cli.md` before choosing
 fragment-body counts or a separately validated cut-site method.
 
 ```bash
@@ -290,22 +304,23 @@ Do not use stale examples containing `gtars.RegionSet`,
 `gtars.uniwig.coverage_from_bed`, `gtars.RefgetStore`, global
 `set_option`/`set_log_level`, `parallel_apply`, or invented exception classes.
 CLI forms such as `uniwig generate`, `igd build`, `scoring score`, and
-`fragsplit cluster-split` are also stale for 0.10.0.
+`fragsplit cluster-split` are also stale for CLI 0.11.0 (and 0.10.0).
 
-Upstream's published docs and stubs have some drift (for example the older
-`GlobalRefgetStore` tutorial and incomplete 0.10.0 stubs). Prefer installed
+Upstream's published docs and stubs have some drift (for example older tutorials
+using `GlobalRefgetStore`, and 0.12.0 stubs that still omit `from_vectors`,
+`disjoin`, and `strands`). Prefer installed
 signature smoke tests plus immutable tagged source when they conflict.
 
 ## Bundled references
 
 These are the only six bundled references; all links are local and present:
 
-- `references/python-api.md` — exact Python 0.10.0 imports and behavior
+- `references/python-api.md` — exact Python 0.12.0 imports and behavior
 - `references/overlap.md` — overlap/count/set algebra and consensus semantics
 - `references/coverage.md` — uniwig, bigWig, coverage, sorting, and resources
 - `references/tokenizers.md` — tokenizer/universe and fragment compatibility
 - `references/refget.md` — digests, stores, BEDbase, network/cache controls
-- `references/cli.md` — CLI 0.10.0 commands, features, and migrations
+- `references/cli.md` — CLI 0.11.0 commands, features, and migrations
 
 ## Citing Scientific Agent Skills
 

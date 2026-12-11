@@ -91,13 +91,13 @@ For the direct custom-meeting-UI path, start with
 1. **Choose Your View** - [Client View vs Component View](#client-view-vs-component-view) - Understand the key architectural differences
 2. **Quick Start** - [Client View](#quick-start-client-view) or [Component View](#quick-start-component-view) - Get a working meeting in minutes
 3. **SharedArrayBuffer** - [concepts/sharedarraybuffer.md](concepts/sharedarraybuffer.md) - Required for HD video, gallery view, virtual backgrounds
-4. **Optional preflight diagnostics** - [../probe-sdk/SKILL.md](../probe-sdk/SKILL.md) - Validate browser/device/network before join
+4. **Optional preflight diagnostics** - [../../probe-sdk/SKILL.md](../../probe-sdk/SKILL.md) - Validate browser/device/network before join
 
 **Building a Custom Integration?**
 - Component View gives you Promise-based API and embeddable UI
 - Client View gives you the familiar full-page Zoom experience
 - For a custom meeting UI, prefer **Component View** first
-- Cross-product routing example: [../zoom-general/use-cases/custom-meeting-ui-web.md](../zoom-general/use-cases/custom-meeting-ui-web.md)
+- Cross-product routing example: [../../zoom-general/use-cases/custom-meeting-ui-web.md](../../zoom-general/use-cases/custom-meeting-ui-web.md)
 - [Browser Support](concepts/browser-support.md) - Feature matrix by browser
 - Exact deep-dive path: [component-view/SKILL.md](component-view/SKILL.md)
 
@@ -113,9 +113,9 @@ For the direct custom-meeting-UI path, start with
 - Modern browser (Chrome, Firefox, Safari, Edge)
 - Backend auth endpoint for signature generation
 
-> **Need help with authentication?** See the **[zoom-oauth](../zoom-oauth/SKILL.md)** skill for JWT/signature generation.
+> **Need help with authentication?** See the **[zoom-oauth](../../zoom-oauth/SKILL.md)** skill for JWT/signature generation.
 >
-> **Want pre-join diagnostics?** Chain **[probe-sdk](../probe-sdk/SKILL.md)** before `init()`/`join()` to gate low-readiness environments.
+> **Want pre-join diagnostics?** Chain **[probe-sdk](../../probe-sdk/SKILL.md)** before `init()`/`join()` to gate low-readiness environments.
 
 ## Optional Preflight Gate (Probe SDK)
 
@@ -125,7 +125,7 @@ For unstable first-join environments, run Probe SDK checks before calling `ZoomM
 2. Apply readiness policy (`allow`, `warn`, `block`).
 3. Continue to Meeting SDK join only for `allow`/approved `warn`.
 
-See [../probe-sdk/SKILL.md](../probe-sdk/SKILL.md) and [../zoom-general/use-cases/probe-sdk-preflight-readiness-gate.md](../zoom-general/use-cases/probe-sdk-preflight-readiness-gate.md).
+See [../../probe-sdk/SKILL.md](../../probe-sdk/SKILL.md) and [../../zoom-general/use-cases/probe-sdk-preflight-readiness-gate.md](../../zoom-general/use-cases/probe-sdk-preflight-readiness-gate.md).
 
 ## Client View vs Component View
 

@@ -698,5 +698,5 @@ std::cout << "Testing network..." << std::endl;
 
 - [Windows Message Loop](../troubleshooting/windows-message-loop.md) - Why callbacks don't fire
 - [Build Errors](../troubleshooting/build-errors.md) - Compilation issues
-- [JWT Token Generation](../zoom-oauth/SKILL.md) - Creating JWT tokens
+- [JWT Token Generation](../../zoom-oauth/SKILL.md) - Creating JWT tokens
 - [Joining Meetings](../SKILL.md) - Next steps after authentication

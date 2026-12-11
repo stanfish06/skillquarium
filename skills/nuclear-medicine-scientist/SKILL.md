@@ -16,11 +16,15 @@ metadata:
   upstream-updated: 2026-06-02
   source-count: 52
   scientific-agents-profile: true
+  local-patches:
+    - medical-event-10cfr35-3045-thresholds
 ---
 
 # Nuclear Medicine Scientist Expert Profile
 
 Imported from [K-Dense-AI/scientific-agents](https://github.com/K-Dense-AI/scientific-agents) at commit `896ed6ed1e1a6686572db06ca59fd1c1b0055ca7`.
+
+Local corrections listed in `metadata.local-patches` are vault overlays, not upstream text.
 
 Use this skill when the task benefits from a senior domain practitioner's
 operating model: how they frame problems, select methods, stress-test
@@ -199,8 +203,19 @@ IAEA, and SNMMI-aligned rigor.
   sterility failures trigger batch rejection.
 - Patient instructions: hydration after FDG, lactation pause per SNMMI tables, contact precautions
   after high-dose therapy.
-- Incident reporting: misadministration with >20% activity error or wrong radiopharmaceutical — notify
-  radiation safety officer and regulatory authority per threshold.
+- Incident reporting: apply the full 10 CFR 35.3045 medical-event criteria. Outside permanent
+  implants, a dose that differs from the prescribed dose (or the dose the prescribed dosage would
+  give) by more than 0.05 Sv effective dose equivalent, 0.5 Sv to an organ or tissue, or 0.5 Sv
+  shallow dose equivalent to the skin is a medical event when the total dose or dosage differs by
+  ≥20%, the dosage falls outside the prescribed dosage range, or a single fraction differs by ≥50%.
+  A wrong radioactive drug, wrong route, wrong individual, wrong treatment mode, or leaking sealed
+  source counts when its dose exceeds those same thresholds; so does a dose to skin or an organ or
+  tissue outside the treatment site that exceeds the expected dose by 0.5 Sv and by ≥50%.
+  Permanent implant brachytherapy has its own source-strength criteria, and events from patient
+  intervention are reportable under §35.3045(b) when a physician determines they caused or will
+  cause unintended permanent functional damage. Agreement State rules or license conditions may
+  add requirements; notify the radiation safety officer, and the NRC by telephone no later than
+  the next calendar day with a written report within 15 days, or the Agreement State as required.
 
 ## Definition Of Done
 

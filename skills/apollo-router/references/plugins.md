@@ -72,7 +72,7 @@ fn supergraph_service(service) {
 ```rhai
 fn supergraph_service(service) {
     service.map_request(|request| {
-        let claims = request.context["apollo_authentication::JWT::claims"];
+        let claims = request.context[Router.APOLLO_AUTHENTICATION_JWT_CLAIMS];
         if claims != () {
             request.headers["x-user-id"] = claims["sub"];
         }
@@ -103,13 +103,24 @@ fn supergraph_service(service) {
 }
 ```
 
+### Rhai Error Sanitization (v2.19.0+)
+
+In Router v2.19.0+, Rhai errors are sanitized before reaching clients. Previously the router included internal details like script callback names, line numbers, and position in client-facing error responses.
+
+- When you `throw` a string, only the string you threw is returned — no `rhai execution error: 'Runtime error: ... (line N, position M)'` wrapper.
+- When you `throw` only a status (e.g., `throw #{ status: 400 }`), the client sees the status code's reason phrase ("Bad Request") instead of the thrown object.
+- Errors from Rhai engine functions (`env::get()`, `base64::decode()`, `json::decode()`) are no longer sent to clients. Clients see the status code reason phrase; full details go to router logs.
+
 ### Rhai Hooks
 
 | Hook | Description |
 |------|-------------|
-| `supergraph_service` | Entry point for all requests |
+| `router_service` | Earliest hook — raw HTTP request/response |
+| `supergraph_service` | Entry point for all GraphQL requests |
 | `execution_service` | After query planning |
 | `subgraph_service` | Before each subgraph request |
+
+Rhai has no connector hook — connector requests and responses cannot be customized with Rhai scripts. Use a coprocessor for connector-stage customization.
 
 ## Coprocessors
 
@@ -133,11 +144,13 @@ coprocessor:
 
 ### Coprocessor Stages
 
+Five stages are available: `router`, `supergraph`, `execution`, `subgraph`, and `connector`.
+
 ```yaml
 coprocessor:
   url: http://localhost:8080
   
-  # Router-level (full request)
+  # Router-level (full HTTP request)
   router:
     request:
       headers: true
@@ -146,12 +159,89 @@ coprocessor:
       headers: true
       body: false
   
-  # Subgraph-level (per subgraph)
+  # Supergraph-level (parsed GraphQL operation)
+  supergraph:
+    request:
+      headers: true
+      body: true
+      context: all    # "all" (v2 key names), "deprecated" (v1 key names), or selective list
+    response:
+      headers: true
+      body: true
+      context: all
+
+  # Execution-level (after query planning)
+  execution:
+    request:
+      headers: true
+      body: true
+      context: all
+    response:
+      headers: true
+      body: true
+      context: all
+
+  # Subgraph-level (per subgraph call)
   subgraph:
     all:
       request:
         headers: true
         body: false
+  
+  # Connector-level (per connector HTTP call)
+  connector:
+    all:
+      request:
+        headers: true
+        body: true
+      response:
+        headers: true
+        body: true
+```
+
+### Per-Stage Coprocessor URLs
+
+Override the global coprocessor URL for each stage:
+
+```yaml
+coprocessor:
+  url: http://127.0.0.1:3000
+  supergraph:
+    request:
+      url: "http://127.0.0.1:3001"  # stage-specific URL
+      headers: true
+      body: true
+```
+
+### Context Configuration
+
+Control which context entries are sent to the coprocessor:
+
+- `false` (default) — do not send context
+- `all` — send all context with v2 key names (recommended)
+- `selective` — send only listed keys (must use v2 key names)
+- `deprecated` — send all context with v1 key names. Logs a deprecation warning at startup; use it only while migrating a coprocessor from Router v1
+- `true` — Router v1 form, an alias for `deprecated` with the same warning
+
+```yaml
+coprocessor:
+  url: http://127.0.0.1:3000
+  supergraph:
+    request:
+      context: all                           # send all context with v2 key names
+    response:
+      context:
+        selective:                           # send only specific keys
+          - apollo::supergraph::operation_name
+          - apollo::demand_control::actual_cost
+  subgraph:
+    all:
+      request:
+        context: deprecated                  # send all context with v1 key names (migration)
+  connector:
+    all:
+      request:
+        context: all
 ```
 
 ### Coprocessor Request Format

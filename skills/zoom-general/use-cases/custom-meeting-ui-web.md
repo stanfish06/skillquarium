@@ -4,8 +4,8 @@ Build a custom video user interface around a real Zoom meeting in a web applicat
 
 ## Correct Skill Path
 
-- Primary skill: [../build-zoom-meeting-sdk-app/SKILL.md](../build-zoom-meeting-sdk-app/SKILL.md)
-- Supporting auth guidance: [../zoom-oauth/SKILL.md](../zoom-oauth/SKILL.md)
+- Primary skill: [../../build-zoom-meeting-sdk-app/SKILL.md](../../build-zoom-meeting-sdk-app/SKILL.md)
+- Supporting auth guidance: [../../zoom-oauth/SKILL.md](../../zoom-oauth/SKILL.md)
 
 Do not route this use case to Video SDK unless the user is building a non-meeting custom
 session product.
@@ -91,6 +91,6 @@ export async function joinEmbeddedMeeting({
 
 ## References
 
-- [../build-zoom-meeting-sdk-app/SKILL.md](../build-zoom-meeting-sdk-app/SKILL.md)
-- [../build-zoom-meeting-sdk-app/SKILL.md](../build-zoom-meeting-sdk-app/SKILL.md)
-- [../build-zoom-meeting-sdk-app/web/troubleshooting/error-codes.md](../build-zoom-meeting-sdk-app/web/troubleshooting/error-codes.md)
+- [../../build-zoom-meeting-sdk-app/SKILL.md](../../build-zoom-meeting-sdk-app/SKILL.md)
+- [../../build-zoom-meeting-sdk-app/SKILL.md](../../build-zoom-meeting-sdk-app/SKILL.md)
+- [../../build-zoom-meeting-sdk-app/web/troubleshooting/error-codes.md](../../build-zoom-meeting-sdk-app/web/troubleshooting/error-codes.md)

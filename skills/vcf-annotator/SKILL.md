@@ -106,7 +106,7 @@ is stamped `SYNTHETIC — not real annotations`.
 
 1. **VCF parsing**: Reads VCFv4.x files, handles SNVs and indels
 2. **Ensembl VEP**: Consequence prediction (missense, stop_gained, frameshift, etc.)
-3. **ClinVar lookup**: Pathogenicity classification per variant
+3. **ClinVar lookup**: Germline classification, review status, condition(s) and VCV accession for the VCF allele (GRCh38)
 4. **gnomAD frequency**: Global and population-specific allele frequencies
 5. **Impact ranking**: Sorts variants HIGH → MODERATE → LOW → MODIFIER
 6. **Reproducibility bundle**: Exports `commands.sh`, `environment.yml`, SHA-256 checksums
@@ -129,7 +129,7 @@ clinical significance beyond what ClinVar reports.
 
 1. **Parse VCF**: Read variants, extract CHROM/POS/REF/ALT/rsID
 2. **VEP annotation**: Query Ensembl REST API for consequence and gene
-3. **ClinVar lookup**: Query NCBI E-utilities for pathogenicity classification
+3. **ClinVar lookup**: ESearch the rsID, ESummary the hits, keep the single-variant record whose canonical SPDI is the VCF allele
 4. **gnomAD frequency**: Query gnomAD GraphQL API for allele frequencies
 5. **Impact ranking**: Sort by HIGH → MODERATE → LOW → MODIFIER
 6. **Report**: Write `report.md` with variant table, detailed annotations, and reproducibility bundle
@@ -166,7 +166,13 @@ frequencies are invented to exercise the report layout. Do not quote them.
 1. **VCF parsing**: Line-by-line reader, skips `#` headers, splits on tabs
 2. **VEP**: `GET https://rest.ensembl.org/vep/human/hgvs/{hgvs}` — returns
    gene symbol, consequence terms, impact, SIFT, PolyPhen
-3. **ClinVar**: `esearch` on `clinvar` database with rsID term
+3. **ClinVar**: `esearch.fcgi?db=clinvar&term={rsID}` returns record UIDs;
+   `esummary.fcgi?db=clinvar&id=...` returns each record's
+   `germline_classification` (`description`, `review_status`, `trait_set`).
+   An rsID often has several records (one per alternate allele, plus
+   haplotypes) with different classifications, so only records with a single
+   variant whose GRCh38 `canonical_spdi` equals the VCF CHROM/POS/REF/ALT
+   (both trimmed to the left-aligned minimal allele) are reported
 4. **gnomAD**: GraphQL query to `https://gnomad.broadinstitute.org/api` with
    variant ID format `{chrom}-{pos}-{ref}-{alt}`
 5. **Ranking**: `HIGH=1, MODERATE=2, LOW=3, MODIFIER=4, UNKNOWN=5`
@@ -175,7 +181,8 @@ frequencies are invented to exercise the report layout. Do not quote them.
 
 - gnomAD AF < 0.01 = rare variant
 - gnomAD AF > 0.05 = common variant (less likely causal for rare disease)
-- ClinVar "Pathogenic" or "Likely pathogenic" = flag for review
+- ClinVar germline classification beginning "Pathogenic" or "Likely pathogenic" = flag for review
+  ("Conflicting classifications of pathogenicity" is reported verbatim and not counted)
 
 ## Example Queries
 
@@ -236,9 +243,19 @@ output_directory/
 - **gnomAD v4 variant ID format**: Must be `{chrom}-{pos}-{ref}-{alt}` without
   `chr` prefix. The skill strips `chr` automatically from VCF CHROM field.
 
-- **ClinVar returns IDs not classifications**: The E-utilities search only
-  confirms presence in ClinVar; live queries return presence/absence only. The
-  synthetic `--demo` classifications are not a substitute for a real lookup.
+- **ClinVar is matched per allele, on GRCh38 only**: `clinvar_significance` is
+  ClinVar's aggregate germline classification for the exact VCF allele, with
+  `clinvar_review_status`, `clinvar_condition` and `clinvar_accession`. Other
+  values are statuses, not classifications: `Not queried (no rsID)` (ID column
+  is `.`), `Not found` (no ClinVar record for the rsID), `No ClinVar record for
+  this allele` (the rsID's records are for other alleles or haplotypes),
+  `Not determined (...)` (too many records to check, a record ESummary could
+  not return, or an unsplit multi-allelic/symbolic/missing ALT) and `Lookup failed`
+  (network/API error). GRCh37 coordinates, multi-allelic ALT fields and
+  non-left-aligned indels do not match, so split and left-align against
+  GRCh38 first (`bcftools norm -m- -f GRCh38.fa`). Somatic (clinical impact / oncogenicity) classifications are
+  not reported. The synthetic `--demo` classifications are not a substitute
+  for a real lookup.
 
 - **Indels in VEP**: HGVS notation for indels differs from SNVs. The skill
   handles SNVs fully; complex indels may return limited VEP results.

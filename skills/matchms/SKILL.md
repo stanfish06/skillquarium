@@ -3,7 +3,7 @@ name: matchms
 description: Processes, cleans, compares, and searches tandem mass spectra with matchms. Use for MS/MS file I/O, metadata harmonization, peak filtering, spectral similarity, library matching, score matrices, and molecular-similarity networks. Use pyopenms instead for LC-MS feature detection or proteomics pipelines.
 allowed-tools: Read Write Edit Bash
 license: Apache-2.0
-compatibility: Requires Python >=3.10,<3.15, uv, and matchms 0.33.1. Local file workflows need no credentials; metabolomics-USI loading requires network access.
+compatibility: Requires Python >=3.10,<3.15, uv, and matchms 0.33.1 (pre-1.0 API; not valid for matchms 1.x). Local file workflows need no credentials; metabolomics-USI loading requires network access.
 metadata:
   version: "2.3"
   last-reviewed: "2026-10-01"
@@ -18,6 +18,20 @@ Matchms is a Python package for importing, cleaning, processing, and comparing
 tandem mass spectra. This skill targets **matchms 0.33.1**, released 2026-06-08,
 verified again on 2026-10-01. Older tutorials can use removed names; see the
 migration reference.
+
+**Not for matchms 1.x.** matchms 1.0.0 (released 2026-11-19) is a breaking
+release, and the code in this skill fails or changes results there:
+`calculate_scores()` and `matrix()` take `spectra_1`/`spectra_2` and no longer
+accept `references`/`queries`, `array_type`, or `is_symmetric`;
+`FlashSimilarity` was split into `EntropyFlash` and `CosineFlash`;
+`BlinkCosine` was renamed `CosineBlink`; `IntersectMz` was removed; a new
+high-level `ModifiedCosine` was added; `Scores` became a lightweight container;
+and cosine/entropy scoring now defaults to `remove_precursor=True` and
+`noise_cutoff=0.01`. Keep `matchms==0.33.1` pinned to use this skill. For 1.x,
+follow the breaking-change list at
+https://github.com/matchms/matchms/releases/tag/1.0.0.dev1 and the agent skill
+shipped with matchms 1.0.0 at
+https://github.com/matchms/matchms/tree/1.0.0/.agents/skills/matchms instead.
 
 Use matchms for:
 
@@ -48,6 +62,8 @@ Verify the runtime:
 ```bash
 uv run python -c "import matchms; print(matchms.__version__)"
 ```
+
+If this prints 1.0 or later, stop: the examples below target the 0.33.1 API.
 
 Matchms 0.33.1 supports Python 3.10-3.14 and installs RDKit as a regular
 dependency. The old `matchms[chemistry]` extra is not part of the current

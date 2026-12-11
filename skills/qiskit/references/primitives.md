@@ -28,7 +28,7 @@ A Sampler PUB contains:
 2. Optional parameter values.
 3. Optional per-PUB shots: `(circuit, values, shots)`.
 
-The core SDK supports per-PUB shots. Runtime 0.50 client-side primitives require equal shot budgets across PUBs in one call; split unequal budgets into separate jobs.
+The core SDK supports per-PUB shots. Runtime client-side primitives (0.50 through 0.52.1 tested) require equal shot budgets across PUBs in one call, and Runtime 0.52 removed unequal per-PUB shots from the legacy server-side Sampler too; split unequal budgets into separate jobs.
 
 Pass shots at the `run()` level unless a specific current API requires otherwise.
 
@@ -129,11 +129,11 @@ Do not assume every result has `.data.meas`. Inspect `circuit.cregs` or `pub_res
 
 ```python
 joint_counts = pub_result.join_data(["left", "right"]).get_counts()
-# Qiskit 2.5.2 BitArray: first listed register occupies least-significant bits.
+# Qiskit 2.5.2 and 2.6.3 BitArray: first listed register occupies least-significant bits.
 assert set(joint_counts) <= {"00", "11"}
 ```
 
-Do not multiply marginal frequencies to estimate cross-register correlations. In executed Qiskit 2.5.2, `left=1`, `right=0` with `join_data(["left", "right"])` yields `"01"`. The current API docstring claims the opposite displayed order; the released implementation calls `BitArray.concatenate_bits`, which puts the first input in the least-significant bits. Keep an asymmetric known-state test when upgrading; Bell `00`/`11` alone cannot detect reversal.
+Do not multiply marginal frequencies to estimate cross-register correlations. In executed Qiskit 2.5.2 and 2.6.3, `left=1`, `right=0` with `join_data(["left", "right"])` yields `"01"`. The current API docstring claims the opposite displayed order; the released implementation calls `BitArray.concatenate_bits`, which puts the first input in the least-significant bits. Keep an asymmetric known-state test when upgrading; Bell `00`/`11` alone cannot detect reversal.
 
 ## Estimator PUBs
 
@@ -144,7 +144,7 @@ An Estimator PUB contains:
 3. Optional parameter values.
 4. Optional per-PUB precision: `(circuit, observables, values, precision)`.
 
-Use one precision per Runtime call; heterogeneous budgets are implementation-specific.
+Use one precision per Runtime call; Runtime 0.52.1 rejects unequal per-PUB precision.
 
 ### One Circuit and Observable
 
@@ -339,7 +339,7 @@ estimator.options.update(
 
 Current Estimator resilience levels are `0`, `1`, and `2`; there is no level 3. Advanced features can be incompatible with each other, especially fractional gates, gate twirling, PEA, PEC, and gate-folding ZNE. Consult the current options guide before combining them.
 
-Use `qiskit_ibm_runtime.options_models` with the new client-side primitives. Top-level `EstimatorOptions`/`SamplerOptions` belong to the deprecated implementation. Record `estimator.finalize_options().model_dump()` to include resolved resilience/twirling defaults. Put `max_execution_time` at the top level; `environment.max_execution_time` is deprecated.
+Use `qiskit_ibm_runtime.options_models` with the new client-side primitives. Since Runtime 0.52, top-level `EstimatorOptions`/`SamplerOptions` are these same models; in 0.50 and 0.51 they belonged to the deprecated server-side implementation, whose options now live in `qiskit_ibm_runtime.options`. Runtime 0.52 also removed `dataclasses.asdict()` support for option models; use `model_dump()`. Record `estimator.finalize_options().model_dump()` to include resolved resilience/twirling defaults. Put `max_execution_time` at the top level; `environment.max_execution_time` is deprecated.
 
 Do not use the old shared `Options()` object or `.set_options()`.
 

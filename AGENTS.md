@@ -222,15 +222,33 @@ Keep fixes across the next upstream sync:
 Run from the repository root after the edit:
 
 ```bash
-git diff --check
+git diff --check -- ':!skills/'
 ./skillquarium overrides --check
 ./skillquarium build
 ./skillquarium validate
 ```
 
-Commit any navigation changes produced by `build`; do not edit generated `vault/` files by
-hand. Validation must report zero violations. Its orphan-rate and stale-vector warnings
-are separate from violations; report them rather than treating them as test results.
+`git diff --check` excludes `skills/` because skill markdown often ends lines with two
+trailing spaces on purpose: that is a Markdown hard line break. Keep those spaces on lines you
+edit rather than reformatting around them, and add no other trailing whitespace.
+
+If the edit changes a skill's `name:` or `description:`, or adds, removes or renames a skill,
+also regenerate the catalog/list test fixtures and run the tests, even when nothing else under
+`.skill-vault/` changed. `bun test` compares every description against those fixtures, and the
+gates above stay green while it fails:
+
+```bash
+bun run --cwd .skill-vault fixtures
+bun test --cwd .skill-vault
+```
+
+Commit the regenerated `.skill-vault/test/fixtures/` files with the edit. If they conflict on a
+rebase, take either side and run `fixtures` again rather than merging by hand.
+
+Commit any navigation changes produced by `build` (a test checks that rebuilding the committed
+vault changes nothing); do not edit generated `vault/` files by hand. Validation must report
+zero violations. Its orphan-rate and stale-vector warnings are separate from violations; report
+them rather than treating them as test results.
 The CLI is Bun/TypeScript: `.skill-vault/build.py` is not a validation entry point.
 
 If `.skill-vault/` changes, including its patch data or categories, also run the CI checks:

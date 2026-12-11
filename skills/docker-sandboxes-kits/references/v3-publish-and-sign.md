@@ -141,10 +141,10 @@ varies, keep the rest exact and vary only that part:
   `kit inspect --offline` reject the supplied v3 source mixin with "no kit
   builder configured". This is intentional: offline omits the builder.
   Normal inspect and validate supply it and require an authenticated daemon.
-- **`kit-tck`**: the source installs it with
-  `go install github.com/docker/sandbox-kit-spec/v3/cmd/kit-tck@latest`.
-  `@latest` floats, so install a pinned release tag or commit instead and
-  record it, in the same way you would pin any build tool. A pinned `go install`
+- **`kit-tck`**: install it with the docker/sandbox-kit-spec repository's own
+  instructions. The source's install command uses `@latest`, which floats,
+  so install a pinned release tag or commit instead and
+  record it, in the same way you would pin any build tool. A pinned install
   may still print `dev` for `kit-tck version`; record `go version -m` on the
   installed binary to retain the actual module revision.
 - **`cosign`**: only if you sign.

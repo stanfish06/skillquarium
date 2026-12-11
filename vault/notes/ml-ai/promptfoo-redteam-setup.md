@@ -14,7 +14,7 @@ created: 2026-08-23
 # promptfoo-redteam-setup
 
 > [!info] What it does
-> Create or refine a Promptfoo redteam config and generate probes from target behavior, code, or OpenAPI evidence. Use for purpose, trust boundaries, plugins, strategies, and grading guidance. Use promptfoo-provider-setup for connection work and promptfoo-redteam-run for an existing scan.
+> Create or refine a Promptfoo red team scan from an application, code or docs. Check for promptfoo-enterprise MCP to choose promptfoo-enterprise-target and promptfoo-enterprise-scan-template or local YAML with promptfoo-provider-setup. Use for purpose, trust boundaries, plugins, strategies and probe generation. Use promptfoo-redteam-run to execute an existing scan.
 
 **Source:** [skills/promptfoo-redteam-setup/SKILL.md](../../../skills/promptfoo-redteam-setup/SKILL.md)  ·  **Domain:** [Machine Learning & AI](../../maps/ml-ai.md)  ·  **Table:** [skills.base](../../skills.base)  ·  **Index:** [Skills Index](../../index.md)
 

@@ -1,8 +1,6 @@
 # Debug pipeline failures via update history
 
-Use `databricks-core` for CLI basics and profile selection.
-
-Use this reference when a user asks about pipeline failures, run history, or wants to diagnose why a pipeline is failing or behaving unexpectedly. Every Spark Declarative Pipeline records an **update history** — each run is an "update". Reading that history reveals failure patterns, error messages, and per-update details.
+Use this skill when a user asks about pipeline failures, run history, or wants to diagnose why a pipeline is failing or behaving unexpectedly. Every Spark Declarative Pipeline records an **update history** — each run is an "update". Reading that history reveals failure patterns, error messages, and per-update details.
 
 ## When to use
 
@@ -53,17 +51,17 @@ When the issue is a **latency regression** (both updates succeeded but one was s
 
 ### Step 5 — Summarize
 
-Tell the user what failed, when it started, and the likely root cause, then suggest concrete fixes. When you fix the pipeline, follow the run guidance in SKILL.md: do a dry run after the change, then a regular update, and verify it completes; use a full refresh only if the regular update cannot succeed and the user agrees. Do not copy a full refresh from the failed update's settings.
+Tell the user what failed, when it started, and the likely root cause, then suggest concrete fixes.
 
 ## Common failure patterns
 
 | Pattern                   | Diagnosis                                                                                  |
 | ------------------------- | ------------------------------------------------------------------------------------------ |
-| All recent updates failed | Read the latest failed update's errors — likely a code or config error                     |
+| All recent updates failed | Read the latest failed update's issues — likely a code or config error                     |
 | Intermittent failures     | Compare successful vs failed updates — look for timing, data volume, or config differences |
 | Recent regression         | Find the last successful update and diff its config snapshot against the first failure     |
 | Latency regression (both runs succeeded) | Compare per-flow `num_output_rows` in the `flow_progress` events of the fast and the slow update to determine whether data volume growth caused the slowdown |
 
 ## Notes
 
-Do not poll the update status in a tight loop: status reads return immediately and are not throttled. To wait for an update you started, poll `databricks pipelines get-update` in a single shell loop, as in [2-rapid-iteration-with-cli](2-rapid-iteration-with-cli.md) (every 30 seconds); for an update you did not start, report its current status and re-check only when a fresh state is actually needed.
+Do not poll the update status in a tight loop: status reads return immediately and are not throttled. To wait for an update you started, poll `databricks pipelines get-update` in a single shell loop, as in [rapid-iteration](rapid-iteration.md) (every 30 seconds); for an update you did not start, report its current status and re-check only when a fresh state is actually needed.

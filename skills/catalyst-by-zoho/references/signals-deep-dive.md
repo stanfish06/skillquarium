@@ -5,7 +5,7 @@ Load this file when the user asks about: Signals architecture, publishers, custo
 event rules, event filtering, dispatch policies, event transformation, webhooks, Signals
 dashboard/logs, or any detailed Signals configuration beyond what `services.md` covers.
 
-External docs: https://docs.catalyst.zoho.com/en/serverless/signals/
+External docs: https://docs.catalyst.zoho.com/en/signals/
 
 ---
 

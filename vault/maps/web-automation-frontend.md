@@ -14,7 +14,7 @@ created: 2026-06-13
 
 **Related maps:** [Cloud, Infra & MLOps](cloud-devops.md) | [Documents, Office & Media](documents-office.md) | [Scientific Writing, Figures & Publishing](research-writing.md) | [Analytics Engineering & LLM Operations](analytics-engineering.md) | [.NET & C# Development](dotnet-development.md)
 
-## Skills (138)
+## Skills (140)
 
 - [accessibility-and-inclusive-visualization](../notes/web-automation-frontend/accessibility-and-inclusive-visualization.md) — Make data visualizations accessible and inclusive
 - [admission-control](../notes/web-automation-frontend/admission-control.md) — Use when the user asks to "write a validator", "add validation", "implement admission control", "write a mutating webhook", "add a mutation handler", "validate incoming resources"...
@@ -40,6 +40,7 @@ created: 2026-06-13
 - [cms](../notes/web-automation-frontend/cms.md) — Headless CMS integration guidance — Sanity (native Vercel Marketplace), Contentful, DatoCMS, Storyblok, and Builder.io
 - [core](../notes/web-automation-frontend/core.md) — Core agent-browser usage guide. Read this before running any agent-browser commands
 - [cue-kind-definition](../notes/web-automation-frontend/cue-kind-definition.md) — Author CUE kind definitions for grafana-app-sdk apps - schemas, versioning, field constraints, named type definitions, custom routes, and codegen configuration
+- [cypress-author](../notes/web-automation-frontend/cypress-author.md) — Creates, updates, and fixes Cypress tests (E2E/end-to-end and component tests)
 - [design-an-interface](../notes/web-automation-frontend/design-an-interface.md) — Generate multiple radically different interface designs for a module using parallel sub-agents
 - [design-md-library](../notes/web-automation-frontend/design-md-library.md) — Library of 74 ready-to-use DESIGN.md files — complete design systems (color tokens, type scale, components, layout, motion, do's/don'ts) reverse-engineered from real product and brand...
 - [design-taste-frontend](../notes/web-automation-frontend/design-taste-frontend.md) — Anti-slop frontend skill for landing pages, portfolios, and redesigns
@@ -66,7 +67,7 @@ created: 2026-06-13
 - [emil-review-animations](../notes/web-automation-frontend/emil-review-animations.md) — Reviews animation and motion code against a high craft bar derived from Emil Kowalski's design engineering philosophy
 - [figma-code-connect](../notes/web-automation-frontend/figma-code-connect.md) — Creates and maintains Figma Code Connect template files that map Figma components to code snippets
 - [figma-create-new-file](../notes/web-automation-frontend/figma-create-new-file.md) — Load this skill before every `create_new_file` tool call
-- [figma-design-to-code](../notes/web-automation-frontend/figma-design-to-code.md) — You MUST invoke this skill BEFORE calling the `get_design_context` Figma MCP tool
+- [figma-design-to-code](../notes/web-automation-frontend/figma-design-to-code.md) — Load this skill before calling the `get_design_context` Figma MCP tool
 - [figma-generate-design](../notes/web-automation-frontend/figma-generate-design.md) — Use this skill alongside figma-use when the task involves translating an application page, view, or multi-section layout into Figma
 - [figma-generate-diagram](../notes/web-automation-frontend/figma-generate-diagram.md) — Load this skill BEFORE every `generate_diagram` tool call
 - [figma-generate-library](../notes/web-automation-frontend/figma-generate-library.md) — Build or update a professional-grade design system in Figma from a codebase
@@ -122,6 +123,7 @@ created: 2026-06-13
 - [next-forge](../notes/web-automation-frontend/next-forge.md) — next-forge expert guidance — production-grade Turborepo monorepo SaaS starter by Vercel
 - [next-partial-prefetching-adoption](../notes/web-automation-frontend/next-partial-prefetching-adoption.md) — Turn on Partial Prefetching in a Next.js app and work through the insights it surfaces
 - [nextjs](../notes/web-automation-frontend/nextjs.md) — Next.js App Router expert guidance. Use when building, debugging, or architecting Next.js applications — routing, Server Components, Server Actions, Cache Components, layouts...
+- [nx-workspace](../notes/web-automation-frontend/nx-workspace.md) — Explore and understand Nx workspaces. USE WHEN answering questions about the workspace, projects, or tasks
 - [performance-optimization](../notes/web-automation-frontend/performance-optimization.md) — Optimizes application performance across frontend, backend, queries, and databases
 - [playwright-best-practices](../notes/web-automation-frontend/playwright-best-practices.md) — Use when writing Playwright tests, fixing flaky tests, debugging failures, implementing Page Object Model, configuring CI/CD, optimizing performance, mocking APIs, handling...
 - [playwright-cli](../notes/web-automation-frontend/playwright-cli.md) — Automate browser interactions, test web pages and work with Playwright tests

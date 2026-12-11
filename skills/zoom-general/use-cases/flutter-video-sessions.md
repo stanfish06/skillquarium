@@ -10,8 +10,8 @@ Use this flow when you are building custom real-time video sessions in a Flutter
 
 ## Skill Chain
 
-1. [video-sdk/flutter](../build-zoom-video-sdk-app/SKILL.md)
-2. [zoom-oauth](../zoom-oauth/SKILL.md)
+1. [video-sdk/flutter](../../build-zoom-video-sdk-app/SKILL.md)
+2. [zoom-oauth](../../zoom-oauth/SKILL.md)
 
 ## Typical Flow
 
@@ -22,6 +22,6 @@ Use this flow when you are building custom real-time video sessions in a Flutter
 
 ## References
 
-- [Flutter Video SDK Skill](../build-zoom-video-sdk-app/SKILL.md)
-- [Lifecycle Workflow](../build-zoom-video-sdk-app/flutter/concepts/lifecycle-workflow.md)
-- [Session Join Pattern](../build-zoom-video-sdk-app/flutter/examples/session-join-pattern.md)
+- [Flutter Video SDK Skill](../../build-zoom-video-sdk-app/SKILL.md)
+- [Lifecycle Workflow](../../build-zoom-video-sdk-app/flutter/concepts/lifecycle-workflow.md)
+- [Session Join Pattern](../../build-zoom-video-sdk-app/flutter/examples/session-join-pattern.md)

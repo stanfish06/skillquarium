@@ -1,10 +1,12 @@
+import { type LinkState, skillOfLink } from "./links";
 import type { Graph, GraphEdge, GraphNode, Metrics } from "./types";
 
 /**
  * Two independent catalogues, kept apart because a structural violation and a missing capability
  * have different repair paths:
  *
- *   SHAPES  P-prefixed structural constraints over the JSON graph.
+ *   SHAPES  P-prefixed structural constraints over the JSON graph, plus P9: relative links in
+ *           skill markdown, the one SHAPES row that reads skills/ instead of the graph.
  *   CQ      competency questions. A question the graph cannot yet answer reports NOT_YET rather
  *           than FAIL, so the roadmap stays visible instead of hiding behind a red build.
  *   EMBED   whether vault/embeddings still matches the skills on disk.
@@ -31,6 +33,14 @@ const SKILL_TYPES = new Set(["Skill", "ExpertProfile"]);
 const ORPHAN_BASELINE = 0.481;
 /** Design target. */
 const ORPHAN_GATE = 0.05;
+/**
+ * Unresolved relative links in skills/**.md when P9 landed (2026-12-07). Lower it as links are
+ * fixed. P9 stays a WARN even above it: validate runs in the upstream sync, and a broken link an
+ * upstream adds should be reported, not block the sync.
+ */
+const LINK_BASELINE = 1197;
+/** How many skills and example links the P9 row names. */
+const LINK_SHOWN = 3;
 
 /** ontology/lexicon.json, the two fields P7 reads. */
 export interface LexiconTerms {
@@ -40,8 +50,10 @@ export interface LexiconTerms {
 
 /** vault/embeddings against the skills on disk; null when there is no manifest to compare to. */
 export interface EmbedState {
-  /** Skill ids whose SKILL.md hash differs from the manifest, or that the manifest never saw. */
+  /** Skill ids with a vector whose recorded SKILL.md hash no longer matches. */
   stale: string[];
+  /** Skill ids with no vector at all: no manifest record or no `<id>.f16`. */
+  missing: string[];
   total: number;
 }
 
@@ -53,6 +65,8 @@ export interface ValidateDeps {
   retrievable: Set<string>;
   lexicon: LexiconTerms | null;
   embeddings: EmbedState | null;
+  /** Relative links in skills/**.md; null skips P9 (tests that build a graph by hand). */
+  links?: LinkState | null;
 }
 
 type RelMap = Map<string, Map<string, Set<string>>>;
@@ -237,6 +251,43 @@ function checkShapes(graph: Graph, deps: ValidateDeps, idx: Index, add: AddRow):
     dangling.length ? "FAIL" : "PASS",
     `${dangling.length} recipe steps do not resolve to a skill`,
   );
+
+  if (deps.links) checkLinks(deps.links, add);
+}
+
+function checkLinks(links: LinkState, add: AddRow): void {
+  const count = links.broken.length;
+  if (count === 0) {
+    add(
+      "SHAPES",
+      "P9 relative links",
+      "PASS",
+      `all ${links.checked} relative links in skill markdown resolve`,
+    );
+    return;
+  }
+  const bySkill = new Map<string, number>();
+  for (const link of links.broken) bySkill.set(skillOfLink(link), (bySkill.get(skillOfLink(link)) ?? 0) + 1);
+  const worst = [...bySkill]
+    .sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))
+    .slice(0, LINK_SHOWN)
+    .map(([skill, n]) => `${skill} (${n})`)
+    .join(", ");
+  const examples = links.broken
+    .slice(0, LINK_SHOWN)
+    .map((l) => `${l.file}:${l.line} -> ${l.target}`)
+    .join("; ");
+  const versus =
+    count > LINK_BASELINE
+      ? `above the baseline of ${LINK_BASELINE}: this tree added broken links`
+      : `baseline ${LINK_BASELINE}`;
+  add(
+    "SHAPES",
+    "P9 relative links",
+    "WARN",
+    `${count}/${links.checked} relative links in ${bySkill.size} skills resolve nowhere (${versus}); ` +
+      `most in ${worst}; e.g. ${examples}`,
+  );
 }
 
 function checkCqs(graph: Graph, deps: ValidateDeps, idx: Index, add: AddRow): void {
@@ -392,7 +443,26 @@ function checkCqs(graph: Graph, deps: ValidateDeps, idx: Index, add: AddRow): vo
       `${em.stale.length}/${em.total} skills changed since embedding — run embed`,
     );
   }
+  // A missing vector is worse than a stale one: the skill cannot be a semantic hit at all. Still a
+  // warning, for the same reason as above, but named so an import that skipped embed is visible.
+  // With no manifest the stale row already says so; a second NOT_YET would only repeat it.
+  if (!em) return;
+  if (em.missing.length === 0) {
+    add("EMBED", "missing vectors", "PASS", `every one of ${em.total} skills has a vector`);
+  } else {
+    const shown = em.missing.slice(0, MISSING_SHOWN).join(", ");
+    const more = em.missing.length > MISSING_SHOWN ? `, … +${em.missing.length - MISSING_SHOWN} more` : "";
+    add(
+      "EMBED",
+      "missing vectors",
+      "WARN",
+      `${em.missing.length} skills have no vector and cannot be semantic hits — run embed: ${shown}${more}`,
+    );
+  }
 }
+
+/** How many missing-vector ids the EMBED row names before summarising the rest. */
+const MISSING_SHOWN = 20;
 
 type AddRow = (kind: string, id: string, status: Status, detail: string) => void;
 

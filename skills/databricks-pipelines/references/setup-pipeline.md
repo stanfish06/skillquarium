@@ -6,15 +6,17 @@ When a Lakeflow Connect managed connector supports the source (SaaS and database
 
 ## Overview
 
-This reference guides you through setting up a new Spark Declarative Pipeline (SDP) with initial datasets. Pick the project workflow (bundle or rapid CLI iteration) from the Project Setup section of the skill first; this reference covers which datasets to build and in what order.
+This skill guides you through setting up a newly created Spark Declarative Pipeline (SDP) with initial datasets.
 
 ## Workflow Overview
 
 Follow this sequence when setting up a new pipeline:
 
+**IMPORTANT: This workflow starts with a blank pipeline. Do not inspect the pipeline or its directory.**
+
 ```
 1. Gather Data Context
-   └── Read the table or run SQL sample queries to understand source data
+   └── Read the source tables and a sample of their rows to understand source data
        ├── Identify schema, columns, data types
        └── Understand data relationships
 
@@ -23,17 +25,18 @@ Follow this sequence when setting up a new pipeline:
    └── You can propose a medallion architecture (Bronze → Silver → Gold) pipeline, which they can iteratively modify
        └── If they use your template, ask for confirmation or modifications
 
-3. Create Pipeline Files
-   └── Write one file per dataset with its transformation code in the project's source folder
+3. Create Pipeline Files (parallel)
+   └── Create all dataset files with their transformation code in parallel
+   └── Create each as a .sql or .py file, never a notebook
    └── Ensure all dependencies are implemented correctly
-   └── Keep an existing pipeline's language; for a new pipeline follow the language guidance in the skill's Project Setup section
-
-4. Validate and run
-   └── Deploy or upload the files, start a dry run, fix any errors, then run an update and check that it completes
+   └── Use Python by default
 ```
 
 ## Key Principles
 
-### Batch file creation
+### Parallel Operations
 
-- Write all dataset files before the first dry run instead of validating after each file; a dry run checks the whole graph at once.
+**IMPORTANT: When working with multiple files, You MUST use parallel tool calls for efficiency:**
+
+- **ALWAYS create multiple files in parallel** (use a single message with multiple tool calls)
+- **DO NOT wait for individual file operations to complete before starting the next** - batch them together

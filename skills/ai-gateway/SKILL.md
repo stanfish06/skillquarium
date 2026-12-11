@@ -31,8 +31,8 @@ AI Gateway provides a single API endpoint to access 100+ models from all major p
 
 ## Packages
 
-- `ai@^6.0.0` (required; plain `"provider/model"` strings route through the gateway automatically)
-- `@ai-sdk/gateway@^3.0.0` (optional direct install for explicit gateway package usage)
+- `ai@^7.0.0` (required; plain `"provider/model"` strings route through the gateway automatically)
+- `@ai-sdk/gateway@^4.0.0` (optional direct install for explicit gateway package usage)
 
 ## Setup
 
@@ -62,10 +62,10 @@ const result = await generateText({
 
 - Always use `provider/model` format (for example `openai/gpt-5.4`).
 - Versioned slugs use dots for versions, not hyphens:
-  - Correct: `anthropic/claude-sonnet-4.6`
-  - Incorrect: `anthropic/claude-sonnet-4-6`
+  - Correct: `anthropic/claude-sonnet-5.5`
+  - Incorrect: `anthropic/claude-sonnet-5-5`
 - Before hardcoding model IDs, call `gateway.getAvailableModels()` and pick from the returned IDs.
-- Default text models: `openai/gpt-5.4` or `anthropic/claude-sonnet-4.6`.
+- Default text models: `openai/gpt-5.4` or `anthropic/claude-sonnet-5.5`.
 - Do not default to outdated choices like `openai/gpt-4o`.
 
 ```ts
@@ -124,7 +124,7 @@ Configure how AI Gateway routes requests across providers:
 
 ```ts
 const result = await generateText({
-  model: gateway('anthropic/claude-sonnet-4.6'),
+  model: gateway('anthropic/claude-sonnet-5.5'),
   prompt: 'Hello!',
   providerOptions: {
     gateway: {
@@ -347,7 +347,7 @@ When a provider is down, the gateway automatically fails over if you configured 
 
 ```ts
 const result = await generateText({
-  model: gateway('anthropic/claude-sonnet-4.6'),
+  model: gateway('anthropic/claude-sonnet-5.5'),
   prompt: 'Summarize this document',
   providerOptions: {
     gateway: {
@@ -380,7 +380,7 @@ Gateway has a default timeout per provider. For long-running generations, use st
 import { streamText } from 'ai'
 
 const result = streamText({
-  model: 'anthropic/claude-sonnet-4.6',
+  model: 'anthropic/claude-sonnet-5.5',
   prompt: longDocument,
 })
 
@@ -507,8 +507,8 @@ const result = await generateText({
 })
 const images = result.files.filter((f) => f.mediaType?.startsWith('image/'))
 
-// Image-only models — through gateway with experimental_generateImage
-import { experimental_generateImage as generateImage } from 'ai'
+// Image-only models — through gateway with generateImage
+import { generateImage } from 'ai'
 const { images: generated } = await generateImage({
   model: 'google/imagen-4.0-generate-001',
   prompt: 'A sunset',

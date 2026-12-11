@@ -1,6 +1,6 @@
 # Open Notebook Examples
 
-These examples target the official **v1.14.0** contracts documented in
+These examples target the official **v1.16.0** contracts documented in
 [the API reference](api_reference.md). Run from this skill's `scripts/` directory
 with `requests` installed and `OPEN_NOTEBOOK_URL` pointing to the backend.
 The shared client adds `OPEN_NOTEBOOK_PASSWORD` as a Bearer token when set,
@@ -95,11 +95,13 @@ def search_and_answer(query):
     return results["total_count"], results["results"], answer["answer"]
 ```
 
-This searches **all** eligible materials on v1.14.0. The Ask call performs its own
+This searches **all** eligible materials. The Ask call performs its own
 retrieval; it does not synthesize only the ten preceding search results. Do not
-pass `source_ids` and claim source-restricted retrieval. Main after the release
-adds notebook scoping, but it must be verified in the installed OpenAPI schema.
-Select explicit source context for a bounded notebook chat on v1.14.0 instead.
+pass `source_ids` and claim source-restricted retrieval. On v1.15.0+, pass
+`notebook_ids=[...]` to both helpers to restrict retrieval to those notebooks; the
+helpers first confirm the field in the server's `/openapi.json` and raise if it is
+absent (for example on v1.14.0). Select explicit source context for a chat bounded
+to particular sources instead.
 
 ## Custom transformation
 

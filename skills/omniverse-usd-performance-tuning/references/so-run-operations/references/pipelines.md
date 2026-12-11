@@ -8,7 +8,7 @@ Optimizer mechanics for this step are owned by upstream `usd-optimize`.
 
 - Public repository: [https://github.com/NVIDIA-omniverse/usd-optimize/](https://github.com/NVIDIA-omniverse/usd-optimize/)
 - Package path: `.agents/operations/PIPELINES.md`
-- Upstream web URL: [https://github.com/NVIDIA-omniverse/usd-optimize/blob/main/.agents/operations/PIPELINES.md](https://github.com/NVIDIA-omniverse/usd-optimize/blob/main/.agents/operations/PIPELINES.md)
+- Upstream web URL: [https://github.com/NVIDIA-omniverse/usd-optimize/blob/v1.0.3/.agents/operations/PIPELINES.md](https://github.com/NVIDIA-omniverse/usd-optimize/blob/v1.0.3/.agents/operations/PIPELINES.md)
 
 Resolve the upstream guide without cloning the source repo:
 

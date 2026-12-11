@@ -26,5 +26,5 @@ Official docs:
 ## Chaining
 
 - Product-level architecture and drift checks: [../SKILL.md](../SKILL.md)
-- Contact Center web context: [../zoom-contact-center-web/SKILL.md](../zoom-contact-center-web/SKILL.md)
-- OAuth or REST for backend workflows: [../zoom-oauth/SKILL.md](../zoom-oauth/SKILL.md), [../build-zoom-rest-api-app/SKILL.md](../build-zoom-rest-api-app/SKILL.md)
+- Contact Center web context: [../../zoom-contact-center-web/SKILL.md](../../zoom-contact-center-web/SKILL.md)
+- OAuth or REST for backend workflows: [../../zoom-oauth/SKILL.md](../../zoom-oauth/SKILL.md), [../../build-zoom-rest-api-app/SKILL.md](../../build-zoom-rest-api-app/SKILL.md)

@@ -52,7 +52,7 @@ Use this checklist to verify that generated Docker project setup follows the ski
 
 ## Validation script
 
-Run the bundled script from the project root before the broader smoke tests, with the script path resolved under the skill directory:
+When the skill includes `scripts/`, run the bundled script from the project root before the broader smoke tests, with the script path resolved under the skill directory:
 
 ```bash
 bash "<skill-dir>/scripts/verify-setup.sh" [--help]
@@ -77,6 +77,7 @@ docker compose build
 docker compose up -d
 docker compose ps   # All services should show "healthy" or "running"
 
-# Clean up
-docker compose down -v
+# Clean up (keeps named volumes such as the database's data; `down -v` would
+# delete them irreversibly, so add it only with the user's explicit confirmation)
+docker compose down
 ```

@@ -6,21 +6,21 @@ Use this reference when the user asks for terminal-driven Chunk workflows.
 
 - Initialize local projects for agent hooks and validation.
 - Run configured validations before pushing.
-- Generate AI review context from GitHub PR comments.
-- Manage Chunk authentication, sandbox workflows, and task execution from CLI.
+- Plan changes and have them built through to a pull request with `chunk factory`.
+- Manage Chunk authentication, sidecar environments (cloud microVMs for remote validation), and task execution from CLI.
 
 ## Requirements
 
-- macOS or Linux (arm64/x86_64).
-- GitHub CLI (`gh`) installed and authenticated for prompt/context generation.
-- CircleCI personal API token available for cloud task and sandbox commands.
+- macOS, Linux, or Windows (arm64/x86_64).
+- CircleCI personal API token available for cloud task and sidecar commands.
 
 ## Installation Steps
 
-1. Install with Homebrew:
+1. Install with Homebrew (macOS/Linux):
 ```bash
 brew install CircleCI-Public/circleci/chunk
 ```
+On Windows, download `chunk-cli_Windows_x86_64.zip` or `chunk-cli_Windows_arm64.zip` from [GitHub Releases](https://github.com/CircleCI-Public/chunk-cli/releases), extract it, and put `chunk.exe` on your `PATH`.
 2. Verify install:
 ```bash
 chunk --help
@@ -29,10 +29,10 @@ chunk --help
 ```bash
 chunk completion install
 ```
-4. Authenticate dependencies you plan to use:
+4. Authenticate:
 ```bash
-gh auth status
 chunk auth login
+chunk auth status
 ```
 
 ## Quick-Start Commands
@@ -42,22 +42,23 @@ chunk init
 chunk validate
 chunk validate tests
 chunk validate --list
-chunk build-prompt
-chunk build-prompt --org myorg --repos api,backend --top 10
 chunk skill install
+chunk sidecar create --name my-sidecar
+chunk sidecar sync
+chunk validate --remote
 ```
 
 ## Command Families
 
-- `chunk auth login|status|logout`
-- `chunk sandbox list|create|exec|ssh|sync|env|build`
-- `chunk sandbox env setup`
-- `chunk sandbox template create`
+- `chunk auth login|signup|set|status|remove`
+- `chunk config show|set`
+- `chunk sidecar list|create|use|current|forget|exec|logs|add-ssh-key|ssh|sync|env|build|setup`
+- `chunk sidecar snapshot create|get|list`
 - `chunk init`
-- `chunk validate [name]`
+- `chunk validate [name]` (`--remote` runs on the active sidecar)
 - `chunk skill install|list`
 - `chunk task config|run`
-- `chunk build-prompt`
+- `chunk factory plan|bootstrap`
 - `chunk completion install|uninstall`
 - `chunk upgrade`
 
@@ -112,17 +113,18 @@ chunk task run --definition 550e8400-e29b-41d4-a716-446655440000 --prompt "Fix f
 
 ## Environment Variables
 
-- `ANTHROPIC_API_KEY`: required for `build-prompt`; optional for `init`.
-- `GITHUB_TOKEN`: GitHub PAT (`repo` scope) for `build-prompt`.
-- `CIRCLE_TOKEN`: CircleCI personal API token for `sandbox` and `task`.
-- `CHUNK_HOOK_ENABLE`: toggle hook automation (`0`/`1`).
+- `ANTHROPIC_API_KEY`: optional for `init`; used by `factory` (or set `CLAUDE_CODE_OAUTH_TOKEN`).
+- `GITHUB_TOKEN`: GitHub PAT (`repo` scope), optional; lets the chunk daemon follow your branches' pull requests.
+- `CIRCLECI_TOKEN` (or `CIRCLE_TOKEN`): CircleCI personal API token for `sidecar` and `task`.
+- `CIRCLECI_ORG_ID`: CircleCI organization ID, used instead of `--org-id`.
 
-## Sandbox Notes
+## Sidecar Notes
 
-- Sandbox environments and related setup flows may be private preview.
-- When using sandbox commands, confirm auth and required tokens before execution.
-- Prefer read-first commands (`list`, `status`) before mutating actions (`create`, task runs).
+- Sidecars (formerly `chunk sandbox`) are available to all CircleCI customers, including free plans.
+- When using sidecar commands, confirm auth and required tokens before execution.
+- Prefer read-first commands (`list`, `current`, `auth status`) before mutating actions (`create`, `snapshot create`, task runs). `sidecar snapshot create` deletes the source sidecar after snapshotting it.
 
 ## Sources
 
-- [Chunk CLI README](https://github.com/CircleCI-Public/chunk-cli/)
+- [Chunk CLI README](https://github.com/CircleCI-Public/chunk-cli/blob/main/README.md)
+- [Chunk CLI command tree](https://github.com/CircleCI-Public/chunk-cli/blob/main/docs/CLI.md)

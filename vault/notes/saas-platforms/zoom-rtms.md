@@ -20,7 +20,7 @@ created: 2026-08-07
 
 ## Related skills
 
-_None auto-detected. Add your own links here, e.g. `[[scanpy]]`._
+- [zoom-meeting-sdk-windows](../../notes/saas-platforms/zoom-meeting-sdk-windows.md) — Zoom Meeting SDK for Windows - Native C++ SDK for embedding Zoom meetings into Windows desktop applications
 
 %% ---8<--- personal notes below are preserved on re-run ---8<--- %%
 

@@ -6,12 +6,12 @@ Ship one product experience across Android, iOS, macOS, and Unity while keeping 
 
 ## Skills to chain
 
-- [zoom-video-sdk](../build-zoom-video-sdk-app/SKILL.md)
-- [zoom-video-sdk-android](../build-zoom-video-sdk-app/SKILL.md)
-- [zoom-video-sdk-ios](../build-zoom-video-sdk-app/SKILL.md)
-- [zoom-video-sdk-macos](../build-zoom-video-sdk-app/SKILL.md)
-- [zoom-video-sdk-unity](../build-zoom-video-sdk-app/SKILL.md)
-- [zoom-oauth](../zoom-oauth/SKILL.md)
+- [zoom-video-sdk](../../build-zoom-video-sdk-app/SKILL.md)
+- [zoom-video-sdk-android](../../build-zoom-video-sdk-app/SKILL.md)
+- [zoom-video-sdk-ios](../../build-zoom-video-sdk-app/SKILL.md)
+- [zoom-video-sdk-macos](../../build-zoom-video-sdk-app/SKILL.md)
+- [zoom-video-sdk-unity](../../build-zoom-video-sdk-app/SKILL.md)
+- [zoom-oauth](../../zoom-oauth/SKILL.md)
 
 ## Recommended delivery model
 

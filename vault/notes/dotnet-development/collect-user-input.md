@@ -22,7 +22,7 @@ created: 2026-07-21
 
 - [author-component](../../notes/dotnet-development/author-component.md) — Create or review Blazor components (.razor files) with correct architecture
 - [create-blazor-project](../../notes/dotnet-development/create-blazor-project.md) — Create a new ASP.NET Core web application or web site using Blazor
-- [fetch-and-send-data](../../notes/dotnet-development/fetch-and-send-data.md) — Call APIs, load data into components, and handle the async lifecycle in Blazor
+- [fetch-and-send-data](../../notes/dotnet-development/fetch-and-send-data.md) — Implement API calls and async request lifecycles in Blazor components
 - [support-prerendering](../../notes/dotnet-development/support-prerendering.md) — Make interactive Blazor components work correctly with prerendering
 - [use-js-interop](../../notes/dotnet-development/use-js-interop.md) — Add, review, or fix JavaScript interop in Blazor components
 - [validation](../../notes/software-dev/validation.md) — Use when Codex is already in the validation phase of a security scan or the user explicitly asks to determine whether one or more candidate security findings are valid

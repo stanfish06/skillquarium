@@ -1,6 +1,6 @@
 ---
 name: modern-typescript
-description: Modern TypeScript 5.x idioms — strict tsconfig (strict, noUncheckedIndexedAccess), the type system (unions/intersections, generics + constraints, narrowing, discriminated unions, unknown vs any, utility types, satisfies, as const, template-literal types), ESM & moduleResolution, and type-safe patterns (branded types, exhaustiveness). Use when configuring a tsconfig, writing or reviewing type-safe TypeScript, designing generics or a discriminated union, or decoding a tsc error.
+description: Modern TypeScript (7.0 / 6.0) idioms — strict tsconfig (strict, noUncheckedIndexedAccess), the type system (unions/intersections, generics + constraints, narrowing, discriminated unions, unknown vs any, utility types, satisfies, as const, template-literal types), ESM & moduleResolution, and type-safe patterns (branded types, exhaustiveness). Use when configuring a tsconfig, writing or reviewing type-safe TypeScript, designing generics or a discriminated union, or decoding a tsc error.
 license: MIT
 metadata: {"version": "1.0", "skill-author": "vault-audit"}
 ---
@@ -9,7 +9,10 @@ metadata: {"version": "1.0", "skill-author": "vault-audit"}
 
 ## Overview
 
-Guidance for idiomatic TypeScript on current stable **5.x** (as of 2026). The goal: let the
+Guidance for idiomatic TypeScript on current stable **7.0** (`typescript@7.0.x`, July 2026 — the
+native Go port of the compiler) and **6.0**, the last JavaScript-based release and the bridge to
+7.0. The type-system guidance below applies to both; what changed from 5.x is compiler config: new
+defaults and removed legacy options (see Setup). The goal: let the
 compiler prove things so you don't have to test them. Modern TS means `strict` on from day one,
 letting inference do the work, reserving `any` for genuine escape hatches, and using unions +
 narrowing instead of runtime type tags. TypeScript's type system is **structural** (shape-based,
@@ -28,17 +31,47 @@ npx tsc --init               # scaffolds tsconfig.json
 npx tsc --noEmit             # type-check only (bundler does the emit)
 ```
 
-**Strict baseline `tsconfig.json`.** Every option below is a real, documented 5.x flag — do not
-substitute made-up names.
+**7.0 ships no programmatic API** (one is planned for 7.1). Tools that `import "typescript"`
+(typescript-eslint, editor plugins, Vue/Svelte/Astro/MDX/Angular template checking) still need
+the 6.0 API. The `@typescript/typescript6` compatibility package re-exports it and provides a
+`tsc6` executable, but adding it next to `typescript@7` is not enough: those tools resolve the
+`typescript` specifier, which would still be the API-less 7.0. Use npm aliases instead: point
+`typescript` at the compatibility package and install 7.0 under another name, so tools get the
+6.0 API while `npx tsc` runs 7.0:
+
+```bash
+npm i -D typescript@npm:@typescript/typescript6@^6.0.2 @typescript/native@npm:typescript@^7.0.2
+```
+
+```json
+{
+  "devDependencies": {
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
+  }
+}
+```
+
+With only the `typescript` alias you get `tsc6` and no 7.0 `tsc`. Or stay on `typescript@6` until
+your toolchain supports 7.
+
+**Defaults changed in 6.0 (and kept in 7.0):** `strict` is `true`, `module` is `esnext`, `target`
+is the newest ES version (`es2025`), `noUncheckedSideEffectImports` is `true`, `rootDir` is the
+directory containing `tsconfig.json`, and **`types` is `[]`**. `@types/*` packages are no longer
+auto-included, so Node code must list `"types": ["node"]` (`["*"]` restores the old behavior).
+
+**Strict baseline `tsconfig.json`.** Every option below is a real, documented 6.0/7.0 flag — do not
+substitute made-up names. Options that are now defaults stay explicit to record intent.
 
 ```jsonc
 {
   "compilerOptions": {
-    "target": "es2022",
-    "lib": ["es2023"],                    // add "dom","dom.iterable" for browser code
+    "target": "es2025",
+    "lib": ["es2025"],                    // add "dom" for browser code (includes dom.iterable since 6.0)
     "module": "nodenext",                 // Node: nodenext | bundler apps: "preserve"
     "moduleResolution": "nodenext",       // bundlers (Vite/esbuild/webpack): "bundler"
     "moduleDetection": "force",           // treat every file as a module (no accidental globals)
+    "types": ["node"],                    // default is [] since 6.0; list the @types you use
 
     // Correctness — the important half
     "strict": true,                       // umbrella: noImplicitAny, strictNullChecks,
@@ -53,21 +86,28 @@ substitute made-up names.
     // Module hygiene
     "verbatimModuleSyntax": true,         // forces `import type`; predictable emit, no elision
     "isolatedModules": true,              // safe for per-file transpilers (esbuild/swc/babel)
-    "esModuleInterop": true,
     "skipLibCheck": true,                 // skip checking .d.ts of deps (faster, standard)
 
     // Emit (drop if a bundler emits and you only type-check)
+    "rootDir": "src",                     // default is the tsconfig dir since 6.0
     "declaration": true,
     "sourceMap": true,
     "outDir": "dist",
     "noEmit": true                        // remove when tsc is the emitter
-  }
+  },
+  "include": ["src"]                      // keep in step with rootDir; files outside it fail with TS6059
 }
 ```
 
 Rules of thumb: **Node/library** → `module`+`moduleResolution` both `"nodenext"`.
 **App built by a bundler** → `"module": "preserve"`, `"moduleResolution": "bundler"`, `"noEmit": true`.
 `noUncheckedIndexedAccess` is the single highest-value flag not included in `strict` — turn it on.
+
+**Removed options.** 6.0 deprecated these and 7.0 rejects them with a hard error: `target: "es5"`,
+`downlevelIteration`, `moduleResolution: "node"`/`"node10"` and `"classic"`, `module` `amd`/`umd`/
+`system`/`none`, `outFile`, `baseUrl` (use `paths` instead), `esModuleInterop: false` and
+`allowSyntheticDefaultImports: false`, and `alwaysStrict: false`. Delete them when upgrading from
+5.x. Also, `tsc file.ts` errors when a `tsconfig.json` is present unless you pass `--ignoreConfig`.
 
 ## Core patterns
 
@@ -180,7 +220,7 @@ function assertDefined<T>(x: T): asserts x is NonNullable<T> {
 - **ESM/CJS interop.** With `verbatimModuleSyntax`, type-only imports **must** use `import type`
   (else TS2823-style emit errors). Under `nodenext` ESM, relative imports need explicit
   extensions (`./x.js`, even from `x.ts`), and the package must declare `"type": "module"`.
-  `esModuleInterop` makes `import x from "cjs-pkg"` work.
+  `esModuleInterop` behavior, which makes `import x from "cjs-pkg"` work, is always on since 6.0.
 - **enum vs union.** Prefer a **union of string literals** or an `as const` object over `enum`.
   Numeric `enum`s are unsafe (any `number` is assignable to them); `const enum` breaks under
   `isolatedModules`/`verbatimModuleSyntax`. Literal unions are erasable, tree-shakeable, and
@@ -199,6 +239,9 @@ function assertDefined<T>(x: T): asserts x is NonNullable<T> {
   | TS18046 | X is of type 'unknown' | narrow before use |
   | TS2769 | No overload matches this call | args match no signature; read each listed overload |
   | TS2367 | Comparison appears unintentional | comparing non-overlapping types (often a bug) |
+  | TS2591 | Cannot find name 'process' / 'node:fs' | add `"types": ["node"]` (`types` defaults to `[]` since 6.0) |
+  | TS5108 / TS5102 | Option '…' has been removed | delete the removed option (see Removed options) |
+  | TS6059 | File is not under 'rootDir' | set `"include"` to match `rootDir`, or widen `rootDir` |
 
 ## Use this vs related skills
 

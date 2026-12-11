@@ -2,6 +2,7 @@
 
 Checked **2026-10-01** against NeuroKit2 0.2.13 stable runtime/source,
 the official RSP API/examples, and cardiorespiratory interpretation guidance.
+Re-checked **2026-12-07** against 0.3.0 runtime/source and its NEWS.
 
 ## Acquisition contract and polarity
 
@@ -127,7 +128,9 @@ rsp_rvt(
 ```
 
 Direct `rsp_rvt()` defaults to `power2020`, while `rsp_process()` defaults its
-`method_rvt` to `harrison2021`. Other stable option: `birn2006`.
+`method_rvt` to `harrison2021`. Other stable option: `birn2006`. In 0.3.0 `power2020`
+and `birn2006` pass `sampling_rate` to breath detection; at rates other than 1000 Hz
+their 0.2.13 values skipped breaths and differ (#1233). `harrison2021` is unchanged.
 
 ```python
 rvt = nk.rsp_rvt(
@@ -175,6 +178,12 @@ post-event summaries, phase/completion at onset, and RVT fields when present. In
 analysis can append RRV/RAV and inspiration/expiration duration features. Inspect the
 runtime schema.
 
+0.3.0 computes `RSP_Phase_Duration_*` from sample positions (#1196, #1201). For
+time-indexed epochs, 0.2.13 divided index-label differences by the sampling rate and
+returned durations about `sampling_rate` times too small (50 Hz probe: inspiration
+0.038 → 1.894 s); continuous `RangeIndex` input is unchanged. Discard 0.2.13 epoch
+phase durations rather than comparing them with 0.3.0 values.
+
 Baseline subtraction is usually inappropriate for binary phase/peak columns. Prespecify
 which continuous features, if any, are baseline corrected.
 
@@ -202,11 +211,11 @@ Use this module for respiratory time-series research. It is not a validated syst
 apnea detection, capnography, tidal-volume measurement, respiratory diagnosis,
 biofeedback safety, patient/driver monitoring, or ventilatory control.
 
-## Sources checked 2026-10-01
+## Sources checked 2026-10-01 (release items 2026-12-07)
 
 - [Official RSP API](https://neuropsychology.github.io/NeuroKit/functions/rsp.html)
 - [Official RRV example](https://neuropsychology.github.io/NeuroKit/examples/rsp_rrv/rsp_rrv.html)
-- [Stable v0.2.13 RSP source](https://github.com/neuropsychology/NeuroKit/tree/v0.2.13/neurokit2/rsp)
+- [Stable v0.3.0 RSP source](https://github.com/neuropsychology/NeuroKit/tree/v0.3.0/neurokit2/rsp)
 - [Grossman & Taylor (2007), respiration/RSA caveats](https://doi.org/10.1016/j.biopsycho.2005.11.014)
 - [Berntson et al. (1997), HRV origins/methods/caveats](https://doi.org/10.1111/j.1469-8986.1997.tb02140.x)
 - [Birn et al. (2006), RVT and fMRI](https://doi.org/10.1016/j.neuroimage.2005.11.053)

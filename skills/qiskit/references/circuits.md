@@ -288,7 +288,7 @@ with path.open("rb") as input_file:
 loaded = loaded_circuits[0]
 ```
 
-QPY is forward-compatible: newer Qiskit releases can normally load older QPY files. Older releases are not expected to load QPY produced by newer versions.
+QPY is forward-compatible: newer Qiskit releases can normally load older QPY files. Older releases are not expected to load QPY produced by newer versions. Qiskit 2.6 writes QPY version 18 by default, which Qiskit 2.5.2 rejects; pass `version=17` to `qpy.dump` when a 2.5 reader must load the file. Qiskit 2.6.2 fixed QPY-load security issues (unbounded recursion, GHSA-9g9r-qpqr-c8fr, and sympy-encoded expressions), so do not load untrusted QPY with older releases.
 
 Record the writing Qiskit version and retain source code for long-lived artifacts. Treat all external binary inputs as untrusted and enforce source, size, and version policies. Never substitute Python pickle for untrusted circuit data.
 

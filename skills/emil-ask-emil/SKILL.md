@@ -27,6 +27,8 @@ A **flow** is a path through the skills. Most UI work travels one **main flow**,
    - **`/emil-review-animations`** reviews the motion in the diff against a strict bar. Default to flagging; approval is earned.
    - **`/emil-mobile-native`** if it runs on a phone as a web app: sticky hover, the 100vh bug, inputs that zoom, safe areas.
    - **`/emil-animation-performance`** if anything drops frames.
+   - **`/fix-layout-shift`** if anything jumps while the page loads or after a click: late fonts, images, data, banners, buttons that move right before you tap them. It records a before and after video of every fix.
+   - **`/interrupt-ui`** if anything opens and closes: it interrupts every animation halfway and fixes the ones that jump, restart, or ignore clicks.
 
 4. **Learn from the session.** **`/emil-learn-taste`** closes the loop. Run it at the end, in the same session, before you clear: it collects every design correction you made (including edits you made yourself) and turns each into a rule with its why, so the next agent doesn't repeat the mistake.
 
@@ -68,5 +70,7 @@ Model-invoked skills the others lean on. Reach for them directly when the **know
 | "Which library should I use?" | `/emil-pick-ui-library` |
 | "Works in Chrome, feels wrong on my phone" | `/emil-mobile-native` |
 | "Try the worst case" | `/emil-break-ui` |
+| "The page jumps while it loads" / "the button moved as I clicked" | `/fix-layout-shift` |
+| "It jumps when I click quickly" | `/interrupt-ui` |
 | "What's that bouncy thing called?" | `/emil-animation-vocabulary` |
 | "Stop making that mistake" | `/emil-learn-taste` |

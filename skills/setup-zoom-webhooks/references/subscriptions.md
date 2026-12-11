@@ -246,7 +246,7 @@ const meeting = await createMeeting(token, { topic: 'Team Standup', type: 2 });
 // Step 4: When meeting.ended webhook arrives, process attendance
 ```
 
-See [meeting-details-with-events.md](../zoom-general/use-cases/meeting-details-with-events.md) for complete skill chaining patterns.
+See [meeting-details-with-events.md](../../zoom-general/use-cases/meeting-details-with-events.md) for complete skill chaining patterns.
 
 ## Testing Webhooks
 

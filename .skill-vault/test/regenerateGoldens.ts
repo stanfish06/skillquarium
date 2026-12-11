@@ -41,7 +41,9 @@ for (const skill of catalog.skills) {
   skill.codex_enabled = null;
   skill.state = "local";
 }
-writeFileSync(join(FIXTURES, "catalog.golden.json"), `${pyJsonDumps(catalog)}\n`, "utf8");
+// Indented so each skill's fields sit on their own lines: a one-line 1.3 MB file conflicts on every
+// pair of branches that touch any description, while this one merges like list.golden.tsv (#1508).
+writeFileSync(join(FIXTURES, "catalog.golden.json"), `${pyJsonDumps(catalog, 1)}\n`, "utf8");
 // Row is `state\tkey\tcategory\tdescription`.
 const list = cli("list").replace(/^[^\t\n]*\t/gm, "local\t");
 writeFileSync(join(FIXTURES, "list.golden.tsv"), list, "utf8");

@@ -14,10 +14,11 @@ created: 2026-06-13
 
 **Related maps:** [Vault, Skills & Workflow Meta](vault-meta.md) | [Security & Auditing](security-auditing.md) | [Cloud, Infra & MLOps](cloud-devops.md) | [Reasoning, Ideation & Decision](reasoning-ideation.md) | [.NET & C# Development](dotnet-development.md) | [MATLAB Development](matlab-development.md)
 
-## Skills (166)
+## Skills (169)
 
 - [agentic-workflows](../notes/software-dev/agentic-workflows.md) — Route gh-aw design, creation, diagnosis, patching, active debugging, upgrades, and local SDLC issue requests to the right strategies
 - [api-and-interface-design](../notes/software-dev/api-and-interface-design.md) — Guides stable API and interface design. Use when designing APIs, module boundaries, or any public interface
+- [api-versioning](../notes/software-dev/api-versioning.md) — Use when designing or changing versioning for an HTTP API you own - choosing a version scheme, deciding whether a change is breaking, shipping a field rename, removal, or type change...
 - [ast-grep](../notes/software-dev/ast-grep.md) — Guide for writing ast-grep rules to perform structural code search and analysis
 - [ast-grep-outline](../notes/software-dev/ast-grep-outline.md) — Use when exploring or modifying a codebase and you need a cheap structural map of files, directories, imports, exports, or direct members before reading full source
 - [brainstorming](../notes/software-dev/brainstorming.md) — Use before creative work - creating features, building components, adding functionality, or modifying behavior
@@ -104,7 +105,7 @@ created: 2026-06-13
 - [mermaid-studio](../notes/software-dev/mermaid-studio.md) — Validate and render Mermaid diagrams to SVG, PNG, or ASCII with bundled scripts (mermaid-cli, beautiful-mermaid, Puppeteer icon packs), plus styling rules for C4 and AWS...
 - [meta-cognition-parallel](../notes/software-dev/meta-cognition-parallel.md) — EXPERIMENTAL: Three-layer parallel meta-cognition analysis
 - [migrate-to-shoehorn](../notes/software-dev/migrate-to-shoehorn.md) — Migrate test files from `as` type assertions to @total-typescript/shoehorn
-- [modern-typescript](../notes/software-dev/modern-typescript.md) — Modern TypeScript 5.x idioms — strict tsconfig (strict, noUncheckedIndexedAccess), the type system (unions/intersections, generics + constraints, narrowing, discriminated unions...
+- [modern-typescript](../notes/software-dev/modern-typescript.md) — Modern TypeScript (7.0 / 6.0) idioms — strict tsconfig (strict, noUncheckedIndexedAccess), the type system (unions/intersections, generics + constraints, narrowing, discriminated...
 - [mutation-testing](../notes/software-dev/mutation-testing.md) — Configures mewt or muton campaigns, analyzes surviving mutants, and investigates bugs exposed by testing gaps
 - [opensrc](../notes/software-dev/opensrc.md) — Give coding agents the actual source code of any dependency
 - [planning-and-task-breakdown](../notes/software-dev/planning-and-task-breakdown.md) — Breaks work into ordered tasks. Use when you have a spec or clear requirements and need to break work into implementable tasks
@@ -115,8 +116,10 @@ created: 2026-06-13
 - [prisma-database-setup](../notes/software-dev/prisma-database-setup.md) — Deprecated compatibility name for prisma-orm-setup
 - [prisma-driver-adapter-implementation](../notes/software-dev/prisma-driver-adapter-implementation.md) — Required reference for Prisma ORM 7 SQL driver adapter work
 - [prisma-mongodb-upgrade](../notes/software-dev/prisma-mongodb-upgrade.md) — Decision and migration guide for Prisma ORM MongoDB projects on v6, which have no upgrade path to v7
+- [prisma-orm-setup](../notes/software-dev/prisma-orm-setup.md) — Set up Prisma ORM in an application, connect its database, or troubleshoot the connection of an existing Prisma 6, 7, or 8 app, including a `DATABASE_URL` that is missing, a...
 - [prisma-postgres](../notes/software-dev/prisma-postgres.md) — Deprecated compatibility name for prisma-postgres-setup
 - [prisma-postgres-setup](../notes/software-dev/prisma-postgres-setup.md) — Obtain or reuse a Prisma Postgres database and connect an application
+- [prisma-postgres-upgrade](../notes/software-dev/prisma-postgres-upgrade.md) — Upgrade a PostgreSQL app from Prisma ORM 6 or 7 straight to Prisma 8 in one pass, keeping the existing schema.prisma, database and data
 - [prisma-upgrade-v7](../notes/software-dev/prisma-upgrade-v7.md) — Complete migration guide from Prisma ORM v6 to v7 covering all breaking changes
 - [protobuf](../notes/software-dev/protobuf.md) — Use when working with Protocol Buffer (.proto) files, buf.yaml, buf.gen.yaml, or buf.lock
 - [prototype](../notes/software-dev/prototype.md) — Build a throwaway prototype to answer a design question
@@ -171,7 +174,7 @@ created: 2026-06-13
 - [use-modern-go](../notes/software-dev/use-modern-go.md) — Use the Modern Go Guidelines CLI whenever writing, modifying, fixing, or refactoring Go code
 - [using-agent-skills](../notes/software-dev/using-agent-skills.md) — Discovers and invokes agent skills. Use when starting a session or when you need to discover which skill applies to the current task
 - [using-git-worktrees](../notes/software-dev/using-git-worktrees.md) — Use when starting feature work that needs isolation from current workspace or before executing implementation plans - ensures an isolated workspace exists via native tools or git...
-- [using-superpowers](../notes/software-dev/using-superpowers.md) — Use when discovering which skill applies — establishes how to find and use skills, requiring skill invocation before ANY response including clarifying questions
+- [using-superpowers](../notes/software-dev/using-superpowers.md) — Use when discovering which skill applies — establishes how to find and use skills
 - [validation](../notes/software-dev/validation.md) — Use when Codex is already in the validation phase of a security scan or the user explicitly asks to determine whether one or more candidate security findings are valid
 - [verification](../notes/software-dev/verification.md) — Full-story verification — infers what the user is building, then verifies the complete flow end-to-end: browser → API → data → response
 - [verification-before-completion](../notes/software-dev/verification-before-completion.md) — Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success...

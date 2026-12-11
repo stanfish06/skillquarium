@@ -1,4 +1,4 @@
-import { readFileSync, statSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { universalNewlines } from "../catalog";
 import { applyLeanAttribution } from "./leanAttribution";
@@ -23,6 +23,8 @@ export interface OverrideResult {
   applied: string[];
   stale: string[];
   missing: string[];
+  /** Applied entries whose `find` text survives in another .md file of the same skill. */
+  incomplete: string[];
 }
 
 export type OverrideState = "pending" | "applied" | "stale";
@@ -51,13 +53,47 @@ function pyList(items: string[]): string {
   return `[${items.map((item) => `'${item}'`).join(", ")}]`;
 }
 
+/**
+ * The first key repeated in the top-level object of `text`, or undefined. JSON.parse keeps the
+ * last of two equal keys, which would silently drop every entry recorded under the first.
+ * Assumes `text` already parsed as JSON.
+ */
+export function duplicateTopLevelKey(text: string): string | undefined {
+  const seen = new Set<string>();
+  let depth = 0;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (ch === "{" || ch === "[") depth++;
+    else if (ch === "}" || ch === "]") depth--;
+    else if (ch === '"') {
+      const start = i;
+      for (i++; text[i] !== '"'; i++) if (text[i] === "\\") i++;
+      if (depth !== 1) continue;
+      let j = i + 1;
+      while (/\s/.test(text[j] ?? "")) j++;
+      if (text[j] !== ":") continue;
+      const key = JSON.parse(text.slice(start, i + 1)) as string;
+      if (seen.has(key)) return key;
+      seen.add(key);
+    }
+  }
+  return undefined;
+}
+
 /** A missing file is an empty set of overrides, as in load_overrides. */
 export function loadOverrides(path: string): Overrides {
   const overrides: Overrides = new Map();
   if (!isFile(path)) return overrides;
-  const data: unknown = JSON.parse(readFileSync(path, "utf8"));
+  const text = readFileSync(path, "utf8");
+  const data: unknown = JSON.parse(text);
   if (!isPlainObject(data)) {
     throw new OverridesError("local overrides file must be an object keyed by skill name");
+  }
+  const duplicate = duplicateTopLevelKey(text);
+  if (duplicate !== undefined) {
+    throw new OverridesError(
+      `${duplicate}: skill key appears more than once; merge its entries into one list`,
+    );
   }
   for (const [skill, entries] of Object.entries(data)) {
     if (!Array.isArray(entries)) throw new OverridesError(`${skill}: overrides must be a list`);
@@ -72,6 +108,14 @@ export function loadOverrides(path: string): Overrides {
         throw new OverridesError(`${skill}: override id, find and replace must be strings`);
       }
       if (find === replace) throw new OverridesError(`${skill}/${id}: find and replace are identical`);
+      // overrideState tests find first, so a find inside its own replace stays "pending" forever
+      // and every write pass would apply it again.
+      if (replace.includes(find)) {
+        throw new OverridesError(
+          `${skill}/${id}: find is a substring of replace, so the override would re-apply on every sync; ` +
+            "widen find so it no longer matches after replacement",
+        );
+      }
       if (file !== undefined && typeof file !== "string") {
         throw new OverridesError(`${skill}/${id}: file must be a string`);
       }
@@ -89,6 +133,18 @@ export function overrideState(text: string, entry: OverrideEntry): OverrideState
   return "stale";
 }
 
+/** Every .md file under a skill folder, as paths relative to it with `/` separators, sorted. */
+function markdownFiles(dir: string): string[] {
+  try {
+    return (readdirSync(dir, { recursive: true }) as string[])
+      .map((name) => name.replace(/\\/g, "/"))
+      .filter((name) => name.endsWith(".md") && isFile(join(dir, name)))
+      .sort();
+  } catch {
+    return [];
+  }
+}
+
 /**
  * Classify every recorded override against the tree, writing the pending ones back.
  * Skills are visited in sorted order, entries in the order they are recorded.
@@ -96,7 +152,9 @@ export function overrideState(text: string, entry: OverrideEntry): OverrideState
 export function applyOverrides(overrides: Overrides, root: string, write = true): OverrideResult {
   const result = applyLeanAttribution(root, write);
   for (const skill of [...overrides.keys()].sort()) {
-    for (const entry of overrides.get(skill) ?? []) {
+    const entries = overrides.get(skill) ?? [];
+    let siblings: string[] | undefined;
+    for (const entry of entries) {
       const relative = `skills/${skill}/${entry.file ?? "SKILL.md"}`;
       const path = join(root, relative);
       const label = `${skill}/${entry.id}`;
@@ -113,6 +171,17 @@ export function applyOverrides(overrides: Overrides, root: string, write = true)
       } else {
         result[state].push(label);
       }
+      if (state !== "applied") continue;
+      // The fix landed in its file; the same defect copied into a reference file is still live.
+      // Files another entry with this find already targets are that entry's to report.
+      const covered = new Set(entries.filter((e) => e.find === entry.find).map((e) => e.file ?? "SKILL.md"));
+      siblings ??= markdownFiles(join(root, "skills", skill));
+      const hits = siblings.filter(
+        (name) =>
+          !covered.has(name) &&
+          universalNewlines(readFileSync(join(root, "skills", skill, name), "utf8")).includes(entry.find),
+      );
+      if (hits.length) result.incomplete.push(`${label} — find text also in ${hits.join(", ")}`);
     }
   }
   return result;
@@ -141,6 +210,8 @@ export function reportOverrides(result: OverrideResult, check: boolean, io: Over
     io.err(`  STALE: ${label} — ${action}`);
   }
   for (const label of result.missing) io.err(`  MISSING: ${label}`);
+  // A warning only: the recorded file is fixed, so nothing here would re-apply or fail a sync.
+  for (const label of result.incomplete) io.err(`  INCOMPLETE: ${label}`);
 
   if (result.stale.length || result.missing.length) return 1;
   return check && result.pending.length ? 1 : 0;

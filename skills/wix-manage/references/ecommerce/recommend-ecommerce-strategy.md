@@ -33,7 +33,7 @@ references:
 > - **UPSELL_BOOST** / **SHIPPING** → [Goal: Increase AOV](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/goal-increase-aov) (includes both discount and shipping flows)
 > - **STOCK_MOVER** → [Goal: Clear Inventory](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/goal-clear-inventory)
 > - **BUNDLE_AND_SAVE** → [Goal: Drive Cross-Sells](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/goal-drive-cross-sells)
-> - **ABANDONED_CART** → [Goal: Reduce Cart Abandonment](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/goal-reduce-cart-abandonment)
+> - **ABANDONED_CART** → [Goal: Reduce Cart Abandonment](goal-reduce-cart-abandonment.md)
 >
 > **If COUPON mechanism in Step 4c**, load:
 > - [Setup: Coupons](https://dev.wix.com/docs/api-reference/business-solutions/coupons)
@@ -207,7 +207,7 @@ Based on the merchant's request AND the site data, determine which domains to an
 
 **For ABANDONED_CART domain — load the cart abandonment goal:**
 
-[Goal: Reduce Cart Abandonment](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/goal-reduce-cart-abandonment)
+[Goal: Reduce Cart Abandonment](goal-reduce-cart-abandonment.md)
 
 **The goal skill will instruct you to load flow and guardrail skills** — follow those instructions. This chain provides the detailed execution logic you need for high-quality recommendations.
 

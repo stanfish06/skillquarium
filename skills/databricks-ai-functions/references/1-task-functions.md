@@ -40,7 +40,7 @@ Version 2.1 returns VARIANT `{"response": [{"value": "label"}], "metadata": {"ve
 
 **Compatibility:** v2.0 returns `response` as an array of strings. Existing v2.0 queries remain supported; update their projections to read `value` when upgrading to v2.1. The legacy v1 interface accepts `ARRAY<STRING>` labels (2–20) and returns a `STRING`.
 
-**Constraints:** total input + labels context capped at **128,000 tokens**; not available on Databricks SQL Classic.
+**Constraints:** total context capped at **1 million tokens** (v2.0 and v2.1; legacy v1 content must be under 128,000 tokens); not available on Databricks SQL Classic; cannot be used with views.
 
 ```sql
 -- simple labels
@@ -132,7 +132,7 @@ PySpark — pass the JSON as a literal (an apostrophe in a question would break 
     ```
   - Supported types: `string`, `integer`, `number`, `boolean`, `enum`, `object` (with `properties`), `array` (with `items`)
   - Use these lowercase types and supported keywords (`type`, `description`, `properties`, `items`, `labels`). Standard JSON Schema keywords such as `required`, `anyOf`, and `additionalProperties`, and SQL types such as `DECIMAL(12,2)` or `DATE`, are unsupported. Use `number` and cast downstream for decimals; use `string` with a description for dates. Enum fields use `"type": "enum"` with `"labels": [...]`.
-  - Max 256 fields, field names up to 150 chars, 12 nesting levels, 500 enum values, 128,000 token total context
+  - Max 256 fields, field names up to 150 chars, 12 nesting levels, 500 enum values, 1 million token total context; cannot be used with views
 - `options`: optional MAP\<STRING, STRING\>:
   - `version`: `"2.1"` (recommended) / `"2.0"` / `"1.0"`
   - `instructions`: task context to improve extraction quality (max 20,000 chars)
@@ -247,11 +247,76 @@ df.withColumn(
 
 ## `ai_mask`
 
+Masks sensitive values in free text (support tickets, transcripts, extracted document text) so the rest of the text stays usable. The function has two versions. **Prefer version 2.0 in new code**, and fall back to version 1.0 only if version 2.0 isn't available in the workspace.
+
+| | Version 2.0 (Beta) | Version 1.0 |
+|---|---|---|
+| Call | `ai_mask(content [, classifiers], options => map('version', '2.0'))` | `ai_mask(content, labels)` |
+| What to mask | System classifier names, such as `'NAME'`, `'EMAIL_ADDRESS'` | Plain-language labels, such as `'person'`, `'email'` |
+| Replacement | The classifier placeholder, such as `[NAME]` | `[MASKED]` for every value |
+| Returns | `VARIANT` — `{response, metadata, error_message}` | `STRING` |
+| Detected by | A Databricks-built detection model | A chat model |
+
+**Always pass `options => map('version', '2.0')` for version 2.0.** A call without it runs version 1.0, which reads classifier names as labels and returns `[MASKED]` text, with no error.
+
+**Requires (v2.0):** **Beta** — a workspace admin enables it on the **Previews** page. Where it isn't enabled, a version 2.0 query fails as soon as it starts, with `ai_mask version 2.0 is not enabled for this workspace`. Rewrite it as version 1.0: drop the `options` argument, pass plain-language labels, and read the result as a string.
+
+### Version 2.0 (Beta)
+
+**Syntax:** `ai_mask(content [, classifiers], options => map('version', '2.0'))`
+- `content`: STRING — text to mask
+- `classifiers`: optional ARRAY\<STRING\> of classifier names, such as `array('NAME', 'EMAIL_ADDRESS')`. Omit it or pass `NULL` for the default set. Names are case-insensitive. An empty array or an unknown name fails the query.
+- `options`: MAP\<STRING, STRING\> — `version` must be `'2.0'`
+
+The default set covers common personal data, such as `NAME`, `EMAIL_ADDRESS`, `PHONE_NUMBER`, `STREET_ADDRESS`, `DATE_OF_BIRTH`, `US_SSN`, `CREDIT_CARD`, `IBAN_CODE`, and `IP_ADDRESS`. Other classifiers must be named explicitly, such as `MEDICAL_RECORD_NUMBER`, `HEALTH_DATA`, `UK_NINO`, or `IN_AADHAAR`. The [official `ai_mask` page](https://docs.databricks.com/sql/language-manual/functions/ai_mask) lists every supported classifier; use only names from that list, because an unknown name (error begins `Invalid ai_mask classifiers`) fails the query.
+
+Returns VARIANT `{"response": "[NAME] lives in New York. His email is [EMAIL_ADDRESS].", "metadata": {"version": "2.0"}, "error_message": null}`.
+
+- `response`: the masked text; read it with `result:response::STRING`. Several distinct values of one classifier in a row are numbered in order of first appearance (`[NAME_1]`, `[NAME_2]`); repeated identical text reuses its placeholder.
+- `error_message`: null on success. When a row fails, `response` is null, `error_message` describes the failure, and the query continues. A null `response` alone doesn't mean the text has no sensitive data, so check `error_message`.
+- SQL `NULL` or empty content returns a result whose `response` and `error_message` are both null, not a SQL `NULL`.
+- Both fields hold a JSON null inside the VARIANT, which SQL `IS NULL` and `COALESCE` don't recognize. Cast first: `result:response::STRING IS NULL`, `COALESCE(result:response::STRING, '')`, and `result:error_message::STRING IS NOT NULL` to find failed rows. `is_variant_null(result:response)` works too.
+
+```sql
+SELECT ai_mask(
+    'John Doe lives in New York. His email is john.doe@example.com.',
+    array('NAME', 'EMAIL_ADDRESS'),
+    options => map('version', '2.0')
+) AS result;
+-- {"response": "[NAME] lives in New York. His email is [EMAIL_ADDRESS].", "metadata": {"version": "2.0"}, "error_message": null}
+
+-- Default classifiers, read as columns. Filter with ordinary predicates first, then mask.
+WITH masked AS (
+    SELECT ticket_id, ai_mask(ticket_text, options => map('version', '2.0')) AS result
+    FROM support_tickets
+    WHERE created_at >= current_date() - INTERVAL 7 DAYS
+)
+SELECT ticket_id,
+       result:response::STRING      AS masked_text,
+       result:error_message::STRING AS mask_error
+FROM masked;
+```
+
+```python
+from pyspark.sql.functions import expr
+df = spark.table("customer_messages")
+(df.withColumn(
+        "masked",
+        expr("ai_mask(message_body, array('NAME', 'EMAIL_ADDRESS', 'PHONE_NUMBER'), options => map('version', '2.0'))")
+    )
+    .withColumn("message_safe", expr("masked:response::STRING"))
+    .withColumn("mask_error", expr("masked:error_message::STRING"))
+    .drop("message_body", "masked")
+    .write.format("delta").mode("append").saveAsTable("catalog.schema.messages_safe"))
+```
+
+### Version 1.0
+
 **Syntax:** `ai_mask(content, labels)`
 - `content`: STRING — text with sensitive data
 - `labels`: ARRAY\<STRING\> — entity types to redact
 
-Returns text with identified entities replaced by `[MASKED]`.
+Returns a STRING with identified entities replaced by `[MASKED]`. Returns NULL if content is NULL.
 
 Common label values: `'person'`, `'email'`, `'phone'`, `'address'`, `'ssn'`, `'credit_card'`
 
@@ -269,25 +334,25 @@ df = spark.table("customer_messages")
 df.withColumn(
     "message_safe",
     expr("ai_mask(message_body, array('person', 'email', 'phone'))")
-).write.format("delta").mode("append").saveAsTable("catalog.schema.messages_safe")
+).drop("message_body").write.format("delta").mode("append").saveAsTable("catalog.schema.messages_safe")
 ```
 
 ---
 
 ## `ai_similarity`
 
-**Syntax:** `ai_similarity(expr1, expr2)` — Returns a FLOAT between 0.0 and 1.0.
+**Syntax:** `ai_similarity(expr1, expr2)`: returns a FLOAT similarity score; 1 means the two texts are equal. The score is relative: use it to rank, not as a fixed threshold.
 
 Use for fuzzy deduplication, search result ranking, or item matching across datasets.
 
 ```sql
--- Deduplicate company names (similarity > 0.85 = likely duplicate)
+-- Rank likely duplicate company names
 SELECT a.id, b.id, a.name, b.name,
        ai_similarity(a.name, b.name) AS score
 FROM companies a
 JOIN companies b ON a.id < b.id
-WHERE ai_similarity(a.name, b.name) > 0.85
-ORDER BY score DESC;
+ORDER BY score DESC
+LIMIT 100;
 ```
 
 ```python
@@ -367,7 +432,7 @@ df.withColumn(
 
 **Supported formats:** PDF, JPG/JPEG, PNG, TIFF/TIF, DOC/DOCX, PPT/PPTX
 
-Returns a VARIANT with pages, elements (text, tables, figures, titles, captions, section headers, page headers/footers, page numbers, footnotes), bounding boxes, confidence scores, and error metadata.
+Returns a VARIANT with pages, elements (text, tables, figures, signatures, titles, captions, section headers, page headers/footers, page numbers, footnotes), bounding boxes, confidence scores, and error metadata.
 
 **Options:**
 
@@ -385,13 +450,13 @@ document
 ├── pages[]          -- id, image_uri
 └── elements[]       -- extracted content
     ├── id           -- per-element id
-    ├── type         -- text | table | figure | title | caption | section_header
+    ├── type         -- text | table | figure | signature | title | caption | section_header
     │                --   | page_header | page_footer | page_number | footnote
     ├── content      -- extracted text
     ├── confidence   -- DOUBLE 0–1
     ├── bbox         -- [{coord:[...], page_id}]
     └── description  -- AI-generated figure description (when enabled)
-metadata             -- id, version, file_metadata
+metadata             -- id, version
 error_status[]       -- {error_message, page_id} per page (if any)
 ```
 
@@ -463,13 +528,13 @@ On success, `error_status` is a JSON null inside the VARIANT. Use `is_variant_nu
 
 ## `ai_prep_search`
 
-**Requires:** DBR **18.2+** (serverless env v3+ for VARIANT support).
+**Beta.** **Requires:** DBR **18.2+** (serverless env v3+ for VARIANT support).
 
 Takes the VARIANT output of `ai_parse_document`, or a plain-text or Markdown STRING, and returns RAG-ready chunks. The function performs:
-1. **Semantic chunking** — splits document content into retrieval-sized chunks at natural boundaries (paragraphs, sections, tables).
-2. **Context enrichment** — adds document title, section headers, page numbers, and captions to each chunk's embedding text so Vector Search can match on context, not just chunk content.
+1. **Semantic chunking**: splits document content into retrieval-sized chunks at natural boundaries (paragraphs, sections, tables).
+2. **Context enrichment**: adds document title, section headers, page numbers, and captions to each chunk's embedding text so AI Search can match on context, not just chunk content.
 
-Use this instead of hand-rolled `variant_get` + `explode` + `md5` chunking when feeding `ai_parse_document` output into Databricks Vector Search.
+Use this instead of hand-rolled `variant_get` + `explode` + `md5` chunking when feeding `ai_parse_document` output into Databricks AI Search (formerly Vector Search).
 
 **Syntax:** `ai_prep_search(parsed [, options])`
 - `parsed`: VARIANT output from `ai_parse_document`, or a STRING containing plain text or Markdown
@@ -477,7 +542,7 @@ Use this instead of hand-rolled `variant_get` + `explode` + `md5` chunking when 
   - `version`: output schema version (major.minor; minor upgrades are backward-compatible)
   - `schema`: JSON string in the same schema format as `ai_extract`, defining document-level metadata fields to extract. Each chunk exposes the typed values in `metadata`, and the fields also enrich `chunk_to_embed`.
 
-**Returns:** VARIANT with chunks ready for Vector Search. Chunks live under the top-level `document` key — access them via `$.document.contents`, NOT `$.chunks`:
+**Returns:** VARIANT with chunks ready for AI Search. Chunks live under the top-level `document` key; access them via `$.document.contents`, NOT `$.chunks`:
 
 ```
 document
@@ -493,7 +558,7 @@ document
 error_status                -- per-page error info, if any
 ```
 
-**End-to-end SQL — parse, prep, persist for Vector Search:**
+**End-to-end SQL: parse, prep, persist for AI Search:**
 
 ```sql
 CREATE OR REPLACE TABLE catalog.schema.parsed_chunks AS
@@ -524,7 +589,7 @@ SELECT
   current_timestamp() AS prepped_at
 FROM chunks;
 
--- Enable CDF so Vector Search Delta Sync picks up incremental changes
+-- Enable CDF so the AI Search Delta Sync index picks up incremental changes
 ALTER TABLE catalog.schema.parsed_chunks
 SET TBLPROPERTIES (delta.enableChangeDataFeed = true);
 ```
@@ -553,7 +618,7 @@ chunks_df = (
 chunks_df.write.format("delta").mode("overwrite").saveAsTable("catalog.schema.parsed_chunks")
 ```
 
-**Vector Search integration:** Point a Delta Sync index at this table with `chunk_to_embed` as the embedding source column and `chunk_id` as the primary key. The `chunk_to_retrieve` column is what you return to the LLM at query time.
+**AI Search integration:** Point a Delta Sync index at this table with `chunk_to_embed` as the embedding source column and `chunk_id` as the primary key. The `chunk_to_retrieve` column is what you return to the LLM at query time.
 
 **Plain-text or Markdown input with metadata extraction:**
 

@@ -35,7 +35,7 @@ Enterprise Knowledge is shared across your organization and captures institution
 
 ### Step 1 — Create a Knowledge Base
 
-Knowledge Bases are containers for knowledge sources. Creation is async — returns 202, poll the `Location` header until `status: ACTIVE`.
+Knowledge Bases are containers for knowledge sources. All Enterprise Knowledge endpoints are on `knowledge.twilio.com/v2`. Creation is async — `POST /v2/ControlPlane/KnowledgeBases` returns 202 with a `Location` header pointing at an operation; poll it until `status` is `COMPLETED` and read the Knowledge Base ID from `result.id` (`GET /v2/ControlPlane/KnowledgeBases/{kbId}` returns the Knowledge Base with its provisioning `status`, e.g. `ACTIVE`).
 
 **Python**
 ```python
@@ -45,24 +45,25 @@ account_sid = os.environ["TWILIO_ACCOUNT_SID"]
 auth_token = os.environ["TWILIO_AUTH_TOKEN"]
 
 res = requests.post(
-    "https://memory.twilio.com/v1/ControlPlane/KnowledgeBases",
+    "https://knowledge.twilio.com/v2/ControlPlane/KnowledgeBases",
     auth=(account_sid, auth_token),
     json={
         "displayName": "product-docs",          # alphanumeric + hyphens only
         "description": "Product documentation for customer support agents"
     }
 )
+res.raise_for_status()
 
 operation_url = res.headers["Location"]
 
-# Poll until ready
+# Poll the operation until it completes
 while True:
-    kb = requests.get(operation_url, auth=(account_sid, auth_token)).json()
-    if kb.get("status") == "ACTIVE":
-        kb_id = kb["id"]
+    op = requests.get(operation_url, auth=(account_sid, auth_token)).json()
+    if op["status"] == "COMPLETED":
+        kb_id = op["result"]["id"]              # know_knowledgebase_...
         break
-    if kb.get("status") == "FAILED":
-        raise Exception("Knowledge Base creation failed")
+    if op["status"] in ("FAILED", "CANCELLED"):
+        raise Exception(f"Knowledge Base creation failed: {op.get('error')}")
     time.sleep(2)
 
 print(kb_id)
@@ -74,7 +75,7 @@ const accountSid = process.env.TWILIO_ACCOUNT_SID;
 const authToken = process.env.TWILIO_AUTH_TOKEN;
 const authHeader = "Basic " + btoa(`${accountSid}:${authToken}`);
 
-const res = await fetch("https://memory.twilio.com/v1/ControlPlane/KnowledgeBases", {
+const res = await fetch("https://knowledge.twilio.com/v2/ControlPlane/KnowledgeBases", {
     method: "POST",
     headers: {
         "Authorization": authHeader,
@@ -90,11 +91,13 @@ const operationUrl = res.headers.get("Location");
 
 let kbId;
 while (true) {
-    const kb = await fetch(operationUrl, {
+    const op = await fetch(operationUrl, {
         headers: { "Authorization": authHeader },
     }).then(r => r.json());
-    if (kb.status === "ACTIVE") { kbId = kb.id; break; }
-    if (kb.status === "FAILED") throw new Error("Knowledge Base creation failed");
+    if (op.status === "COMPLETED") { kbId = op.result.id; break; }
+    if (op.status === "FAILED" || op.status === "CANCELLED") {
+        throw new Error(`Knowledge Base creation failed: ${JSON.stringify(op.error)}`);
+    }
     await new Promise(r => setTimeout(r, 2000));
 }
 ```
@@ -107,7 +110,7 @@ Three source types: **Web** (crawl a URL), **File** (upload PDF/CSV/Markdown/tex
 
 ```python
 knowledge = requests.post(
-    f"https://knowledge.twilio.com/v1/KnowledgeBases/{kb_id}/Knowledge",
+    f"https://knowledge.twilio.com/v2/KnowledgeBases/{kb_id}/Knowledge",
     auth=(account_sid, auth_token),
     json={
         "name": "Product Documentation",
@@ -129,7 +132,7 @@ knowledge_id = knowledge["id"]
 ```python
 # Step 1: Create the source — returns a presigned upload URL
 knowledge = requests.post(
-    f"https://knowledge.twilio.com/v1/KnowledgeBases/{kb_id}/Knowledge",
+    f"https://knowledge.twilio.com/v2/KnowledgeBases/{kb_id}/Knowledge",
     auth=(account_sid, auth_token),
     json={
         "name": "Company Handbook",
@@ -154,7 +157,7 @@ with open("handbook.pdf", "rb") as f:
 
 ```python
 knowledge = requests.post(
-    f"https://knowledge.twilio.com/v1/KnowledgeBases/{kb_id}/Knowledge",
+    f"https://knowledge.twilio.com/v2/KnowledgeBases/{kb_id}/Knowledge",
     auth=(account_sid, auth_token),
     json={
         "name": "Refund Policy",
@@ -174,7 +177,7 @@ Knowledge sources are processed asynchronously. Poll until `status` is `COMPLETE
 def wait_for_knowledge(kb_id, knowledge_id):
     while True:
         k = requests.get(
-            f"https://knowledge.twilio.com/v1/KnowledgeBases/{kb_id}/Knowledge/{knowledge_id}",
+            f"https://knowledge.twilio.com/v2/KnowledgeBases/{kb_id}/Knowledge/{knowledge_id}",
             auth=(account_sid, auth_token)
         ).json()
         if k["status"] == "COMPLETED":
@@ -193,7 +196,7 @@ Statuses: `SCHEDULED` → `QUEUED` → `PROCESSING` → `COMPLETED` / `FAILED`
 **Python**
 ```python
 results = requests.post(
-    f"https://knowledge.twilio.com/v1/KnowledgeBases/{kb_id}/Search",
+    f"https://knowledge.twilio.com/v2/KnowledgeBases/{kb_id}/Search",
     auth=(account_sid, auth_token),
     json={
         "query": "How do I reset my password?",
@@ -215,7 +218,7 @@ Answer the customer's question using only the above content."""
 **Node.js**
 ```javascript
 const results = await fetch(
-    `https://knowledge.twilio.com/v1/KnowledgeBases/${kbId}/Search`,
+    `https://knowledge.twilio.com/v2/KnowledgeBases/${kbId}/Search`,
     {
         method: "POST",
         headers: {
@@ -246,12 +249,12 @@ For the best agent responses, combine both: Enterprise Knowledge for company con
 ```python
 # Run both in parallel
 recall_res = requests.post(
-    f"https://memory.twilio.com/v1/Services/{MEMORY_STORE_SID}/Profiles/{profile_id}/Recall",
+    f"https://memory.twilio.com/v1/Stores/{MEMORY_STORE_ID}/Profiles/{profile_id}/Recall",
     auth=(account_sid, auth_token),
     json={"query": user_query, "observationsLimit": 5}
 )
 search_res = requests.post(
-    f"https://knowledge.twilio.com/v1/KnowledgeBases/{KB_ID}/Search",
+    f"https://knowledge.twilio.com/v2/KnowledgeBases/{KB_ID}/Search",
     auth=(account_sid, auth_token),
     json={"query": user_query, "top": 3}
 )
@@ -272,7 +275,7 @@ Re-crawl a web source without changing its config:
 
 ```python
 requests.patch(
-    f"https://knowledge.twilio.com/v1/KnowledgeBases/{kb_id}/Knowledge/{knowledge_id}?refresh=true",
+    f"https://knowledge.twilio.com/v2/KnowledgeBases/{kb_id}/Knowledge/{knowledge_id}?refresh=true",
     auth=(account_sid, auth_token),
     json={}
 )
@@ -285,7 +288,7 @@ When your knowledge base has multiple sources (scripts, FAQs, policies), target 
 
 ```python
 results = requests.post(
-    f"https://knowledge.twilio.com/v1/KnowledgeBases/{kb_id}/Search",
+    f"https://knowledge.twilio.com/v2/KnowledgeBases/{kb_id}/Search",
     auth=(account_sid, auth_token),
     json={
         "query": "cancellation policy",
@@ -303,7 +306,7 @@ To audit what got indexed from a source:
 
 ```python
 chunks = requests.get(
-    f"https://knowledge.twilio.com/v1/KnowledgeBases/{kb_id}/Knowledge/{knowledge_id}/Chunks",
+    f"https://knowledge.twilio.com/v2/KnowledgeBases/{kb_id}/Knowledge/{knowledge_id}/Chunks",
     auth=(account_sid, auth_token),
     params={"pageSize": 50}
 ).json()
@@ -316,8 +319,8 @@ for chunk in chunks["chunks"]:
 
 ## CANNOT
 
-- **Cannot add sources before Knowledge Base is active** — Creation is async (returns 202). Poll `Location` header until `status: ACTIVE`.
-- **Cannot use one host for all operations** — Management is on `memory.twilio.com`; sources and search are on `knowledge.twilio.com`. Wrong host returns 404.
+- **Cannot add sources before Knowledge Base is active** — Creation is async (returns 202). Poll the operation in the `Location` header until `status: COMPLETED`.
+- **Cannot use `memory.twilio.com` or `/v1` for Knowledge Bases** — Knowledge Base management, sources, and search are all on `knowledge.twilio.com/v2`. `memory.twilio.com/v1/ControlPlane/KnowledgeBases` and `knowledge.twilio.com/v1/KnowledgeBases/...` return 404.
 - **Cannot include auth header when uploading to presigned URL** — `importUrl` is already signed. Adding your auth header will fail.
 - **Cannot use expired presigned URLs** — `uploadExpiration` is typically 1 hour. Upload promptly.
 - **Cannot search before processing completes** — Web crawl and file indexing are async (seconds to minutes). Poll status first.

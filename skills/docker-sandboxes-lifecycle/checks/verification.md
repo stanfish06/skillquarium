@@ -1,7 +1,8 @@
 # Verification Runbook for local sandbox lifecycle commands
 
 User-run integration checks; not executed during skill generation. Prerequisites:
-standalone `sbx`, Git, a supported local runtime, and an existing Docker login.
+standalone `sbx` v0.56.0 or later, Git, a supported local runtime, and an
+existing Docker login.
 `sbx login` changes shared authentication, not just the isolated test app.
 Run from the skill directory in one shell; negative checks intentionally fail.
 Never use a real repository or production credentials for these checks.

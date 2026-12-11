@@ -3,7 +3,7 @@ name: databricks-zerobus-ingest
 description: "Push records from apps, services, devices, or scripts directly into Unity Catalog Delta tables with Zerobus Ingest: SDKs (Python, TypeScript, Go, Java, Rust, C++, .NET), REST, OTLP, MQTT, Arrow Flight, or Apache Kafka-compatible producer APIs, with no message bus to run. Use to stream events, telemetry, logs, IoT data, CDC, or columnar batches into Databricks in near real time; connect existing collectors and log shippers (OpenTelemetry, Debezium, Vector, Telegraf, Cribl); replace a message bus that only feeds the lakehouse; or debug Zerobus auth, schema, throughput, or delivery issues."
 compatibility: Requires databricks CLI (>= v1.0.0)
 metadata:
-  version: "0.2.1"
+  version: "0.2.2"
 parent: databricks-core
 ---
 
@@ -71,7 +71,7 @@ Details are in [references/authentication.md](references/authentication.md). Don
 | 6 | **Outbound HTTPS (443)** from the producer to the endpoint and the workspace | Connectivity check in [references/networking.md](references/networking.md) |
 
 ### Step 4: Build the producer
-Read the SDK reference for the chosen language. For production, prefer **Protobuf** over JSON ([references/protobuf-schema.md](references/protobuf-schema.md)). **Never hard-code secrets.**
+Read the SDK reference for the chosen language. **For SDK row producers, JSON is for prototyping and production uses Protobuf**, with the `.proto` generated from the table, never hand-written ([references/protobuf-schema.md](references/protobuf-schema.md)). The exceptions: routes that only take JSON (REST, the Kafka-compatible APIs, MQTT), producers that rely on the **rescue column** (JSON only), and columnar batches, which go through [Arrow Flight](references/arrow-flight.md). **Never hard-code secrets.**
 
 **Always write a non-blocking producer.** Use this ladder, and only go further down when the user needs it:
 
@@ -84,7 +84,7 @@ Read the SDK reference for the chosen language. For production, prefer **Protobu
 
 Ack callbacks exist in **Python, Java, Rust, C++, and pure Go**. The TypeScript, CGO Go, and .NET SDKs don't document one; there, call `flush()` on an interval for progress. Method names differ by language; use the SDK reference.
 
-Minimal Python producer (APIs from the SDK README), with an ack callback for progress and errors:
+Minimal Python producer (JSON, for prototyping; APIs from the SDK README), with an ack callback for progress and errors. For production, use the Protobuf producer in [python-sdk.md](references/python-sdk.md#protobuf-ingestion):
 ```python
 import os
 from zerobus.sdk.sync import ZerobusSdk
@@ -127,6 +127,8 @@ databricks experimental aitools tools query \
 ### Step 7: Harden for production
 Before the user scales up, cover schema evolution, duplicates, throughput, networking, and monitoring using the reference map below.
 
+**When the user asks to make an SDK JSON producer production-ready, recommend switching to Protobuf first**, even though they started from JSON: generate the `.proto` from the target table with the SDK's generator, compile it for the producer's language ([protobuf-schema.md](references/protobuf-schema.md)), and pass the message descriptor to the SDK. Don't hand-write the `.proto` or the generated message classes. Keep JSON when the route only takes JSON (REST, the Kafka-compatible APIs, MQTT) or the producer relies on the **rescue column**, and say why. For columnar batches, use [Arrow Flight](references/arrow-flight.md).
+
 ## Key facts
 
 - **Table first.** Update the table schema before you update producers. Fields that don't fit can go to a **rescue column** (Beta, JSON only).
@@ -141,6 +143,14 @@ Before the user scales up, cover schema evolution, duplicates, throughput, netwo
 ## Common issues
 
 Match the symptom in [references/troubleshooting.md](references/troubleshooting.md) (connection, auth and grants, schema, throughput, visibility, duplicates, install / native binaries). Most common: error 4024 = grants not **directly on the table**; REST 401 after about an hour = expired token.
+
+### Debug with system tables
+Zerobus records every commit in `system.lakeflow.zerobus_ingest` (`table_name`, `commit_time`, `committed_records`, `errors`) and every stream in `system.lakeflow.zerobus_stream` (365 days, kept after a table is dropped; needs `USE` and `SELECT` on `system.lakeflow`). When acknowledged records are missing from the table, check there first: an error ending in "Acknowledged records have been written to …" names the durable-fallback file that holds them ([recovery.md](references/recovery.md#advanced-recover-data-from-the-durable-fallback-location)).
+```sql
+SELECT commit_time, committed_records, e.error_code, e.error_message
+FROM system.lakeflow.zerobus_ingest LATERAL VIEW explode(errors) x AS e
+WHERE table_name = '<catalog.schema.table>' ORDER BY commit_time DESC
+```
 
 ## SDKs: record formats and working examples
 

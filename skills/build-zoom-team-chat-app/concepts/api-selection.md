@@ -226,6 +226,6 @@ Need rich interactive messages?
 
 ## Resources
 
-- [Official Team Chat API Docs](https://developers.zoom.us/docs/api/rest/reference/chat/)
-- [Official Chatbot API Docs](https://developers.zoom.us/docs/api/rest/reference/chatbot/)
+- [Official Team Chat API Docs](https://developers.zoom.us/docs/api/chat/)
+- [Official Chatbot API Docs](https://developers.zoom.us/docs/api/chatbot/)
 - [Chatbot Quickstart Sample](https://github.com/zoom/chatbot-nodejs-quickstart)

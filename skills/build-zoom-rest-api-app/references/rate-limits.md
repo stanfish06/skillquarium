@@ -381,6 +381,6 @@ for (const user of users) {
 
 ## Resources
 
-- **Rate limits docs**: https://developers.zoom.us/docs/api/rest/rate-limits/
+- **Rate limits docs**: https://developers.zoom.us/docs/api/rate-limits/
 - **QSS docs**: https://developers.zoom.us/docs/api/rest/qss-api/
-- **Webhooks docs**: https://developers.zoom.us/docs/api/rest/webhook-reference/
+- **Webhooks docs**: https://developers.zoom.us/docs/api/webhooks/

@@ -36,8 +36,8 @@ Official docs:
 
 ## Common Chains
 
-- Contact Center apps in Zoom client: [../zoom-apps-sdk/SKILL.md](../zoom-apps-sdk/SKILL.md)
-- OAuth and identity: [../zoom-oauth/SKILL.md](../zoom-oauth/SKILL.md)
+- Contact Center apps in Zoom client: [../../zoom-apps-sdk/SKILL.md](../../zoom-apps-sdk/SKILL.md)
+- OAuth and identity: [../../zoom-oauth/SKILL.md](../../zoom-oauth/SKILL.md)
 
 ## Operations
 

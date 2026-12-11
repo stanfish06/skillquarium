@@ -26,11 +26,11 @@ references:
 > - [Flow: Bundle and Save](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/flow-bundle-and-save)
 >
 > **Shipping flows that also serve AOV goals** (load if shipping domain is active):
-> - [Flow: Add Free Shipping](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/flow-add-free-shipping) — free shipping threshold pushes carts above AOV
-> - [Flow: Optimize Shipping Rates](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/flow-optimize-shipping-rates) — rate optimization improves conversion on higher-value orders
+> - [Flow: Add Free Shipping](flow-add-free-shipping.md) — free shipping threshold pushes carts above AOV
+> - [Flow: Optimize Shipping Rates](flow-optimize-shipping-rates.md) — rate optimization improves conversion on higher-value orders
 >
 > **Related skills** (read with `ReadFullDocsArticle` if needed):
-> - [Guardrail: Margin Protection](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/skills/guardrail-margin-protection)
+> - [Guardrail: Margin Protection](guardrail-margin-protection.md)
 
 Incentivize customers to spend above the store's current average order value (AOV) by creating threshold-based discounts that reward higher cart totals.
 

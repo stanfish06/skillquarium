@@ -2,20 +2,23 @@
 name: zoom-meeting-sdk-windows
 description: |
   Zoom Meeting SDK for Windows - Native C++ SDK for embedding Zoom meetings into Windows desktop
-  applications. Supports custom UI architecture with raw video/audio data, headless bots, and deep
-  integration with meeting features. Includes SDK architecture patterns and Windows message loop handling.
+  applications. Supports custom UI architecture with raw video/audio data and deep integration with
+  meeting features. Includes SDK architecture patterns and Windows message loop handling. For human
+  use cases only: Zoom does not support bots or AI notetakers on the Meeting SDK; use zoom-rtms for those.
 ---
 
 # Zoom Meeting SDK (Windows)
 
-Embed Zoom meeting capabilities into Windows desktop applications for native C++ integrations and headless bots.
+Embed Zoom meeting capabilities into Windows desktop applications for native C++ integrations.
+
+> **Usage policy**: Zoom states that the Meeting SDK is designed for human use cases and does not support bots or AI notetakers. To build an AI notetaker or access real-time meeting media from a backend service, use Zoom RTMS — see the **[zoom-rtms](../zoom-rtms/SKILL.md)** skill. Source: [Meeting SDK usage policy](https://developers.zoom.us/docs/meeting-sdk/windows/error-codes/#meeting-sdk-usage-policy).
 
 ## New to Zoom SDK? Start Here!
 
 **The fastest way to master the SDK:**
 
 1. **[SDK Architecture Pattern](concepts/sdk-architecture-pattern.md)** - Learn the universal pattern that works for ALL 35+ features
-2. **[Authentication Pattern](examples/authentication-pattern.md)** - Get a working bot joining meetings
+2. **[Authentication Pattern](examples/authentication-pattern.md)** - Get a working app joining meetings
 3. **[Windows Message Loop](troubleshooting/windows-message-loop.md)** - Fix the #1 reason callbacks don't fire
 
 **Building a Custom UI?**
@@ -90,7 +93,7 @@ Example `.vcxproj.filters` entry:
 
 The Windows SDK is a **C++ native SDK** designed for:
 - **Desktop applications** - Native Windows apps with full UI control
-- **Headless bots** - Join meetings without UI
+- **Not for bots** - Bots and AI notetakers are not supported ([usage policy](https://developers.zoom.us/docs/meeting-sdk/windows/error-codes/#meeting-sdk-usage-policy)); use [zoom-rtms](../zoom-rtms/SKILL.md)
 - **Raw media access** - Capture/send audio/video streams
 - **Local recording** - Record meetings locally or to cloud
 
@@ -916,7 +919,10 @@ meeting-sdk/windows/
 
 ## 🎯 By Use Case
 
-### I want to build a meeting bot
+### I want to build a meeting bot or AI notetaker
+Not supported by the Meeting SDK — Zoom directs bots and AI notetakers to RTMS ([usage policy](https://developers.zoom.us/docs/meeting-sdk/windows/error-codes/#meeting-sdk-usage-policy)). Use the [zoom-rtms](../zoom-rtms/SKILL.md) skill.
+
+### I want my app to join meetings
 1. [SDK Architecture Pattern](concepts/sdk-architecture-pattern.md) - Understand the pattern
 2. [Authentication Pattern](examples/authentication-pattern.md) - Join meetings
 3. [Windows Message Loop](troubleshooting/windows-message-loop.md) - Fix callback issues
@@ -1110,7 +1116,7 @@ These documents were created from actual debugging of a non-functional Zoom SDK 
 2. Learn [Raw Video Capture](examples/raw-video-capture.md) for media processing
 3. Use [Interface Methods](references/interface-methods.md) as reference
 
-### Advanced (Building production bots)
+### Advanced (Building production apps)
 1. Study [SDK Architecture Pattern](concepts/sdk-architecture-pattern.md) - learn to implement ANY feature
 2. Master [Windows Message Loop](troubleshooting/windows-message-loop.md) - understand async callback flow
 3. Reference SDK headers directly using the universal pattern

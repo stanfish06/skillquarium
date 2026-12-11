@@ -11,7 +11,7 @@ parent: databricks-core
 
 **FIRST**: Use the parent `databricks-core` skill for CLI basics, authentication, and profile selection.
 
-Lakebase is Databricks' serverless Postgres-compatible database, available on AWS and Azure (GA) and on GCP (Beta). It provides fully managed OLTP storage with autoscaling, branching, and scale-to-zero.
+Lakebase is Databricks' serverless Postgres-compatible database, available on AWS, Azure, and GCP (all GA). It provides fully managed OLTP storage with autoscaling, branching, and scale-to-zero.
 
 **Regions:** Lakebase runs only in the commercial regions listed in [Region availability](https://docs.databricks.com/oltp/projects/manage-projects#availability) (check the page for the user's cloud). It isn't available on AWS GovCloud, and the Azure list has no Azure Government or Azure China regions. If the workspace is in one of these clouds or an unlisted region, tell the user that Lakebase isn't available there. Don't try to create a project.
 
@@ -28,7 +28,7 @@ For context when reading older configs or docs, here is how the retired Provisio
 | Scale-to-zero | Not supported | Configurable |
 | HA | Readable secondaries | 1–3 secondaries + read replicas |
 | Data API | Not available | PostgREST HTTP API |
-| Cloud | AWS only | AWS and Azure (GA), GCP (Beta) |
+| Cloud | AWS only | AWS, Azure, and GCP (all GA) |
 
 **Compliance:** Supports HIPAA, C5, TISAX, or None. Before any PHI goes into Lakebase, apply the HIPAA gate below.
 
@@ -65,7 +65,7 @@ Apply these whenever a design has per-user rows, RLS, or the Data API. Details a
 - **Data API** -- PostgREST-compatible HTTP CRUD (Autoscaling only)
 - **Lakebase synced tables** -- sync Unity Catalog Delta tables into Postgres (previously known as Reverse ETL)
 - **Databricks App integration** -- scaffold apps with Lakebase feature, deploy-first workflow
-- **Cloud support** -- AWS and Azure (GA), GCP (Beta)
+- **Cloud support** -- AWS, Azure, and GCP (all GA)
 
 **Reference docs:**
 - [computes-and-scaling.md](references/computes-and-scaling.md) — Sizing, endpoint management, scale-to-zero, HA

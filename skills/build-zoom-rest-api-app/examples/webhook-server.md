@@ -2,7 +2,7 @@
 
 Production-ready webhook server implementation for receiving Zoom webhook events with CRC (Challenge-Response Check) validation and HMAC signature verification.
 
-> **For comprehensive webhook documentation**, see the **[webhooks skill](../setup-zoom-webhooks/SKILL.md)**.
+> **For comprehensive webhook documentation**, see the **[webhooks skill](../../setup-zoom-webhooks/SKILL.md)**.
 
 ## Quick Start
 
@@ -573,11 +573,11 @@ curl -X POST "$WEBHOOK_BASE_URL/webhook" \
 | `user.updated` | User updated |
 | `user.deleted` | User deleted |
 
-> **See complete event catalog**: [webhooks skill](../setup-zoom-webhooks/SKILL.md)
+> **See complete event catalog**: [webhooks skill](../../setup-zoom-webhooks/SKILL.md)
 
 ## Related Documentation
 
-- **[webhooks skill](../setup-zoom-webhooks/SKILL.md)** - Comprehensive webhook documentation
+- **[webhooks skill](../../setup-zoom-webhooks/SKILL.md)** - Comprehensive webhook documentation
 - **[Recording Pipeline](recording-pipeline.md)** - Download recordings from webhook events
 - **[Meeting Lifecycle](meeting-lifecycle.md)** - Create/update/delete meetings
 - **[Common Issues](../troubleshooting/common-issues.md)** - Webhook troubleshooting
@@ -586,4 +586,4 @@ curl -X POST "$WEBHOOK_BASE_URL/webhook" \
 
 - [Using Webhooks](https://developers.zoom.us/docs/api/webhooks/)
 - [Webhook Sample App](https://github.com/zoom/webhook-sample-node.js)
-- [Event Reference](https://developers.zoom.us/docs/api/rest/webhook-reference/)
+- [Event Reference](https://developers.zoom.us/docs/api/webhooks/)

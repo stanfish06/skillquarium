@@ -542,5 +542,5 @@ app.post('/webhook', (req, res) => {
 ## Resources
 
 - [Official Samples GitHub Org](https://github.com/zoom?q=chatbot)
-- [Chatbot Documentation](https://developers.zoom.us/docs/team-chat/chatbot/extend/)
+- [Chatbot Documentation](https://developers.zoom.us/docs/chat/chatbot/extend/)
 - [Developer Forum](https://devforum.zoom.us/)

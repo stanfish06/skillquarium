@@ -273,7 +273,7 @@ summary:
 #
 # metadata (required):
 #   source_type         enum      "dbt" | "snowflake" | "informatica" | ...
-#                                 Determines which references/migrate-to-sdp/sources/<x>/ pack the
+#                                 Determines which references/sources/<x>/ pack the
 #                                 generate and repair phases load.
 #   source_project_name string    Source project name (e.g. from dbt_project.yml)
 #   source_project_path string    Path to source project root

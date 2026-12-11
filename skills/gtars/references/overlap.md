@@ -1,6 +1,7 @@
 # Overlap, counts, set algebra, and consensus
 
-Locally tested with Python 0.10.0; Rust/CLI 0.10.0 source reviewed on **2026-10-01**.
+Locally tested with Python 0.12.0 (and 0.10.0); Rust/CLI 0.11.0 source reviewed
+on **2026-12-07**.
 
 ## Interval meaning
 
@@ -86,7 +87,7 @@ The exact wrapper dependency is:
 
 ```toml
 [dependencies]
-gtars = { version = "=0.10.0", default-features = false, features = [
+gtars = { version = "=0.11.0", default-features = false, features = [
   "core", "overlaprs"
 ] }
 ```
@@ -114,10 +115,12 @@ fn main() -> Result<(), Box<dyn Error>> {
 }
 ```
 
-The optional second argument is a region filter in the component API; `None`
-queries all regions. Consult the exact
+The optional second argument is `min_overlap: Option<i32>`, a minimum overlap in
+base pairs (inclusive); `None` or a non-positive value means any overlap. It is
+not a region filter. Consult the exact
 [`gtars-overlaprs 0.6.0` docs](https://docs.rs/gtars-overlaprs/0.6.0/gtars_overlaprs/)
-compatible with the 0.10.0 wrapper (0.6.1 removes an unused error type).
+compatible with the 0.11.0 wrapper (0.6.1 removes an unused error type; it is
+the version locked by CLI 0.11.0).
 Record the actual Cargo.lock resolution.
 
 ## CLI `overlaprs` is not a count command
@@ -139,8 +142,8 @@ Unlike `RegionSet(path)`, this CLI reader does not skip comment, browser, track,
 header, or blank rows: prepare a separate header-free BED file before invoking it.
 
 Use Python `count_overlaps` when row-aligned counts are required. The CLI exposes
-a `--streaming` flag in 0.10.0, but the tagged handler does not read it; do not
-claim lower memory from that flag.
+a `--streaming` flag in 0.10.0 and 0.11.0, but the tagged handler does not read
+it; do not claim lower memory from that flag.
 
 Build a non-executing local plan first:
 
@@ -215,11 +218,11 @@ There is no current Python `gtars.igd.build_index`, `igd.query`,
 `overlap_coverage` surface matching the old skill. CLI `igd` has only `create`
 and `search`; see `cli.md`.
 
-## Official sources (accessed 2026-10-01)
+## Official sources (accessed 2026-12-07)
 
-- [Python RegionSet 0.10.0 binding](https://github.com/databio/gtars/blob/gtars-python-v0.10.0/gtars-python/src/models/region_set.rs)
-- [Rust overlaprs source at v0.10.0](https://github.com/databio/gtars/tree/gtars-v0.10.0/gtars-overlaprs)
-- [CLI overlap parser](https://github.com/databio/gtars/blob/gtars-v0.10.0/gtars-cli/src/overlaprs/cli.rs)
-- [CLI overlap handler/output](https://github.com/databio/gtars/blob/gtars-v0.10.0/gtars-cli/src/overlaprs/handlers.rs)
-- [Consensus implementation](https://github.com/databio/gtars/blob/gtars-v0.10.0/gtars-genomicdist/src/consensus.rs)
+- [Python RegionSet 0.12.0 binding](https://github.com/databio/gtars/blob/gtars-python-v0.12.0/gtars-python/src/models/region_set.rs)
+- [Rust overlaprs source at v0.11.0](https://github.com/databio/gtars/tree/gtars-v0.11.0/gtars-overlaprs)
+- [CLI overlap parser](https://github.com/databio/gtars/blob/gtars-cli-v0.11.0/gtars-cli/src/overlaprs/cli.rs)
+- [CLI overlap handler/output](https://github.com/databio/gtars/blob/gtars-cli-v0.11.0/gtars-cli/src/overlaprs/handlers.rs)
+- [Consensus implementation](https://github.com/databio/gtars/blob/gtars-v0.11.0/gtars-genomicdist/src/consensus.rs)
 - [Gtars overlap module guide](https://docs.bedbase.org/gtars/overlaprs/)
