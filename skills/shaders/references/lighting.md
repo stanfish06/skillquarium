@@ -117,6 +117,10 @@ encode: rgb = n*0.5 + 0.5          decode: n = normalize(rgb*2 - 1)
 1. **Depth pass from the light.**
    - Use an orthographic projection for directional lights and a perspective one for spot lights.
    - Write depth to an R32F (or R16F) target at 1024–2048², blending off, cleared to the far value.
+   - Store the same quantity the main pass compares against. Pass the light-space clip position
+     as a varying and write `q.z/q.w`. On OpenGL, `gl_FragCoord.z` is window depth
+     (`q.z/q.w*0.5 + 0.5` with the default depth range), not NDC. If you store it, convert the
+     receiver's depth the same way before comparing.
    - Re-render only when the light or a caster moves.
 2. **Main pass.**
    - Project each fragment with the light's view-projection: `q = lightVP * worldPos`,
@@ -155,9 +159,12 @@ t = blueNoise(px)/N                                      // jitter is what makes
 for i < N (≈24):
     P = mix(camPos, end, min(t, 1)); t += 1/N
     dens = n(P.xy*a)*n(P.xz*b)*n(P.yz*c)                 // 3 planar noise taps ≈ 3D noise
-    fog += dens*fogRamp*(shadowTest(P) ? 0 : 1)
+    fog += dens*fogRamp*(shadowTest(P) ? 0 : 1)*(sceneDistance/N)   // × step length
 ```
 
+- Scaling by the step length makes the result independent of N, and makes long rays gather more
+  fog than short ones. The source post omits the factor and tunes `fogRamp` by eye instead, so
+  its fog density changes whenever the step count changes.
 - Run it at ¼ resolution, upscale bilinearly, apply a 2-pass blur, and add it onto the scene tinted
   by the fog colour.
 - Without jitter, 48 steps still band. With blue-noise jitter, 24 steps give noise that the blur
