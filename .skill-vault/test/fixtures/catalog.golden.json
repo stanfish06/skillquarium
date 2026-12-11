@@ -20494,6 +20494,17 @@
    "error": null
   },
   {
+   "key": "shaders",
+   "name": "shaders",
+   "description": "Use when writing, debugging, porting, or optimizing a GPU shader (fragment, vertex, or compute; GLSL, HLSL, WGSL; Shadertoy, twigl, WebGL/WebGPU, GameMaker, game engines). Covers coordinate setup, procedural noise and fBm, SDFs, raymarch/raymarcher loops (sphere tracing, soft shadows, volumetrics), dither (Bayer, blue noise), blur and bloom, anti-aliasing (fwidth, FXAA), CRT and chromatic aberration, gamma, tonemapping and OkLab, 2D/3D lighting, normal maps, shadow maps, 2D GI and radiance cascades, multi-pass buffers, and GPU limits. Language-agnostic techniques distilled from Xor's GM Shaders Mini.",
+   "directory": "skills/shaders",
+   "category": "game-development",
+   "claude_enabled": null,
+   "codex_enabled": null,
+   "state": "local",
+   "error": null
+  },
+  {
    "key": "shap",
    "name": "shap",
    "description": "Explain and audit machine-learning predictions with SHAP. Use for selecting SHAP explainers and maskers, computing and validating feature attributions, handling multi-output explanations, and producing local or global SHAP visualizations.",

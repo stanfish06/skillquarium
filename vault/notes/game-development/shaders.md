@@ -1,0 +1,25 @@
+---
+title: shaders
+tags:
+  - skill
+  - domain/game-development
+domain: game-development
+status: untried
+source: skills/shaders/SKILL.md
+created: 2026-12-11
+---
+
+# shaders
+
+> [!info] What it does
+> Use when writing, debugging, porting, or optimizing a GPU shader (fragment, vertex, or compute; GLSL, HLSL, WGSL; Shadertoy, twigl, WebGL/WebGPU, GameMaker, game engines). Covers coordinate setup, procedural noise and fBm, SDFs, raymarch/raymarcher loops (sphere tracing, soft shadows, volumetrics), dither (Bayer, blue noise), blur and bloom, anti-aliasing (fwidth, FXAA), CRT and chromatic aberration, gamma, tonemapping and OkLab, 2D/3D lighting, normal maps, shadow maps, 2D GI and radiance cascades, multi-pass buffers, and GPU limits. Language-agnostic techniques distilled from Xor's GM Shaders Mini.
+
+**Source:** [skills/shaders/SKILL.md](../../../skills/shaders/SKILL.md)  ·  **Domain:** [Game Development & Interactive 3D](../../maps/game-development.md)  ·  **Table:** [skills.base](../../skills.base)  ·  **Index:** [Skills Index](../../index.md)
+
+## Related skills
+
+- [setup](../../notes/vault-meta/setup.md) — Verify Daloopa MCP connection and show available skills
+
+%% ---8<--- personal notes below are preserved on re-run ---8<--- %%
+
+## Notes
