@@ -148,9 +148,13 @@ for i < STEPS:
 col = tanh(col*0.002)                          // tonemap
 
 // alpha-blended (smoke, clouds), front to back
-acc = mix(acc, vec4(rgb, 1), (1 - acc.a)*a)
+acc += (1 - acc.a)*a*vec4(rgb, 1)
 if acc.a > 0.998: break
 ```
+
+The source post writes the blend as `acc = mix(acc, vec4(rgb, 1), (1 - acc.a)*a)`. That scales down
+what is already accumulated at every step. For two 50 % samples, red then blue, it gives alpha 0.625
+instead of 0.75 and shifts the foreground colour. Add the new sample instead, as above.
 
 - Physically based media need Beer–Lambert transmittance, `T *= exp(-σ*density*Δt)`, plus a
   short march toward the light per sample for self-shadowing.
@@ -193,8 +197,9 @@ Step through a grid one cell at a time, always crossing the nearest boundary nex
 
 ```
 cell = floor(ro); stp = sign(rd)
-tDelta = abs(1/rd)                               // guard rd == 0 with a large value
+tDelta = abs(1/rd)
 tMax = (cell + max(stp, 0) - ro)/rd
+// for each axis with rd == 0: tDelta = tMax = 1e30, so that axis never wins the selection below
 for i < MAX:
     if solid(cell): break
     mask = (tMax.x < tMax.y) ? (tMax.x < tMax.z ? X : Z) : (tMax.y < tMax.z ? Y : Z)

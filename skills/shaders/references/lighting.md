@@ -99,8 +99,12 @@ encode: rgb = n*0.5 + 0.5          decode: n = normalize(rgb*2 - 1)
   world matrix, which matters whenever the scale is non-uniform. Mirrored UVs need the bitangent
   sign stored in `tangent.w`.
 - 2D sprites:
-  - When a sprite rotates by angle a, rotate `n.xy` by -a so the lighting stays fixed in world
-    space.
+  - When the sprite rotates, rotate `n.xy` by the same rotation that was applied to its vertices.
+    A normal facing the sprite's local +X must face wherever that edge now points in world space.
+    Equivalently, keep normals local and rotate the world-space light vector by the inverse. In
+    y-up math with counter-clockwise angles, a sprite rotated by +a needs `n.xy` rotated by +a.
+    GameMaker's angles are counter-clockwise on screen while y points down, so in its coordinates
+    the same rotation is -a. That is why the source post says -a.
   - Horizontal mirroring negates `n.x`.
   - For arbitrary scale, skew or rotation, build the frame from `dFdx(uv)` and `dFdy(uv)`
     ([math.md](math.md#screen-space-derivatives)).
@@ -130,8 +134,10 @@ encode: rgb = n*0.5 + 0.5          decode: n = normalize(rgb*2 - 1)
   - A golden-angle disk of 8–16 taps, rotated per pixel by blue noise, then a small depth-aware
     blur, looks soft. Keep the disk radius small; wide disks thrash the texture cache.
 - Outside the map, texture wrap creates phantom shadows. Fade with a vignette in light space,
-  `max(1 - s*s, 0)` per axis, and treat `q.z <= 0` (behind the light) as unshadowed. For outdoor
-  scenes, fade *the shadow* out at the edge instead of the light.
+  `max(1 - s*s, 0)` per axis, and treat points outside the light's depth range as unshadowed. The
+  range depends on the API: `-q.w <= q.z <= q.w` on OpenGL (-1..1 depth) and `0 <= q.z <= q.w` on
+  D3D, Vulkan, Metal and WebGPU. Points behind a perspective light have `q.w <= 0`. Reject them
+  before dividing. For outdoor scenes, fade *the shadow* out at the edge instead of the light.
 - Cascaded shadow maps:
   - split the view frustum into about 3 depth slices, each with its own 2048² map;
   - the receiver picks the first map whose bounds contain it;

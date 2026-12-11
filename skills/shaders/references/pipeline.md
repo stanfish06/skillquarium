@@ -227,7 +227,10 @@ Loop bounds must be constants. Varyings must be float types; ES 3 adds `flat` in
    - `iMouse` (xy = drag position; zw = click position, with the sign encoding button state);
    - `iChannel0–3`, each with its own filter, wrap and mip settings.
 3. Each Buffer tab is its own pass into a float target. The Common tab is prepended to every pass.
-4. **Write alpha = 1.** Shadertoy ignores alpha, but your engine blends with it.
+4. **Write alpha = 1 in the final Image pass only.** Shadertoy ignores alpha on screen, but
+   your engine blends with it. Buffer passes often keep simulation state or other data in alpha,
+   which later passes read through `iChannelN`. Preserve all four channels there, and draw them
+   with blending disabled.
 5. Flip y if your engine is top-left.
 6. When targeting GLSL ES 1.00: use `texture2D`, and replace `round`, bit operations and
    `texelFetch`.

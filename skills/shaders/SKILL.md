@@ -127,6 +127,8 @@ corrections:
   and dividing by `max(res)` fills (crop).
 - The bloom post's 3×3 box divides by 25. Divide by 9.
 - The in-shader alpha-over shortcut `min(a1 + a2, 1)` squares alpha; use Porter–Duff over.
+- Volumetric front-to-back compositing must add, `acc += (1 - acc.a)*a*vec4(rgb, 1)`. The post's
+  `mix` form scales down the samples already accumulated.
 - HLSL `atan2` takes `(y, x)`, the same order as GLSL `atan`.
 - Radiance cascades part 1 inverts the visibility rule. Merge only when the near interval missed.
 - Mipmaps don't require power-of-two textures on modern APIs, and anisotropic filtering costs no
