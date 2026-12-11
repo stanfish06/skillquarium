@@ -4,4 +4,4 @@ interface:
   default_prompt: 'Use $promptfoo-redteam-setup to choose Enterprise or local YAML and set up a scan for this app.'
 
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false

@@ -6,6 +6,7 @@ description: >
   promptfoo-enterprise-scan-template or local YAML with promptfoo-provider-setup.
   Use for purpose, trust boundaries, plugins, strategies and probe generation.
   Use promptfoo-redteam-run to execute an existing scan.
+disable-model-invocation: true
 ---
 
 # Promptfoo Redteam Setup
