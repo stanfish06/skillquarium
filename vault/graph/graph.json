@@ -1,32 +1,32 @@
 {
  "schema_version": 1,
  "metrics": {
-  "skills": 2287,
+  "skills": 2288,
   "expert_profiles": 503,
-  "nodes": 2360,
-  "edges": 17145,
+  "nodes": 2361,
+  "edges": 17158,
   "generic_names_blocked": 32,
-  "tier1_edges": 5107,
-  "tier2_edges": 805,
-  "alias_edges": 4772,
+  "tier1_edges": 5113,
+  "tier2_edges": 806,
+  "alias_edges": 4777,
   "discipline_edges": 599,
   "ambiguous_aliases": 36,
   "artifact_edges": 546,
   "asserted_edges": 0,
   "recipes": 7,
   "observations": 0,
-  "mean_skill_degree": 5.94,
+  "mean_skill_degree": 5.95,
   "median_skill_degree": 4,
   "orphan_count": 125,
-  "orphan_rate": 0.0547,
+  "orphan_rate": 0.0546,
   "by_provenance": {
-   "EXTRACTED": 16359,
+   "EXTRACTED": 16372,
    "ASSERTED": 668,
    "INFERRED": 118
   },
   "by_relation": {
-   "in_domain": 2287,
-   "references": 13526,
+   "in_domain": 2288,
+   "references": 13538,
    "in_discipline": 599,
    "touches": 546,
    "has_step": 69,
@@ -1102,6 +1102,21 @@
    "source": "skills/api-security/SKILL.md",
    "aliases": [
     "api security"
+   ],
+   "uses": 0,
+   "successes": 0,
+   "success_rate": null,
+   "last_used": null,
+   "deprecated": false
+  },
+  {
+   "id": "api-versioning",
+   "type": "Skill",
+   "label": "api-versioning",
+   "description": "Use when designing or changing versioning for an HTTP API you own - choosing a version scheme, deciding whether a change is breaking, shipping a field rename, removal, or type change without breaking existing clients, versioning webhook/event payloads or SDKs, planning a release cadence, or retiring old API versions. Modeled on Stripe's date-based versioning. Not for upgrading your own integration against a third-party API (for Stripe, use upgrade-stripe).",
+   "source": "skills/api-versioning/SKILL.md",
+   "aliases": [
+    "api versioning"
    ],
    "uses": 0,
    "successes": 0,
@@ -39349,6 +39364,15 @@
   {
    "src": "api-and-interface-design",
    "rel": "references",
+   "dst": "api-versioning",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "api-and-interface-design named in api-versioning/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "api-and-interface-design",
+   "rel": "references",
    "dst": "deprecation-and-migration",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -39443,6 +39467,69 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "api-security named in thick-client/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "api-versioning",
+   "rel": "in_domain",
+   "dst": "domain:software-dev",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "api-versioning",
+   "rel": "references",
+   "dst": "api-and-interface-design",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "api-and-interface-design named in api-versioning/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "api-versioning",
+   "rel": "references",
+   "dst": "bun",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "bun named in api-versioning/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "api-versioning",
+   "rel": "references",
+   "dst": "email",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "email referenced in code/link context in api-versioning/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "api-versioning",
+   "rel": "references",
+   "dst": "human-protein-atlas-database",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "api-versioning named in human-protein-atlas-database/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "api-versioning",
+   "rel": "references",
+   "dst": "stripe-best-practices",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "api-versioning named in stripe-best-practices/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "api-versioning",
+   "rel": "references",
+   "dst": "upgrade-stripe",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "upgrade-stripe named in api-versioning/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -50054,6 +50141,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "bun",
+   "rel": "references",
+   "dst": "api-versioning",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "bun named in api-versioning/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -75241,6 +75337,15 @@
   {
    "src": "email",
    "rel": "references",
+   "dst": "api-versioning",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "email referenced in code/link context in api-versioning/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "email",
+   "rel": "references",
    "dst": "biopython",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -94145,6 +94250,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "human-protein-atlas-database",
+   "rel": "references",
+   "dst": "api-versioning",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "api-versioning named in human-protein-atlas-database/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -166798,6 +166912,15 @@
   {
    "src": "stripe-best-practices",
    "rel": "references",
+   "dst": "api-versioning",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "api-versioning named in stripe-best-practices/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "stripe-best-practices",
+   "rel": "references",
    "dst": "marketplace",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -180149,6 +180272,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "upgrade-stripe",
+   "rel": "references",
+   "dst": "api-versioning",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "upgrade-stripe named in api-versioning/SKILL.md body",
    "status": "accepted"
   },
   {
