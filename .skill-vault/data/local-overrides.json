@@ -13350,6 +13350,22 @@
       "replace": "https://www.twilio.com/docs/conversations/agent-connect/overview"
     }
   ],
+  "twilio-email-send": [
+    {
+      "id": "skill-health-980-emails-base-url-case",
+      "issue": 980,
+      "source": "openai/plugins",
+      "find": "| **Base URL** | `https://comms.twilio.com/v1/emails` |",
+      "replace": "| **Base URL** | `https://comms.twilio.com/v1/Emails` |"
+    },
+    {
+      "id": "skill-health-980-emails-operation-path-case",
+      "issue": 980,
+      "source": "openai/plugins",
+      "find": "Submit email via `POST /v1/emails` \u2014 response includes",
+      "replace": "Submit email via `POST /v1/Emails` \u2014 response includes"
+    }
+  ],
   "twilio-isv-sms-best-practices": [
     {
       "id": "skill-health-980-onboarding-isv",
