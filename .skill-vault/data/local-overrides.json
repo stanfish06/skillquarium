@@ -6421,6 +6421,24 @@
       "replace": "```json\n{ \"packageManager\": \"pnpm@12.11.2\" }\n```"
     }
   ],
+  "deeptools": [
+    {
+      "id": "skill-health-963-cli-source-tree-review",
+      "issue": 963,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/review.md",
+      "find": "- [Released CLI source](https://github.com/deeptools/deepTools/tree/4.0.0/deeptools)",
+      "replace": "- [Released CLI source](https://github.com/deeptools/deepTools/tree/4.0.0/src)"
+    },
+    {
+      "id": "skill-health-963-cli-source-tree-tools-reference",
+      "issue": 963,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/tools_reference.md",
+      "find": "[4.0.0 source](https://github.com/deeptools/deepTools/tree/4.0.0/deeptools).",
+      "replace": "[4.0.0 source](https://github.com/deeptools/deepTools/tree/4.0.0/src)."
+    }
+  ],
   "deno": [
     {
       "id": "standalone-node-migration-reference",
