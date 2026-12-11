@@ -4,29 +4,29 @@
   "skills": 2288,
   "expert_profiles": 503,
   "nodes": 2361,
-  "edges": 17158,
+  "edges": 17152,
   "generic_names_blocked": 32,
-  "tier1_edges": 5113,
+  "tier1_edges": 5109,
   "tier2_edges": 806,
-  "alias_edges": 4777,
+  "alias_edges": 4776,
   "discipline_edges": 599,
   "ambiguous_aliases": 36,
   "artifact_edges": 546,
   "asserted_edges": 0,
   "recipes": 7,
   "observations": 0,
-  "mean_skill_degree": 5.95,
+  "mean_skill_degree": 5.94,
   "median_skill_degree": 4,
   "orphan_count": 125,
   "orphan_rate": 0.0546,
   "by_provenance": {
-   "EXTRACTED": 16372,
+   "EXTRACTED": 16366,
    "ASSERTED": 668,
    "INFERRED": 118
   },
   "by_relation": {
    "in_domain": 2288,
-   "references": 13538,
+   "references": 13532,
    "in_discipline": 599,
    "touches": 546,
    "has_step": 69,
@@ -10747,7 +10747,7 @@
    "id": "exp-test-maintainability",
    "type": "Skill",
    "label": "exp-test-maintainability",
-   "description": "Detects duplicate boilerplate, copy-paste tests, and structural maintainability issues across .NET test suites. Use when the user asks to reduce repetition, consolidate similar test methods, convert copy-paste tests to data-driven parameterized tests, suggest a better test structure, or identify refactoring opportunities. Identifies repeated construction, assertion patterns, copy-paste methods convertible to DataRow/Theory/TestCase, redundant setup/teardown, and shared infrastructure. Produces an analysis report with concrete before/after suggestions. Works with MSTest, xUnit, NUnit, and TUnit. DO NOT USE FOR: writing new tests (use writing-mstest-tests), reviewing test quality or anti-patterns (use test-anti-patterns), or deep mock auditing (use exp-mock-usage-analysis).",
+   "description": "Detects duplicate boilerplate, copy-paste tests, and structural maintainability issues across .NET test suites. Use when the user asks to reduce repetition, consolidate similar test methods, convert copy-paste tests to data-driven parameterized tests, suggest a better test structure, or identify refactoring opportunities. Identifies repeated construction, assertion patterns, copy-paste methods convertible to DataRow/Theory/TestCase, redundant setup/teardown, and shared infrastructure. Produces an analysis report with concrete before/after suggestions. Works with MSTest, xUnit, NUnit, and TUnit. DO NOT USE FOR: writing new tests (use test-authoring), reviewing test quality or anti-patterns (use test-review), or deep mock auditing (use exp-mock-usage-analysis).",
    "source": "skills/exp-test-maintainability/SKILL.md",
    "aliases": [
     "exp test maintainability"
@@ -18596,7 +18596,7 @@
    "id": "migrate-dotnet10-to-dotnet11",
    "type": "Skill",
    "label": "migrate-dotnet10-to-dotnet11",
-   "description": "> Migrate a .NET 10 project or solution to .NET 11 and resolve all breaking changes. This is a MIGRATION skill — use it when upgrading from .NET 10 to .NET 11, NOT for writing new programs. USE FOR: upgrading TargetFramework from net10.0 to net11.0, fixing build errors after updating the .NET 11 SDK, resolving source-breaking and behavioral changes in .NET 11 runtime, C# 15 compiler, and EF Core 11, adapting to updated minimum hardware requirements (x86-64-v2, Arm64 LSE), and updating CI/CD pipelines and Dockerfiles for .NET 11. DO NOT USE FOR: .NET Framework migrations, upgrading from .NET 9 or earlier, greenfield .NET 11 projects, or cosmetic modernization unrelated to the upgrade. NOTE: .NET 11 is in preview. Covers breaking changes through Preview 3.",
+   "description": "> Migrate a .NET 10 project or solution to .NET 11 and resolve all breaking changes. USE FOR: upgrading TargetFramework from net10.0 to net11.0, fixing build errors and new warnings after updating to the .NET 11 SDK (EditContext.Validate obsolete, BL0011-BL0016, NU1510, SYSLIB0063-SYSLIB0066, NETSDK1242), resolving source and behavioral changes in .NET 11 / C# 15 / ASP.NET Core 11 / EF Core 11, such as double-to-decimal conversion and Math.Round results, automatic CSRF protection on form posts, Cosmos sync calls that throw, and the x86-64-v2 minimum hardware requirement, and updating CI/CD pipelines and Dockerfiles for .NET 11. DO NOT USE FOR: .NET Framework migrations, upgrading from .NET 9 or earlier (use migrate-dotnet9-to-dotnet10 first), greenfield .NET 11 projects, or cosmetic modernization unrelated to the upgrade.",
    "source": "skills/migrate-dotnet10-to-dotnet11/SKILL.md",
    "aliases": [
     "migrate dotnet10 to dotnet11"
@@ -79052,24 +79052,6 @@
    "status": "accepted"
   },
   {
-   "src": "exp-test-maintainability",
-   "rel": "references",
-   "dst": "test-anti-patterns",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "test-anti-patterns named in exp-test-maintainability/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "exp-test-maintainability",
-   "rel": "references",
-   "dst": "writing-mstest-tests",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "writing-mstest-tests named in exp-test-maintainability/SKILL.md body",
-   "status": "accepted"
-  },
-  {
    "src": "experimental-physicist",
    "rel": "in_discipline",
    "dst": "discipline:physics-astronomy",
@@ -96478,24 +96460,6 @@
   {
    "src": "infra-postgres",
    "rel": "references",
-   "dst": "prototype",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "prototype named in infra-postgres/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "infra-postgres",
-   "rel": "references",
-   "dst": "run-tests",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "run-tests named in infra-postgres/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "infra-postgres",
-   "rel": "references",
    "dst": "supabase",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -111562,10 +111526,19 @@
   {
    "src": "migrate-dotnet10-to-dotnet11",
    "rel": "references",
-   "dst": "run-tests",
+   "dst": "migrate-dotnet9-to-dotnet10",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "run-tests named in migrate-dotnet10-to-dotnet11/SKILL.md body",
+   "justification": "migrate-dotnet9-to-dotnet10 named in migrate-dotnet10-to-dotnet11/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "migrate-dotnet10-to-dotnet11",
+   "rel": "references",
+   "dst": "playwright-best-practices",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of playwright-best-practices appears in migrate-dotnet10-to-dotnet11/SKILL.md",
    "status": "accepted"
   },
   {
@@ -111602,6 +111575,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "migrate-dotnet9-to-dotnet10",
+   "rel": "references",
+   "dst": "migrate-dotnet10-to-dotnet11",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "migrate-dotnet9-to-dotnet10 named in migrate-dotnet10-to-dotnet11/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -134791,6 +134773,15 @@
   {
    "src": "playwright-best-practices",
    "rel": "references",
+   "dst": "migrate-dotnet10-to-dotnet11",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of playwright-best-practices appears in migrate-dotnet10-to-dotnet11/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "playwright-best-practices",
+   "rel": "references",
    "dst": "minimal-api-file-upload",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -139997,15 +139988,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "prototype named in infra-clickhouse/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "prototype",
-   "rel": "references",
-   "dst": "infra-postgres",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "prototype named in infra-postgres/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -151054,15 +151036,6 @@
   {
    "src": "run-tests",
    "rel": "references",
-   "dst": "infra-postgres",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "run-tests named in infra-postgres/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "run-tests",
-   "rel": "references",
    "dst": "k6-perf-test-website",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -151094,15 +151067,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "run-tests named in mcp-csharp-test/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "run-tests",
-   "rel": "references",
-   "dst": "migrate-dotnet10-to-dotnet11",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "run-tests named in migrate-dotnet10-to-dotnet11/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -171799,15 +171763,6 @@
   {
    "src": "test-anti-patterns",
    "rel": "references",
-   "dst": "exp-test-maintainability",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "test-anti-patterns named in exp-test-maintainability/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "test-anti-patterns",
-   "rel": "references",
    "dst": "gap-analysis",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -186725,15 +186680,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "writing-mstest-tests named in assertion-quality/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "writing-mstest-tests",
-   "rel": "references",
-   "dst": "exp-test-maintainability",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "writing-mstest-tests named in exp-test-maintainability/SKILL.md body",
    "status": "accepted"
   },
   {

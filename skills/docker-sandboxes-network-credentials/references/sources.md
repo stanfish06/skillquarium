@@ -20,26 +20,26 @@ Paths below are relative to the repository root.
   `oauth_handler_test.go` covers real-refresh-token forwarding and masking
   when a sentinel is configured. The generic help's no-exposure wording
   does not describe the passthrough exception.
-- `vendor/github.com/docker/governor-lib/internal/authorization/definitions/allowlist/v0/matching.go`
-  — domain glob and CIDR matching; `docs/yml/sbx_policy_deny.yaml` documents
-  the domain-before-CIDR precedence caveat.
+- `cli-plugin/commands/policy.go` and `docs/yml/sbx_policy_deny_network.yaml`
+  — direct connections check both the hostname and CIDR rules for the
+  resolved IP, while connections through an upstream proxy that resolves the
+  hostname are checked by hostname only. The engine's direct-vs-proxy
+  behavior is covered in `sandboxd/internal/egress/policyengine/engine_test.go`.
 
-## Captured standalone CLI help, cross-checked against an older installed build
+## Captured standalone CLI help, cross-checked against v0.56.0
 
-Installed `sbx` reports `v0.42.0-503-g951b7f6d7` (commit
-`951b7f6d7f6bb260fac15077b607109ffe8ae012`), older than the pinned source
-HEAD. Verified with `sbx <cmd> --help` under an isolated `--app-name`, no
-daemon started. No source-only differences were found for the commands this
-skill covers.
+Verified against the v0.56.0 release binary with `sbx <cmd> --help`, no daemon
+started. Version-specific details below take precedence over the older
+pinned source where they differ.
 
 - `sbx policy --help` — subcommand list.
 - `sbx policy init --help` — one-time setup requirement, `allow-all`/`balanced`/`deny-all` presets, distinction between initial global policy and per-sandbox rules.
-- `sbx policy allow network --help` / `sbx policy deny network --help` — `RESOURCES` format (exact/wildcard/port/`**`), `--sandbox` scoping, deny precedence restated.
+- `sbx policy allow network --help` / `sbx policy deny network --help` — `RESOURCES` format (exact/wildcard/port/`**`), `--sandbox` scoping, and deny precedence. Direct connections also check CIDR rules for the resolved IP; connections through an upstream proxy that resolves the hostname are checked by hostname only.
 - `sbx policy check --help` / `sbx policy check network --help` — read-only check against the daemon-side authorizer, `--sandbox`, `--verbose`, `--json`.
 - `sbx policy log --help` — allowed/blocked history with matching rule, positional `[SANDBOX]`, `--json`, `--limit`.
 - `sbx policy ls --help` / `sbx policy inspect --help` — `--wide` rule IDs, org-governance read-only rules and their exact removal command or reason.
 - `sbx policy rm network --help` — `--id` vs `--resource` removal, `--sandbox` scoping.
-- `sbx policy reset --help` — exact destructive-scope text: "This deletes the local policy store and stops the daemon... If sandboxes are currently running, they will be stopped when the daemon shuts down." This is the direct source for the must-fix rule that `sbx policy reset` is never a routine diagnostic step.
+- `sbx policy reset --help` — exact destructive-scope text: "This deletes the local policy store and restarts the daemon immediately... If sandboxes are currently running, they will be stopped when the daemon shuts down." This is the direct source for the must-fix rule that `sbx policy reset` is never a routine diagnostic step.
 - `sbx create --help` / `sbx run --help` — `--deny-network` creation-time flag description: "Safe under centralized governance because a local deny can only narrow, never widen, egress."
 - `sbx secret --help` — service vs. registry secret model overview: "the proxy uses stored secrets to authenticate API requests on behalf of the agent. The secret is never exposed directly" and "registry credentials are host-only by default... not injected into sandboxes unless --all-sandboxes or --sandbox is set (the credential never enters the sandbox filesystem)."
 - `sbx secret set --help` — service secrets list, `--sandbox` scope, dynamic secrets (`--ref` 1Password/AWS, `--command`, `--refresh`), registry credentials (`--registry`, `--all-sandboxes`, `--sandbox`, `--registry-auth-endpoint`, `--password-stdin`, `--username`).

@@ -155,8 +155,9 @@ Do not use this skill when:
 - `sbx stop SANDBOX [SANDBOX...]` stops without removing; state is retained
   and the sandbox restarts with `sbx run --name`.
 - `sbx rm [SANDBOX...] [--all] [--force]` removes sandboxes, their
-  containers, Git worktrees, state, and sandbox-scoped secrets. **This
-  cannot be undone**, and for a clone-mode sandbox it discards every
+  containers, any Git remote added to the host repository for them, their
+  state, and sandbox-scoped secrets. **This cannot be undone**, and for a
+  clone-mode sandbox it discards every
   unfetched commit (see above). Only use `--force` when you have already
   reviewed what will be destroyed and consented — for scripted teardown of
   resources this session itself created and uniquely named, not as a
