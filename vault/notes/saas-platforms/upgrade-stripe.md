@@ -20,7 +20,7 @@ created: 2026-08-07
 
 ## Related skills
 
-_None auto-detected. Add your own links here, e.g. `[[scanpy]]`._
+- [api-versioning](../../notes/software-dev/api-versioning.md) — Use when designing or changing versioning for an HTTP API you own - choosing a version scheme, deciding whether a change is breaking, shipping a field rename, removal, or type change...
 
 %% ---8<--- personal notes below are preserved on re-run ---8<--- %%
 
