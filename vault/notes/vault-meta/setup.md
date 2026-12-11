@@ -82,6 +82,7 @@ created: 2026-08-07
 - [render-domains](../../notes/hosting-edge-platforms/render-domains.md) — Configures custom domains and TLS certificates on Render—DNS setup, CNAME records, apex domains, wildcard domains, and certificate troubleshooting
 - [render-mcp](../../notes/hosting-edge-platforms/render-mcp.md) — Connects and configures the Render MCP server for AI coding tools—setup per tool (Cursor, Claude Code, Codex), authentication, workspace selection, tool catalog, and troubleshooting
 - [replay-qa-api](../../notes/saas-platforms/replay-qa-api.md) — Use when calling Replay QA's REST API directly from Codex
+- [shaders](../../notes/game-development/shaders.md) — Use when writing, debugging, porting, or optimizing a GPU shader (fragment, vertex, or compute
 - [shopify-admin](../../notes/saas-platforms/shopify-admin.md) — Write or explain **Admin GraphQL** queries and mutations for apps and integrations that extend the Shopify admin
 - [shopify-onboarding-merchant](../../notes/saas-platforms/shopify-onboarding-merchant.md) — Set up and connect a Shopify store from your AI assistant
 - [shopify-use-shopify-cli](../../notes/saas-platforms/shopify-use-shopify-cli.md) — Choose when the user needs **Shopify CLI** to run or fix something now: validate app or extension config on disk (`shopify.app.toml`, `shopify.app.<name>.toml`...

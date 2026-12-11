@@ -1,17 +1,17 @@
 {
  "schema_version": 1,
  "metrics": {
-  "skills": 2286,
+  "skills": 2287,
   "expert_profiles": 503,
-  "nodes": 2359,
-  "edges": 17131,
+  "nodes": 2360,
+  "edges": 17145,
   "generic_names_blocked": 32,
-  "tier1_edges": 5102,
-  "tier2_edges": 804,
+  "tier1_edges": 5107,
+  "tier2_edges": 805,
   "alias_edges": 4772,
   "discipline_edges": 599,
   "ambiguous_aliases": 36,
-  "artifact_edges": 545,
+  "artifact_edges": 546,
   "asserted_edges": 0,
   "recipes": 7,
   "observations": 0,
@@ -20,15 +20,15 @@
   "orphan_count": 125,
   "orphan_rate": 0.0547,
   "by_provenance": {
-   "EXTRACTED": 16345,
+   "EXTRACTED": 16359,
    "ASSERTED": 668,
    "INFERRED": 118
   },
   "by_relation": {
-   "in_domain": 2286,
-   "references": 13514,
+   "in_domain": 2287,
+   "references": 13526,
    "in_discipline": 599,
-   "touches": 545,
+   "touches": 546,
    "has_step": 69,
    "co_occurs_with": 96,
    "chains_to": 22
@@ -28337,6 +28337,19 @@
    "deprecated": false
   },
   {
+   "id": "shaders",
+   "type": "Skill",
+   "label": "shaders",
+   "description": "Use when writing, debugging, porting, or optimizing a GPU shader (fragment, vertex, or compute; GLSL, HLSL, WGSL; Shadertoy, twigl, WebGL/WebGPU, GameMaker, game engines). Covers coordinate setup, procedural noise and fBm, SDFs, raymarch/raymarcher loops (sphere tracing, soft shadows, volumetrics), dither (Bayer, blue noise), blur and bloom, anti-aliasing (fwidth, FXAA), CRT and chromatic aberration, gamma, tonemapping and OkLab, 2D/3D lighting, normal maps, shadow maps, 2D GI and radiance cascades, multi-pass buffers, and GPU limits. Language-agnostic techniques distilled from Xor's GM Shaders Mini.",
+   "source": "skills/shaders/SKILL.md",
+   "aliases": [],
+   "uses": 0,
+   "successes": 0,
+   "success_rate": null,
+   "last_used": null,
+   "deprecated": false
+  },
+  {
    "id": "shap",
    "type": "Skill",
    "label": "shap",
@@ -50485,6 +50498,15 @@
    "status": "accepted"
   },
   {
+   "src": "canvas2d-data-visualization",
+   "rel": "references",
+   "dst": "shaders",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "shaders named in canvas2d-data-visualization/SKILL.md body",
+   "status": "accepted"
+  },
+  {
    "src": "capital-allocation",
    "rel": "in_domain",
    "dst": "domain:finance-investment",
@@ -64342,6 +64364,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "data-visualization named in scrollytelling-and-parallax-data-visualization/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "data-visualization",
+   "rel": "references",
+   "dst": "shaders",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "shaders named in data-visualization/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -161887,6 +161918,78 @@
    "status": "accepted"
   },
   {
+   "src": "shaders",
+   "rel": "in_domain",
+   "dst": "domain:game-development",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "shaders",
+   "rel": "references",
+   "dst": "canvas2d-data-visualization",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "shaders named in canvas2d-data-visualization/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "shaders",
+   "rel": "references",
+   "dst": "data-visualization",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "shaders named in data-visualization/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "shaders",
+   "rel": "references",
+   "dst": "three-webgl-game",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "shaders named in three-webgl-game/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "shaders",
+   "rel": "references",
+   "dst": "threejs-data-visualization",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "shaders named in threejs-data-visualization/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "shaders",
+   "rel": "references",
+   "dst": "typescript-data-visualization-engineering",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "shaders named in typescript-data-visualization-engineering/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "shaders",
+   "rel": "references",
+   "dst": "uv",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "uv referenced in code/link context in shaders/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "shaders",
+   "rel": "touches",
+   "dst": "artifact:smiles",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "Small-molecule structure named in shaders/SKILL.md",
+   "status": "accepted"
+  },
+  {
    "src": "shap",
    "rel": "in_domain",
    "dst": "domain:ml-ai",
@@ -172743,6 +172846,15 @@
   {
    "src": "three-webgl-game",
    "rel": "references",
+   "dst": "shaders",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "shaders named in three-webgl-game/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "three-webgl-game",
+   "rel": "references",
    "dst": "vite",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -172819,6 +172931,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "threejs-data-visualization named in scrollytelling-and-parallax-data-visualization/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "threejs-data-visualization",
+   "rel": "references",
+   "dst": "shaders",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "shaders named in threejs-data-visualization/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -179007,6 +179128,15 @@
   {
    "src": "typescript-data-visualization-engineering",
    "rel": "references",
+   "dst": "shaders",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "shaders named in typescript-data-visualization-engineering/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "typescript-data-visualization-engineering",
+   "rel": "references",
    "dst": "testing-data-visualizations",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -181117,6 +181247,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "uv referenced in code/link context in scvelo/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "uv",
+   "rel": "references",
+   "dst": "shaders",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "uv referenced in code/link context in shaders/SKILL.md",
    "status": "accepted"
   },
   {

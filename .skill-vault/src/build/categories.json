@@ -1297,6 +1297,7 @@
         "physical-ai-infrastructure-setup-and-resilient-scaling",
         "physical-ai-neural-reconstruction",
         "react-three-fiber-game",
+        "shaders",
         "sprite-pipeline",
         "three-webgl-game",
         "web-3d-asset-pipeline",

@@ -14,7 +14,7 @@ created: 2026-08-09
 
 **Related maps:** [Web Automation, Frontend & Design](web-automation-frontend.md) | [Mobile & Native App Development](mobile-native-dev.md) | [Imaging, Microscopy & Biosignals](imaging-signals.md)
 
-## Skills (14)
+## Skills (15)
 
 - [game-playtest](../notes/game-development/game-playtest.md) — Run browser-game playtests and frontend QA
 - [game-studio](../notes/game-development/game-studio.md) — Route early browser-game work. Use when the user needs stack selection and workflow planning across design, implementation, assets, and playtesting before moving to a specialist skill
@@ -26,6 +26,7 @@ created: 2026-08-09
 - [physical-ai-infrastructure-setup-and-resilient-scaling](../notes/game-development/physical-ai-infrastructure-setup-and-resilient-scaling.md) — Use when the user wants to set up, scale, validate, or harden NVIDIA physical AI infrastructure for synthetic data generation workflows across local MicroK8s or Azure AKS, including...
 - [physical-ai-neural-reconstruction](../notes/game-development/physical-ai-neural-reconstruction.md) — Router for NVIDIA NuRec/NRE: USDZ rendering, NCore conversion, 3DGS, gRPC sensor sim, PhysicalAI HF datasets
 - [react-three-fiber-game](../notes/game-development/react-three-fiber-game.md) — Build React-hosted 3D browser games with React Three Fiber
+- [shaders](../notes/game-development/shaders.md) — Use when writing, debugging, porting, or optimizing a GPU shader (fragment, vertex, or compute
 - [sprite-pipeline](../notes/game-development/sprite-pipeline.md) — Generate and normalize 2D sprite animations
 - [three-webgl-game](../notes/game-development/three-webgl-game.md) — Implement browser-game runtimes with plain Three.js
 - [web-3d-asset-pipeline](../notes/game-development/web-3d-asset-pipeline.md) — Prepare and optimize browser-game 3D assets
