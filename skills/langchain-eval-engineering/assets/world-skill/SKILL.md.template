@@ -1,11 +1,11 @@
 ---
 name: {{PROJECT_ID}}-world
-description: Use with eval-engineering when generating Task Specs or building evaluation Tasks for {{PROJECT_NAME}}. Contains reusable project-specific knowledge, procedures, scripts, assets, and examples.
+description: Use with langchain-eval-engineering when generating Task Specs or building evaluation Tasks for {{PROJECT_NAME}}. Contains reusable project-specific knowledge, procedures, scripts, assets, and examples.
 ---
 
 # {{PROJECT_NAME}} World Knowledge
 
-Read `$eval-engineering` first. Use its broad references and examples as
+Read `$langchain-eval-engineering` first. Use its broad references and examples as
 guidance. Use this skill for reusable knowledge about how that guidance applies
 to this project.
 

@@ -40,7 +40,6 @@ created: 2026-06-13
 - [deepagents-typescript-quickstart](../notes/ml-ai/deepagents-typescript-quickstart.md) — Scaffold a minimal local Deep Agent in TypeScript by following the official quickstart, using provider-native web search instead of Tavily
 - [dspy](../notes/ml-ai/dspy.md) — DSPy declarative framework for automatic prompt optimization treating prompts as code with systematic evaluation and compilers
 - [ecosystem-primer](../notes/ml-ai/ecosystem-primer.md) — Use first for any LangChain / LangGraph / Deep Agents agent building project before consulting other skills or writing any agent code
-- [eval-engineering](../notes/ml-ai/eval-engineering.md) — Inspect an agent repository and optional traces, interview the user, write reviewed Task Specs, build and audit Harbor tasks, and bootstrap reusable project World Knowledge Skills
 - [gradio](../notes/ml-ai/gradio.md) — Building ML demos and web UIs in Python with Gradio 6 — gr.Interface for wrapping a function, gr.Blocks for custom layouts with event listeners, gr.ChatInterface for LLM chat...
 - [hugging-science](../notes/ml-ai/hugging-science.md) — Discovers and evaluates scientific datasets, models, methodology posts, and Spaces through the Hugging Science catalog
 - [huggingface-community-evals](../notes/ml-ai/huggingface-community-evals.md) — Run evaluations for Hugging Face Hub models using inspect-ai and lighteval on local hardware
@@ -55,7 +54,9 @@ created: 2026-06-13
 - [inspect-ai](../notes/ml-ai/inspect-ai.md) — Write, run and diagnose local LLM evaluations with Inspect AI using tasks, datasets, solvers, scorers and saved eval logs
 - [jax-best-practices](../notes/ml-ai/jax-best-practices.md) — Expert in JAX for high-performance numerical computing and machine learning
 - [langchain-dependencies](../notes/ml-ai/langchain-dependencies.md) — Use when setting up a new project or when asked about package versions, installation, or dependency management for LangChain, LangGraph, LangSmith, or Deep Agents
+- [langchain-eval-engineering](../notes/ml-ai/langchain-eval-engineering.md) — Inspect an agent repository and optional traces, interview the user, write reviewed Task Specs, build and audit Harbor tasks, and bootstrap reusable project World Knowledge Skills
 - [langchain-fundamentals](../notes/ml-ai/langchain-fundamentals.md) — Create LangChain agents with create_agent, define tools, and use middleware for human-in-the-loop and error handling
+- [langchain-managed-deep-agents](../notes/ml-ai/langchain-managed-deep-agents.md) — Use when building, configuring, testing, migrating to, or deploying a LangSmith Managed Agent (called Managed Deep Agents in earlier docs) with the mda CLI (Python or TypeScript), or...
 - [langchain-middleware](../notes/ml-ai/langchain-middleware.md) — Use when you need human-in-the-loop approval, custom middleware, or structured output
 - [langchain-python-quickstart](../notes/ml-ai/langchain-python-quickstart.md) — Scaffold a minimal local LangChain agent in Python by following the official quickstart
 - [langchain-rag](../notes/ml-ai/langchain-rag.md) — Use when building ANY retrieval-augmented generation (RAG) system
@@ -70,7 +71,6 @@ created: 2026-06-13
 - [langsmith-online-eval-engineering](../notes/ml-ai/langsmith-online-eval-engineering.md) — Iteratively inspect traces, interview the user, and create LangSmith online evaluators one at a time
 - [llama-cpp](../notes/ml-ai/llama-cpp.md) — Run GGUF language and embedding models locally with llama.cpp
 - [llamaindex-development](../notes/ml-ai/llamaindex-development.md) — Expert guidance for LlamaIndex development including RAG applications, vector stores, document processing, query engines, and building production AI applications
-- [managed-deep-agents](../notes/ml-ai/managed-deep-agents.md) — Use when building, testing, or deploying Managed Deep Agents in LangSmith
 - [nemoclaw-user-get-started](../notes/ml-ai/nemoclaw-user-get-started.md) — Installs NemoClaw, launches a sandbox, and runs the first agent prompt
 - [openai-ads-conversions-setup](../notes/ml-ai/openai-ads-conversions-setup.md) — Guide Codex through instrumenting or extending repositories with OpenAI Ads Measurement Pixel and optional Conversions API (CAPI)
 - [openai-api-troubleshooting](../notes/ml-ai/openai-api-troubleshooting.md) — Use when an OpenAI API request fails and Codex needs to classify the likely cause, explain the next step, and route to the right follow-up

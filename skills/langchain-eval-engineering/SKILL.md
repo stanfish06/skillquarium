@@ -1,5 +1,5 @@
 ---
-name: eval-engineering
+name: langchain-eval-engineering
 description: Inspect an agent repository and optional traces, interview the user, write reviewed Task Specs, build and audit Harbor tasks, and bootstrap reusable project World Knowledge Skills. Use for agent evals, benchmark design, Task generation, controlled Environments, synthetic data, Verifiers, Harbor runs, calibration, or continuous benchmark maintenance.
 ---
 
@@ -15,7 +15,9 @@ description: Inspect an agent repository and optional traces, interview the user
 - Draft the Task Spec and World Skill together. Show both to the user, keep exact
   Task truth only in `Task.md`, and refine both until the user approves them.
 - Implement the approved Task, validate its Environment and Verifier, run the
-  real Harness, inspect the full evidence, and fix only non-agent failures.
+  real Harness, and inspect the full evidence. Fix the Task or Verifier when
+  the eval does not measure the intended behavior, and update the agent when
+  the eval exposes a real product failure.
 - Reconcile the World Skill with what the run proved, then repeat this flow for
   the next Task.
 
@@ -124,9 +126,13 @@ design.
 
 Copy [the Task template](assets/task/Task.md.template) to
 `evals/<suite>/tasks/<task-id>/Task.md`. Put all Task-specific design in this
-one file. At the same time, create or update the project World Skill by
-following [World knowledge](references/world-knowledge.md). Determine the
-project skill location supported by the active agent and repository.
+one file. In a Managed Agents project, where `mda evals init` created
+`evals/harbor-job.json`, use the layout it set up instead: each Task is a
+direct child of `evals/`, so the Task Spec is `evals/<task-id>/Task.md`. Read
+the "Evaluate Managed Agents" docs and [Harbor](references/harbor.md)
+before you choose paths. At the same time, create or update the project World
+Skill by following [World knowledge](references/world-knowledge.md). Determine
+the project skill location supported by the active agent and repository.
 `.agents/skills/<project>-world/SKILL.md` and
 `.claude/skills/<project>-world/SKILL.md` are common landing spots. Follow an
 established project convention when one exists. Otherwise, explain the proposed

@@ -11123,15 +11123,6 @@
       "installedAt": "2026-08-23T17:21:03.796Z",
       "updatedAt": "2026-08-23T17:21:03.796Z"
     },
-    "eval-engineering": {
-      "source": "langchain-ai/langchain-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/langchain-ai/langchain-skills.git",
-      "skillPath": "config/skills/eval-engineering/SKILL.md",
-      "skillFolderHash": "171e0b69b291d65553bdcb89f59f085e22770e09",
-      "installedAt": "2026-08-23T17:21:03.801Z",
-      "updatedAt": "2026-08-23T17:21:03.801Z"
-    },
     "langchain-dependencies": {
       "source": "langchain-ai/langchain-skills",
       "sourceType": "github",
@@ -11248,15 +11239,6 @@
       "skillFolderHash": "3cb006a828f54ab33e56ecfb839a5242aad1f863",
       "installedAt": "2026-08-23T17:21:03.861Z",
       "updatedAt": "2026-08-23T17:21:03.861Z"
-    },
-    "managed-deep-agents": {
-      "source": "langchain-ai/langchain-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/langchain-ai/langchain-skills.git",
-      "skillPath": "config/skills/managed-deep-agents/SKILL.md",
-      "skillFolderHash": "101612cffb63dfb42192bc044a736ccfbec84291",
-      "installedAt": "2026-08-23T17:21:03.865Z",
-      "updatedAt": "2026-11-13T14:32:49.470Z"
     },
     "quarto-authoring": {
       "source": "posit-dev/skills",
@@ -13151,6 +13133,24 @@
       "skillFolderHash": "894d12c1daa6ce564fb8a086e26a3d77e42c9acc",
       "installedAt": "2026-12-07T14:54:05.878Z",
       "updatedAt": "2026-12-07T14:54:05.878Z"
+    },
+    "langchain-eval-engineering": {
+      "source": "langchain-ai/langchain-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/langchain-ai/langchain-skills.git",
+      "skillPath": "skills/langchain-eval-engineering/SKILL.md",
+      "skillFolderHash": "2920c6d1fa240fd9b995b77725260d8eee8a659d",
+      "installedAt": "2026-12-12T16:03:05.041Z",
+      "updatedAt": "2026-12-12T16:03:05.041Z"
+    },
+    "langchain-managed-deep-agents": {
+      "source": "langchain-ai/langchain-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/langchain-ai/langchain-skills.git",
+      "skillPath": "skills/langchain-managed-deep-agents/SKILL.md",
+      "skillFolderHash": "d255f9121740e8c279673809fb7c9d95bc78204d",
+      "installedAt": "2026-12-12T16:03:05.047Z",
+      "updatedAt": "2026-12-12T16:03:05.047Z"
     }
   },
   "dismissed": {

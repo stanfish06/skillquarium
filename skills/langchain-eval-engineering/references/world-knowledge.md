@@ -58,7 +58,7 @@ it.
 
 ## Learn from broad guidance
 
-Read the relevant `eval-engineering` references before creating or updating
+Read the relevant `langchain-eval-engineering` references before creating or updating
 World knowledge. Ask what project-specific answer was required to apply the
 broad method.
 
@@ -108,7 +108,7 @@ Keep these in the collocated `Task.md` instead:
 - one-off setup or workaround; and
 - a decision that has no likely use outside that Task.
 
-Do not add generic guidance already clear in `eval-engineering`, unsupported
+Do not add generic guidance already clear in `langchain-eval-engineering`, unsupported
 guesses, large copied documents without routing, or unrun scripts.
 
 ## Bootstrap with the first Task
@@ -169,11 +169,11 @@ must help an agent create, build, or check a Task.
 
 The project skill can say:
 
-> Read `$eval-engineering` first. Use its broad references and examples as
+> Read `$langchain-eval-engineering` first. Use its broad references and examples as
 > guidance. Use this skill for reusable knowledge about how that guidance
 > applies to this project.
 
-Do not link to internal `eval-engineering` file paths from the project skill.
+Do not link to internal `langchain-eval-engineering` file paths from the project skill.
 The general skill owns its own routing and can reorganize without breaking
 project skills.
 
