@@ -105,9 +105,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/K-Dense-AI/scientific-agent-skills.git",
       "skillPath": "skills/cellxgene-census/SKILL.md",
-      "skillFolderHash": "bf3b2dcf74f7d130ed59b3967ddc44c9bfb856e0",
+      "skillFolderHash": "d990c5ef2bfe956ca30872e060872e0ed7c81263",
       "installedAt": "2026-05-20T16:00:52.593Z",
-      "updatedAt": "2026-05-20T16:00:52.593Z"
+      "updatedAt": "2026-12-12T15:48:00.063Z"
     },
     "cirq": {
       "source": "K-Dense-AI/scientific-agent-skills",
@@ -186,9 +186,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/K-Dense-AI/scientific-agent-skills.git",
       "skillPath": "skills/datamol/SKILL.md",
-      "skillFolderHash": "e896082a34bc53682523576bf6f1044d7ef386f4",
+      "skillFolderHash": "6154b4d9e1c6ae8e390132a54b71d666ef8cf78e",
       "installedAt": "2026-05-20T16:00:52.595Z",
-      "updatedAt": "2026-05-20T16:00:52.595Z"
+      "updatedAt": "2026-12-12T15:48:18.237Z"
     },
     "deepchem": {
       "source": "K-Dense-AI/scientific-agent-skills",
@@ -258,9 +258,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/K-Dense-AI/scientific-agent-skills.git",
       "skillPath": "skills/esm/SKILL.md",
-      "skillFolderHash": "4e7f996530f86b9b07cc534c9284db9413089996",
+      "skillFolderHash": "a161e5a2591b95679f6b4c1db8aa998f8437b934",
       "installedAt": "2026-05-20T16:00:52.599Z",
-      "updatedAt": "2026-05-20T16:00:52.599Z"
+      "updatedAt": "2026-12-12T15:48:35.934Z"
     },
     "etetoolkit": {
       "source": "K-Dense-AI/scientific-agent-skills",
@@ -438,9 +438,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/K-Dense-AI/scientific-agent-skills.git",
       "skillPath": "skills/infographics/SKILL.md",
-      "skillFolderHash": "d96e7924f798687a2e34d7210273745a805a79df",
+      "skillFolderHash": "a80e8e2d7c9db4faa4a97cefbaf8654ff177e9fc",
       "installedAt": "2026-05-20T16:00:52.608Z",
-      "updatedAt": "2026-05-20T16:00:52.608Z"
+      "updatedAt": "2026-12-12T15:48:55.320Z"
     },
     "iso-13485-certification": {
       "source": "K-Dense-AI/scientific-agent-skills",
@@ -465,9 +465,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/K-Dense-AI/scientific-agent-skills.git",
       "skillPath": "skills/lamindb/SKILL.md",
-      "skillFolderHash": "0ca75cead3a37beb86f76af504ce472c7242244a",
+      "skillFolderHash": "9c3aed40f7ed0e3f62c98d5e9e3458a319119a30",
       "installedAt": "2026-05-20T16:00:52.609Z",
-      "updatedAt": "2026-05-20T16:00:52.609Z"
+      "updatedAt": "2026-12-12T15:49:12.437Z"
     },
     "latchbio-integration": {
       "source": "K-Dense-AI/scientific-agent-skills",
@@ -555,9 +555,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/K-Dense-AI/scientific-agent-skills.git",
       "skillPath": "skills/medchem/SKILL.md",
-      "skillFolderHash": "77331c8b8eec055d718da5bf47efcfdc6f261fb2",
+      "skillFolderHash": "dac63274f9dcd22018425cdf3bb6d94577bc9e18",
       "installedAt": "2026-05-20T16:00:52.612Z",
-      "updatedAt": "2026-05-20T16:00:52.612Z"
+      "updatedAt": "2026-12-12T15:49:29.467Z"
     },
     "modal": {
       "source": "K-Dense-AI/scientific-agent-skills",
@@ -582,9 +582,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/K-Dense-AI/scientific-agent-skills.git",
       "skillPath": "skills/molfeat/SKILL.md",
-      "skillFolderHash": "184a07a8fcbac150d6e304d1b7ef9f0c4e6a0f85",
+      "skillFolderHash": "a4e302b684a9038f11a8ac18170b82284495630a",
       "installedAt": "2026-05-20T16:00:52.613Z",
-      "updatedAt": "2026-05-20T16:00:52.613Z"
+      "updatedAt": "2026-12-12T15:49:46.005Z"
     },
     "networkx": {
       "source": "K-Dense-AI/scientific-agent-skills",
@@ -960,9 +960,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/K-Dense-AI/scientific-agent-skills.git",
       "skillPath": "skills/scholar-evaluation/SKILL.md",
-      "skillFolderHash": "7826eac9838a355614f390b70eb059a1cf8a1a67",
+      "skillFolderHash": "00b4700b074bb28147b24bf6c8ea18ebc043dff4",
       "installedAt": "2026-05-20T16:00:52.630Z",
-      "updatedAt": "2026-05-20T16:00:52.630Z"
+      "updatedAt": "2026-12-12T15:50:03.521Z"
     },
     "scientific-brainstorming": {
       "source": "K-Dense-AI/scientific-agent-skills",
@@ -987,18 +987,18 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/K-Dense-AI/scientific-agent-skills.git",
       "skillPath": "skills/scientific-schematics/SKILL.md",
-      "skillFolderHash": "018561c4ed94f279d2da5127b6a65e4eedfc7657",
+      "skillFolderHash": "3d8fc9ae59255cb576721698a0e88fe82d672596",
       "installedAt": "2026-05-20T16:00:52.631Z",
-      "updatedAt": "2026-05-20T16:00:52.631Z"
+      "updatedAt": "2026-12-12T15:50:56.074Z"
     },
     "scientific-slides": {
       "source": "K-Dense-AI/scientific-agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/K-Dense-AI/scientific-agent-skills.git",
       "skillPath": "skills/scientific-slides/SKILL.md",
-      "skillFolderHash": "274e1b8a8f3f91b18b161e66671c969744421915",
+      "skillFolderHash": "f869d3ccf27fa9ea3aba731ec58ff70a23c074c4",
       "installedAt": "2026-05-20T16:00:52.631Z",
-      "updatedAt": "2026-05-20T16:00:52.631Z"
+      "updatedAt": "2026-12-12T15:51:47.460Z"
     },
     "scientific-visualization": {
       "source": "K-Dense-AI/scientific-agent-skills",

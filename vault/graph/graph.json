@@ -4,31 +4,31 @@
   "skills": 2288,
   "expert_profiles": 503,
   "nodes": 2361,
-  "edges": 17212,
+  "edges": 17194,
   "generic_names_blocked": 32,
-  "tier1_edges": 5105,
-  "tier2_edges": 806,
-  "alias_edges": 4808,
+  "tier1_edges": 5095,
+  "tier2_edges": 805,
+  "alias_edges": 4801,
   "discipline_edges": 599,
   "ambiguous_aliases": 38,
-  "artifact_edges": 546,
+  "artifact_edges": 548,
   "asserted_edges": 0,
   "recipes": 7,
   "observations": 0,
-  "mean_skill_degree": 5.97,
+  "mean_skill_degree": 5.96,
   "median_skill_degree": 4,
-  "orphan_count": 121,
-  "orphan_rate": 0.0529,
+  "orphan_count": 122,
+  "orphan_rate": 0.0533,
   "by_provenance": {
-   "EXTRACTED": 16426,
+   "EXTRACTED": 16408,
    "ASSERTED": 668,
    "INFERRED": 118
   },
   "by_relation": {
    "in_domain": 2288,
-   "references": 13592,
+   "references": 13572,
    "in_discipline": 599,
-   "touches": 546,
+   "touches": 548,
    "has_step": 69,
    "co_occurs_with": 96,
    "chains_to": 22
@@ -4282,7 +4282,7 @@
    "id": "cellxgene-census",
    "type": "Skill",
    "label": "cellxgene-census",
-   "description": "Query the CZ CELLxGENE Census programmatically for versioned public single-cell and spatial transcriptomics data. Use when you need population-scale cell metadata, gene expression slices, Census summary counts, source H5AD URIs/downloads, embeddings, spatial Census data, or reference atlas comparisons across organisms, tissues, diseases, assays, and cell types. For analyzing your own local single-cell data use scanpy, anndata, or scvi-tools.",
+   "description": "Queries the CZ CELLxGENE Census programmatically for versioned public single-cell and spatial transcriptomics data. Use when you need population-scale cell metadata, gene expression slices, Census summary counts, source H5AD URIs/downloads, embeddings, spatial Census data, or reference atlas comparisons across organisms, tissues, diseases, assays, and cell types. For analyzing your own local single-cell data use scanpy, anndata, or scvi-tools.",
    "source": "skills/cellxgene-census/SKILL.md",
    "aliases": [
     "cellxgene",
@@ -10509,7 +10509,7 @@
    "id": "esm",
    "type": "Skill",
    "label": "esm",
-   "description": "Use when working directly with the `esm` Python SDK, ESM3 or ESMC model IDs, Forge/Biohub inference clients, or ESMFold2 folding workflows.",
+   "description": "Uses the Biohub esm Python SDK for ESM3 protein generation, ESMC embeddings, and ESMFold2 all-atom folding. Applies to local model inference and Biohub hosted clients, including former Forge workflows; distinguishes the separate legacy fair-esm distribution.",
    "source": "skills/esm/SKILL.md",
    "aliases": [
     "esm3",
@@ -14990,7 +14990,7 @@
    "id": "infographics",
    "type": "Skill",
    "label": "infographics",
-   "description": "Create professional infographics using Nano Banana Pro AI with smart iterative refinement. Uses Gemini 3 Pro for quality review. Integrates research-lookup and web search for accurate data. Supports 10 infographic types, 8 industry styles, and colorblind-safe palettes.",
+   "description": "Creates and reviews infographics with Nano Banana 2 via OpenRouter. Use for statistical summaries, timelines, comparisons, processes, and visual explanations with supplied data or optional Sonar research. Supports ten layouts, eight style presets, reference images, and accessible palette starting points.",
    "source": "skills/infographics/SKILL.md",
    "aliases": [],
    "uses": 0,
@@ -15816,7 +15816,7 @@
    "id": "lamindb",
    "type": "Skill",
    "label": "lamindb",
-   "description": "Use when working with LaminDB, the open-source lineage-native lakehouse for biological datasets and models. Covers setup, artifact registration, query/search, lineage tracking, validation, ontology-backed annotation with Bionty, collections, branches, storage, and workflow integrations.",
+   "description": "Manages biological datasets and models with LaminDB, including artifact registration, lineage tracking, schema validation, Bionty ontology annotation, query/search, collections, branches, storage, and workflow integrations. Use for reproducible biological data curation or a LaminDB lakehouse.",
    "source": "skills/lamindb/SKILL.md",
    "aliases": [],
    "uses": 0,
@@ -18141,9 +18141,14 @@
    "id": "medchem",
    "type": "Skill",
    "label": "medchem",
-   "description": "Medicinal chemistry filters for compound triage. Apply drug-likeness rules (Lipinski, Veber, CNS), structural alert catalogs (PAINS, NIBR, ChEMBL), complexity metrics, and the medchem query language for library filtering.",
+   "description": "Applies medicinal chemistry filters for compound triage, using drug-likeness rules (Lipinski, Veber, CNS), structural alert catalogs (PAINS, NIBR, ChEMBL), complexity metrics, and the medchem query language for library filtering.",
    "source": "skills/medchem/SKILL.md",
-   "aliases": [],
+   "aliases": [
+    "lipinski",
+    "nibr",
+    "pains",
+    "veber"
+   ],
    "uses": 0,
    "successes": 0,
    "success_rate": null,
@@ -19210,7 +19215,7 @@
    "id": "molfeat",
    "type": "Skill",
    "label": "molfeat",
-   "description": "Molecular featurization for ML (100+ featurizers). ECFP, MACCS, descriptors, pretrained models (ChemBERTa), convert SMILES to features, for QSAR and molecular ML.",
+   "description": "Featurizes small molecules with Molfeat for QSAR/QSPR, chemical similarity, virtual screening, and molecular ML. Covers ECFP/MACCS fingerprints, RDKit descriptors, pharmacophores, pretrained embeddings, configuration persistence, and molecule-to-label alignment.",
    "source": "skills/molfeat/SKILL.md",
    "aliases": [],
    "uses": 0,
@@ -27501,7 +27506,7 @@
    "id": "scholar-evaluation",
    "type": "Skill",
    "label": "scholar-evaluation",
-   "description": "Systematically evaluate scholarly work using the ScholarEval framework, providing structured assessment across research quality dimensions including problem formulation, methodology, analysis, and writing with quantitative scoring and actionable feedback.",
+   "description": "Provides qualitative-first, evidence-traceable developmental review of scholarly works and audit low-stakes research-assessment rubrics with optional local quality controls. Never use for ranking people or consequential decisions.",
    "source": "skills/scholar-evaluation/SKILL.md",
    "aliases": [
     "scholar evaluation"
@@ -27561,7 +27566,7 @@
    "id": "scientific-schematics",
    "type": "Skill",
    "label": "scientific-schematics",
-   "description": "Create publication-quality scientific diagrams using Nano Banana 2 AI with smart iterative refinement. Uses Gemini 3.1 Pro Preview for quality review. Only regenerates if quality is below threshold for your document type. Specialized in neural network architectures, system diagrams, flowcharts, biological pathways, and complex scientific visualizations.",
+   "description": "Generates scientific diagram drafts using Nano Banana 2 AI with smart iterative refinement. Uses Gemini 3.7 Flash for quality review. Refines when the review requests improvement, with at most two generations. Specialized in neural network architectures, system diagrams, flowcharts, biological pathways, and complex scientific visualizations.",
    "source": "skills/scientific-schematics/SKILL.md",
    "aliases": [
     "scientific schematics"
@@ -27576,7 +27581,7 @@
    "id": "scientific-slides",
    "type": "Skill",
    "label": "scientific-slides",
-   "description": "Build slide decks and presentations for research talks. Use this for making PowerPoint slides, conference presentations, seminar talks, research presentations, thesis defense slides, or any scientific talk. Provides slide structure, design templates, timing guidance, and visual validation. Works with PowerPoint and LaTeX Beamer.",
+   "description": "Builds slide decks and presentations for research talks. Used for making PowerPoint slides, conference presentations, seminar talks, research presentations, thesis defense slides, or any scientific talk. Provides slide structure, design templates, timing guidance, and visual validation. Works with PowerPoint and LaTeX Beamer.",
    "source": "skills/scientific-slides/SKILL.md",
    "aliases": [
     "scientific slides"
@@ -52421,28 +52426,10 @@
   {
    "src": "cellxgene-census",
    "rel": "references",
-   "dst": "filter-syntax",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "filter-syntax named in cellxgene-census/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "cellxgene-census",
-   "rel": "references",
    "dst": "gget",
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "curated alias of cellxgene-census appears in gget/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "cellxgene-census",
-   "rel": "references",
-   "dst": "lamindb",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of cellxgene-census appears in lamindb/SKILL.md",
    "status": "accepted"
   },
   {
@@ -52492,29 +52479,11 @@
   },
   {
    "src": "cellxgene-census",
-   "rel": "references",
-   "dst": "spatialdata-squidpy",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of spatialdata-squidpy appears in cellxgene-census/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "cellxgene-census",
    "rel": "touches",
    "dst": "artifact:h5ad",
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "AnnData / .h5ad named in cellxgene-census/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "cellxgene-census",
-   "rel": "touches",
-   "dst": "artifact:sumstats",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "GWAS summary statistics named in cellxgene-census/SKILL.md",
    "status": "accepted"
   },
   {
@@ -53087,6 +53056,15 @@
   {
    "src": "chemical-biologist",
    "rel": "references",
+   "dst": "medchem",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of medchem appears in chemical-biologist/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "chemical-biologist",
+   "rel": "references",
    "dst": "proteomics",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -53289,6 +53267,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "curated alias of diffdock appears in cheminformatician/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "cheminformatician",
+   "rel": "references",
+   "dst": "medchem",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of medchem appears in cheminformatician/SKILL.md",
    "status": "accepted"
   },
   {
@@ -54000,6 +53987,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "chunk named in llamaindex-development/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "chunk",
+   "rel": "references",
+   "dst": "molfeat",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "chunk named in molfeat/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -56934,15 +56930,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "curated alias of cloudflare appears in jax-best-practices/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "cloudflare",
-   "rel": "references",
-   "dst": "lamindb",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "cloudflare named in lamindb/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -66803,28 +66790,10 @@
   {
    "src": "datamol",
    "rel": "references",
-   "dst": "firecrawl-parse",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of firecrawl-parse appears in datamol/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "datamol",
-   "rel": "references",
-   "dst": "matplotlib",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "matplotlib referenced in code/link context in datamol/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "datamol",
-   "rel": "references",
    "dst": "medchem",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "medchem named in datamol/SKILL.md body",
+   "justification": "datamol named in medchem/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -66843,15 +66812,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "rdkit named in datamol/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "datamol",
-   "rel": "references",
-   "dst": "xlsx",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "xlsx named in datamol/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -75686,15 +75646,6 @@
   {
    "src": "embl-ebi-ols",
    "rel": "references",
-   "dst": "lamindb",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of embl-ebi-ols appears in lamindb/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "embl-ebi-ols",
-   "rel": "references",
    "dst": "ontology-term-resolution",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -78512,15 +78463,6 @@
   {
    "src": "esm",
    "rel": "references",
-   "dst": "optimize-for-gpu",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of optimize-for-gpu appears in esm/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "esm",
-   "rel": "references",
    "dst": "prisma-upgrade-v7",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -78560,7 +78502,7 @@
    "dst": "transformers",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "esm named in transformers/SKILL.md body",
+   "justification": "transformers named in esm/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -78579,6 +78521,24 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "esm named in vite/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "esm",
+   "rel": "touches",
+   "dst": "artifact:fasta",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "FASTA sequences named in esm/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "esm",
+   "rel": "touches",
+   "dst": "artifact:msa",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "Multiple sequence alignment named in esm/SKILL.md",
    "status": "accepted"
   },
   {
@@ -80951,15 +80911,6 @@
   {
    "src": "filter-syntax",
    "rel": "references",
-   "dst": "cellxgene-census",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "filter-syntax named in cellxgene-census/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "filter-syntax",
-   "rel": "references",
    "dst": "migrate-xunit-to-xunit-v3",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -82143,15 +82094,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "curated alias of firecrawl-parse appears in comp-sheet/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "firecrawl-parse",
-   "rel": "references",
-   "dst": "datamol",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of firecrawl-parse appears in datamol/SKILL.md",
    "status": "accepted"
   },
   {
@@ -86355,6 +86297,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "genmol-nim named in drug-discovery-pipeline/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "genmol-nim",
+   "rel": "references",
+   "dst": "medchem",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of medchem appears in genmol-nim/SKILL.md",
    "status": "accepted"
   },
   {
@@ -93434,15 +93385,6 @@
   {
    "src": "hf-cli",
    "rel": "references",
-   "dst": "lamindb",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of hf-cli appears in lamindb/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "hf-cli",
-   "rel": "references",
    "dst": "langchain-dependencies",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -93456,6 +93398,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "curated alias of hf-cli appears in llama-cpp/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "hf-cli",
+   "rel": "references",
+   "dst": "molfeat",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of hf-cli appears in molfeat/SKILL.md",
    "status": "accepted"
   },
   {
@@ -94311,15 +94262,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "curated alias of hf-cli appears in huggingface-datasets/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "huggingface-datasets",
-   "rel": "references",
-   "dst": "lamindb",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "huggingface-datasets named in lamindb/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -96759,15 +96701,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "infographics named in nature-figure/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "infographics",
-   "rel": "references",
-   "dst": "research-lookup",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "research-lookup named in infographics/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -99887,73 +99820,10 @@
   {
    "src": "lamindb",
    "rel": "references",
-   "dst": "cellxgene-census",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of cellxgene-census appears in lamindb/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "lamindb",
-   "rel": "references",
-   "dst": "cloudflare",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "cloudflare named in lamindb/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "lamindb",
-   "rel": "references",
-   "dst": "embl-ebi-ols",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of embl-ebi-ols appears in lamindb/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "lamindb",
-   "rel": "references",
-   "dst": "hf-cli",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of hf-cli appears in lamindb/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "lamindb",
-   "rel": "references",
-   "dst": "huggingface-datasets",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "huggingface-datasets named in lamindb/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "lamindb",
-   "rel": "references",
    "dst": "nextflow",
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "nextflow named in lamindb/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "lamindb",
-   "rel": "references",
-   "dst": "scvi-tools",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "scvi-tools named in lamindb/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "lamindb",
-   "rel": "references",
-   "dst": "spatialdata-squidpy",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of spatialdata-squidpy appears in lamindb/SKILL.md",
    "status": "accepted"
   },
   {
@@ -99968,19 +99838,19 @@
   {
    "src": "lamindb",
    "rel": "touches",
-   "dst": "artifact:ehr",
+   "dst": "artifact:h5ad",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "Electronic health record named in lamindb/SKILL.md",
+   "justification": "AnnData / .h5ad named in lamindb/SKILL.md",
    "status": "accepted"
   },
   {
    "src": "lamindb",
    "rel": "touches",
-   "dst": "artifact:h5ad",
+   "dst": "artifact:manuscript",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "AnnData / .h5ad named in lamindb/SKILL.md",
+   "justification": "Manuscript named in lamindb/SKILL.md",
    "status": "accepted"
   },
   {
@@ -102402,15 +102272,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "literature-review named in research-lookup/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "literature-review",
-   "rel": "references",
-   "dst": "scholar-evaluation",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "literature-review named in scholar-evaluation/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -108824,15 +108685,6 @@
   {
    "src": "matplotlib",
    "rel": "references",
-   "dst": "datamol",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "matplotlib referenced in code/link context in datamol/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "matplotlib",
-   "rel": "references",
    "dst": "differential-expression",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -109697,10 +109549,55 @@
   {
    "src": "medchem",
    "rel": "references",
+   "dst": "chemical-biologist",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of medchem appears in chemical-biologist/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "medchem",
+   "rel": "references",
+   "dst": "cheminformatician",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of medchem appears in cheminformatician/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "medchem",
+   "rel": "references",
    "dst": "datamol",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "medchem named in datamol/SKILL.md body",
+   "justification": "datamol named in medchem/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "medchem",
+   "rel": "references",
+   "dst": "genmol-nim",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of medchem appears in genmol-nim/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "medchem",
+   "rel": "references",
+   "dst": "medicinal-chemist",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of medchem appears in medicinal-chemist/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "medchem",
+   "rel": "references",
+   "dst": "natural-products-chemist",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of medchem appears in natural-products-chemist/SKILL.md",
    "status": "accepted"
   },
   {
@@ -109980,6 +109877,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "curated alias of environmental-chemist appears in medicinal-chemist/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "medicinal-chemist",
+   "rel": "references",
+   "dst": "medchem",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of medchem appears in medicinal-chemist/SKILL.md",
    "status": "accepted"
   },
   {
@@ -113117,6 +113023,15 @@
   {
    "src": "modern-python",
    "rel": "references",
+   "dst": "molfeat",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "modern-python named in molfeat/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "modern-python",
+   "rel": "references",
    "dst": "pytest",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -113945,10 +113860,37 @@
   {
    "src": "molfeat",
    "rel": "references",
+   "dst": "chunk",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "chunk named in molfeat/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "molfeat",
+   "rel": "references",
    "dst": "datamol",
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "datamol named in molfeat/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "molfeat",
+   "rel": "references",
+   "dst": "hf-cli",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of hf-cli appears in molfeat/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "molfeat",
+   "rel": "references",
+   "dst": "modern-python",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "modern-python named in molfeat/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -113972,19 +113914,19 @@
   {
    "src": "molfeat",
    "rel": "references",
-   "dst": "torch-geometric",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "torch-geometric named in molfeat/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "molfeat",
-   "rel": "references",
    "dst": "transformers",
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "transformers named in molfeat/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "molfeat",
+   "rel": "touches",
+   "dst": "artifact:parquet",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "Columnar table named in molfeat/SKILL.md",
    "status": "accepted"
   },
   {
@@ -115371,6 +115313,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "curated alias of mass-spectrometrist appears in natural-products-chemist/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "natural-products-chemist",
+   "rel": "references",
+   "dst": "medchem",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of medchem appears in natural-products-chemist/SKILL.md",
    "status": "accepted"
   },
   {
@@ -128030,15 +127981,6 @@
   {
    "src": "optimize-for-gpu",
    "rel": "references",
-   "dst": "esm",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of optimize-for-gpu appears in esm/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "optimize-for-gpu",
-   "rel": "references",
    "dst": "exploratory-data-analysis",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -129816,6 +129758,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "scientific-agents referenced in code/link context in palliative-care-researcher/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "palliative-care-researcher",
+   "rel": "references",
+   "dst": "scientific-schematics",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of palliative-care-researcher appears in scientific-schematics/SKILL.md",
    "status": "accepted"
   },
   {
@@ -131931,15 +131882,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "peer-review named in research-lookup/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "peer-review",
-   "rel": "references",
-   "dst": "scholar-evaluation",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "peer-review named in scholar-evaluation/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -136773,6 +136715,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "scientific-schematics named in pptx/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "pptx",
+   "rel": "references",
+   "dst": "scientific-slides",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "pptx named in scientific-slides/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -149306,15 +149257,6 @@
   {
    "src": "research-lookup",
    "rel": "references",
-   "dst": "infographics",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "research-lookup named in infographics/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "research-lookup",
-   "rel": "references",
    "dst": "literature-review",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -152901,33 +152843,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "domain from vault/notes layout",
-   "status": "accepted"
-  },
-  {
-   "src": "scholar-evaluation",
-   "rel": "references",
-   "dst": "literature-review",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "literature-review named in scholar-evaluation/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "scholar-evaluation",
-   "rel": "references",
-   "dst": "peer-review",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "peer-review named in scholar-evaluation/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "scholar-evaluation",
-   "rel": "references",
-   "dst": "scientific-schematics",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "scientific-schematics named in scholar-evaluation/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -157649,6 +157564,15 @@
   {
    "src": "scientific-schematics",
    "rel": "references",
+   "dst": "palliative-care-researcher",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of palliative-care-researcher appears in scientific-schematics/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "scientific-schematics",
+   "rel": "references",
    "dst": "paper-2-web",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -157685,37 +157609,10 @@
   {
    "src": "scientific-schematics",
    "rel": "references",
-   "dst": "scholar-evaluation",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "scientific-schematics named in scholar-evaluation/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "scientific-schematics",
-   "rel": "references",
    "dst": "scientific-critical-thinking",
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "scientific-schematics named in scientific-critical-thinking/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "scientific-schematics",
-   "rel": "references",
-   "dst": "scientific-visualization",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "scientific-visualization named in scientific-schematics/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "scientific-schematics",
-   "rel": "references",
-   "dst": "transformers",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "transformers named in scientific-schematics/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -157734,6 +157631,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "scientific-slides",
+   "rel": "references",
+   "dst": "pptx",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "pptx named in scientific-slides/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -157860,15 +157766,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "scientific-visualization named in plotly/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "scientific-visualization",
-   "rel": "references",
-   "dst": "scientific-schematics",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "scientific-visualization named in scientific-schematics/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -159570,15 +159467,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "scvi-tools named in harmonypy/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "scvi-tools",
-   "rel": "references",
-   "dst": "lamindb",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "scvi-tools named in lamindb/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -165587,28 +165475,10 @@
   {
    "src": "spatialdata-squidpy",
    "rel": "references",
-   "dst": "cellxgene-census",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of spatialdata-squidpy appears in cellxgene-census/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "spatialdata-squidpy",
-   "rel": "references",
    "dst": "dask",
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "dask named in spatialdata-squidpy/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "spatialdata-squidpy",
-   "rel": "references",
-   "dst": "lamindb",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of spatialdata-squidpy appears in lamindb/SKILL.md",
    "status": "accepted"
   },
   {
@@ -173921,15 +173791,6 @@
   {
    "src": "torch-geometric",
    "rel": "references",
-   "dst": "molfeat",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "torch-geometric named in molfeat/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "torch-geometric",
-   "rel": "references",
    "dst": "neo4j-snowflake-graph-analytics-skill",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -174284,7 +174145,7 @@
    "dst": "esm",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "esm named in transformers/SKILL.md body",
+   "justification": "transformers named in esm/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -174438,15 +174299,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "transformers named in reinforcement-learning-researcher/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "transformers",
-   "rel": "references",
-   "dst": "scientific-schematics",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "transformers named in scientific-schematics/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -187907,15 +187759,6 @@
   {
    "src": "xlsx",
    "rel": "references",
-   "dst": "datamol",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "xlsx named in datamol/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "xlsx",
-   "rel": "references",
    "dst": "document-quality-check",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -189828,6 +189671,7 @@
   "rivet-sdk",
   "rnacentral-skill",
   "running-dbt-commands",
+  "scholar-evaluation",
   "screenshot-cli",
   "setup-local-sdk",
   "shopify-hydrogen",

@@ -1,5 +1,11 @@
 ---
 title: medchem
+aliases:
+  - Lipinski
+  - Veber
+  - CNS
+  - PAINS
+  - NIBR
 tags:
   - skill
   - domain/drug-discovery-chem
@@ -12,7 +18,7 @@ created: 2026-06-09
 # medchem
 
 > [!info] What it does
-> Medicinal chemistry filters for compound triage. Apply drug-likeness rules (Lipinski, Veber, CNS), structural alert catalogs (PAINS, NIBR, ChEMBL), complexity metrics, and the medchem query language for library filtering.
+> Applies medicinal chemistry filters for compound triage, using drug-likeness rules (Lipinski, Veber, CNS), structural alert catalogs (PAINS, NIBR, ChEMBL), complexity metrics, and the medchem query language for library filtering.
 
 **Source:** [skills/medchem/SKILL.md](../../../skills/medchem/SKILL.md)  ·  **Domain:** [Drug Discovery, Cheminformatics & Structural Biology](../../maps/drug-discovery-chem.md)  ·  **Table:** [skills.base](../../skills.base)  ·  **Index:** [Skills Index](../../index.md)
 

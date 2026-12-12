@@ -2,8 +2,8 @@ import { describe, expect, test } from "bun:test";
 import { join } from "node:path";
 
 // The only Python left in the vault. It exercises the image-review failure path of
-// scripts that ship inside four skills (scientific-slides, scientific-schematics,
-// infographics, scholar-evaluation), so it stays Python and runs here as a subprocess.
+// scripts that ship inside three skills (scientific-slides, scientific-schematics,
+// infographics), so it stays Python and runs here as a subprocess.
 const SUITE_DIR = join(import.meta.dir, "python");
 const python3 = Bun.which("python3");
 

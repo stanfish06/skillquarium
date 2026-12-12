@@ -19,6 +19,7 @@ created: 2026-06-09
 ## Related skills
 
 - [datamol](../../notes/drug-discovery-chem/datamol.md) — Pythonic wrapper around RDKit with simplified interface and sensible defaults
+- [molfeat](../../notes/drug-discovery-chem/molfeat.md) — Featurizes small molecules with Molfeat for QSAR/QSPR, chemical similarity, virtual screening, and molecular ML
 - [nvmolkit-usage](../../notes/drug-discovery-chem/nvmolkit-usage.md) — Write code that calls the installed nvMolKit Python API for GPU-accelerated, batched RDKit-style operations - Morgan fingerprints, Tanimoto/cosine similarity, ETKDG conformer...
 
 %% ---8<--- personal notes below are preserved on re-run ---8<--- %%

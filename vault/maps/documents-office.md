@@ -19,7 +19,7 @@ created: 2026-06-13
 - [doc-coauthoring](../notes/documents-office/doc-coauthoring.md) — Guide users through a structured workflow for co-authoring documentation
 - [docx](../notes/documents-office/docx.md) — Document toolkit (.docx). Create/edit documents, tracked changes, comments, formatting preservation, text extraction, for professional document processing
 - [generate-image](../notes/documents-office/generate-image.md) — Generates or edits images with AI models through the OpenRouter Image API (Gemini, Seedream, Recraft, GPT-Image, Riverflow)
-- [infographics](../notes/documents-office/infographics.md) — Create professional infographics using Nano Banana Pro AI with smart iterative refinement
+- [infographics](../notes/documents-office/infographics.md) — Creates and reviews infographics with Nano Banana 2 via OpenRouter
 - [internal-comms](../notes/documents-office/internal-comms.md) — A set of resources to help me write all kinds of internal communications, using the formats that my company likes to use
 - [liteparse](../notes/documents-office/liteparse.md) — Local document and PDF parsing with spatial text and bounding boxes
 - [market-research-reports](../notes/documents-office/market-research-reports.md) — Builds evidence-traceable market research reports and assumption-driven market sizing or forecast scenarios

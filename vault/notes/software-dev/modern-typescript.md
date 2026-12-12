@@ -20,7 +20,7 @@ created: 2026-07-24
 
 ## Related skills
 
-- [esm](../../notes/drug-discovery-chem/esm.md) — Use when working directly with the `esm` Python SDK, ESM3 or ESMC model IDs, Forge/Biohub inference clients, or ESMFold2 folding workflows
+- [esm](../../notes/drug-discovery-chem/esm.md) — Uses the Biohub esm Python SDK for ESM3 protein generation, ESMC embeddings, and ESMFold2 all-atom folding
 
 %% ---8<--- personal notes below are preserved on re-run ---8<--- %%
 

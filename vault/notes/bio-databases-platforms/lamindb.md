@@ -12,13 +12,12 @@ created: 2026-06-09
 # lamindb
 
 > [!info] What it does
-> Use when working with LaminDB, the open-source lineage-native lakehouse for biological datasets and models. Covers setup, artifact registration, query/search, lineage tracking, validation, ontology-backed annotation with Bionty, collections, branches, storage, and workflow integrations.
+> Manages biological datasets and models with LaminDB, including artifact registration, lineage tracking, schema validation, Bionty ontology annotation, query/search, collections, branches, storage, and workflow integrations. Use for reproducible biological data curation or a LaminDB lakehouse.
 
 **Source:** [skills/lamindb/SKILL.md](../../../skills/lamindb/SKILL.md)  ·  **Domain:** [Bio Databases, Lab & Cloud Platforms](../../maps/bio-databases-platforms.md)  ·  **Table:** [skills.base](../../skills.base)  ·  **Index:** [Skills Index](../../index.md)
 
 ## Related skills
 
-- [setup](../../notes/vault-meta/setup.md) — Verify Daloopa MCP connection and show available skills
 - [validation](../../notes/software-dev/validation.md) — Use when Codex is already in the validation phase of a security scan or the user explicitly asks to determine whether one or more candidate security findings are valid
 - [workflow](../../notes/software-dev/workflow.md) — Vercel Workflow DevKit (WDK) expert guidance
 
