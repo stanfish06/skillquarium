@@ -8774,9 +8774,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/max-sixty/worktrunk.git",
       "skillPath": "skills/worktrunk/SKILL.md",
-      "skillFolderHash": "04db252467019e90881164cbac18d578241cbcb9",
+      "skillFolderHash": "236599392f37f35955322d6a7380a913598a07ea",
       "installedAt": "2026-08-13T09:15:09.693Z",
-      "updatedAt": "2026-12-11T23:23:30.960Z"
+      "updatedAt": "2026-12-12T16:51:54.103Z"
     },
     "ast-grep": {
       "source": "ast-grep/agent-skill",
@@ -9179,9 +9179,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "skillPath": "skills/engineering/wayfinder/SKILL.md",
-      "skillFolderHash": "c07afab997657c6a95f4a26bc335d6bc431e81a9",
+      "skillFolderHash": "1ff04a2f61432554ac7cac676c0b01e682474dd6",
       "installedAt": "2026-08-20T03:51:51.559Z",
-      "updatedAt": "2026-12-05T15:35:43.180Z"
+      "updatedAt": "2026-12-12T16:51:55.018Z"
     },
     "research": {
       "source": "mattpocock/skills",
@@ -9289,9 +9289,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "skillPath": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
-      "skillFolderHash": "7379433cdc4d65a022cf6747153be29e38a54fbf",
+      "skillFolderHash": "d14c4967adc140222e740cacb0080c1e1bad83b3",
       "installedAt": "2026-08-20T03:52:19.225Z",
-      "updatedAt": "2026-12-07T19:11:34.604Z"
+      "updatedAt": "2026-12-12T16:51:55.921Z"
     },
     "tdd": {
       "source": "mattpocock/skills",
@@ -10542,9 +10542,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-jobs/SKILL.md",
-      "skillFolderHash": "bfb189863e8e1e34b5535f7ae954f145b0063bbe",
+      "skillFolderHash": "bd7b5cce453b177193a38ba961a58f1b4af1f401",
       "installedAt": "2026-08-23T17:20:36.160Z",
-      "updatedAt": "2026-12-11T23:24:19.887Z"
+      "updatedAt": "2026-12-12T16:51:57.540Z"
     },
     "databricks-lakebase": {
       "source": "databricks/databricks-agent-skills",
@@ -10605,9 +10605,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-pipelines/SKILL.md",
-      "skillFolderHash": "0a31cefa1b3a14182046f9c8b45946bdaa7463ac",
+      "skillFolderHash": "ec591feb765c3a69d96a8ceb14f848bb333092d1",
       "installedAt": "2026-08-23T17:20:36.191Z",
-      "updatedAt": "2026-12-11T23:24:27.910Z"
+      "updatedAt": "2026-12-12T16:52:00.231Z"
     },
     "databricks-python-sdk": {
       "source": "databricks/databricks-agent-skills",
@@ -10623,9 +10623,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-serverless-migration/SKILL.md",
-      "skillFolderHash": "fd317a3bbade60173b1bda2dba3eb2fbd4f5e83b",
+      "skillFolderHash": "dd2d0d2c743b5f0bc007360d4f609a6a4244a734",
       "installedAt": "2026-08-23T17:20:36.198Z",
-      "updatedAt": "2026-12-11T23:24:30.908Z"
+      "updatedAt": "2026-12-12T16:52:01.945Z"
     },
     "databricks-spark-structured-streaming": {
       "source": "databricks/databricks-agent-skills",
@@ -10677,9 +10677,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-zerobus-ingest/SKILL.md",
-      "skillFolderHash": "3672db756fb7e3ddd8a40375866db36391d34669",
+      "skillFolderHash": "be3e8e3a855dbcb8d3c7357db8043eb9a03ed304",
       "installedAt": "2026-08-23T17:20:36.222Z",
-      "updatedAt": "2026-12-10T22:34:47.255Z"
+      "updatedAt": "2026-12-12T16:52:03.786Z"
     },
     "neo4j-agent-memory-skill": {
       "source": "neo4j-contrib/neo4j-skills",
