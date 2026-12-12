@@ -18,7 +18,7 @@ created: 2026-06-09
 
 ## Related skills
 
-- [cellxgene-census](../../notes/single-cell-rnaseq/cellxgene-census.md) — Query the CZ CELLxGENE Census programmatically for versioned public single-cell and spatial transcriptomics data
+- [cellxgene-census](../../notes/single-cell-rnaseq/cellxgene-census.md) — Queries the CZ CELLxGENE Census programmatically for versioned public single-cell and spatial transcriptomics data
 - [mofaplus-multi-omics](../../notes/single-cell-rnaseq/mofaplus-multi-omics.md) — Multi-Omics Factor Analysis v2 (MOFA+) with mofapy2
 - [muon-multiomics-singlecell](../../notes/single-cell-rnaseq/muon-multiomics-singlecell.md) — Multi-modal single-cell analysis with muon/MuData
 - [scanpy](../../notes/single-cell-rnaseq/scanpy.md) — Performs Scanpy single-cell RNA-seq QC, normalization, HVG selection, PCA/UMAP/t-SNE, clustering, exploratory marker ranking, pseudobulk preparation, visualization, and Seurat or...

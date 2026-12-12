@@ -44,7 +44,7 @@ created: 2026-08-07
 - [hypogenic](../../notes/reasoning-ideation/hypogenic.md) — Plans and audits use of ChicagoHAI HypoGeniC/HypoRefine for LLM-assisted hypothesis generation from labeled text datasets
 - [jakarta-namespace](../../notes/software-dev/jakarta-namespace.md) — Migrate Java EE javax.* imports to Jakarta EE jakarta.* namespace
 - [labarchive-integration](../../notes/bio-databases-platforms/labarchive-integration.md) — Integrates with the official LabArchives ELN REST-like API and Inventory API v1
-- [lamindb](../../notes/bio-databases-platforms/lamindb.md) — Use when working with LaminDB, the open-source lineage-native lakehouse for biological datasets and models
+- [lamindb](../../notes/bio-databases-platforms/lamindb.md) — Manages biological datasets and models with LaminDB, including artifact registration, lineage tracking, schema validation, Bionty ontology annotation, query/search, collections...
 - [langgraph-human-in-the-loop](../../notes/ml-ai/langgraph-human-in-the-loop.md) — Use when implementing human-in-the-loop patterns, pausing for approval, or handling errors in LangGraph
 - [m05-type-driven](../../notes/software-dev/m05-type-driven.md) — Use for type-driven design. Triggers: type state, PhantomData, newtype, marker trait, builder pattern, make invalid states unrepresentable, compile-time validation, sealed trait, ZST...
 - [m09-domain](../../notes/software-dev/m09-domain.md) — Use for domain modeling. Triggers: domain model, DDD, domain-driven design, entity, value object, aggregate, repository pattern, business rules, validation, invariant, 领域模型, 领域驱动设计...
@@ -63,7 +63,7 @@ created: 2026-08-07
 - [query-opentarget](../../notes/bio-databases-platforms/query-opentarget.md) — Query OpenTargets for drug targets, disease associations, and therapeutic evidence
 - [render-cli](../../notes/hosting-edge-platforms/render-cli.md) — Installs and uses the Render CLI for deploys, logs, SSH, psql, Blueprint validation, and automation
 - [scientific-brainstorming](../../notes/reasoning-ideation/scientific-brainstorming.md) — Facilitates evidence-aware scientific ideation with independent generation, structured discussion, explicit assumptions, transparent evaluation, adversarial review, and decision logs
-- [scientific-slides](../../notes/research-writing/scientific-slides.md) — Build slide decks and presentations for research talks
+- [scientific-slides](../../notes/research-writing/scientific-slides.md) — Builds slide decks and presentations for research talks
 - [scientific-visualization](../../notes/research-writing/scientific-visualization.md) — Creates and audits truthful, accessible, publication-ready scientific figures with Matplotlib, Seaborn, or Plotly
 - [sharepoint-spreadsheet-formula-builder](../../notes/comms-productivity/sharepoint-spreadsheet-formula-builder.md) — Design, repair, and roll out formulas in SharePoint-hosted workbooks with connector-aware retrieval, validation, and upload discipline
 - [shopify-admin](../../notes/saas-platforms/shopify-admin.md) — Write or explain **Admin GraphQL** queries and mutations for apps and integrations that extend the Shopify admin

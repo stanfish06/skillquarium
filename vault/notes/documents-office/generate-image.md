@@ -22,7 +22,7 @@ created: 2026-06-09
 
 ## Related skills
 
-- [scientific-schematics](../../notes/research-writing/scientific-schematics.md) — Create publication-quality scientific diagrams using Nano Banana 2 AI with smart iterative refinement
+- [scientific-schematics](../../notes/research-writing/scientific-schematics.md) — Generates scientific diagram drafts using Nano Banana 2 AI with smart iterative refinement
 
 %% ---8<--- personal notes below are preserved on re-run ---8<--- %%
 

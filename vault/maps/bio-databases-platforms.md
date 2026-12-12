@@ -45,7 +45,7 @@ created: 2026-06-13
 - [ipd-skill](../notes/bio-databases-platforms/ipd-skill.md) — Submit compact IPD REST requests for HLA allele and cell-level metadata using the public IPD query API
 - [labarchive-integration](../notes/bio-databases-platforms/labarchive-integration.md) — Integrates with the official LabArchives ELN REST-like API and Inventory API v1
 - [labstep](../notes/bio-databases-platforms/labstep.md) — Query and display Labstep electronic lab notebook data — experiments, protocols, resources, and inventory — via labstepPy
-- [lamindb](../notes/bio-databases-platforms/lamindb.md) — Use when working with LaminDB, the open-source lineage-native lakehouse for biological datasets and models
+- [lamindb](../notes/bio-databases-platforms/lamindb.md) — Manages biological datasets and models with LaminDB, including artifact registration, lineage tracking, schema validation, Bionty ontology annotation, query/search, collections...
 - [latchbio-integration](../notes/bio-databases-platforms/latchbio-integration.md) — Builds, registers, debugs, and operates bioinformatics workflows on Latch using the Python SDK, CLI, Latch Data and Registry, Nextflow, Snakemake, programmatic execution, and Latch MCP
 - [metabolights-skill](../notes/bio-databases-platforms/metabolights-skill.md) — Submit compact MetaboLights requests for study discovery and study-level metabolomics metadata
 - [mgnify-skill](../notes/bio-databases-platforms/mgnify-skill.md) — Submit compact MGnify API requests for microbiome studies, samples, and biome metadata

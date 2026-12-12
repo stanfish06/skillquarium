@@ -2,10 +2,13 @@
 
 Three skills pointed ``review_model`` at ``google/gemini-3-pro``, an id that
 does not exist in the OpenRouter catalogue, so every review call 404'd.  The
-error handler then turned that failure into a hard-coded score with
-``needs_improvement=False``, which the refinement loop printed as a measured
-quality verdict -- producing self-contradicting output such as
+error handler then turned that failure into a hard-coded score, which the
+refinement loop printed as a measured quality verdict -- producing
+self-contradicting output such as
 ``Quality meets journal threshold (7.5 >= 8.5)``.
+
+Upstream now returns a ``ReviewResult``: a failed review has ``score=None`` and
+``reviewed=False``, and a run counts as passing only when ``quality_met`` is true.
 
 These tests lock in the two invariants that keep that class of bug out:
 
@@ -17,9 +20,12 @@ was already correct -- there the fabricated-verdict bug was latent, waiting for
 any transient API error.
 """
 
+import contextlib
 import importlib.util
 import inspect
+import io
 import sys
+import tempfile
 import types
 import unittest
 from pathlib import Path
@@ -71,20 +77,20 @@ DEAD_MODEL_IDS = {"google/gemini-3-pro"}
 # (skill directory, script filename, generator class name)
 TARGETS = [
     ("scientific-slides", "generate_slide_image_ai.py", "SlideImageGenerator"),
+    ("scientific-slides", "generate_schematic_ai.py", "ScientificSchematicGenerator"),
     ("scientific-schematics", "generate_schematic_ai.py", "ScientificSchematicGenerator"),
     ("infographics", "generate_infographic_ai.py", "InfographicGenerator"),
-    ("scholar-evaluation", "generate_schematic_ai.py", "ScientificSchematicGenerator"),
 ]
 
 
 def load_skill_module(skill, script):
-    """Import a skill script under a name unique to its skill.
+    """Import a skill script under a name unique to its skill and file.
 
-    Two skills define classes with the same name, so the module name is
+    Two skills ship a script with the same name, so the module name is
     namespaced to keep them from clobbering each other in sys.modules.
     """
     path = REPO_ROOT / "skills" / skill / "scripts" / script
-    mod_name = "skillvault_test_" + skill.replace("-", "_")
+    mod_name = f"skillvault_test_{skill}_{path.stem}".replace("-", "_")
     spec = importlib.util.spec_from_file_location(mod_name, path)
     module = importlib.util.module_from_spec(spec)
     assert spec.loader is not None
@@ -123,17 +129,11 @@ def call_review(generator):
     return generator.review_image(**kwargs)
 
 
-def collect_thresholds(module, generator):
-    """Every quality threshold this skill can compare a score against."""
-    values = []
-    for holder in (generator, type(generator), module):
-        table = getattr(holder, "QUALITY_THRESHOLDS", None)
-        if isinstance(table, dict):
-            values.extend(v for v in table.values() if isinstance(v, (int, float)))
-        single = getattr(holder, "QUALITY_THRESHOLD", None)
-        if isinstance(single, (int, float)):
-            values.append(single)
-    return values
+def run_generation(generator, output_path):
+    """Run the full generate/review loop with image generation stubbed out."""
+    generator.generate_image = lambda *a, **k: b"not a real image"
+    run = getattr(generator, "generate_slide", None) or generator.generate_iterative
+    return run("a test prompt", str(output_path))
 
 
 class ReviewModelIdTests(unittest.TestCase):
@@ -151,59 +151,33 @@ class ReviewModelIdTests(unittest.TestCase):
 
 
 class FailedReviewIsNotAPassTests(unittest.TestCase):
-    def test_failed_review_reports_failure_not_a_score(self):
+    # None makes the API call raise; an empty list is a 200 carrying no verdict.
+    FAILURES = {"request raises": None, "no choices": {"choices": []}}
+
+    def each_failure(self):
         for skill, script, cls in TARGETS:
-            with self.subTest(skill=skill):
+            for failure, response in self.FAILURES.items():
                 module = load_skill_module(skill, script)
-                generator = make_generator(module, cls)
+                yield f"{skill}/{script}: {failure}", make_generator(module, cls, response)
 
-                _critique, score, needs_improvement = call_review(generator)
+    def test_failed_review_has_no_score(self):
+        for label, generator in self.each_failure():
+            with self.subTest(label):
+                review = call_review(generator)
+                self.assertIsNone(review.score, "invented a score for a review that never ran")
+                self.assertFalse(review.reviewed, "reported a failed review as completed")
+                self.assertTrue(review.error, "hid the reason the review failed")
 
-                self.assertEqual(
-                    score,
-                    module.REVIEW_FAILED_SCORE,
-                    f"{skill} invented a score for a review that never ran",
-                )
-                self.assertTrue(
-                    needs_improvement,
-                    f"{skill} marked an unreviewed image as acceptable",
-                )
-
-    def test_empty_choices_is_not_a_pass(self):
-        """A 200 response carrying no choices is also a review that never ran."""
-        for skill, script, cls in TARGETS:
-            with self.subTest(skill=skill):
-                module = load_skill_module(skill, script)
-                generator = make_generator(module, cls, response={"choices": []})
-
-                _critique, score, needs_improvement = call_review(generator)
-
-                self.assertEqual(
-                    score,
-                    module.REVIEW_FAILED_SCORE,
-                    f"{skill} invented a score from an empty review response",
-                )
-                self.assertTrue(
-                    needs_improvement,
-                    f"{skill} marked an unreviewed image as acceptable",
-                )
-
-    def test_sentinel_never_satisfies_any_threshold(self):
-        """The sentinel must lose every `score >= threshold` comparison."""
-        for skill, script, cls in TARGETS:
-            with self.subTest(skill=skill):
-                module = load_skill_module(skill, script)
-                generator = getattr(module, cls)(api_key="test-key-never-used")
-
-                thresholds = collect_thresholds(module, generator)
-                self.assertTrue(thresholds, f"{skill} exposes no thresholds to check")
-                for threshold in thresholds:
-                    self.assertLess(
-                        module.REVIEW_FAILED_SCORE,
-                        threshold,
-                        f"{skill} would report an unreviewed image as meeting "
-                        f"threshold {threshold}",
-                    )
+    def test_failed_review_never_meets_quality(self):
+        for label, generator in self.each_failure():
+            with self.subTest(label), tempfile.TemporaryDirectory() as tmp:
+                with contextlib.redirect_stdout(io.StringIO()) as out:
+                    results = run_generation(generator, Path(tmp) / "image.png")
+                self.assertTrue(results["iterations"], "the generation loop did not run")
+                self.assertFalse(results["quality_met"], "counted an unreviewed image as a pass")
+                self.assertFalse(results["final_reviewed"])
+                self.assertIsNone(results["final_score"])
+                self.assertNotIn("Quality meets", out.getvalue())
 
 
 if __name__ == "__main__":
