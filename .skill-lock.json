@@ -1622,24 +1622,6 @@
       "installedAt": "2026-06-09T19:27:23.744Z",
       "updatedAt": "2026-06-09T19:27:23.744Z"
     },
-    "snakemake-workflow-engine": {
-      "source": "jaechang-hits/sciagent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/jaechang-hits/sciagent-skills.git",
-      "skillPath": "skills/scientific-computing/snakemake-workflow-engine/SKILL.md",
-      "skillFolderHash": "6d80eaa5ade63cabc8dbaadc24869ed30cb2a5a3",
-      "installedAt": "2026-06-09T19:27:35.162Z",
-      "updatedAt": "2026-06-09T19:27:35.162Z"
-    },
-    "cellpose-cell-segmentation": {
-      "source": "jaechang-hits/sciagent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/jaechang-hits/sciagent-skills.git",
-      "skillPath": "skills/cell-biology/cellpose-cell-segmentation/SKILL.md",
-      "skillFolderHash": "42fe87844e10c11f96106a21efd359fa2ba49b1f",
-      "installedAt": "2026-06-09T19:27:44.246Z",
-      "updatedAt": "2026-06-09T19:27:44.246Z"
-    },
     "audit-context-building": {
       "source": "trailofbits/skills",
       "sourceType": "github",
