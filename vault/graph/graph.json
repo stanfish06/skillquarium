@@ -4,11 +4,11 @@
   "skills": 2288,
   "expert_profiles": 503,
   "nodes": 2361,
-  "edges": 17198,
+  "edges": 17200,
   "generic_names_blocked": 32,
-  "tier1_edges": 5098,
+  "tier1_edges": 5099,
   "tier2_edges": 805,
-  "alias_edges": 4802,
+  "alias_edges": 4803,
   "discipline_edges": 599,
   "ambiguous_aliases": 38,
   "artifact_edges": 548,
@@ -20,13 +20,13 @@
   "orphan_count": 122,
   "orphan_rate": 0.0533,
   "by_provenance": {
-   "EXTRACTED": 16412,
+   "EXTRACTED": 16414,
    "ASSERTED": 668,
    "INFERRED": 118
   },
   "by_relation": {
    "in_domain": 2288,
-   "references": 13576,
+   "references": 13578,
    "in_discipline": 599,
    "touches": 548,
    "has_step": 69,
@@ -16095,7 +16095,7 @@
    "id": "langsmith-online-eval-engineering",
    "type": "Skill",
    "label": "langsmith-online-eval-engineering",
-   "description": "Iteratively inspect traces, interview the user, and create LangSmith online evaluators one at a time. Use specifically for creating online evaluators for use within LangSmith -- use \"eval-engineering\" for Harbor-style online evaluations.",
+   "description": "Iteratively inspect traces, interview the user, and create LangSmith online evaluators one at a time. Use specifically for creating online evaluators for use within LangSmith -- use \"langchain-eval-engineering\" for Harbor-style online evaluations.",
    "source": "skills/langsmith-online-eval-engineering/SKILL.md",
    "aliases": [
     "langsmith online eval engineering"
@@ -100034,6 +100034,15 @@
    "status": "accepted"
   },
   {
+   "src": "langchain-eval-engineering",
+   "rel": "references",
+   "dst": "langsmith-online-eval-engineering",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "langchain-eval-engineering named in langsmith-online-eval-engineering/SKILL.md body",
+   "status": "accepted"
+  },
+  {
    "src": "langchain-fundamentals",
    "rel": "in_domain",
    "dst": "domain:ml-ai",
@@ -100796,6 +100805,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "dogfood named in langsmith-online-eval-engineering/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "langsmith-online-eval-engineering",
+   "rel": "references",
+   "dst": "langchain-eval-engineering",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "langchain-eval-engineering named in langsmith-online-eval-engineering/SKILL.md body",
    "status": "accepted"
   },
   {

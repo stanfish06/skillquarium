@@ -12776,5 +12776,14 @@
       "find": "Apply these rules when writing or reviewing Next.js code.\n\n## File Conventions",
       "replace": "Apply these rules when writing or reviewing Next.js code.\n\n## Minimum Safe Version\n\nCheck the installed `next` version first. As of 2026-12-12, the oldest releases with no published advisory are **`15.5.29`** and **`16.4.5`**. Upgrade anything older:\n\n- 15.x: move to `15.5.29` or newer. Versions 15.0 to 15.4 have no fixed release of their own.\n- 16.x: move to `16.4.5` or newer. Versions 16.0 to 16.3 have no fixed release of their own.\n- 14.x and older: no fixed release exists. Move to 15.5.29 or 16.4.5.\n\nOlder versions are exposed to unauthenticated remote code execution:\n\n| Advisory | Where | Fixed in |\n|---|---|---|\n| GHSA-9qr9-h5gf-34mp | React Server Components protocol, App Router | 15.5.7, 16.0.7 |\n| GHSA-p293-qw3h-jr36 | Servers hosted on Windows | 15.5.24, 16.3.3 |\n| GHSA-2xp9-vwfh-vxw4 | Image Optimization API with AVIF files | 15.5.24, 16.3.3 |\n| GHSA-2464-fhr4-w9xw | Image Optimization API with SVG files | 15.5.28, 16.4.1 |\n| GHSA-673q-mjm6-r5xr | `use cache` functions returning typed arrays | 16.4.1 (16.x only) |\n\n`ImageResponse` from `next/og` also has a remote code execution bug in 16.2.0 to 16.3.5 (GHSA-vcvr-r3jv-pc5j).\n\nThe \"Fixed in\" versions close only that one advisory, so use the minimum versions above. New advisories move the minimum. Confirm it before pinning:\n\n```bash\nnpm audit\ngh api \"/advisories?ecosystem=npm&affects=next&per_page=20\"\n```\n\nDo not use middleware or proxy as the only authorization check. Several advisories bypass it. Check authorization again in Server Components, Server Actions and Route Handlers.\n\n## File Conventions"
     }
+  ],
+  "langsmith-online-eval-engineering": [
+    {
+      "id": "renamed-eval-engineering-handoff",
+      "issue": 1642,
+      "source": "langchain-ai/langchain-skills",
+      "find": "use \"eval-engineering\" for Harbor-style",
+      "replace": "use \"langchain-eval-engineering\" for Harbor-style"
+    }
   ]
 }

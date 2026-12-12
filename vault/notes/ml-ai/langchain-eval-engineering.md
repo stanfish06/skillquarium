@@ -21,6 +21,7 @@ created: 2026-12-12
 ## Related skills
 
 - [bootstrap](../../notes/web-automation-frontend/bootstrap.md) — Project bootstrapping orchestrator for repos that depend on Vercel-linked resources (databases, auth, and managed integrations)
+- [langsmith-online-eval-engineering](../../notes/ml-ai/langsmith-online-eval-engineering.md) — Iteratively inspect traces, interview the user, and create LangSmith online evaluators one at a time
 
 %% ---8<--- personal notes below are preserved on re-run ---8<--- %%
 
