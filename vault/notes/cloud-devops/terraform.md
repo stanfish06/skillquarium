@@ -23,7 +23,7 @@ created: 2026-07-24
 - [aws-cdk-development](../../notes/cloud-devops/aws-cdk-development.md) — AWS Cloud Development Kit (CDK) expert for building cloud infrastructure with TypeScript/Python
 - [cloudflare](../../notes/hosting-edge-platforms/cloudflare.md) — Comprehensive Cloudflare platform skill covering Workers, Pages, storage (KV, D1, R2), AI (Workers AI, Vectorize, Agents SDK), networking (Tunnel, Spectrum), security (WAF, DDoS), and...
 - [datasources-provisioning](../../notes/cloud-devops/datasources-provisioning.md) — Generate a copy-paste Grafana data source provisioning file (YAML or Terraform) for any plugin from its standardized settings schema on the plugins CDN
-- [neo4j-aura-provisioning-skill](../../notes/analytics-engineering/neo4j-aura-provisioning-skill.md) — Provisions and manages Neo4j Aura instances via CLI (aura-cli v1.7+) or REST API
+- [neo4j-aura-provisioning-skill](../../notes/analytics-engineering/neo4j-aura-provisioning-skill.md) — Connects to and manages Neo4j Aura with neo4j-cli
 - [oncall-irm](../../notes/cloud-devops/oncall-irm.md) — Route alerts, run on-call rotations, and drive incidents in Grafana IRM / OnCall — integrations (Alertmanager / Grafana Alerting / generic webhook / PagerDuty), Jinja2 routing +...
 - [pulumi-migrate-from-discovered-stack](../../notes/cloud-devops/pulumi-migrate-from-discovered-stack.md) — Migrate a CloudFormation or ARM stack into a Pulumi stack, sourced from a stack that Pulumi Cloud's Discovery feature has already found and exposed via the discovered-stacks API
 - [pulumi-terraform-to-pulumi](../../notes/cloud-devops/pulumi-terraform-to-pulumi.md) — Migrate Terraform/OpenTofu projects to Pulumi, including translating HCL source code and/or importing Terraform state into a Pulumi stack

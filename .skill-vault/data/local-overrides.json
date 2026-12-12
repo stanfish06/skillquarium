@@ -181,44 +181,18 @@
       "id": "bedrock-retired-model",
       "issue": 895,
       "source": "neo4j-contrib/neo4j-skills",
-      "find": "- `BedrockLLM(model_id=\"anthropic.claude-3-5-sonnet-20241022-v2:0\")` — Amazon Bedrock (v1.15.0+)",
-      "replace": "- `BedrockLLM(model_id=\"us.anthropic.claude-sonnet-4-6\")` — Amazon Bedrock (v1.15.0+); use the inference-profile ID, region prefix must match your deployment"
-    }
-  ],
-  "neo4j-getting-started-skill": [
-    {
-      "id": "movies-demo-cypher-path",
-      "issue": 1179,
-      "source": "neo4j-contrib/neo4j-skills",
-      "file": "references/4-load.md",
-      "find": "curl -s https://raw.githubusercontent.com/neo4j-graph-examples/movies/main/data/movies.cypher",
-      "replace": "curl -sf https://raw.githubusercontent.com/neo4j-graph-examples/movies/main/scripts/movies.cypher"
+      "find": "- `BedrockLLM(model_name=\"anthropic.claude-3-5-sonnet-20241022-v2:0\")` — Amazon Bedrock (v1.15.0+); keyword is `model_name`, not `model_id`",
+      "replace": "- `BedrockLLM(model_name=\"us.anthropic.claude-sonnet-4-6\")` — Amazon Bedrock (v1.15.0+); keyword is `model_name`, not `model_id`; use the inference-profile ID, region prefix must match your deployment"
     }
   ],
   "neo4j-graphrag-skill": [
     {
-      "id": "anthropic-retired-model",
-      "issue": 895,
-      "source": "neo4j-contrib/neo4j-skills",
-      "find": "llm = AnthropicLLM(model_name=\"claude-3-5-sonnet-20241022\")",
-      "replace": "llm = AnthropicLLM(model_name=\"claude-sonnet-5-5\")"
-    },
-    {
       "id": "bedrock-retired-model",
       "issue": 895,
       "source": "neo4j-contrib/neo4j-skills",
-      "find": "llm = BedrockLLM(model_id=\"anthropic.claude-3-5-sonnet-20241022-v2:0\")",
-      "replace": "llm = BedrockLLM(model_id=\"us.anthropic.claude-sonnet-4-6\")  # use the inference-profile ID; region prefix (us./eu./global.) must match your Bedrock deployment"
-    }
-  ],
-  "neo4j-kafka-skill": [
-    {
-      "id": "kafka-connector-asset-name",
-      "issue": 1178,
-      "source": "neo4j-contrib/neo4j-skills",
-      "file": "README.md",
-      "find": "# Or download directly\ncurl -L https://github.com/neo4j/neo4j-kafka-connector/releases/latest/download/neo4j-kafka-connector.zip \\\n     -o neo4j-kafka-connector.zip\n",
-      "replace": "# Or download directly. The release asset is named neo4j-kafka-connect-neo4j-<version>\n# and carries the version, so there is no static latest/download name — resolve it first.\nVERSION=$(curl -fsSL https://api.github.com/repos/neo4j/neo4j-kafka-connector/releases/latest \\\n  | sed -n 's/.*\"tag_name\": *\"\\([^\"]*\\)\".*/\\1/p')\ncurl -fL \"https://github.com/neo4j/neo4j-kafka-connector/releases/latest/download/neo4j-kafka-connect-neo4j-${VERSION}.zip\" \\\n     -o \"neo4j-kafka-connect-neo4j-${VERSION}.zip\"\n"
+      "find": "llm = BedrockLLM(model_id=\"us.anthropic.claude-haiku-4-5-20251001-v1:0\")",
+      "replace": "llm = BedrockLLM(model_name=\"us.anthropic.claude-haiku-4-5-20251001-v1:0\")",
+      "file": "references/providers.md"
     }
   ],
   "netlify-ai-gateway": [
@@ -1239,13 +1213,6 @@
   ],
   "docker-expert": [
     {
-      "id": "compose-v2-cli",
-      "issue": 298,
-      "source": "sickn33/antigravity-awesome-skills",
-      "find": "   docker-compose config 2>/dev/null && echo \"Compose config valid\"",
-      "replace": "   docker compose config 2>/dev/null && echo \"Compose config valid\""
-    },
-    {
       "id": "compose-version-key-obsolete",
       "issue": 298,
       "source": "sickn33/antigravity-awesome-skills",
@@ -1462,16 +1429,6 @@
       "replace": "data_source_name = \"grafana_monitoring:\" + sys.env(\"DB_MONITORING_PASSWORD\") + \"@tcp(localhost:3306)/mydb?tls=true\""
     }
   ],
-  "databricks-dabs": [
-    {
-      "id": "deploy-requires-consent",
-      "issue": 814,
-      "source": "databricks/databricks-agent-skills",
-      "file": "references/deploy-and-run.md",
-      "find": "For dev targets you can deploy without user consent. This allows you to run resources on the workspace too!",
-      "replace": "Deploying writes to a real workspace. Confirm the target with the user first, pass `-t dev` explicitly instead of relying on the default target, and check `bundle summary` to see what the target resolves to. `--auto-approve` and `--force` skip the CLI's own prompts; they do not stand in for that confirmation."
-    }
-  ],
   "huggingface-datasets": [
     {
       "id": "croissant-hub-api-route",
@@ -1609,29 +1566,6 @@
       "file": "references/core-plugin-api.md",
       "find": "    return command === 'build' && !config.build.ssr",
       "replace": "    return command === 'build' && !config.build?.ssr"
-    },
-    {
-      "id": "vite8-stable",
-      "issue": 873,
-      "source": "antfu/skills",
-      "find": "> Based on Vite 8 beta (Rolldown-powered).",
-      "replace": "> Based on Vite 8 (stable, released March 2026; Rolldown-powered)."
-    },
-    {
-      "id": "vite8-stable-migration",
-      "issue": 873,
-      "source": "antfu/skills",
-      "file": "references/rolldown-migration.md",
-      "find": "Vite 8 replaces esbuild+Rollup with Rolldown",
-      "replace": "Vite 8 (stable since March 2026) replaces esbuild+Rollup with Rolldown"
-    },
-    {
-      "id": "vite8-ga-source",
-      "issue": 873,
-      "source": "antfu/skills",
-      "file": "references/rolldown-migration.md",
-      "find": "Source references:\n- https://vite.dev/blog/announcing-vite8-beta",
-      "replace": "Source references:\n- https://vite.dev/blog/announcing-vite8\n- https://vite.dev/blog/announcing-vite8-beta"
     }
   ],
   "web-3d-asset-pipeline": [
@@ -1927,14 +1861,6 @@
       "file": "references/troubleshooting.md",
       "find": "  (buf.validate.field).ignore = IGNORE_IF_DEFAULT_VALUE",
       "replace": "  (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE"
-    },
-    {
-      "id": "go-validator-construction-error",
-      "issue": 847,
-      "source": "bufbuild/claude-plugins",
-      "file": "references/protovalidate.md",
-      "find": "validator, err := protovalidate.New()\nif err := validator.Validate(msg); err != nil {\n    // Handle validation error\n}",
-      "replace": "validator, err := protovalidate.New()\nif err != nil {\n    return fmt.Errorf(\"init protovalidate: %w\", err)\n}\nif err := validator.Validate(msg); err != nil {\n    // Handle validation error\n}"
     },
     {
       "id": "protoc-include-comments-off-continuations",
@@ -3142,13 +3068,6 @@
       "source": "prisma/skills",
       "find": "MongoDB does not have a SQL `@prisma/adapter-*` package in the published Prisma 7.6.0 packages. If you're upgrading a MongoDB project, stop and keep that project on the latest Prisma 6.x release instead of following the standard Prisma 7 migration path.",
       "replace": "MongoDB does not have a SQL `@prisma/adapter-*` package in the published Prisma 7.x packages. If you're upgrading a MongoDB project, stop and keep that project on the latest Prisma 6.x release instead of following the standard Prisma 7 migration path."
-    },
-    {
-      "id": "prisma-v7-guide-link",
-      "issue": 1305,
-      "source": "prisma/skills",
-      "find": "- [Official v7 Upgrade Guide](https://www.prisma.io/docs/orm/more/upgrades/to-v7)",
-      "replace": "- [Official v7 Upgrade Guide](https://www.prisma.io/docs/orm/more/upgrade-guides/upgrading-versions/upgrading-to-prisma-7)"
     }
   ],
   "probe-sdk": [
@@ -3823,15 +3742,6 @@
       "replace": "https://unpkg.com/@grafana/faro-web-sdk@latest/dist/bundle/faro-web-sdk.iife.js"
     }
   ],
-  "nextjs": [
-    {
-      "id": "next-security-2026-10",
-      "issue": 1175,
-      "source": "openai/plugins",
-      "find": "### Patched Versions\n\nMinimum safe version: **`next@15.5.21`** or **`next@16.2.11`** (both published 2026-07-21).\n\nThere is no per-release-line patch below that.",
-      "replace": "### CVE-2026-94545 — ImageResponse Remote Code Execution (CVSS 9.5, Critical)\n\nDisclosed 2026-09-22 as an out-of-band release. The Node.js runtime implementation of `ImageResponse` (`next/og`) is vulnerable to RCE when attacker-controlled input reaches SVG content, attributes, or styles during server-side image generation — specially crafted values can execute arbitrary code on the application server.\n\n- Affects: Next.js `>= 16.2.0, < 16.3.6` using `ImageResponse` on the Node.js runtime. Next.js 15.x is not affected by the RCE (15.5.26 ships related hardening only).\n- Fixed in: **`next@16.3.6`** (upgrades the upstream Satori dependency).\n\n**Mitigation**: Upgrade to `16.3.6`+ immediately if you call `ImageResponse` on the Node.js runtime. There is no workaround short of removing the affected code path.\n\n### 2026-10-14 advisory batch — two unauthenticated RCEs\n\nThree advisories published 2026-10-14. All of them reach releases that the previous floor (15.5.27 / 16.3.8) called safe:\n\n| Advisory | Severity | Vulnerable range |\n|---|---|---|\n| CVE-2026-96889 — unauthenticated RCE in the Image Optimization API when SVG files are used (memory bug in the upstream `sharp` dependency, glibc Linux) | Critical | `>= 10.0.0, <= 15.5.27` and `> 16.0.0, <= 16.4.0` |\n| GHSA-673q-mjm6-r5xr — unauthenticated RCE in `use cache` functions returning typed arrays | Critical | `>= 16.0.0, <= 16.4.0` |\n| GHSA-p3m5-59mp-jv5r — denial of service in App Router using Server Actions | High | `>= 13.0.0, <= 15.5.27` and `>= 16.0.0, <= 16.4.0` |\n\n**Mitigation**: `15.5.28` / `16.4.1`+ close these three, but both releases sit inside the 2026-11-03 ranges below, so upgrade to the newer floor. For CVE-2026-96889 alone, forcing `sharp >= 0.35.5` in your lockfile also closes it — fresh installs already resolve a fixed `sharp`.\n\n### 2026-11-03 advisory batch — cache disclosure and poisoning\n\nSeven advisories published 2026-11-03, all rated Medium. All of them reach releases that the previous floor (15.5.28 / 16.4.1) called safe; three also affect 15.x:\n\n| Advisory | Vulnerable range |\n|---|---|\n| CVE-2026-119790 (GHSA-mfr8-8qww-v76h) — cross-tenant disclosure across root params when a `use cache` function is called through `unstable_cache()` | `>= 16.3.0, <= 16.4.4` |\n| CVE-2026-119351 (GHSA-vc7v-qv4w-wrv8) — cache leak across root param values in nested `use cache` functions | `>= 16.2.0, <= 16.4.4` |\n| CVE-2026-119350 (GHSA-vvgp-ww4w-46vf) — Cache Components shared fallback-shell poisoning via request-supplied placeholder route params | `>= 16.4.0, <= 16.4.4` |\n| CVE-2026-119349 (GHSA-rhh4-g77r-r9qj) — cross-user cache disclosure and poisoning in `use cache` with binary arguments | `>= 16.0.0, <= 16.4.4` |\n| CVE-2026-119348 (GHSA-pc58-hwjq-p385) — cross-client response injection and disclosure in self-hosted apps forwarding fetched responses | `<= 15.5.28` and `>= 16.0.0, <= 16.4.4` |\n| CVE-2026-119347 (GHSA-7qx7-33qx-rqx2) — SVG rejection bypass in Image Optimization | `>= 15.0.0, <= 15.5.28` and `>= 16.0.0, <= 16.4.4` |\n| CVE-2026-119346 (GHSA-f3mh-rxg3-f5g2) — HttpOnly cookie exposure through an internal response header on Edge runtime routes | `>= 15.0.0, <= 15.5.28` and `>= 16.0.0, <= 16.4.4` |\n\n**Mitigation**: upgrade to `15.5.29` or `16.4.5`+.\n\n### Patched Versions\n\nMinimum safe version (checked 2026-11-28): **`next@15.5.29`** or **`next@16.4.5`** (both published 2026-11-03), which close the seven advisories above. Current stable is `16.4.6`.\n\nThe previous floor, `15.5.28` / `16.4.1` (both 2026-10-14), closes the three 2026-10-14 advisories but sits inside the 2026-11-03 ranges. The floor before that, `15.5.27` / `16.3.8` (both 2026-09-30), fixes the seven advisories published that day, the most severe being CVE-2026-94483 (High, CVSS 8.3): server-side request forgery in Image Optimization through an allow-listed `images.remotePatterns` host. Two of the seven, both SSG/ISR cache poisoning (CVE-2026-94543, CVE-2026-94484), also affect 15.x and are fixed in 15.5.27. On 16.x, anything below 16.3.6 is also exposed to CVE-2026-94545 above. Neither is safe on its own — both sit inside the 2026-10-14 and 2026-11-03 ranges.\n\nThere is no per-release-line patch below `15.5.21` / `16.2.11`."
-    }
-  ],
   "ngs-dna-umi-panel-variants": [
     {
       "id": "runner-consensus-is-single-strand-unaligned",
@@ -3876,13 +3786,6 @@
     }
   ],
   "databricks-core": [
-    {
-      "id": "cli-v1-compatibility-floor",
-      "issue": 1002,
-      "source": "databricks/databricks-agent-skills",
-      "find": "compatibility: Requires databricks CLI (>= v0.292.0)",
-      "replace": "compatibility: Requires databricks CLI (>= v1.0.0 recommended; auth guidance below also covers pre-v1.0 file-backed token storage)"
-    },
     {
       "id": "oauth-token-storage-keyring",
       "issue": 1002,
@@ -4136,13 +4039,6 @@
   ],
   "building-pydantic-ai-agents": [
     {
-      "id": "claude-5-model-ids-1",
-      "issue": 1024,
-      "source": "pydantic/skills",
-      "find": "    'anthropic:claude-sonnet-4-6',",
-      "replace": "    'anthropic:claude-sonnet-5',"
-    },
-    {
       "id": "claude-5-model-ids-2",
       "issue": 1024,
       "source": "pydantic/skills",
@@ -4155,13 +4051,6 @@
       "source": "pydantic/skills",
       "find": "# model: anthropic:claude-opus-4-6",
       "replace": "# model: anthropic:claude-opus-5-5"
-    },
-    {
-      "id": "claude-5-model-ids-4",
-      "issue": 1024,
-      "source": "pydantic/skills",
-      "find": "**Quick reference — model string format:** `\"provider:model-name\"` (e.g., `\"openai:gpt-5.2\"`, `\"anthropic:claude-sonnet-4-6\"`, `\"google:gemini-3-pro-preview\"`)",
-      "replace": "**Quick reference — model string format:** `\"provider:model-name\"` (e.g., `\"openai:gpt-5.2\"`, `\"anthropic:claude-sonnet-5\"`, `\"google:gemini-3-pro-preview\"`)"
     }
   ],
   "transformers": [
@@ -4483,15 +4372,6 @@
       "replace": "    \n    if args.verbose:\n"
     }
   ],
-  "neo4j-aura-provisioning-skill": [
-    {
-      "id": "aura-cli-install-url",
-      "issue": 1177,
-      "source": "neo4j-contrib/neo4j-skills",
-      "find": "```bash\n# macOS\ncurl -L https://github.com/neo4j/aura-cli/releases/latest/download/aura-cli-darwin-amd64.tar.gz | tar xz\nsudo mv aura-cli /usr/local/bin/\naura-cli -v          # verify\n```",
-      "replace": "```bash\n# Release assets are goreleaser-named and carry the version, so resolve it first.\n# Swap the asset for your platform: Darwin_arm64 | Darwin_x86_64 | Linux_x86_64 | Linux_arm64\nVERSION=$(curl -fsSL https://api.github.com/repos/neo4j/aura-cli/releases/latest \\\n  | sed -n 's/.*\"tag_name\": *\"v\\([^\"]*\\)\".*/\\1/p')\ncurl -fsSL \"https://github.com/neo4j/aura-cli/releases/download/v${VERSION}/aura-cli_${VERSION}_Darwin_arm64.tar.gz\" | tar xz\nsudo mv aura-cli /usr/local/bin/\naura-cli -v          # verify -> aura-cli version vX.Y.Z\n```"
-    }
-  ],
   "k6": [
     {
       "id": "k6-drop-removed-externally-controlled-header",
@@ -4658,37 +4538,6 @@
     }
   ],
   "vercel-react-view-transitions": [
-    {
-      "id": "nextjs-no-experimental-flag",
-      "issue": 1076,
-      "source": "vercel-labs/agent-skills",
-      "file": "references/nextjs.md",
-      "find": "`<ViewTransition>` works out of the box — the bundled React canary ships it, and every `<Link>` navigation runs inside `React.startTransition`, so react-dom starts a view transition whenever affected `<ViewTransition>` components exist. Set the documented flag:\n\n```js\n// next.config.js\nconst nextConfig = {\n  experimental: { viewTransition: true },\n};\nmodule.exports = nextConfig;\n```\n\n(Historically the flag switched React to the experimental channel — required before `ViewTransition` reached canary. It no longer does; the experimental channel is only needed for `useSwipeTransition` gestures and `parentEnter`/`parentExit`, selected by other flags like `gestureTransition`.)",
-      "replace": "`<ViewTransition>` works out of the box with **no `next.config` change** — the bundled React ships it, and every `<Link>` navigation runs inside `React.startTransition`, so react-dom starts a view transition whenever affected `<ViewTransition>` components exist.\n\nDo not set `experimental.viewTransition`. The key was removed in Next.js 16.3.0 (it exists up to 16.2.x) and is now an unrecognized `experimental` key, which Next.js reports as a config warning and ignores.\n\nThe experimental React channel is still needed for `useSwipeTransition` gestures and `parentEnter`/`parentExit`, selected by other flags such as `gestureTransition`."
-    },
-    {
-      "id": "nextjs-after-step-2",
-      "issue": 1076,
-      "source": "vercel-labs/agent-skills",
-      "file": "references/nextjs.md",
-      "find": "**After Step 2:** Enable the experimental flag above.",
-      "replace": "**After Step 2:** No Next.js configuration is required — skip straight to Step 3."
-    },
-    {
-      "id": "nextjs-no-canary",
-      "issue": 1076,
-      "source": "vercel-labs/agent-skills",
-      "file": "references/nextjs.md",
-      "find": "Do **not** install `react@canary` — see [Availability](../SKILL.md#availability) for details.",
-      "replace": "React 19.3.0 (current stable) ships `<ViewTransition>` and `addTransitionType`; no canary install — see [Availability](../SKILL.md#availability)."
-    },
-    {
-      "id": "skill-availability-stable-react",
-      "issue": 1076,
-      "source": "vercel-labs/agent-skills",
-      "find": "- **Next.js:** Do **not** install `react@canary` — the App Router already bundles React canary internally. `ViewTransition` works out of the box. `npm ls react` may show a stable-looking version; this is expected.\n- **Without Next.js:** Install `react@canary react-dom@canary` (`ViewTransition` is not in stable React).",
-      "replace": "- **Next.js:** nothing to install or configure — `ViewTransition` works out of the box. Do not set `experimental.viewTransition`; that key was removed in Next.js 16.3.0.\n- **Without Next.js:** `react@19.3.0`/`react-dom@19.3.0` or newer. `<ViewTransition>` and `addTransitionType` are in stable React as of 19.3.0; only `useSwipeTransition` and `parentEnter`/`parentExit` still need `react@experimental`."
-    },
     {
       "id": "readme-dead-config-link",
       "issue": 1076,
@@ -5536,28 +5385,12 @@
       "replace": "\"my-fork\": \"github:user/repo#commit\""
     },
     {
-      "id": "auth-config-locations",
-      "issue": 1090,
-      "source": "antfu/skills",
-      "file": "references/core-config.md",
-      "find": "| **Auth & registry credentials** (`_authToken`, `cert`, `key`, …) | `.npmrc` (project, gitignored) and global `rc` | INI |",
-      "replace": "| **Registry credentials and TLS** (`_authToken`, `cert`, `key`, …) | Project `.npmrc` for literal settings; user-level `auth.ini`/`~/.npmrc` for interpolated auth; global `config.yaml` for `_auth` | INI or structured YAML |"
-    },
-    {
-      "id": "global-auth-file-location",
-      "issue": 1090,
-      "source": "antfu/skills",
-      "file": "references/core-config.md",
-      "find": "The companion global `rc` file (same directory, named `rc`) holds only registry/auth settings.",
-      "replace": "The companion `auth.ini` in the same directory holds user-level INI auth settings written by `pnpm config set`. Since pnpm v12.1, `pnpm login` saves tokens in the global `config.yaml` under `_auth`. The legacy global `rc` file remains readable for registry/auth compatibility."
-    },
-    {
       "id": "interpolated-auth-user-file",
       "issue": 1090,
       "source": "antfu/skills",
       "file": "references/core-config.md",
-      "find": "Keep auth tokens out of the repo (gitignore the project `.npmrc`). Auth files, highest priority first:\n\n1. `<workspace root>/.npmrc` (project, gitignored)\n2. `<pnpm config>/auth.ini` (written by `pnpm login`)\n3. `~/.npmrc` (fallback for npm compatibility)\n\n```ini title=\".npmrc\"\n//registry.npmjs.org/:_authToken=${NPM_TOKEN}\n@myorg:registry=https://npm.myorg.com/\n//npm.myorg.com/:_authToken=${MYORG_TOKEN}\n```",
-      "replace": "Keep secret values out of git. Project `.npmrc` files can contain literal auth settings and non-secret registry URLs, but pnpm ignores interpolated credentials there. Auth files, highest priority first:\n\n1. `<workspace root>/.npmrc` (project; gitignore files containing secrets)\n2. `<pnpm config>/auth.ini` (written by `pnpm config set` for auth keys)\n3. `~/.npmrc` (user-level fallback for npm compatibility)\n\nPut environment-variable token references in a user-level auth file:\n\n```ini title=\"~/.npmrc (user-level auth)\"\n//registry.npmjs.org/:_authToken=${NPM_TOKEN}\n//npm.myorg.com/:_authToken=${MYORG_TOKEN}\n```\n\nNon-secret static registry routing can remain in a project `.npmrc`:\n\n```ini title=\".npmrc (project; no secrets)\"\n@myorg:registry=https://npm.myorg.com/\n```\n\nIn CI, use a user-level auth file or the structured authentication environment variable below. Do not move interpolated token lines into the project file."
+      "find": "3. `~/.npmrc` (fallback for npm compatibility)\n\n```ini title=\".npmrc\"\n//registry.npmjs.org/:_authToken=${NPM_TOKEN}\n",
+      "replace": "3. `~/.npmrc` (fallback for npm compatibility)\n\nToken lines that use `${...}` only work in a user-level file (2 or 3); pnpm ignores them in the project `.npmrc`:\n\n```ini title=\"~/.npmrc (user-level auth)\"\n//registry.npmjs.org/:_authToken=${NPM_TOKEN}\n"
     },
     {
       "id": "auth-config-command-comment",
@@ -5588,8 +5421,8 @@
       "issue": 1090,
       "source": "antfu/skills",
       "file": "references/core-config.md",
-      "find": "> **Important changes:** pnpm no longer reads settings from the `pnpm` field of `package.json`, and `.npmrc` is now used **only** for authentication/registry credentials. Everything else belongs in `pnpm-workspace.yaml`. Keys in YAML are **camelCase** (e.g. `nodeLinker`), not the kebab-case used by old `.npmrc` files.",
-      "replace": "> **Important changes:** pnpm no longer reads settings from the `pnpm` field of `package.json`. Put pnpm/install settings in `pnpm-workspace.yaml`; `.npmrc` still supports registry/authentication and certificate settings, plus legacy network settings for compatibility. Keys in YAML are **camelCase** (e.g. `nodeLinker`), not the kebab-case used by old `.npmrc` files."
+      "find": "and `.npmrc` is now used **only** for authentication/registry credentials. Everything else belongs in `pnpm-workspace.yaml`.",
+      "replace": "and `.npmrc` is now read only for the auth, registry, TLS and network settings in the table above. Everything else belongs in `pnpm-workspace.yaml`."
     },
     {
       "id": "qualify-npmrc-heading",
@@ -5598,14 +5431,6 @@
       "file": "references/core-config.md",
       "find": "## .npmrc — authentication only",
       "replace": "## .npmrc — registry, authentication, and certificates"
-    },
-    {
-      "id": "scope-structured-auth-trust-claim",
-      "issue": 1090,
-      "source": "antfu/skills",
-      "file": "references/core-config.md",
-      "find": "so a checked-out repo can never supply auth.",
-      "replace": "so a checked-out repo cannot define this structured credential map."
     },
     {
       "id": "compatible-package-manager-policies",
@@ -5622,14 +5447,6 @@
       "file": "references/core-config.md",
       "find": "- All pnpm settings go in `pnpm-workspace.yaml` (camelCase) or global `config.yaml`; `.npmrc` is auth/registry only.",
       "replace": "- Put pnpm settings in `pnpm-workspace.yaml` (camelCase) or global `config.yaml`; retain supported registry/auth, certificate, and legacy network settings in INI files when needed."
-    },
-    {
-      "id": "current-pnpm-release-line",
-      "issue": 1090,
-      "source": "antfu/skills",
-      "file": "references/best-practices-migration.md",
-      "find": "> `latest` on npm still points at the v11 line; install v12 from the `latest-12` tag until it graduates.",
-      "replace": "> pnpm 12 is the current release line, and npm's `latest` tag points to it. Pin the exact version used to generate your project's lockfile."
     },
     {
       "id": "migration-preserves-npmrc-certificates",
@@ -5664,22 +5481,6 @@
       "replace": "Pin the exact pnpm version used to generate the lockfile in `package.json` (12.11.2 is an example):\n\n```json\n{\n  \"packageManager\": \"pnpm@12.11.2\"\n}\n```"
     },
     {
-      "id": "cargo-generated-config-include",
-      "issue": 1090,
-      "source": "antfu/skills",
-      "file": "references/features-multi-ecosystem.md",
-      "find": "- pnpm reads the workspace `Cargo.toml`, writes a deterministic `Cargo.lock`, verifies each `.crate` against its checksum, unpacks into the store, and links a Cargo [directory source] under `.pnpm/crates/crates-io`. It writes a source-replacement block into `.cargo/config.toml` between `# >>> pnpm-managed cargo sources >>>` markers (your content outside is untouched).\n- `cargo build` then compiles **offline** against vendored sources; pnpm compiles nothing.",
-      "replace": "- pnpm reads the workspace `Cargo.toml`, writes a deterministic `Cargo.lock`, verifies each `.crate` against its checksum, unpacks into the store, and links a Cargo [directory source] under `.pnpm/crates/crates-io`. Source replacements go in `.pnpm/crates/config.toml`; `.cargo/config.toml` receives an optional `[[include]]` between `# >>> pnpm-managed cargo sources >>>` markers (your content outside is untouched).\n- Cargo 1.95+ reads that include, so `cargo build` compiles **offline** against vendored sources; pnpm compiles nothing."
-    },
-    {
-      "id": "cargo-custom-index-with-existing-lock",
-      "issue": 1090,
-      "source": "antfu/skills",
-      "file": "references/features-multi-ecosystem.md",
-      "find": "- Git deps and `[patch]`/`[replace]` overrides are honored and vendored for offline builds; workspaces with overrides/git deps require the default crates.io index.",
-      "replace": "- Git deps and `[patch]`/`[replace]` overrides are honored and vendored for offline builds. Resolving them through pnpm requires the default crates.io sparse index; with a custom index, generate and commit `Cargo.lock` using Cargo before installing with pnpm."
-    },
-    {
       "id": "explicit-absolute-store-path",
       "issue": 1090,
       "source": "antfu/skills",
@@ -5700,8 +5501,8 @@
       "issue": 1090,
       "source": "antfu/skills",
       "file": "references/best-practices-ci.md",
-      "find": "---\nname: pnpm-ci-cd-setup\ndescription: Optimizing pnpm for continuous integration and deployment workflows\n---\n\n# pnpm CI/CD Setup\n\nBest practices for using pnpm in CI/CD environments for fast, reliable builds.\n\n> **CI auto-behaviors:** When pnpm detects a CI environment it switches to **frozen-lockfile** mode automatically and (since v11) **fails on an incompatible lockfile** written by a newer pnpm major instead of rewriting it — keep the CI pnpm version in sync with the one that generated the lockfile. The global virtual store is auto-disabled in CI (no warm cache).\n\n## Installing pnpm in CI",
-      "replace": "---\nname: pnpm-ci-cd-setup\ndescription: Optimizing pnpm for continuous integration and deployment workflows\n---\n\n# pnpm CI/CD Setup\n\nBest practices for using pnpm in CI/CD environments for fast, reliable builds.\n\n> **CI auto-behaviors:** When pnpm detects a CI environment it switches to **frozen-lockfile** mode automatically and (since v11) **fails on an incompatible lockfile** written by a newer pnpm major instead of rewriting it — keep the CI pnpm version in sync with the one that generated the lockfile. The global virtual store is auto-disabled in CI (no warm cache).\n\n## Pin the project version\n\nThe examples below require a committed `packageManager` field matching the pnpm version that generated `pnpm-lock.yaml`. For example:\n\n```json\n{ \"packageManager\": \"pnpm@12.11.2\" }\n```\n\nUse your project's tested exact version. GitHub Actions reads this pin, and GitLab prepares that same version instead of resolving `latest`.\n\n## Installing pnpm in CI"
+      "find": "The global virtual store is auto-disabled in CI (no warm cache).\n\n## Installing pnpm in CI",
+      "replace": "The global virtual store is auto-disabled in CI (no warm cache).\n\n## Pin the project version\n\nThe examples below require a committed `packageManager` field matching the pnpm version that generated `pnpm-lock.yaml`. For example:\n\n```json\n{ \"packageManager\": \"pnpm@12.11.2\" }\n```\n\nUse your project's tested exact version. GitHub Actions reads this pin, and GitLab prepares that same version instead of resolving `latest`.\n\n## Installing pnpm in CI"
     },
     {
       "id": "github-use-project-pin-basic",
@@ -5764,7 +5565,7 @@
       "issue": 1090,
       "source": "antfu/skills",
       "file": "references/best-practices-ci.md",
-      "find": "FROM node:20-slim AS runner\n\nRUN corepack enable\nWORKDIR /app\n\nCOPY --from=builder /app/dist ./dist\nCOPY --from=builder /app/package.json ./\nCOPY --from=builder /app/pnpm-lock.yaml ./",
+      "find": "FROM node:20-slim AS runner\n\nRUN corepack enable\nWORKDIR /app\n\nCOPY --from=builder /app/dist ./dist\nCOPY --from=builder /app/package.json ./\nCOPY --from=builder /app/pnpm-lock.yaml /app/pnpm-workspace.yaml ./",
       "replace": "FROM node:24-slim AS runner\n\nRUN corepack enable\nWORKDIR /app\n\nCOPY --from=builder /app/dist ./dist\nCOPY --from=builder /app/package.json /app/pnpm-lock.yaml /app/pnpm-workspace.yaml ./\nCOPY --from=builder /app/packages/core/package.json ./packages/core/\nCOPY --from=builder /app/packages/core/dist ./packages/core/dist\nCOPY --from=builder /app/packages/api/package.json ./packages/api/\nCOPY --from=builder /app/packages/api/dist ./packages/api/dist"
     },
     {
@@ -5930,8 +5731,8 @@
       "issue": 1141,
       "source": "skypilot-org/skypilot",
       "file": "references/examples.md",
-      "find": "### Ray Train Multi-Node Example\n\nDistributed training using Ray Train across multiple nodes.\n\n```yaml\n# ray-train.yaml\nname: ray-train-distributed\n\nworkdir: .\n\nnum_nodes: 2\n\nresources:\n  accelerators: A100:4\n\nsetup: |\n  pip install \"ray[train]\" torch torchvision\n  pip install transformers datasets\n\nrun: |\n  # SkyPilot sets up a Ray cluster across all nodes automatically.\n  # The head node's Ray address is available at the standard port.\n  if [ \"$SKYPILOT_NODE_RANK\" == \"0\" ]; then\n    # Only run training script on the head node;\n    # Ray distributes the work to all nodes\n    python train_ray.py \\\n      --num-workers $((SKYPILOT_NUM_NODES * SKYPILOT_NUM_GPUS_PER_NODE)) \\\n      --gpus-per-worker 1\n  fi\n```\n\nThe `train_ray.py` script uses `ray.train`:\n\n```python\n# train_ray.py (referenced by the YAML above)\nimport ray\nfrom ray import train\nfrom ray.train.torch import TorchTrainer\nfrom ray.train import ScalingConfig\n\ndef train_func(config):\n    import torch\n    # Your PyTorch training code here\n    # ray.train handles distributed setup automatically\n    model = ...\n    optimizer = ...\n    for epoch in range(config[\"epochs\"]):\n        train_epoch(model, optimizer)\n        # Report metrics\n        train.report({\"loss\": loss, \"epoch\": epoch})\n\nscaling_config = ScalingConfig(\n    num_workers=args.num_workers,\n    use_gpu=True,\n    resources_per_worker={\"GPU\": args.gpus_per_worker},\n)\n\ntrainer = TorchTrainer(\n    train_func,\n    train_loop_config={\"epochs\": 10},\n    scaling_config=scaling_config,\n)\nresult = trainer.fit()\n```\n\n```bash\nsky launch -c ray-train ray-train.yaml\n```\n",
-      "replace": "### Ray Train Multi-Node Example\n\nStart a user Ray runtime on every node before running the training driver.\nThe training function below is an adaptation skeleton: supply the model, data,\noptimizer and loss computation for the actual workload.\n\n```yaml\n# ray-train.yaml\nname: ray-train-distributed\n\nworkdir: .\n\nnum_nodes: 2\n\nresources:\n  accelerators: A100:4\n\nsetup: |\n  pip install \"ray[default,train]\" torch torchvision\n  pip install transformers datasets\n\nrun: |\n  # Start the user runtime separately from SkyPilot's internal Ray runtime.\n  head_ip=$(echo \"$SKYPILOT_NODE_IPS\" | head -n1)\n  export RAY_HEAD_PORT=6385\n  export RAY_DASHBOARD_PORT=8280\n  export RAY_DASHBOARD_AGENT_LISTEN_PORT=52366\n  export RAY_HEAD_IP_ADDRESS=\"$head_ip\"\n  ~/sky_templates/ray/start_cluster\n\n  if [ \"$SKYPILOT_NODE_RANK\" == \"0\" ]; then\n    # Connect the driver to this user runtime, not address=\"auto\".\n    export RAY_ADDRESS=\"$head_ip:$RAY_HEAD_PORT\"\n    python train_ray.py \\\n      --num-workers $((SKYPILOT_NUM_NODES * SKYPILOT_NUM_GPUS_PER_NODE)) \\\n      --gpus-per-worker 1\n  fi\n```\n\nThe `train_ray.py` script uses `ray.train`:\n\n```python\n# train_ray.py (referenced by the YAML above)\nimport argparse\nimport os\n\nimport ray\nfrom ray import train\nfrom ray.train.torch import TorchTrainer\nfrom ray.train import ScalingConfig\n\nparser = argparse.ArgumentParser()\nparser.add_argument(\"--num-workers\", type=int, required=True)\nparser.add_argument(\"--gpus-per-worker\", type=int, default=1)\nargs = parser.parse_args()\nray.init(address=os.environ[\"RAY_ADDRESS\"])\n\ndef train_func(config):\n    import torch\n    # Your PyTorch training code here\n    # ray.train handles distributed setup automatically\n    model = ...\n    optimizer = ...\n    for epoch in range(config[\"epochs\"]):\n        train_epoch(model, optimizer)\n        # Report metrics\n        train.report({\"loss\": loss, \"epoch\": epoch})\n\nscaling_config = ScalingConfig(\n    num_workers=args.num_workers,\n    use_gpu=True,\n    resources_per_worker={\"GPU\": args.gpus_per_worker},\n)\n\ntrainer = TorchTrainer(\n    train_func,\n    train_loop_config={\"epochs\": 10},\n    scaling_config=scaling_config,\n)\nresult = trainer.fit()\n```\n\n```bash\nsky launch -c ray-train ray-train.yaml\n```\n"
+      "find": "### Ray Train Multi-Node Example\n\nDistributed training using Ray Train across multiple nodes.\n\n```yaml\n# ray-train.yaml\nname: ray-train-distributed\n\nworkdir: .\n\nnum_nodes: 2\n\nresources:\n  accelerators: A100:4\n\nsetup: |\n  pip install \"ray[train]<2.61\" torch torchvision\n  pip install transformers datasets\n\nrun: |\n  # SkyPilot sets up a Ray cluster across all nodes automatically.\n  # The head node's Ray address is available at the standard port.\n  if [ \"$SKYPILOT_NODE_RANK\" == \"0\" ]; then\n    # Only run training script on the head node;\n    # Ray distributes the work to all nodes\n    python train_ray.py \\\n      --num-workers $((SKYPILOT_NUM_NODES * SKYPILOT_NUM_GPUS_PER_NODE)) \\\n      --gpus-per-worker 1\n  fi\n```\n\nThe `train_ray.py` script uses `ray.train`:\n\n```python\n# train_ray.py (referenced by the YAML above)\nimport ray\nfrom ray import train\nfrom ray.train.torch import TorchTrainer\nfrom ray.train import ScalingConfig\n\ndef train_func(config):\n    import torch\n    # Your PyTorch training code here\n    # ray.train handles distributed setup automatically\n    model = ...\n    optimizer = ...\n    for epoch in range(config[\"epochs\"]):\n        train_epoch(model, optimizer)\n        # Report metrics\n        train.report({\"loss\": loss, \"epoch\": epoch})\n\nscaling_config = ScalingConfig(\n    num_workers=args.num_workers,\n    use_gpu=True,\n    resources_per_worker={\"GPU\": args.gpus_per_worker},\n)\n\ntrainer = TorchTrainer(\n    train_func,\n    train_loop_config={\"epochs\": 10},\n    scaling_config=scaling_config,\n)\nresult = trainer.fit()\n```\n\n```bash\nsky launch -c ray-train ray-train.yaml\n```\n",
+      "replace": "### Ray Train Multi-Node Example\n\nStart a user Ray runtime on every node before running the training driver.\nThe training function below is an adaptation skeleton: supply the model, data,\noptimizer and loss computation for the actual workload.\n\n```yaml\n# ray-train.yaml\nname: ray-train-distributed\n\nworkdir: .\n\nnum_nodes: 2\n\nresources:\n  accelerators: A100:4\n\nsetup: |\n  pip install \"ray[default,train]<2.61\" torch torchvision\n  pip install transformers datasets\n\nrun: |\n  # Start the user runtime separately from SkyPilot's internal Ray runtime.\n  head_ip=$(echo \"$SKYPILOT_NODE_IPS\" | head -n1)\n  export RAY_HEAD_PORT=6385\n  export RAY_DASHBOARD_PORT=8280\n  export RAY_DASHBOARD_AGENT_LISTEN_PORT=52366\n  export RAY_HEAD_IP_ADDRESS=\"$head_ip\"\n  ~/sky_templates/ray/start_cluster\n\n  if [ \"$SKYPILOT_NODE_RANK\" == \"0\" ]; then\n    # Connect the driver to this user runtime, not address=\"auto\".\n    export RAY_ADDRESS=\"$head_ip:$RAY_HEAD_PORT\"\n    python train_ray.py \\\n      --num-workers $((SKYPILOT_NUM_NODES * SKYPILOT_NUM_GPUS_PER_NODE)) \\\n      --gpus-per-worker 1\n  fi\n```\n\nThe `train_ray.py` script uses `ray.train`:\n\n```python\n# train_ray.py (referenced by the YAML above)\nimport argparse\nimport os\n\nimport ray\nfrom ray import train\nfrom ray.train.torch import TorchTrainer\nfrom ray.train import ScalingConfig\n\nparser = argparse.ArgumentParser()\nparser.add_argument(\"--num-workers\", type=int, required=True)\nparser.add_argument(\"--gpus-per-worker\", type=int, default=1)\nargs = parser.parse_args()\nray.init(address=os.environ[\"RAY_ADDRESS\"])\n\ndef train_func(config):\n    import torch\n    # Your PyTorch training code here\n    # ray.train handles distributed setup automatically\n    model = ...\n    optimizer = ...\n    for epoch in range(config[\"epochs\"]):\n        train_epoch(model, optimizer)\n        # Report metrics\n        train.report({\"loss\": loss, \"epoch\": epoch})\n\nscaling_config = ScalingConfig(\n    num_workers=args.num_workers,\n    use_gpu=True,\n    resources_per_worker={\"GPU\": args.gpus_per_worker},\n)\n\ntrainer = TorchTrainer(\n    train_func,\n    train_loop_config={\"epochs\": 10},\n    scaling_config=scaling_config,\n)\nresult = trainer.fit()\n```\n\n```bash\nsky launch -c ray-train ray-train.yaml\n```\n"
     },
     {
       "id": "managed-chain-persistent-data",
@@ -5980,12 +5781,6 @@
       "source": "elayadesign/ai-design-skills",
       "find": "Apply to all web UI work: landing pages, marketing sites, components, dashboards, prototypes, and design reviews. When a rule here conflicts with a framework default, this file wins.",
       "replace": "Apply to landing pages, single-offer marketing and product-launch sites, and their sections, including design reviews of them. For dashboards, app UI, or projects with an existing design system, use `frontend-design` or `design-taste-frontend` instead. Within that scope, when a rule here conflicts with a framework default, this file wins."
-    },
-    {
-      "id": "mark-invented-proof",
-      "source": "elayadesign/ai-design-skills",
-      "find": "- **Brands and logos.** Invent names that sound like they belong in the product's industry. A logistics tool's customers sound like logistics companies, not generic tech startups.\n- **Numbers.**",
-      "replace": "- **Brands and logos.** Invent names that sound like they belong in the product's industry. A logistics tool's customers sound like logistics companies, not generic tech startups.\n- **Mark invented proof.** Invented testimonials, people, customer names, logos, and metrics are placeholders. Say so when handing off the page, and replace them with real ones before it is published. Never present them as real endorsements or results.\n- **Numbers.**"
     }
   ],
   "lean-naming-style": [
@@ -11484,14 +11279,8 @@
     {
       "id": "load-skill-wording-1",
       "source": "iOfficeAI/OfficeCLI",
-      "find": "When the xlsx base rules cover it, the text here says `→ see xlsx v2 §X`. Read `skills/officecli-xlsx/SKILL.md` first if you have not.\n",
-      "replace": "When the xlsx base rules cover it, the text here says `→ see xlsx v2 §X`. Load the `officecli-xlsx` skill first if you have not.\n"
-    },
-    {
-      "id": "load-skill-wording-2",
-      "source": "iOfficeAI/OfficeCLI",
-      "find": "**Inherits xlsx v2.** Read `skills/officecli-xlsx/SKILL.md` first. This skill assumes you know `create` / `open` / `close`, `set` values/formulas, `batch` heredocs for cross-sheet formulas, `/SheetName/A1` paths, named ranges, the 5-gate Delivery cycle, the cross-sheet `!` trap, and that **cross-sheet formulas go non-resident (single batch OR individual `set`), never batch-while-resident**.\n",
-      "replace": "**Inherits xlsx v2.** Load the `officecli-xlsx` skill first. This skill assumes you know `create` / `open` / `close`, `set` values/formulas, `batch` heredocs for cross-sheet formulas, `/SheetName/A1` paths, named ranges, the 5-gate Delivery cycle, the cross-sheet `!` trap, and that **cross-sheet formulas go non-resident (single batch OR individual `set`), never batch-while-resident**.\n"
+      "find": "Read `skills/officecli-xlsx/SKILL.md` first",
+      "replace": "Load the `officecli-xlsx` skill first"
     }
   ],
   "officecli-pitch-deck": [
@@ -12346,15 +12135,6 @@
       "replace": "](../../build-zoom-meeting-sdk-app/"
     }
   ],
-  "langfuse": [
-    {
-      "id": "forward-looking-cli-package-rename",
-      "issue": 1429,
-      "source": "langfuse/skills",
-      "find": "Use the `langfuse-cli` to interact with the full Langfuse REST API from the command line. Run via npx (no install required):",
-      "replace": "Use the `langfuse-cli` to interact with the full Langfuse REST API from the command line. Run via npx (no install required). Note: Langfuse now publishes the CLI as `@langfuse/cli` and recommends it over `langfuse-cli` ([CLI docs](https://langfuse.com/docs/api-and-data-platform/features/cli)); the old package is identical and will be updated alongside it until the next major version, so the `npx langfuse-cli` commands below still work, and `npx @langfuse/cli` takes the same arguments."
-    }
-  ],
   "mimir": [
     {
       "id": "stale-helm-chart-pin-and-deprecation",
@@ -12834,14 +12614,6 @@
       "file": "assets/team-agent.yaml",
       "find": "model: anthropic/claude-sonnet-4-5\n",
       "replace": "model: anthropic/claude-sonnet-5-5\n"
-    },
-    {
-      "id": "skill-health-1461-eval-sonnet-model",
-      "issue": 1461,
-      "source": "docker/skills",
-      "file": "evals/docker-agent-config.md",
-      "find": "`model: anthropic/claude-sonnet-4-5`",
-      "replace": "`model: anthropic/claude-sonnet-5-5`"
     }
   ],
   "langchain-fundamentals": [
@@ -12973,40 +12745,6 @@
       "replace": "Actions: `accept` (allow) and `check` (require re-authentication). There is no SSH `deny` action: restrict access by narrowing or removing the `accept`/`check` rules that would allow the connection."
     }
   ],
-  "upstash-redis-js": [
-    {
-      "id": "zrange-withscores-interleaved-1",
-      "issue": 1613,
-      "source": "upstash/skills",
-      "file": "data-structures/sorted-sets.md",
-      "find": "// [{ member: \"player3\", score: 200 }, { member: \"player2\", score: 250 }]",
-      "replace": "// [\"player3\", 200, \"player2\", 250] (members and scores interleaved, not objects)"
-    },
-    {
-      "id": "zrange-withscores-interleaved-2",
-      "issue": 1613,
-      "source": "upstash/skills",
-      "file": "data-structures/sorted-sets.md",
-      "find": "// [{ member: \"player1\", score: 300 }, { member: \"player2\", score: 250 }]",
-      "replace": "// [\"player1\", 300, \"player2\", 250] (members and scores interleaved, not objects)"
-    },
-    {
-      "id": "zrange-withscores-interleaved-3",
-      "issue": 1613,
-      "source": "upstash/skills",
-      "file": "migrations/from-redis-node.md",
-      "find": "// Returns: [{ member: \"player:1\", score: 100 }, ...]",
-      "replace": "// Returns: [\"player:1\", 100, ...] (members and scores interleaved, not objects)"
-    },
-    {
-      "id": "zrange-withscores-interleaved-4",
-      "issue": 1613,
-      "source": "upstash/skills",
-      "file": "patterns/leaderboard.md",
-      "find": "// Returns: [{ member: \"player:456\", score: 2300 }, { member: \"player:789\", score: 1800 }, ...]",
-      "replace": "// Returns: [\"player:456\", 2300, \"player:789\", 1800, ...] (members and scores interleaved, not objects)"
-    }
-  ],
   "databricks-lakebase": [
     {
       "id": "gcp-ga-status-line",
@@ -13028,6 +12766,24 @@
       "source": "databricks/databricks-agent-skills",
       "find": "AWS and Azure (GA), GCP (Beta)",
       "replace": "AWS, Azure, and GCP (all GA)"
+    }
+  ],
+  "nextjs": [
+    {
+      "id": "next-minimum-safe-version",
+      "issue": 1175,
+      "source": "openai/plugins",
+      "find": "Apply these rules when writing or reviewing Next.js code.\n\n## File Conventions",
+      "replace": "Apply these rules when writing or reviewing Next.js code.\n\n## Minimum Safe Version\n\nCheck the installed `next` version first. As of 2026-12-12, the oldest releases with no published advisory are **`15.5.29`** and **`16.4.5`**. Upgrade anything older:\n\n- 15.x: move to `15.5.29` or newer. Versions 15.0 to 15.4 have no fixed release of their own.\n- 16.x: move to `16.4.5` or newer. Versions 16.0 to 16.3 have no fixed release of their own.\n- 14.x and older: no fixed release exists. Move to 15.5.29 or 16.4.5.\n\nOlder versions are exposed to unauthenticated remote code execution:\n\n| Advisory | Where | Fixed in |\n|---|---|---|\n| GHSA-9qr9-h5gf-34mp | React Server Components protocol, App Router | 15.5.7, 16.0.7 |\n| GHSA-p293-qw3h-jr36 | Servers hosted on Windows | 15.5.24, 16.3.3 |\n| GHSA-2xp9-vwfh-vxw4 | Image Optimization API with AVIF files | 15.5.24, 16.3.3 |\n| GHSA-2464-fhr4-w9xw | Image Optimization API with SVG files | 15.5.28, 16.4.1 |\n| GHSA-673q-mjm6-r5xr | `use cache` functions returning typed arrays | 16.4.1 (16.x only) |\n\n`ImageResponse` from `next/og` also has a remote code execution bug in 16.2.0 to 16.3.5 (GHSA-vcvr-r3jv-pc5j).\n\nThe \"Fixed in\" versions close only that one advisory, so use the minimum versions above. New advisories move the minimum. Confirm it before pinning:\n\n```bash\nnpm audit\ngh api \"/advisories?ecosystem=npm&affects=next&per_page=20\"\n```\n\nDo not use middleware or proxy as the only authorization check. Several advisories bypass it. Check authorization again in Server Components, Server Actions and Route Handlers.\n\n## File Conventions"
+    }
+  ],
+  "langsmith-online-eval-engineering": [
+    {
+      "id": "renamed-eval-engineering-handoff",
+      "issue": 1642,
+      "source": "langchain-ai/langchain-skills",
+      "find": "use \"eval-engineering\" for Harbor-style",
+      "replace": "use \"langchain-eval-engineering\" for Harbor-style"
     }
   ]
 }
