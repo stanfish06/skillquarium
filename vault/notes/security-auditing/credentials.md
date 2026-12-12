@@ -28,7 +28,7 @@ created: 2026-11-26
 - [imaging-data-commons](../../notes/imaging-signals/imaging-data-commons.md) — Queries and downloads public cancer imaging data from NCI Imaging Data Commons
 - [mixpanel-auth](../../notes/saas-platforms/mixpanel-auth.md) — Manage Mixpanel Headless authentication: check session state, list/add/use accounts, run OAuth login, switch projects/workspaces, manage targets, and check bridge credentials
 - [mixpanel-headless-setup](../../notes/saas-platforms/mixpanel-headless-setup.md) — This skill installs mixpanel_headless, pandas, numpy, matplotlib, seaborn, networkx, anytree, scipy (and pyarrow on Python 3.11+), then verifies Mixpanel credentials
-- [neo4j-aura-provisioning-skill](../../notes/analytics-engineering/neo4j-aura-provisioning-skill.md) — Provisions and manages Neo4j Aura instances via CLI (aura-cli v1.7+) or REST API
+- [neo4j-aura-provisioning-skill](../../notes/analytics-engineering/neo4j-aura-provisioning-skill.md) — Connects to and manages Neo4j Aura with neo4j-cli
 - [neo4j-spark-skill](../../notes/analytics-engineering/neo4j-spark-skill.md) — Use when reading from or writing to Neo4j with Apache Spark or Databricks using the Neo4j Connector for Apache Spark 6.x (org.neo4j.connectors:spark) or 5.x...
 - [openai-api-troubleshooting](../../notes/ml-ai/openai-api-troubleshooting.md) — Use when an OpenAI API request fails and Codex needs to classify the likely cause, explain the next step, and route to the right follow-up
 - [twilio-account-setup](../../notes/saas-platforms/twilio-account-setup.md) — Create and configure a Twilio account from scratch

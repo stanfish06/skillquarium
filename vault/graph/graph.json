@@ -4,11 +4,11 @@
   "skills": 2288,
   "expert_profiles": 503,
   "nodes": 2361,
-  "edges": 17194,
+  "edges": 17198,
   "generic_names_blocked": 32,
-  "tier1_edges": 5095,
+  "tier1_edges": 5098,
   "tier2_edges": 805,
-  "alias_edges": 4801,
+  "alias_edges": 4802,
   "discipline_edges": 599,
   "ambiguous_aliases": 38,
   "artifact_edges": 548,
@@ -20,13 +20,13 @@
   "orphan_count": 122,
   "orphan_rate": 0.0533,
   "by_provenance": {
-   "EXTRACTED": 16408,
+   "EXTRACTED": 16412,
    "ASSERTED": 668,
    "INFERRED": 118
   },
   "by_relation": {
    "in_domain": 2288,
-   "references": 13572,
+   "references": 13576,
    "in_discipline": 599,
    "touches": 548,
    "has_step": 69,
@@ -3612,7 +3612,7 @@
    "id": "building-pydantic-ai-agents",
    "type": "Skill",
    "label": "building-pydantic-ai-agents",
-   "description": "Build AI agents with Pydantic AI — tools, capabilities (including on-demand loading), structured output, streaming, testing, and multi-agent patterns. Use when the user mentions Pydantic AI, imports pydantic_ai, or asks to build an AI agent, add tools/capabilities, defer capability loading, stream output, define agents from YAML, or test agent behavior.",
+   "description": "Build AI agents with Pydantic AI — tools, capabilities (including on-demand loading), workspaces, structured output, streaming, testing, and multi-agent patterns. Use when the user mentions Pydantic AI, imports pydantic_ai, or asks to build an AI agent, add tools/capabilities, attach a workspace, defer capability loading, stream output, define agents from YAML, or test agent behavior.",
    "source": "skills/building-pydantic-ai-agents/SKILL.md",
    "aliases": [
     "building pydantic ai agents"
@@ -20042,7 +20042,7 @@
    "id": "neo4j-aura-provisioning-skill",
    "type": "Skill",
    "label": "neo4j-aura-provisioning-skill",
-   "description": "Provisions and manages Neo4j Aura instances via CLI (aura-cli v1.7+) or REST API. Use when creating, pausing, resuming, resizing, or deleting AuraDB Free/Professional/Business Critical/VDC instances; downloading credentials; scripting CI/CD pipelines; polling async status; or using the Terraform neo4j-labs/neo4jaura provider. Covers auth setup (client credentials OAuth2), credential lifecycle (download once — never recoverable), instance type selection, region codes, and Python provisioning scripts. Does NOT handle Cypher queries — use neo4j-cypher-skill. Does NOT cover Graph Data Science algorithms — use neo4j-gds-skill or neo4j-aura-graph-analytics-skill. Does NOT cover neo4j-admin/cypher-shell — use neo4j-cli-tools-skill.",
+   "description": "Connects to and manages Neo4j Aura with neo4j-cli. Use before importing Aura API credentials, selecting a project/workspace, creating AuraDB Free/Professional/Business Critical/VDC instances, verifying database access, or pausing, resuming, resizing and deleting instances. Covers file-based credential handoff, Free-tier configuration, approval boundaries, async status and CI/CD provisioning; links REST and Terraform alternatives. Does NOT author Cypher or import datasets — use neo4j-cypher-skill or neo4j-import-skill. Does NOT cover Graph Data Science — use neo4j-gds-skill or neo4j-aura-graph-analytics-skill. Does NOT cover neo4j-admin/cypher-shell — use neo4j-cli-tools-skill.",
    "source": "skills/neo4j-aura-provisioning-skill/SKILL.md",
    "aliases": [
     "neo4j aura provisioning skill"
@@ -20087,7 +20087,7 @@
    "id": "neo4j-document-import-skill",
    "type": "Skill",
    "label": "neo4j-document-import-skill",
-   "description": "Ingests unstructured and semi-structured documents into Neo4j as a knowledge graph. Use when chunking PDFs, HTML, plain text, or Markdown; extracting entities and relationships from text with an LLM (SimpleKGPipeline, neo4j-graphrag); loading JSON via apoc.load.json; building Document→Chunk→Entity graph structures; or connecting LangChain/LlamaIndex document loaders to Neo4j. Covers neo4j-graphrag SimpleKGPipeline, LLM Graph Builder web UI, entity resolution, chunking strategies, and graph schema design for RAG pipelines. Does NOT handle structured CSV/relational import — use neo4j-import-skill. Does NOT handle GraphRAG retrieval after ingestion — use neo4j-graphrag-skill. Does NOT handle vector index creation — use neo4j-vector-search-skill.",
+   "description": "Ingests unstructured and semi-structured documents into Neo4j as a knowledge graph. Use when chunking PDFs, HTML, plain text, or Markdown; extracting entities and relationships from text with an LLM (SimpleKGPipeline, neo4j-graphrag); loading JSON via apoc.load.json; building Document→Chunk→Entity graph structures; or connecting LangChain/LlamaIndex document loaders to Neo4j. Covers neo4j-graphrag SimpleKGPipeline, LLM Graph Builder web UI, entity resolution, chunking strategies, and graph schema design for RAG pipelines. Does NOT handle structured CSV/relational import — use neo4j-import-skill. Does NOT handle GraphRAG retrieval after ingestion — use neo4j-graphrag-skill. Does NOT handle vector index creation — use neo4j-vector-index-skill.",
    "source": "skills/neo4j-document-import-skill/SKILL.md",
    "aliases": [
     "neo4j document import skill"
@@ -20241,7 +20241,7 @@
    "id": "neo4j-graphrag-skill",
    "type": "Skill",
    "label": "neo4j-graphrag-skill",
-   "description": "Build GraphRAG retrieval pipelines on Neo4j using the neo4j-graphrag Python package (v1.16.0+). Covers retriever selection (VectorRetriever, HybridRetriever, VectorCypherRetriever, HybridCypherRetriever, Text2CypherRetriever, ToolsRetriever), external vector DB retrievers (Weaviate, Pinecone, Qdrant), retrieval_query Cypher fragments, query_params, filters, GraphRAG pipeline wiring (GraphRAG + LLM + prompt), all LLM providers (OpenAI, Anthropic, VertexAI, Bedrock, Cohere, Mistral, Ollama), embedder setup, index creation, token usage tracking, Cypher 25 SEARCH clause, and LangChain/LlamaIndex integration. Does NOT handle KG construction — use neo4j-document-import-skill. Does NOT handle plain vector search — use neo4j-vector-index-skill. Does NOT handle GDS analytics — use neo4j-gds-skill. Does NOT handle agent memory — use neo4j-agent-memory-skill.",
+   "description": "Build GraphRAG retrieval pipelines on Neo4j using the neo4j-graphrag Python package (v1.22.0+). Covers retriever selection (VectorRetriever, HybridRetriever, VectorCypherRetriever, HybridCypherRetriever, Text2CypherRetriever, ToolsRetriever), external vector DB retrievers (Weaviate, Pinecone, Qdrant), retrieval_query Cypher fragments, query_params, filters, GraphRAG pipeline wiring (GraphRAG + LLM + prompt), all LLM providers (OpenAI, Anthropic, Gemini/VertexAI, Bedrock, Cohere, Mistral, Ollama), embedder setup, index creation, token usage tracking, Cypher 25 SEARCH clause, and LangChain/LlamaIndex integration. Does NOT handle KG construction — use neo4j-document-import-skill. Does NOT handle plain vector search — use neo4j-vector-index-skill. Does NOT handle GDS analytics — use neo4j-gds-skill. Does NOT handle agent memory — use neo4j-agent-memory-skill.",
    "source": "skills/neo4j-graphrag-skill/SKILL.md",
    "aliases": [
     "neo4j graphrag skill"
@@ -20271,7 +20271,7 @@
    "id": "neo4j-kafka-skill",
    "type": "Skill",
    "label": "neo4j-kafka-skill",
-   "description": "Configure and operate the Neo4j Connector for Kafka (sink + source) and the native Neo4j CDC API. Covers Cypher/Pattern/CUD sink strategies, CDC-based and query-based source, exactly-once semantics, DLQ error handling, Confluent Cloud managed connector, schema registry (Avro/JSON), and native db.cdc.query cursor-loop patterns (Neo4j 5.13+ Enterprise/Aura BC/VDC). Use when streaming Kafka events into Neo4j, streaming Neo4j changes to Kafka, or querying Neo4j change events without Kafka. Does NOT handle Cypher query authoring — use neo4j-cypher-skill. Does NOT handle bulk CSV/file import — use neo4j-import-skill. Does NOT handle GDS algorithms — use neo4j-gds-skill.",
+   "description": "Configure and operate the Neo4j Connector for Kafka (sink + source) and the native Neo4j CDC API. Covers Cypher/Pattern/CUD sink strategies, CDC-based and query-based source, exactly-once semantics, DLQ error handling, Confluent Cloud managed connector, schema registry (Avro/JSON), and native db.cdc.query cursor-loop patterns (Neo4j 5.17+ Enterprise/Aura BC/VDC). Use when streaming Kafka events into Neo4j, streaming Neo4j changes to Kafka, or querying Neo4j change events without Kafka. Does NOT handle Cypher query authoring — use neo4j-cypher-skill. Does NOT handle bulk CSV/file import — use neo4j-import-skill. Does NOT handle GDS algorithms — use neo4j-gds-skill.",
    "source": "skills/neo4j-kafka-skill/SKILL.md",
    "aliases": [
     "neo4j kafka skill"
@@ -21732,7 +21732,7 @@
    "id": "officecli-financial-model",
    "type": "Skill",
    "label": "officecli-financial-model",
-   "description": "Use this skill when the user wants to build a financial model — 3-statement model, DCF valuation, LBO, SaaS unit economics, sensitivity / scenario analysis, debt schedule, or fundraising projections — in Excel. Trigger on: 'financial model', '3-statement model', 'P&L + BS + CF', 'DCF', 'WACC', 'NPV', 'terminal value', 'LBO', 'debt schedule', 'cash sweep', 'MOIC', 'IRR / XIRR', 'sensitivity table', 'scenario analysis', 'ARR model', 'unit economics', 'CAC / LTV', 'cap table forecast'. Output is a single formula-driven .xlsx. This skill is a scene layer on top of officecli-xlsx — it inherits every xlsx v2 rule (4-color code, visual floor, number formats, cache-drift, Known Issues, Delivery Gate minimum cycle). DO NOT invoke for a simple budget tracker, CSV dump, or operational KPI sheet — route those to officecli-xlsx base.",
+   "description": "Use this skill when the user wants to build a financial model — 3-statement model, DCF valuation, LBO, SaaS unit economics, sensitivity / scenario analysis, debt schedule, or fundraising projections — in Excel. Trigger on: 'financial model', '3-statement model', 'P&L + BS + CF', 'DCF', 'WACC', 'NPV', 'terminal value', 'LBO', 'debt schedule', 'cash sweep', 'MOIC', 'IRR / XIRR', 'sensitivity table', 'scenario analysis', 'ARR model', 'unit economics', 'CAC / LTV', 'cap table forecast'. Output is a single formula-driven .xlsx. This skill is a scene layer on top of officecli-xlsx — it inherits every officecli-xlsx rule (4-color code, visual floor, number formats, Known Issues, QA minimum cycle). DO NOT invoke for a simple budget tracker, CSV dump, or operational KPI sheet — route those to officecli-xlsx base.",
    "source": "skills/officecli-financial-model/SKILL.md",
    "aliases": [
     "officecli financial model"
@@ -36793,6 +36793,15 @@
   {
    "src": "ai-gateway",
    "rel": "references",
+   "dst": "building-pydantic-ai-agents",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "ai-gateway named in building-pydantic-ai-agents/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "ai-gateway",
+   "rel": "references",
    "dst": "cloudflare",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -37535,15 +37544,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "curated alias of alerting-irm appears in netlify-forms/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "alerting-irm",
-   "rel": "references",
-   "dst": "nextjs",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of alerting-irm appears in nextjs/SKILL.md",
    "status": "accepted"
   },
   {
@@ -49897,6 +49897,15 @@
   {
    "src": "building-pydantic-ai-agents",
    "rel": "references",
+   "dst": "ai-gateway",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "ai-gateway named in building-pydantic-ai-agents/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "building-pydantic-ai-agents",
+   "rel": "references",
    "dst": "crewai",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -49910,6 +49919,24 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "building-pydantic-ai-agents named in langgraph/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "building-pydantic-ai-agents",
+   "rel": "references",
+   "dst": "logfire-instrumentation",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "logfire-instrumentation named in building-pydantic-ai-agents/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "building-pydantic-ai-agents",
+   "rel": "references",
+   "dst": "opentelemetry",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "opentelemetry named in building-pydantic-ai-agents/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -50297,6 +50324,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "jest named in bun/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "bun",
+   "rel": "references",
+   "dst": "langfuse",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "bun named in langfuse/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -65260,15 +65296,6 @@
   {
    "src": "databricks-core",
    "rel": "references",
-   "dst": "databricks-dabs",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "databricks-dabs named in databricks-core/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "databricks-core",
-   "rel": "references",
    "dst": "databricks-data-discovery",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -65456,6 +65483,15 @@
    "status": "accepted"
   },
   {
+   "src": "databricks-core",
+   "rel": "references",
+   "dst": "telemetry",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "telemetry named in databricks-core/SKILL.md body",
+   "status": "accepted"
+  },
+  {
    "src": "databricks-dabs",
    "rel": "in_domain",
    "dst": "domain:analytics-engineering",
@@ -65480,15 +65516,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "curated alias of databricks-dabs appears in databricks-apps-python/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "databricks-dabs",
-   "rel": "references",
-   "dst": "databricks-core",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "databricks-dabs named in databricks-core/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -71524,28 +71551,10 @@
   {
    "src": "docker-expert",
    "rel": "references",
-   "dst": "kubernetes-specialist",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "kubernetes-specialist named in docker-expert/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "docker-expert",
-   "rel": "references",
    "dst": "nextjs",
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "nextjs named in docker-expert/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "docker-expert",
-   "rel": "references",
-   "dst": "performance-optimization",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "performance-optimization named in docker-expert/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -78458,6 +78467,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "esm named in netlify-edge-functions/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "esm",
+   "rel": "references",
+   "dst": "nextjs",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "esm named in nextjs/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -85640,15 +85658,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "geist named in minimalist-ui/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "geist",
-   "rel": "references",
-   "dst": "nextjs",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "geist named in nextjs/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -99703,15 +99712,6 @@
   {
    "src": "kubernetes-specialist",
    "rel": "references",
-   "dst": "docker-expert",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "kubernetes-specialist named in docker-expert/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "kubernetes-specialist",
-   "rel": "references",
    "dst": "performance-optimization",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -100274,6 +100274,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "langfuse",
+   "rel": "references",
+   "dst": "bun",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "bun named in langfuse/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -103127,6 +103136,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "ai-sdk named in logfire-instrumentation/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "logfire-instrumentation",
+   "rel": "references",
+   "dst": "building-pydantic-ai-agents",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "logfire-instrumentation named in building-pydantic-ai-agents/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -117667,6 +117685,15 @@
   {
    "src": "neo4j-aura-provisioning-skill",
    "rel": "references",
+   "dst": "neo4j-import-skill",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "neo4j-import-skill named in neo4j-aura-provisioning-skill/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "neo4j-aura-provisioning-skill",
+   "rel": "references",
    "dst": "neo4j-mcp-skill",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -118067,6 +118094,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "neo4j-import-skill named in neo4j-document-import-skill/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "neo4j-document-import-skill",
+   "rel": "references",
+   "dst": "neo4j-vector-index-skill",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "neo4j-vector-index-skill named in neo4j-document-import-skill/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -118763,12 +118799,30 @@
    "status": "accepted"
   },
   {
+   "src": "neo4j-graphrag-skill",
+   "rel": "references",
+   "dst": "transformers",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "transformers named in neo4j-graphrag-skill/SKILL.md body",
+   "status": "accepted"
+  },
+  {
    "src": "neo4j-import-skill",
    "rel": "in_domain",
    "dst": "domain:analytics-engineering",
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "neo4j-import-skill",
+   "rel": "references",
+   "dst": "neo4j-aura-provisioning-skill",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "neo4j-import-skill named in neo4j-aura-provisioning-skill/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -119426,6 +119480,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "neo4j-vector-index-skill named in neo4j-cypher-skill/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "neo4j-vector-index-skill",
+   "rel": "references",
+   "dst": "neo4j-document-import-skill",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "neo4j-vector-index-skill named in neo4j-document-import-skill/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -121978,15 +122041,6 @@
   {
    "src": "nextjs",
    "rel": "references",
-   "dst": "alerting-irm",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of alerting-irm appears in nextjs/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "nextjs",
-   "rel": "references",
    "dst": "apollo-client",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -122032,19 +122086,19 @@
   {
    "src": "nextjs",
    "rel": "references",
-   "dst": "find-skills",
+   "dst": "esm",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "nextjs named in find-skills/SKILL.md body",
+   "justification": "esm named in nextjs/SKILL.md body",
    "status": "accepted"
   },
   {
    "src": "nextjs",
    "rel": "references",
-   "dst": "geist",
+   "dst": "find-skills",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "geist named in nextjs/SKILL.md body",
+   "justification": "nextjs named in find-skills/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -122194,24 +122248,6 @@
   {
    "src": "nextjs",
    "rel": "references",
-   "dst": "shadcn",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "shadcn named in nextjs/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "nextjs",
-   "rel": "references",
-   "dst": "slack",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "slack named in nextjs/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "nextjs",
-   "rel": "references",
    "dst": "source-driven-development",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -122224,7 +122260,7 @@
    "dst": "turbopack",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "turbopack named in nextjs/SKILL.md body",
+   "justification": "nextjs named in turbopack/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -127432,6 +127468,15 @@
   {
    "src": "opentelemetry",
    "rel": "references",
+   "dst": "building-pydantic-ai-agents",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "opentelemetry named in building-pydantic-ai-agents/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "opentelemetry",
+   "rel": "references",
    "dst": "clickstack-otel-collector",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -132242,15 +132287,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "performance-optimization named in dask/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "performance-optimization",
-   "rel": "references",
-   "dst": "docker-expert",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "performance-optimization named in docker-expert/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -162280,15 +162316,6 @@
   {
    "src": "shadcn",
    "rel": "references",
-   "dst": "nextjs",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "shadcn named in nextjs/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "shadcn",
-   "rel": "references",
    "dst": "pnpm",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -164435,15 +164462,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "slack named in netlify-forms/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "slack",
-   "rel": "references",
-   "dst": "nextjs",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "slack named in nextjs/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -170902,6 +170920,15 @@
   {
    "src": "telemetry",
    "rel": "references",
+   "dst": "databricks-core",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "telemetry named in databricks-core/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "telemetry",
+   "rel": "references",
    "dst": "databricks-zerobus-ingest",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -174250,6 +174277,15 @@
   {
    "src": "transformers",
    "rel": "references",
+   "dst": "neo4j-graphrag-skill",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "transformers named in neo4j-graphrag-skill/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "transformers",
+   "rel": "references",
    "dst": "optimize-for-gpu",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -174973,7 +175009,7 @@
    "dst": "nextjs",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "turbopack named in nextjs/SKILL.md body",
+   "justification": "nextjs named in turbopack/SKILL.md body",
    "status": "accepted"
   },
   {

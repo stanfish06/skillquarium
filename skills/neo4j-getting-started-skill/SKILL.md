@@ -8,7 +8,7 @@ description: Orchestrates zero-to-running-app in 8 stages — prerequisites → 
   Does NOT cover Cypher query authoring — use neo4j-cypher-skill.
   Does NOT cover driver upgrades or Cypher migration — use neo4j-migration-skill.
   Does NOT cover CLI/admin tasks on an existing DB — use neo4j-cli-tools-skill.
-version: 1.0.7
+version: 1.0.9
 allowed-tools: Bash, WebFetch, Read, Write, Edit,
   mcp__neo4j__read-cypher, mcp__neo4j__write-cypher, mcp__neo4j__get-schema,
   mcp__neo4j__list-gds-procedures,
@@ -38,6 +38,7 @@ Guide a **user or agent** from zero to a working Neo4j application by executing 
 - **Cypher authoring on existing project** → `neo4j-cypher-skill`
 - **Driver upgrades / Cypher migration** → `neo4j-migration-skill`
 - **Admin on existing DB** (backup, restore, import) → `neo4j-cli-tools-skill`
+- **Single-process embedded/local-only graph, no Neo4j server** → relate; see [references/choose-engine.md](references/choose-engine.md)
 
 ---
 
@@ -169,7 +170,7 @@ Stages run in the numbered order shown. Each depends on the one before it comple
 
 Shared capabilities used across multiple stages:
 - Cypher execution: `${CLAUDE_SKILL_DIR}/references/capabilities/execute-cypher.md` (3 options; `EXEC_METHOD` chosen in `context`)
-- Cypher authoring rules: `${CLAUDE_SKILL_DIR}/references/capabilities/cypher-authoring.md` (or defer to `neo4j-cypher-authoring-skill`)
+- Cypher authoring rules: `${CLAUDE_SKILL_DIR}/references/capabilities/cypher-authoring.md` (or defer to `neo4j-cypher-skill`)
 - MCP configuration: `${CLAUDE_SKILL_DIR}/references/capabilities/mcp-config.md` (used in `prerequisites` and `build`)
 - Query validation: `${CLAUDE_SKILL_DIR}/scripts/validate_queries.py` — batch-validate all queries in one call (used in `query`)
 
@@ -256,6 +257,7 @@ Shared capabilities used across multiple stages:
 
 | Situation | Action |
 |-----------|--------|
+| Need might fit embedded/local-only, test fixtures, or single-agent memory | Read [references/choose-engine.md](references/choose-engine.md) before `provision`; relate chosen → stop, delegate to relate skill |
 | `DB_TARGET=existing` | Skip `provision`; write `.env` from user creds; go to `model` |
 | `DATA_SOURCE=demo` | Skip custom modeling; use demo schema; jump to `load` |
 | `DB_TARGET=existing` + data present | Skip `provision`, `model`, `load`; introspect schema; go to `explore` |
@@ -347,11 +349,12 @@ Open http://localhost:8000/docs for the interactive API docs.
 
 To query your graph directly from Claude:
 
-**Claude Code** — copy `mcp-claude-code.json` into `.claude/settings.json`:
+**Claude Code** — register the server (Claude Code reads MCP servers from `claude mcp add` or `.mcp.json`, not `.claude/settings.json`):
 ```bash
-cp mcp-claude-code.json .claude/settings.json
+claude mcp add-json neo4j "$(python3 -c 'import json;print(json.dumps(json.load(open("mcp-claude-code.json"))["mcpServers"]["neo4j"]))')"
+claude mcp get neo4j
 ```
-Then reload Claude Code (`/reload` or restart). Ask: "What node labels are in my Neo4j database?"
+Then restart Claude Code. Ask: "What node labels are in my Neo4j database?" `mcp-claude-code.json` holds the password — keep it gitignored.
 
 **Claude Desktop** — merge `mcp-claude-desktop.json` into
 `~/Library/Application Support/Claude/claude_desktop_config.json`, then restart Claude Desktop.

@@ -26,7 +26,7 @@ created: 2026-06-13
 - [aiq-research](../notes/ml-ai/aiq-research.md) — Use when asked to run deep research or AI-Q research through a reachable NVIDIA AI-Q Blueprint backend
 - [build-chatgpt-app](../notes/ml-ai/build-chatgpt-app.md) — Build, scaffold, refactor, and troubleshoot ChatGPT Apps SDK applications that combine an MCP server and widget UI
 - [build-model](../notes/ml-ai/build-model.md) — Build a multi-tab Excel financial model
-- [building-pydantic-ai-agents](../notes/ml-ai/building-pydantic-ai-agents.md) — Build AI agents with Pydantic AI — tools, capabilities (including on-demand loading), structured output, streaming, testing, and multi-agent patterns
+- [building-pydantic-ai-agents](../notes/ml-ai/building-pydantic-ai-agents.md) — Build AI agents with Pydantic AI — tools, capabilities (including on-demand loading), workspaces, structured output, streaming, testing, and multi-agent patterns
 - [chatgpt-app-submission](../notes/ml-ai/chatgpt-app-submission.md) — Inspect a ChatGPT Apps MCP server codebase and generate chatgpt-app-submission.json with app info suggestions, tool hint justifications, test cases, and negative test cases, then...
 - [chunk](../notes/ml-ai/chunk.md) — Use CircleCI Chunk for AI-assisted CI/CD work through either the Chunk web UI or the chunk-cli
 - [crewai](../notes/ml-ai/crewai.md) — Role-based multi-agent orchestration framework for building "Crews" of collaborating LLM agents (each with a role, goal, backstory, and optional tools) that execute sequential or...

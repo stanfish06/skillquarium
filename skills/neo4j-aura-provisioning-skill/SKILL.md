@@ -1,479 +1,247 @@
 ---
 name: neo4j-aura-provisioning-skill
-description: Provisions and manages Neo4j Aura instances via CLI (aura-cli v1.7+) or REST API.
-  Use when creating, pausing, resuming, resizing, or deleting AuraDB Free/Professional/Business Critical/VDC
-  instances; downloading credentials; scripting CI/CD pipelines; polling async status; or using the
-  Terraform neo4j-labs/neo4jaura provider. Covers auth setup (client credentials OAuth2), credential
-  lifecycle (download once — never recoverable), instance type selection, region codes, and Python
-  provisioning scripts. Does NOT handle Cypher queries — use neo4j-cypher-skill.
-  Does NOT cover Graph Data Science algorithms — use neo4j-gds-skill or neo4j-aura-graph-analytics-skill.
-  Does NOT cover neo4j-admin/cypher-shell — use neo4j-cli-tools-skill.
-version: 1.0.5
+description: Connects to and manages Neo4j Aura with neo4j-cli. Use before importing Aura
+  API credentials, selecting a project/workspace, creating AuraDB Free/Professional/Business
+  Critical/VDC instances, verifying database access, or pausing, resuming, resizing and
+  deleting instances. Covers file-based credential handoff, Free-tier configuration,
+  approval boundaries, async status and CI/CD provisioning; links REST and Terraform
+  alternatives. Does NOT author Cypher or import datasets — use neo4j-cypher-skill or
+  neo4j-import-skill. Does NOT cover Graph Data Science — use neo4j-gds-skill or
+  neo4j-aura-graph-analytics-skill. Does NOT cover neo4j-admin/cypher-shell — use neo4j-cli-tools-skill.
+version: 1.0.7
 allowed-tools: Bash WebFetch
 ---
 
 ## When to Use
-- Creating an Aura instance (CLI, REST API, Python, Terraform)
-- Pausing, resuming, resizing, or deleting an instance
-- Downloading initial credentials from creation response
-- Polling instance status: `creating` → `running`
-- Setting up CI/CD provisioning or teardown pipelines
-- Choosing instance tier (Free vs Professional vs Business Critical vs VDC)
+- Importing Aura API credentials or selecting an Aura project before other setup work
+- Creating an Aura instance and verifying its database connection
+- Pausing, resuming, resizing or deleting an existing instance
+- Planning a Free versus paid configuration
+- Preparing CI/CD provisioning with scoped credentials and explicit cleanup
 
 ## When NOT to Use
-- **Cypher queries against running DB** → `neo4j-cypher-skill`
-- **GDS algorithms on Aura** → `neo4j-gds-skill` (Pro with plugin) or `neo4j-aura-graph-analytics-skill` (serverless)
+- **Cypher authoring** → `neo4j-cypher-skill`
+- **Loading CSV, JSON or sample datasets into an existing database** → `neo4j-import-skill`
+- **Aura Agents** → `neo4j-aura-agent-skill`
+- **GDS algorithms** → `neo4j-gds-skill` or `neo4j-aura-graph-analytics-skill`
 - **neo4j-admin / cypher-shell** → `neo4j-cli-tools-skill`
-- **Application driver setup** → use a language driver skill (python, javascript, java, go, dotnet)
+- **Application drivers** → the relevant language driver skill
 
----
+## Entry criteria
+
+1. Identify the requested outcome. Setup alone does not authorize provisioning. Ask if no task is stated.
+2. Verify `neo4j-cli --version`. If missing, ask before installing from [the official CLI](https://github.com/neo4j-labs/neo4j-cli). Use the installed executable's full path if it is not on PATH; verify before continuing.
+3. Read the installed `neo4j-cli` skill's credential/Aura references, or use `neo4j-cli skill print self` and the relevant command's `--help`. Use this CLI, not commands copied from the older `aura-cli`.
+4. For an existing database with a working database credential file and no management task, skip Aura API authentication and provisioning; go to Step 4.
+
+Shell variables in examples hold file paths, local profile names and IDs obtained from the user or command results. Set them locally from that context; do not ask users to paste secret values or invent identifiers.
 
 ## Instance Tier Decision Table
 
-| Tier | API type code | Memory | GDS | Replicas | Use when |
-|---|---|---|---|---|---|
-| AuraDB Free | `free-db` | 1 GB | ❌ | ❌ | Dev/demo; ≤200k nodes/400k rels |
-| AuraDB Professional | `professional-db` | 2–64 GB | plugin available | ❌ | Production workloads |
-| AuraDB Business Critical | `business-critical` | 4–384 GB | plugin available | ✅ | HA, multi-AZ, SLA |
-| AuraDB VDC | `enterprise-db` | custom | ✅ | ✅ | Dedicated infra, compliance |
-| AuraDS Professional | `professional-ds` | 2–64 GB | ✅ built-in | ❌ | Data science / GDS |
-| AuraDS Enterprise | `enterprise-ds` | custom | ✅ | ✅ | Enterprise GDS |
+| Tier | `neo4j-cli --type` | Configuration decision |
+|---|---|---|
+| AuraDB Free | `free` | Fixed configuration; Aura chooses region. Omit provider, region and memory flags. |
+| AuraDB Professional | `professional` | Confirm allowed provider, region, memory and paid cost before creation. |
+| AuraDB Business Critical | `business-critical` | Confirm availability and paid configuration for the selected project. |
+| AuraDB VDC | `virtual-dedicated-cloud` | Confirm the project's dedicated-cloud configuration. |
 
-**AuraDB Free limits**: 200k nodes, 400k rels; auto-pauses after 72 h inactivity; deleted if paused >30 days; no resize.
+The CLI also accepts legacy aliases such as `free-db`, `professional-db` and `enterprise-db`. API payloads may use these names; do not mix API field requirements with CLI flag requirements.
 
----
+**Free via `neo4j-cli`: `--cloud-provider`, `--region` and `--memory` are rejected, not merely optional.** A project configuration response may list multiple Free regions; that does not make them selectable through this command. Do not offer a region choice the CLI cannot honor. If the user requires a specific region, explain this limitation and agree on another path before creating anything.
+
+Use live [tier/pricing information](https://neo4j.com/pricing/) and the selected project's allowed configurations rather than fixed size or region lists.
 
 ## Auth Setup
 
-### CLI (aura-cli v1.7+)
+### CLI — import a credential file
 
-Install (binary, not pip):
-```bash
-# Release assets are goreleaser-named and carry the version, so resolve it first.
-# Swap the asset for your platform: Darwin_arm64 | Darwin_x86_64 | Linux_x86_64 | Linux_arm64
-VERSION=$(curl -fsSL https://api.github.com/repos/neo4j/aura-cli/releases/latest \
-  | sed -n 's/.*"tag_name": *"v\([^"]*\)".*/\1/p')
-curl -fsSL "https://github.com/neo4j/aura-cli/releases/download/v${VERSION}/aura-cli_${VERSION}_Darwin_arm64.tar.gz" | tar xz
-sudo mv aura-cli /usr/local/bin/
-aura-cli -v          # verify -> aura-cli version vX.Y.Z
-```
+Aura API access manages instances; database access runs queries. One does not replace the other.
 
-Add credentials (from console.neo4j.io → Account Settings → API Credentials):
-```bash
-aura-cli credential add \
-  --name "my-creds" \
-  --client-id "$AURA_CLIENT_ID" \
-  --client-secret "$AURA_CLIENT_SECRET"
-aura-cli credential use --name "my-creds"
-```
+- Aura API credential file: `CLIENT_ID` and `CLIENT_SECRET`.
+- Database credential file: `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD`, optionally `NEO4J_DATABASE`.
+- Use the supplied path. For a filename, check Downloads; if missing or ambiguous, ask for the path. Inspect key names only, never values.
 
-Verify:
-```bash
-aura-cli instance list --output table
-```
-
-### REST API — Get Bearer Token
-
-Token endpoint: `POST https://api.neo4j.io/oauth/token`
-Token expires: **3600 s (1 h)**. On 403 → refresh token.
+Set `AURA_CREDENTIAL_FILE` to the supplied path and `AURA_CREDENTIAL_NAME` to an unused local profile name. Import without manually parsing secrets into command arguments:
 
 ```bash
-TOKEN=$(curl -s --request POST 'https://api.neo4j.io/oauth/token' \
-  --user "${AURA_CLIENT_ID}:${AURA_CLIENT_SECRET}" \
-  --header 'Content-Type: application/x-www-form-urlencoded' \
-  --data-urlencode 'grant_type=client_credentials' \
-  | jq -r '.access_token')
-echo "Token: ${TOKEN:0:20}..."
+neo4j-cli credential aura-client add --name "$AURA_CREDENTIAL_NAME" --env "$AURA_CREDENTIAL_FILE" --rw
 ```
 
-Use in all subsequent calls: `--header "Authorization: Bearer $TOKEN"`
+The first imported credential becomes the default; adding another does not switch it. Preserve existing profiles. If a different default is active, ask before switching it, then verify authentication:
 
----
-
-## Step 1 — List Tenants (Projects)
-
-CLI:
 ```bash
-aura-cli tenants list --output table
-# Copy TENANT_ID for create operations
+neo4j-cli credential aura-client use "$AURA_CREDENTIAL_NAME" --rw
+neo4j-cli aura organization list --format toon
 ```
 
-REST:
+A successful import is not proof of successful authentication. If authentication fails, report the error before proceeding to project selection. If the CLI reports plaintext storage because the OS keyring is unavailable, tell the user; do not silently change machine-wide storage settings.
+
+### REST API alternative
+
+For an explicitly requested REST/Python integration, use [REST and CI/CD guidance](references/rest-provisioning.md). Keep the normal onboarding path on `neo4j-cli`; it handles tokens and stores generated database credentials. Do not switch to REST just to bypass a rejected flag or permission.
+
+## Step 1 — Select the Project (Workspace)
+
 ```bash
-curl -s https://api.neo4j.io/v1/tenants \
-  -H "Authorization: Bearer $TOKEN" | jq '.data[] | {id, name}'
+neo4j-cli aura workspace list --format toon
 ```
 
----
+A workspace is an organization/project pair. The legacy v1 API calls a project a tenant: `tenant_id` is the project ID, not the organization ID. Organization and project IDs can happen to be identical; use the labeled fields in the response.
+
+- User supplied an ID: match exactly.
+- User supplied only a name: accept a unique exact match; ask if ambiguous or absent.
+- No project supplied: use the sole visible project, otherwise ask which to use.
+
+Set `ORG_ID` and `PROJECT_ID` from the selected workspace. Select and verify it; an empty command response is not a status confirmation:
+
+```bash
+neo4j-cli aura workspace use "$ORG_ID/$PROJECT_ID" --rw
+neo4j-cli aura workspace list --format toon
+neo4j-cli aura instance list --organization-id "$ORG_ID" --project-id "$PROJECT_ID" --format toon
+```
+
+Confirm the selected row is the default. Distinguish a successful empty instance list from an access error. Existing instances are not permission to change them.
 
 ## Step 2 — Create Instance
 
-CRITICAL: **Capture output immediately.** Initial password shown ONCE — never retrievable again.
-If lost: delete and recreate. Store `aura-creds.json` before doing anything else.
+Check the selected project's allowed configurations with `neo4j-cli aura api "v1/tenants/$PROJECT_ID" --format json`. The response can be large: save it to a new local file and inspect only `instance_configurations` matching the proposed tier/provider, rather than dumping the full response into the conversation.
 
-### CLI
+Before creation, confirm the project, instance name, tier and any selectable configuration/cost. For Free, explain that Aura selects the location. If Free is unavailable, stop and ask; do not switch to a paid tier or delete another instance to make space.
 
-```bash
-aura-cli instance create \
-  --name "my-instance" \
-  --cloud-provider gcp \
-  --region europe-west1 \
-  --type professional-db \
-  --tenant-id "$TENANT_ID" \
-  --output json | tee aura-creds.json
+### Free — after approval
 
-# Extract for .env
-INSTANCE_ID=$(jq -r '.id' aura-creds.json)
-PASSWORD=$(jq -r '.password' aura-creds.json)
-```
-
-### REST API (full create)
+Set `INSTANCE_NAME` to the agreed name, or omit `--name` if the user accepts the CLI-generated name.
 
 ```bash
-RESPONSE=$(curl -s -X POST https://api.neo4j.io/v1/instances \
-  -H "Authorization: Bearer $TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "name":           "my-instance",
-    "cloud_provider": "gcp",
-    "region":         "europe-west1",
-    "type":           "professional-db",
-    "tenant_id":      "'"$TENANT_ID"'",
-    "memory":         "4GB",
-    "version":        "5"
-  }')
-echo "$RESPONSE" | tee aura-creds.json
-INSTANCE_ID=$(echo "$RESPONSE" | jq -r '.data.id')
-PASSWORD=$(echo "$RESPONSE"   | jq -r '.data.password')
+neo4j-cli aura instance create --name "$INSTANCE_NAME" --type free --organization-id "$ORG_ID" --project-id "$PROJECT_ID" --no-credential-print --wait --rw
 ```
 
-Instance create request body fields:
+### Paid — after approval of this configuration
 
-| Field | Required | Values |
-|---|---|---|
-| `name` | ✅ | any string |
-| `cloud_provider` | ✅ | `gcp` `aws` `azure` |
-| `region` | ✅ | see region table |
-| `type` | ✅ | see tier table |
-| `tenant_id` | ✅ | from tenant list |
-| `memory` | ✗ | `1GB` `2GB` `4GB` `8GB` … `384GB` |
-| `version` | ✗ | `5` (default) |
-
----
-
-## Step 3 — Poll Until RUNNING (CRITICAL — All Ops Are Async)
-
-ALL lifecycle operations (create, pause, resume, resize) are async. Do NOT attempt connection or next operation until status = `running` (or `paused` for pause op).
+Set `CLOUD_PROVIDER`, `REGION` and `MEMORY` to values confirmed for the selected project. Example for an approved Professional configuration:
 
 ```bash
-poll_status() {
-  local INSTANCE_ID=$1 TARGET=$2 MAX_WAIT=${3:-600}
-  local ELAPSED=0 STATUS
-  echo "Polling for status=$TARGET (max ${MAX_WAIT}s)..."
-  while [ $ELAPSED -lt $MAX_WAIT ]; do
-    STATUS=$(aura-cli instance get --instance-id "$INSTANCE_ID" --output json \
-             | jq -r '.status' 2>/dev/null)
-    echo "  [${ELAPSED}s] status=$STATUS"
-    [ "$STATUS" = "$TARGET" ] && echo "Ready." && return 0
-    [ "$STATUS" = "destroying" ] && echo "ERROR: instance is being destroyed" && return 1
-    sleep 10; ELAPSED=$((ELAPSED + 10))
-  done
-  echo "TIMEOUT after ${MAX_WAIT}s — last status: $STATUS" && return 1
-}
-
-poll_status "$INSTANCE_ID" "running" 600
+neo4j-cli aura instance create --name "$INSTANCE_NAME" --type professional --cloud-provider "$CLOUD_PROVIDER" --region "$REGION" --memory "$MEMORY" --organization-id "$ORG_ID" --project-id "$PROJECT_ID" --no-credential-print --wait --rw
 ```
 
-REST equivalent:
-```bash
-while true; do
-  STATUS=$(curl -s "https://api.neo4j.io/v1/instances/$INSTANCE_ID" \
-    -H "Authorization: Bearer $TOKEN" | jq -r '.data.status')
-  [ "$STATUS" = "running" ] && break
-  sleep 10
-done
-```
+Record the returned instance ID as `INSTANCE_ID` and credential name as `DB_CREDENTIAL`. By default the CLI stores the database credential as `<instance-id>-default`. Keep `--no-credential-print`; do not use `--no-credential-storage` when the next step needs that profile. If storage fails, report it without claiming the connection is ready.
 
-Status lifecycle:
-```
-creating → running → pausing → paused → resuming → running
-                  ↘ destroying → (gone)
-```
+A local flag-validation error is different from an uncertain server result. Correct a rejected flag only within the approved configuration; if removing it changes the user's chosen region or cost, ask again. If creation times out or its outcome is unclear, reconcile using read-only instance checks before considering another create request.
 
----
+## Step 3 — Wait for the Requested State
 
-## Step 4 — Write .env and Verify
+Creation and lifecycle changes are asynchronous. `--wait` on create/resume does not prove database connectivity. Inspect the reported state and verify the exact instance:
 
 ```bash
-CONNECTION_URI="neo4j+s://${INSTANCE_ID}.databases.neo4j.io"
-
-cat > .env <<EOF
-NEO4J_URI=${CONNECTION_URI}
-NEO4J_USERNAME=neo4j
-NEO4J_PASSWORD=${PASSWORD}
-NEO4J_DATABASE=neo4j
-AURA_INSTANCE_ID=${INSTANCE_ID}
-EOF
-
-# Ensure .env never committed
-grep -q '^\.env$' .gitignore 2>/dev/null || echo '.env' >> .gitignore
-
-# Verify connectivity
-cypher-shell -a "$CONNECTION_URI" -u neo4j -p "$PASSWORD" "RETURN 'connected' AS status"
+neo4j-cli aura instance get "$INSTANCE_ID" --organization-id "$ORG_ID" --project-id "$PROJECT_ID" --format toon
 ```
 
----
+For creation/resume, require `running` before Step 4. If still transitioning, poll read-only status at 10–15-second intervals with a bounded timeout; honor `Retry-After`. Stop on a failed operation or expired timeout and report the ID and last state. Do not issue another create to resolve a connection delay.
+
+Typical transitions: `creating → running`, `running → pausing → paused`, `paused → resuming → running`, and `destroying → absent`. An accepted delete is not completed deletion.
+
+## Step 4 — Verify Database Access
+
+### Newly created instance
+
+Use `DB_CREDENTIAL` from the create result. Do not assume a username, database name or connection URL; Aura Free may use values different from a paid instance.
+
+```bash
+neo4j-cli query "RETURN 1" --credential "$DB_CREDENTIAL"
+```
+
+### Existing instance
+
+Aura API credentials are not required for direct database access. Set `DB_CREDENTIAL_FILE` to the supplied database file; verify with its URI and credentials:
+
+```bash
+neo4j-cli query "RETURN 1" --env "$DB_CREDENTIAL_FILE"
+```
+
+If a saved profile is needed, choose an unused `DB_CREDENTIAL` name and reuse that exact name:
+
+```bash
+neo4j-cli credential dbms add --name "$DB_CREDENTIAL" --env "$DB_CREDENTIAL_FILE" --rw
+neo4j-cli query "RETURN 1" --credential "$DB_CREDENTIAL"
+```
+
+If access is missing, ask for a working file or direct the user/project admin to [credential recovery options](https://neo4j.com/docs/aura/getting-started/connect-instance/#_instance_credentials). Do not recommend deleting a database just because its original password is unavailable. Without API access, ask the user to check instance status in Console when needed; do not infer that a connection failure means the instance is paused.
+
+Report **connected** only after the read-only query succeeds. Report CLI availability, API access/project selection and database connectivity separately; API access may be unnecessary for the existing-database path.
+
+
 
 ## Step 5 — Lifecycle Operations
 
-All operations require instance in the correct state. Wrong-state ops return 4xx error.
+Read the exact instance's project, name, tier and status before proposing changes. Ask before pause, resume, resize or deletion; approval must cover the target and requested change. Use the selected workspace, or pass explicit organization/project flags as in Step 3. Preserve CLI confirmation prompts; if a non-interactive command requires additional confirmation, stop and ask the user rather than suppressing the check.
 
-### Pause
-Required state: `running`
-```bash
-aura-cli instance pause --instance-id "$INSTANCE_ID"
-poll_status "$INSTANCE_ID" "paused" 600
-```
+| Operation | Command after approval | Completion evidence |
+|---|---|---|
+| Pause a supported paid instance | `neo4j-cli aura instance pause "$INSTANCE_ID" --rw` | Status reaches `paused`; Free cannot be manually paused. |
+| Resume | `neo4j-cli aura instance resume "$INSTANCE_ID" --wait --rw` | `running`, then a read-only query if connection is needed. |
+| Resize a paid instance | `neo4j-cli aura instance update "$INSTANCE_ID" --memory "$MEMORY" --rw` | Requested memory and completed state; Free cannot be resized. |
+| Delete | `neo4j-cli aura instance delete "$INSTANCE_ID" --rw` | Complete the CLI confirmation, then verify the ID is absent with scoped read-only checks. Acceptance alone is insufficient. |
 
-### Resume
-Required state: `paused`
-```bash
-aura-cli instance resume --instance-id "$INSTANCE_ID"
-poll_status "$INSTANCE_ID" "running" 900   # resume can take longer
-```
+Deletion is irreversible. Confirm whether data must be retained and the exact target before executing. Authentication, network or permission errors are not evidence that an instance is absent. If cleanup cannot be verified, report the remaining ID rather than claiming the environment is clean.
 
-### Resize (Professional+ only — NOT Free)
-Required state: `running`; instance remains available during resize.
-```bash
-# REST only — CLI resize not available in v1.7
-curl -s -X PATCH "https://api.neo4j.io/v1/instances/$INSTANCE_ID" \
-  -H "Authorization: Bearer $TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{"memory": "8GB"}'
-poll_status "$INSTANCE_ID" "running" 600
-# Cannot reduce below current usage level
-```
+## Python / REST CI/CD Provisioning
 
-### Delete
-IRREVERSIBLE. Export snapshots first if data needed.
-```bash
-aura-cli instance delete --instance-id "$INSTANCE_ID"
-# No poll needed — immediate
-```
-
-REST:
-```bash
-curl -s -X DELETE "https://api.neo4j.io/v1/instances/$INSTANCE_ID" \
-  -H "Authorization: Bearer $TOKEN"
-```
-
----
-
-## Python CI/CD Provisioning Script
-
-```python
-import os, time, requests
-
-CLIENT_ID     = os.environ["AURA_CLIENT_ID"]
-CLIENT_SECRET = os.environ["AURA_CLIENT_SECRET"]
-BASE          = "https://api.neo4j.io/v1"
-
-def get_token() -> str:
-    r = requests.post(
-        "https://api.neo4j.io/oauth/token",
-        auth=(CLIENT_ID, CLIENT_SECRET),
-        data={"grant_type": "client_credentials"},
-    )
-    r.raise_for_status()
-    return r.json()["access_token"]
-
-def auth_headers(token: str) -> dict:
-    return {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
-
-def create_instance(token: str, tenant_id: str, **kwargs) -> dict:
-    payload = {"tenant_id": tenant_id, "version": "5", **kwargs}
-    r = requests.post(f"{BASE}/instances", headers=auth_headers(token), json=payload)
-    r.raise_for_status()
-    return r.json()["data"]   # contains id, password, connection_url
-
-def poll_status(token: str, instance_id: str, target: str, timeout: int = 600) -> None:
-    deadline = time.time() + timeout
-    while time.time() < deadline:
-        r = requests.get(f"{BASE}/instances/{instance_id}", headers=auth_headers(token))
-        r.raise_for_status()
-        status = r.json()["data"]["status"]
-        print(f"  status={status}")
-        if status == target:
-            return
-        if status == "destroying":
-            raise RuntimeError("Instance destroyed unexpectedly")
-        time.sleep(10)
-    raise TimeoutError(f"Instance {instance_id} did not reach '{target}' in {timeout}s")
-
-# --- usage ---
-token    = get_token()
-instance = create_instance(
-    token,
-    tenant_id = os.environ["AURA_TENANT_ID"],
-    name           = "ci-test-instance",
-    cloud_provider = "aws",
-    region         = "us-east-1",
-    type           = "professional-db",
-    memory         = "2GB",
-)
-# SAVE CREDENTIALS IMMEDIATELY — password never retrievable again
-print(f"ID:       {instance['id']}")
-print(f"URI:      neo4j+s://{instance['id']}.databases.neo4j.io")
-print(f"Password: {instance['password']}")   # log to secure vault NOW
-
-poll_status(token, instance["id"], "running", timeout=600)
-print("Instance ready.")
-```
-
----
+Use [references/rest-provisioning.md](references/rest-provisioning.md) only when the user requests direct API automation. It covers token handling, private creation-response capture and bounded readiness polling. Do not print response bodies containing generated passwords. Record resource IDs early, and make cleanup specific to the approved resources rather than deleting whatever an account contains.
 
 ## Region Codes
 
-### AWS
-| Region code | Location |
-|---|---|
-| `us-east-1` | N. Virginia |
-| `us-east-2` | Ohio |
-| `us-west-2` | Oregon |
-| `eu-west-1` | Ireland |
-| `eu-west-3` | Paris |
-| `eu-central-1` | Frankfurt |
-| `ap-southeast-1` | Singapore |
-| `ap-southeast-2` | Sydney |
-| `ap-south-1` | Mumbai |
-| `sa-east-1` | São Paulo |
-
-### GCP
-| Region code | Location |
-|---|---|
-| `europe-west1` | Belgium |
-| `europe-west3` | Frankfurt |
-| `europe-west4` | Netherlands |
-| `us-central1` | Iowa |
-| `us-east1` | S. Carolina |
-| `us-east4` | N. Virginia |
-| `asia-east1` | Taiwan |
-| `asia-northeast1` | Tokyo |
-| `asia-southeast1` | Singapore |
-| `australia-southeast1` | Sydney |
-
-### Azure
-| Region code | Location |
-|---|---|
-| `eastus` | E. US |
-| `eastus2` | E. US 2 |
-| `westeurope` | Netherlands |
-| `northeurope` | Ireland |
-| `uksouth` | London |
-| `southeastasia` | Singapore |
-| `brazilsouth` | Brazil |
-| `koreacentral` | Korea |
-
-Enterprise tiers (Business Critical, VDC) add 20+ additional regions per provider. Check console for full list.
-Free tier: GCP only; limited subset of regions.
-
----
+For paid instances, discover allowed combinations for the selected project and consult [current region availability](https://neo4j.com/docs/aura/managing-instances/regions/). Availability differs by tier and project. For Free through `neo4j-cli`, the region is selected by Aura even if the discovery response lists multiple regions.
 
 ## Terraform Provider
 
-```hcl
-terraform {
-  required_providers {
-    neo4jaura = {
-      source  = "neo4j-labs/neo4jaura"
-    }
-  }
-}
+For existing Terraform workflows, use provider [`neo4j-labs/neo4jaura`](https://registry.terraform.io/providers/neo4j-labs/neo4jaura/latest/docs), resource `neo4jaura_instance`, and its `project_id` field. Pin a reviewed provider version; inspect its schema rather than translating CLI flags into provider arguments.
 
-provider "neo4jaura" {
-  client_id     = var.aura_client_id       # or AURA_CLIENT_ID env var
-  client_secret = var.aura_client_secret   # or AURA_CLIENT_SECRET env var
-}
-
-resource "neo4jaura_instance" "db" {
-  name           = "prod-db"
-  type           = "professional-db"
-  cloud_provider = "gcp"
-  region         = "europe-west1"
-  memory         = "4GB"
-  project_id     = var.aura_project_id   # Terraform uses project_id (REST API: tenant_id)
-}
-
-output "neo4j_uri" {
-  value     = neo4jaura_instance.db.connection_url
-  sensitive = false
-}
-output "neo4j_password" {
-  value     = neo4jaura_instance.db.password
-  sensitive = true
-}
-```
-
-After `terraform apply`: poll status before marking infra ready — Terraform resource creation returns when API call completes, not when DB is `running`.
-
----
+Review `terraform plan` and obtain approval before `apply`. Keep credentials in the configured secret store/environment, not committed `.tf` files. Generated passwords can be present in Terraform state even when outputs are marked `sensitive`; protect state and avoid printing those outputs. Follow the provider's readiness/timeout behavior, then verify database connectivity before claiming the application can connect.
 
 ## Common Errors
 
-| Error | Cause | Fix |
-|---|---|---|
-| `403 Forbidden` after working | Token expired (1 h TTL) | Re-run `get_token()` |
-| `409 Conflict` on create | Name already exists in tenant | Change name or delete existing |
-| `422` on pause | Instance not `running` | Check status; wait for ongoing op to finish |
-| `422` on resume | Instance not `paused` | Check status |
-| `422` on resize | Below current usage | Reduce data first; can't shrink below usage |
-| Region not found | Tier doesn't support that region | Use `Free` tier on GCP only; Pro/BC on all 3 clouds |
-| Credentials lost after create | Password only returned at create time | Delete + recreate — no reset exists |
-| `429 Too Many Requests` | Rate limit hit (25 req/min Free, 125 req/min Pro+) | Add `time.sleep(2)` between polling calls |
-| `instance list` returns empty | Wrong credential active | `aura-cli credential use --name <name>` |
-
----
-
-## API Rate Limits
-
-| Tier | Requests/minute |
+| Symptom | Response |
 |---|---|
-| Free / Pro Trial (no billing) | 25 |
-| Pro with billing, BC, VDC | 125 |
-
-Poll interval: ≥10 s to stay within limits on Free; 5 s safe on Pro+.
-On `Retry-After` header in 5xx response: wait that many seconds before retry.
-
----
+| CLI installed but not on PATH | Use the verified full path or update PATH for that command; do not reinstall a working CLI. |
+| Wrong credential type | API access needs `CLIENT_ID`/`CLIENT_SECRET`; query access needs the database credential file. |
+| A new API credential was imported, but old account is still active | Select the intended credential; ask before changing an existing default. |
+| Unknown/ambiguous workspace | List workspaces and confirm the project; do not switch to another project to continue. |
+| Free rejects region/provider/memory flags | Omit those flags; reconfirm if the user's approved configuration cannot be honored. |
+| Instance limit reached | Explain the limit; ask for a decision. Do not delete unrelated resources or upgrade to paid. |
+| Create outcome uncertain | Check existing instances before any retry; do not create a duplicate. |
+| Instance operation already in progress | Poll current state before another write; stop if it does not settle within the timeout. |
+| Authentication/authorization rejected | Distinguish expired/invalid credentials from insufficient permissions; do not retry every denial as token expiry. |
+| Credentials unavailable after creation | Use the stored CLI profile if present, otherwise the documented recovery options; do not delete/recreate as recovery. |
+| Rate limited or temporarily unavailable | Honor `Retry-After`; retry only safe operations. |
+| Skills unavailable | Use CLI `--help` and official docs; report the missing skills separately from Aura status. |
 
 ## Security Rules
 
-- Write initial credentials to `.env`; verify `.env` in `.gitignore` before proceeding
-- Never print `PASSWORD` in CI logs — write to secrets vault (AWS Secrets Manager, GitHub secret, Vault)
-- Use `from_env()` / `os.environ` — never hardcode credentials
-- If `.env` absent: `python-dotenv` `load_dotenv()` auto-loads; do NOT prompt user unless loading fails
+- Import credential files with `--env`; pass paths or stored profile names, not secret values in command arguments.
+- Never print tokens, passwords, credential-file contents or a raw create response. `--no-credential-print` suppresses the generated database password.
+- Keep credential files and Terraform state out of Git; use private permissions. Do not delete or overwrite the user's credential files.
+- `--rw` acknowledges a write to the CLI; it does not replace user approval for the actual resource change or the CLI's own confirmation checks.
+- On failure, preserve completed setup, report the blocked step, and continue only work that does not depend on it.
 
----
+## Current Docs
 
-## WebFetch — Current Docs
-
-| Need | URL |
+| Need | Source |
 |---|---|
-| REST API spec (OpenAPI) | `https://neo4j.com/docs/aura/platform/api/specification/` |
-| CLI reference | `https://neo4j.com/docs/aura/aura-cli/` |
-| Region list | `https://neo4j.com/docs/aura/managing-instances/regions/` |
-| Auth details | `https://neo4j.com/docs/aura/api/authentication/` |
-| Instance actions | `https://neo4j.com/docs/aura/managing-instances/instance-actions/` |
-
----
+| CLI commands and matching skill | Installed `neo4j-cli` skill / command `--help`; [CLI repository](https://github.com/neo4j-labs/neo4j-cli) |
+| REST API | [Specification](https://neo4j.com/docs/aura/platform/api/specification/) |
+| Authentication | [Aura API authentication](https://neo4j.com/docs/aura/api/authentication/) |
+| Region availability | [Regions](https://neo4j.com/docs/aura/managing-instances/regions/) |
+| Instance lifecycle | [Instance actions](https://neo4j.com/docs/aura/managing-instances/instance-actions/) |
+| Database credential recovery | [Instance credentials](https://neo4j.com/docs/aura/getting-started/connect-instance/#_instance_credentials) |
 
 ## Checklist
-- [ ] `.env` created with URI/user/password; `.env` in `.gitignore`
-- [ ] Initial credentials saved to secure storage immediately after create
-- [ ] `poll_status` called after create — do NOT connect before status = `running`
-- [ ] `poll_status` called after pause/resume
-- [ ] Correct tier selected (Free for dev, Pro+ for production, BC for HA)
-- [ ] Region confirmed available for chosen tier and cloud provider
-- [ ] Tenant ID provided for all create/list operations (required in multi-tenant orgs)
-- [ ] Token refreshed if > 1 h old (or 403 received)
-- [ ] Delete confirmed by user — data loss is permanent, no recovery
+
+- [ ] Working CLI verified; relevant guidance read before commands.
+- [ ] Correct credential type used; values not exposed.
+- [ ] API credential and workspace verified when management access is required.
+- [ ] User approved the actual target, tier, cost and supported configuration before a resource change.
+- [ ] Free creation omitted provider, region and memory flags; no region promise was invented.
+- [ ] Created instance ID and stored database credential recorded; readiness verified.
+- [ ] Database connection backed by a successful read-only query, not API sign-in alone.
+- [ ] Existing-database path did not require unnecessary API access or a second instance.
+- [ ] Any requested deletion or other lifecycle operation was independently verified before reporting completion.
