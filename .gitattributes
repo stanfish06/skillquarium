@@ -2,7 +2,7 @@
 # detects them, but marking them explicitly keeps a clone with
 # core.autocrlf=true (Windows default) from line-ending-normalising and
 # corrupting them. Vendored under the matlab-* skills; see
-# .skill-vault/README.md -> "Vendored bundles".
+# docs/cli-sync.md -> "Vendored bundles".
 *.p   binary
 *.mat binary
 

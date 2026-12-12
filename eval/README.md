@@ -12,6 +12,19 @@ Generates code with and without a skill in the system prompt, gates it, scores t
 
 `runs/` is gitignored; a round worth keeping is copied into `archive/`.
 
+## Report columns
+
+| Column | Meaning |
+| --- | --- |
+| `compiled` | Compiled and passed the tests, out of the total |
+| `skill%` | Share of the traits the skill prescribes that the code has |
+| `full%` | Share of all the task's traits that the code has |
+| `trunc` | Generations that hit the output cap |
+| `err` | Gateway or tool failures |
+| `think` | Median reasoning tokens |
+
+`delta` is the score with the skill minus the score without it, in percentage points.
+
 ## Tier 1 static checks
 
 `./skillquarium eval tier1` runs [SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator)
