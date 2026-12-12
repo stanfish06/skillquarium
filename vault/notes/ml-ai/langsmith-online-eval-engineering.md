@@ -20,7 +20,7 @@ created: 2026-08-23
 
 ## Related skills
 
-- [eval-engineering](../../notes/ml-ai/eval-engineering.md) — Inspect an agent repository and optional traces, interview the user, write reviewed Task Specs, build and audit Harbor tasks, and bootstrap reusable project World Knowledge Skills
+_None auto-detected. Add your own links here, e.g. `[[scanpy]]`._
 
 %% ---8<--- personal notes below are preserved on re-run ---8<--- %%
 

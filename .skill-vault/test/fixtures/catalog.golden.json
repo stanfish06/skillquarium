@@ -7470,17 +7470,6 @@
    "error": null
   },
   {
-   "key": "eval-engineering",
-   "name": "eval-engineering",
-   "description": "Inspect an agent repository and optional traces, interview the user, write reviewed Task Specs, build and audit Harbor tasks, and bootstrap reusable project World Knowledge Skills. Use for agent evals, benchmark design, Task generation, controlled Environments, synthetic data, Verifiers, Harbor runs, calibration, or continuous benchmark maintenance.",
-   "directory": "skills/eval-engineering",
-   "category": "ml-ai",
-   "claude_enabled": null,
-   "codex_enabled": null,
-   "state": "local",
-   "error": null
-  },
-  {
    "key": "eval-performance",
    "name": "eval-performance",
    "description": "Diagnose measured MSBuild evaluation cost before targets run. USE FOR: evaluation-only repeats under global-property variants, expensive node_modules/.git/bin/obj globs, import depth >20, /pp >10K lines, file-I/O property functions, five-phase evaluation. DO NOT USE FOR: duplicate executions (find-repeated-work-within-one-build), execution bottlenecks (build-perf-diagnostics), incremental rebuilds (incremental-build), non-MSBuild systems.",
@@ -11375,10 +11364,32 @@
    "error": null
   },
   {
+   "key": "langchain-eval-engineering",
+   "name": "langchain-eval-engineering",
+   "description": "Inspect an agent repository and optional traces, interview the user, write reviewed Task Specs, build and audit Harbor tasks, and bootstrap reusable project World Knowledge Skills. Use for agent evals, benchmark design, Task generation, controlled Environments, synthetic data, Verifiers, Harbor runs, calibration, or continuous benchmark maintenance.",
+   "directory": "skills/langchain-eval-engineering",
+   "category": "ml-ai",
+   "claude_enabled": null,
+   "codex_enabled": null,
+   "state": "local",
+   "error": null
+  },
+  {
    "key": "langchain-fundamentals",
    "name": "langchain-fundamentals",
    "description": "Create LangChain agents with create_agent, define tools, and use middleware for human-in-the-loop and error handling.",
    "directory": "skills/langchain-fundamentals",
+   "category": "ml-ai",
+   "claude_enabled": null,
+   "codex_enabled": null,
+   "state": "local",
+   "error": null
+  },
+  {
+   "key": "langchain-managed-deep-agents",
+   "name": "langchain-managed-deep-agents",
+   "description": "Use when building, configuring, testing, migrating to, or deploying a LangSmith Managed Agent (called Managed Deep Agents in earlier docs) with the mda CLI (Python or TypeScript), or working from a LangSmith Studio export.",
+   "directory": "skills/langchain-managed-deep-agents",
    "category": "ml-ai",
    "claude_enabled": null,
    "codex_enabled": null,
@@ -12271,17 +12282,6 @@
    "description": "Expert-thinking profile for Mammalogist (field / observational / museum systematics / telemetry): Reasons from mammalian life history and detectability-limited sampling through ASM MDD taxonomy, Sherman/camera-trap/SCR survey design, occupancy and SECR models, bat acoustic validation, and museum voucher discipline while treating trap heterogeneity, camera autocorrelation, closure violation, and WNS decontamination...",
    "directory": "skills/mammalogist",
    "category": "scientific-expert-profiles",
-   "claude_enabled": null,
-   "codex_enabled": null,
-   "state": "local",
-   "error": null
-  },
-  {
-   "key": "managed-deep-agents",
-   "name": "managed-deep-agents",
-   "description": "Use when building, testing, or deploying Managed Deep Agents in LangSmith. Walks a user through their first agent end to end \u2014 interviewing them about what they want to build, mapping it onto what MDA can actually do, then scaffolding and deploying it with the mda CLI. Routes to the official docs page for each capability: instructions, skills, tools, MCP, connections, middleware, sandboxes, browser use, memory, identity, subagents, schedules, channels, runtime, Context Hub, deploy, and evals.",
-   "directory": "skills/managed-deep-agents",
-   "category": "ml-ai",
    "claude_enabled": null,
    "codex_enabled": null,
    "state": "local",

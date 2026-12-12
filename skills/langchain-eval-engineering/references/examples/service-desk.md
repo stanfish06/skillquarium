@@ -54,7 +54,7 @@ route agents to those items.
 Its root skill states when the knowledge applies and gives exact project paths,
 commands, state rules, and known limits. It can contain project-specific Task,
 Environment, data, Verifier, Harbor, and calibration guidance. It does not say
-only “follow eval-engineering,” and it does not copy broad guidance without a
+only “follow langchain-eval-engineering,” and it does not copy broad guidance without a
 project-specific adaptation.
 
 The skill does not include either Task's request, selected records, expected
