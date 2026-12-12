@@ -16245,7 +16245,7 @@
    "id": "lean-orchestrator",
    "type": "Skill",
    "label": "lean-orchestrator",
-   "description": "Coordinate a large multi-agent Lean 4 formalization around exact author-approved declarations, source-level dependency graphs, independent statement audits, bounded proof tasks, and safe landings. Use when planning or running parallel Lean work, reviewing proof status, landing integrated results, keeping concurrent builds from overloading the machine, or repairing a campaign affected by statement drift or hypothesis smuggling.",
+   "description": "Coordinate a large multi-agent Lean 4 formalization around exact author-approved declarations, source-level dependency graphs, independent statement audits, bounded proof tasks, and safe landings. Use when planning or running parallel Lean work, reviewing proof status, landing integrated results through a build-and-landing pipeline, keeping concurrent builds from overloading the machine, or repairing a campaign affected by statement drift or hypothesis smuggling.",
    "source": "skills/lean-orchestrator/SKILL.md",
    "aliases": [
     "lean orchestrator"
