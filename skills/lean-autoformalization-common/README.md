@@ -7,7 +7,7 @@ Collection-level license and attribution files for the 12 skills from
 `lean-public-release`, `lean-search-discovery`, `lean-statement-audit`, `lean-workflow`).
 This folder is not a skill.
 
-Copied from upstream commit `1837b95b3d5a9fd8d311367603902ad7fe261adf`:
+Copied from upstream commit `ad66167fc8997111c3e227a50bdbca622ce69d20`:
 
 - `LICENSE`: CC BY 4.0, the collection's license.
 - `THIRD_PARTY_NOTICES.md` and `LICENSES/Apache-2.0.txt`: notices for material adapted from

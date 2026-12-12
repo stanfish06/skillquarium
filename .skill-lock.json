@@ -12139,9 +12139,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/scottnarmstrong/LeanAutoformalizationSkills.git",
       "skillPath": "skills/lean-orchestrator/SKILL.md",
-      "skillFolderHash": "ecad6135d178d5ce95d61dcfa46caf89cc4d240e",
+      "skillFolderHash": "652810ad5c94bce4b595de36396825d6392fa6e1",
       "installedAt": "2026-10-30T16:37:06.000Z",
-      "updatedAt": "2026-10-30T16:37:06.000Z"
+      "updatedAt": "2026-12-12T15:53:26.430Z"
     },
     "lean-project-architecture": {
       "source": "scottnarmstrong/LeanAutoformalizationSkills",
@@ -12184,9 +12184,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/scottnarmstrong/LeanAutoformalizationSkills.git",
       "skillPath": "skills/lean-statement-audit/SKILL.md",
-      "skillFolderHash": "70114410cdae5bf3db8b7b923477ee2cfdab9150",
+      "skillFolderHash": "2e204df33378a357e526bb67651207b91fe05545",
       "installedAt": "2026-10-30T16:37:06.000Z",
-      "updatedAt": "2026-10-30T16:37:06.000Z"
+      "updatedAt": "2026-12-12T15:53:27.580Z"
     },
     "lean-workflow": {
       "source": "scottnarmstrong/LeanAutoformalizationSkills",
