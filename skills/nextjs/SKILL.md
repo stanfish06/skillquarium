@@ -53,6 +53,35 @@ metadata:
 
 Apply these rules when writing or reviewing Next.js code.
 
+## Minimum Safe Version
+
+Check the installed `next` version first. As of 2026-12-12, the oldest releases with no published advisory are **`15.5.29`** and **`16.4.5`**. Upgrade anything older:
+
+- 15.x: move to `15.5.29` or newer. Versions 15.0 to 15.4 have no fixed release of their own.
+- 16.x: move to `16.4.5` or newer. Versions 16.0 to 16.3 have no fixed release of their own.
+- 14.x and older: no fixed release exists. Move to 15.5.29 or 16.4.5.
+
+Older versions are exposed to unauthenticated remote code execution:
+
+| Advisory | Where | Fixed in |
+|---|---|---|
+| GHSA-9qr9-h5gf-34mp | React Server Components protocol, App Router | 15.5.7, 16.0.7 |
+| GHSA-p293-qw3h-jr36 | Servers hosted on Windows | 15.5.24, 16.3.3 |
+| GHSA-2xp9-vwfh-vxw4 | Image Optimization API with AVIF files | 15.5.24, 16.3.3 |
+| GHSA-2464-fhr4-w9xw | Image Optimization API with SVG files | 15.5.28, 16.4.1 |
+| GHSA-673q-mjm6-r5xr | `use cache` functions returning typed arrays | 16.4.1 (16.x only) |
+
+`ImageResponse` from `next/og` also has a remote code execution bug in 16.2.0 to 16.3.5 (GHSA-vcvr-r3jv-pc5j).
+
+The "Fixed in" versions close only that one advisory, so use the minimum versions above. New advisories move the minimum. Confirm it before pinning:
+
+```bash
+npm audit
+gh api "/advisories?ecosystem=npm&affects=next&per_page=20"
+```
+
+Do not use middleware or proxy as the only authorization check. Several advisories bypass it. Check authorization again in Server Components, Server Actions and Route Handlers.
+
 ## File Conventions
 
 See [file-conventions.md](references/file-conventions.md) for:
