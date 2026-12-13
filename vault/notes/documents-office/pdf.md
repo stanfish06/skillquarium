@@ -18,7 +18,7 @@ created: 2026-06-09
 
 ## Related skills
 
-- [academic-paper](../../notes/academic-pipelines/academic-paper.md) — 12-agent academic paper writing pipeline
+- [academic-paper](../../notes/academic-pipelines/academic-paper.md) — 12-agent academic writing pipeline. 11 modes (full/plan/outline/revision/revision-coach/abstract/lit-review/format-convert/citation-check/disclosure/rebuttal-audit)
 - [cite-check](../../notes/literature-discovery/cite-check.md) — Cite-checks a brief, motion, or memo (PDF/Word): verifies each cited case is real, supports the proposition, is good law, and quoted accurately
 - [exa-search](../../notes/literature-discovery/exa-search.md) — Searches scientific and technical web content with Exa and extracts page or PDF text from URLs in batches
 - [firecrawl-parse](../../notes/web-automation-frontend/firecrawl-parse.md) — Convert a local file (PDF, DOCX, XLSX, HTML, …) to markdown, or answer questions about its content

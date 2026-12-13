@@ -18,7 +18,7 @@ created: 2026-08-07
 
 ## Related skills
 
-- [academic-paper](../../notes/academic-pipelines/academic-paper.md) — 12-agent academic paper writing pipeline
+- [academic-paper](../../notes/academic-pipelines/academic-paper.md) — 12-agent academic writing pipeline. 11 modes (full/plan/outline/revision/revision-coach/abstract/lit-review/format-convert/citation-check/disclosure/rebuttal-audit)
 - [citation-management](../../notes/research-writing/citation-management.md) — Comprehensive citation management for academic research
 - [imaging-data-commons](../../notes/imaging-signals/imaging-data-commons.md) — Queries and downloads public cancer imaging data from NCI Imaging Data Commons
 - [nature-citation](../../notes/academic-pipelines/nature-citation.md) — Add strict Nature/CNS citations to manuscript text by splitting long passages into citable segments, searching only accepted flagship and subjournal titles from Nature Portfolio, the...

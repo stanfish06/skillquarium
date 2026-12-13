@@ -8774,9 +8774,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/max-sixty/worktrunk.git",
       "skillPath": "skills/worktrunk/SKILL.md",
-      "skillFolderHash": "1831a2d9993a1166e9767fc5a5418444ccbf00ed",
+      "skillFolderHash": "0b210b7c2c4ac874cf418c20c7141502fcbfb98b",
       "installedAt": "2026-08-13T09:15:09.693Z",
-      "updatedAt": "2026-12-12T22:02:11.079Z"
+      "updatedAt": "2026-12-13T21:25:36.506Z"
     },
     "ast-grep": {
       "source": "ast-grep/agent-skill",
@@ -9289,9 +9289,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "skillPath": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
-      "skillFolderHash": "d14c4967adc140222e740cacb0080c1e1bad83b3",
+      "skillFolderHash": "c85acd4903824897834415e21a54643ca9b9c4c9",
       "installedAt": "2026-08-20T03:52:19.225Z",
-      "updatedAt": "2026-12-12T16:51:55.921Z"
+      "updatedAt": "2026-12-13T21:25:37.423Z"
     },
     "tdd": {
       "source": "mattpocock/skills",
@@ -9509,36 +9509,36 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/Imbad0202/academic-research-skills.git",
       "skillPath": "academic-paper/SKILL.md",
-      "skillFolderHash": "a4ab4b8135de787ce7ad13b8aa0537cddbd7d420",
+      "skillFolderHash": "c22684c59a7b9b7908b0a73365fecaca0cb29640",
       "installedAt": "2026-08-21T01:50:31.544Z",
-      "updatedAt": "2026-12-11T23:23:48.122Z"
+      "updatedAt": "2026-12-13T21:25:40.913Z"
     },
     "academic-paper-reviewer": {
       "source": "Imbad0202/academic-research-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/Imbad0202/academic-research-skills.git",
       "skillPath": "academic-paper-reviewer/SKILL.md",
-      "skillFolderHash": "6378397f7f8a4278a65f2d5da9735c5c43b96475",
+      "skillFolderHash": "320bee5238acc1fd1054d6c2499fa214291050a9",
       "installedAt": "2026-08-21T01:50:31.549Z",
-      "updatedAt": "2026-12-08T18:17:15.485Z"
+      "updatedAt": "2026-12-13T21:25:43.788Z"
     },
     "academic-pipeline": {
       "source": "Imbad0202/academic-research-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/Imbad0202/academic-research-skills.git",
       "skillPath": "academic-pipeline/SKILL.md",
-      "skillFolderHash": "a27bbcce5ce1f4c2ef6ddd7a91f0216f3ae75dc6",
+      "skillFolderHash": "d1942d4d8389be5612f6bda1011cd78f02753f0f",
       "installedAt": "2026-08-21T01:50:31.552Z",
-      "updatedAt": "2026-11-28T15:29:34.987Z"
+      "updatedAt": "2026-12-13T21:25:46.654Z"
     },
     "deep-research": {
       "source": "Imbad0202/academic-research-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/Imbad0202/academic-research-skills.git",
       "skillPath": "deep-research/SKILL.md",
-      "skillFolderHash": "9ebae64212cecd0954ea4603e0d7cb1b576f6ccb",
+      "skillFolderHash": "6a91a7b4ed830eed0c559111aaac6eb9ad1aee87",
       "installedAt": "2026-08-21T01:50:31.555Z",
-      "updatedAt": "2026-12-11T23:23:51.553Z"
+      "updatedAt": "2026-12-13T21:25:49.959Z"
     },
     "prisma-cli": {
       "source": "prisma/skills",

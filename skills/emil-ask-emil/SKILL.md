@@ -74,3 +74,7 @@ Model-invoked skills the others lean on. Reach for them directly when the **know
 | "It jumps when I click quickly" | `/interrupt-ui` |
 | "What's that bouncy thing called?" | `/emil-animation-vocabulary` |
 | "Stop making that mistake" | `/emil-learn-taste` |
+
+---
+
+Before/after examples and docs for this skill: https://aiforui.dev/skills/ask-emil

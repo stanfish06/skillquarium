@@ -4,11 +4,11 @@
   "skills": 2288,
   "expert_profiles": 503,
   "nodes": 2361,
-  "edges": 17200,
+  "edges": 17198,
   "generic_names_blocked": 32,
-  "tier1_edges": 5099,
+  "tier1_edges": 5098,
   "tier2_edges": 805,
-  "alias_edges": 4803,
+  "alias_edges": 4802,
   "discipline_edges": 599,
   "ambiguous_aliases": 38,
   "artifact_edges": 548,
@@ -20,13 +20,13 @@
   "orphan_count": 122,
   "orphan_rate": 0.0533,
   "by_provenance": {
-   "EXTRACTED": 16414,
+   "EXTRACTED": 16412,
    "ASSERTED": 668,
    "INFERRED": 118
   },
   "by_relation": {
    "in_domain": 2288,
-   "references": 13578,
+   "references": 13576,
    "in_discipline": 599,
    "touches": 548,
    "has_step": 69,
@@ -45,7 +45,7 @@
    "id": "academic-paper",
    "type": "Skill",
    "label": "academic-paper",
-   "description": "12-agent academic paper writing pipeline. 11 modes (full/plan/outline/revision/revision-coach/abstract/lit-review/format-convert/citation-check/disclosure/rebuttal-audit). 6 paper types, 5 citation formats, bilingual abstracts, LaTeX/DOCX-via-Pandoc/PDF output. Style Calibration + Writing Quality Check + Anti-Patterns with IRON RULE markers. Triggers: write paper, academic paper, guide my paper, parse reviews, I got reviewer comments, revision roadmap, should we push back, conference rebuttal, grant panel response, audit my rebuttal, check my response draft, AI disclosure, check citations, citation check, check my references, verify references, look over the refs, 寫論文, 學術論文, 引導我寫論文, 審查意見, 我收到審查意見, 修訂路線圖, 評估回覆, 檢查引用, 引用檢查, 檢查參考文獻, 核對文獻, 논문 작성, 초록 작성, 논문 수정, 논문 계획을 도와줘, 심사 의견을 받았어, 심사 의견 반영, 답변서 점검, AI 사용 고지, 인용 확인, 인용 형식 검사, enmendar mi artículo, redactar artículo, guía mi artículo, analizar reseñas, auditar mi respuesta, verificar borrador de respuesta, verificar citas, divulgación de IA.",
+   "description": "12-agent academic writing pipeline. 11 modes (full/plan/outline/revision/revision-coach/abstract/lit-review/format-convert/citation-check/disclosure/rebuttal-audit). 6 paper types, 5 citation formats, bilingual abstracts, LaTeX/DOCX-via-Pandoc/PDF output. Style Calibration + Writing Quality Check + Anti-Patterns with IRON RULE markers. Triggers: write paper, academic paper, edit part of my paper, guide my paper, parse reviews, I got reviewer comments, revision roadmap, should we push back, conference rebuttal, grant panel response, audit my rebuttal, check my response draft, AI disclosure, check citations, citation check, check my references, verify references, look over the refs, 寫論文, 學術論文, 引導我寫論文, 審查意見, 我收到審查意見, 修訂路線圖, 評估回覆, 檢查引用, 引用檢查, 檢查參考文獻, 核對文獻, 논문 작성, 초록 작성, 논문 수정, 논문 계획을 도와줘, 심사 의견을 받았어, 심사 의견 반영, 답변서 점검, AI 사용 고지, 인용 확인, 인용 형식 검사, enmendar mi artículo, redactar artículo, guía mi artículo, analizar reseñas, auditar mi respuesta, verificar borrador de respuesta, verificar citas, divulgación de IA.",
    "source": "skills/academic-paper/SKILL.md",
    "aliases": [
     "academic paper"
@@ -34826,15 +34826,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "academic-paper named in paper-2-web/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "academic-paper",
-   "rel": "references",
-   "dst": "peer-review",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "peer-review named in academic-paper/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -131801,15 +131792,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "domain from vault/notes layout",
-   "status": "accepted"
-  },
-  {
-   "src": "peer-review",
-   "rel": "references",
-   "dst": "academic-paper",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "peer-review named in academic-paper/SKILL.md body",
    "status": "accepted"
   },
   {

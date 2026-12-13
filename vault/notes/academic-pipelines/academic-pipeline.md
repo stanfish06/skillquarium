@@ -20,7 +20,7 @@ created: 2026-06-09
 
 ## Related skills
 
-- [academic-paper](../../notes/academic-pipelines/academic-paper.md) — 12-agent academic paper writing pipeline
+- [academic-paper](../../notes/academic-pipelines/academic-paper.md) — 12-agent academic writing pipeline. 11 modes (full/plan/outline/revision/revision-coach/abstract/lit-review/format-convert/citation-check/disclosure/rebuttal-audit)
 - [academic-paper-reviewer](../../notes/academic-pipelines/academic-paper-reviewer.md) — Multi-perspective academic paper review with dynamic reviewer personas
 - [deep-research](../../notes/academic-pipelines/deep-research.md) — Universal deep research agent team. 13-agent pipeline for rigorous academic research on any topic
 - [research](../../notes/software-dev/research.md) — Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo
