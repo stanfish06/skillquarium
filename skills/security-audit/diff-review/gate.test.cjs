@@ -104,6 +104,10 @@ test("extracts the review object from every accepted input shape", () => {
     ["JSON array of events", JSON.stringify([{ type: "system" }, { type: "assistant" }, JSON.parse(envelope({ result: body }))])],
     ["stream-JSON lines", [JSON.stringify({ type: "system" }), JSON.stringify({ type: "assistant", text: "{" }), envelope({ result: body })].join("\n")],
     ["stream-JSON with two result events", [envelope({ result: "{\"findings\":[]}" }), envelope({ result: body })].join("\n")],
+    ["agy JSON envelope", JSON.stringify({ conversation_id: "c1", status: "SUCCESS", response: body })],
+    ["agy JSON envelope with structured output", JSON.stringify({ conversation_id: "c1", status: "SUCCESS", response: "", structured_output: sample })],
+    ["agy stream-JSON lines", [JSON.stringify({ event: "init", conversation_id: "c1" }), JSON.stringify({ event: "step_update", step_update: { text_delta: "{" } }),
+      JSON.stringify({ event: "result", result: { conversation_id: "c1", status: "SUCCESS", response: body } })].join("\n")],
   ];
   for (const [name, raw] of cases) assert.deepEqual(extractReview(raw), sample, name);
 });
@@ -129,6 +133,8 @@ test("rejects input that holds no single review object", () => {
     [JSON.stringify({ type: "result", is_error: true, subtype: "error_max_turns" }), /ended with an error \(error_max_turns\)/],
     [JSON.stringify({ type: "result", is_error: true, result: body }), /ended with an error \(unknown\)/],
     [JSON.stringify({ type: "result", subtype: "success" }), /has no result text/],
+    [JSON.stringify({ conversation_id: "", status: "ERROR", response: "", error: "invalid model selection" }), /ended with an error \(invalid model selection\)/],
+    [JSON.stringify({ event: "result", result: { conversation_id: "c1", status: "CANCELED", response: body } }), /ended with an error \(CANCELED\)/],
   ];
   for (const [raw, message] of cases) {
     assert.throws(() => extractReview(raw), (error) => error instanceof OutputError && message.test(error.message), JSON.stringify(raw));
@@ -1110,7 +1116,7 @@ test("step 2: a finding that the checker took out of the gate is never hidden", 
 });
 
 test("step 2: the checker output is read in the shapes of the reviewer output", () => {
-  const body = verdictsOf({ id: "F1-abcdef", verdict: "refuted", severity: "urgent", reason: `a‮\n\n# b ${"x".repeat(900)}`, evidence: "e".repeat(300) });
+  const body = verdictsOf({ id: "F1-abcdef", verdict: "refuted", severity: "urgent", reason: `a\u202e\n\n# b ${"x".repeat(900)}`, evidence: "e".repeat(300) });
   for (const raw of [body, `Here are the verdicts:\n\`\`\`json\n${body}\n\`\`\``, envelope({ result: body }), envelope({ structured_output: JSON.parse(body) }),
     `${JSON.stringify({ type: "system" })}\n${envelope({ result: body })}`]) {
     const row = readVerdicts(raw).byId.get("f1-abcdef");

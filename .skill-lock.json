@@ -1519,9 +1519,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/langfuse/skills.git",
       "skillPath": "skills/langfuse/SKILL.md",
-      "skillFolderHash": "57a2a63b3f329b56f8e3e0ef401fcda1290b6d21",
+      "skillFolderHash": "c8cab172102aba01a78388d9917c7a723d737773",
       "installedAt": "2026-06-09T19:26:38.181Z",
-      "updatedAt": "2026-12-12T15:51:49.557Z"
+      "updatedAt": "2026-12-15T01:30:05.032Z"
     },
     "phoenix-cli": {
       "source": "arize-ai/phoenix",
@@ -8774,9 +8774,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/max-sixty/worktrunk.git",
       "skillPath": "skills/worktrunk/SKILL.md",
-      "skillFolderHash": "0b210b7c2c4ac874cf418c20c7141502fcbfb98b",
+      "skillFolderHash": "4e714432d938e353e62381fae337b71865b98321",
       "installedAt": "2026-08-13T09:15:09.693Z",
-      "updatedAt": "2026-12-13T21:25:36.506Z"
+      "updatedAt": "2026-12-15T01:30:06.953Z"
     },
     "ast-grep": {
       "source": "ast-grep/agent-skill",
@@ -9261,9 +9261,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "skillPath": "skills/engineering/improve-codebase-architecture/SKILL.md",
-      "skillFolderHash": "008e786d49ce1d7deac4d74ca3c39e95741d44a9",
+      "skillFolderHash": "613f044467ff738b3478f4bf1cdd876f34db7f74",
       "installedAt": "2026-08-20T03:52:19.210Z",
-      "updatedAt": "2026-12-04T14:47:42.024Z"
+      "updatedAt": "2026-12-15T01:30:07.927Z"
     },
     "prototype": {
       "source": "mattpocock/skills",
@@ -9453,9 +9453,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "skillPath": "skills/productivity/teach/SKILL.md",
-      "skillFolderHash": "d4df5a54aa4c4d5f105c0822446896f296d23867",
+      "skillFolderHash": "7ae07617979cbb2ad1a90bc4668c2f4f60538e30",
       "installedAt": "2026-08-20T03:52:19.272Z",
-      "updatedAt": "2026-12-07T19:11:38.427Z"
+      "updatedAt": "2026-12-15T01:30:08.811Z"
     },
     "to-questionnaire": {
       "source": "mattpocock/skills",
@@ -9491,9 +9491,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "skillPath": "skills/engineering/code-review/SKILL.md",
-      "skillFolderHash": "6d6cf9478ad19b95ad74071570d8298edc748fcc",
+      "skillFolderHash": "a9a6c457e738cf5761263878fb5a85c80b464b62",
       "installedAt": "2026-08-20T04:01:21.086Z",
-      "updatedAt": "2026-12-04T14:47:43.857Z"
+      "updatedAt": "2026-12-15T01:30:09.670Z"
     },
     "mermaid-terminal": {
       "source": "stanfish06/mermaid-terminal",
@@ -9509,9 +9509,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/Imbad0202/academic-research-skills.git",
       "skillPath": "academic-paper/SKILL.md",
-      "skillFolderHash": "c22684c59a7b9b7908b0a73365fecaca0cb29640",
+      "skillFolderHash": "9069e21383e126134fee9e354dba9eb444bbcd90",
       "installedAt": "2026-08-21T01:50:31.544Z",
-      "updatedAt": "2026-12-13T21:25:40.913Z"
+      "updatedAt": "2026-12-15T01:30:11.645Z"
     },
     "academic-paper-reviewer": {
       "source": "Imbad0202/academic-research-skills",
@@ -9536,9 +9536,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/Imbad0202/academic-research-skills.git",
       "skillPath": "deep-research/SKILL.md",
-      "skillFolderHash": "6a91a7b4ed830eed0c559111aaac6eb9ad1aee87",
+      "skillFolderHash": "4dff0a911abda659fe2c8c781219cfccb5558f6e",
       "installedAt": "2026-08-21T01:50:31.555Z",
-      "updatedAt": "2026-12-13T21:25:49.959Z"
+      "updatedAt": "2026-12-15T01:30:13.650Z"
     },
     "prisma-cli": {
       "source": "prisma/skills",
@@ -10353,9 +10353,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/apollographql/skills.git",
       "skillPath": "skills/apollo-mcp-server/SKILL.md",
-      "skillFolderHash": "65b5133a7e6ebeb3ff7b64e36653efce29f0894e",
+      "skillFolderHash": "d00df70e3abd4e6fd8d6e3e751869ffafe3f8ccd",
       "installedAt": "2026-08-23T17:17:21.658Z",
-      "updatedAt": "2026-12-03T07:10:35.239Z"
+      "updatedAt": "2026-12-15T01:30:14.806Z"
     },
     "apollo-router": {
       "source": "apollographql/skills",
@@ -10605,9 +10605,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-pipelines/SKILL.md",
-      "skillFolderHash": "ec591feb765c3a69d96a8ceb14f848bb333092d1",
+      "skillFolderHash": "4a44e35e677c45d070e95eaf638730526ace9126",
       "installedAt": "2026-08-23T17:20:36.191Z",
-      "updatedAt": "2026-12-12T16:52:00.231Z"
+      "updatedAt": "2026-12-15T01:30:16.990Z"
     },
     "databricks-python-sdk": {
       "source": "databricks/databricks-agent-skills",
@@ -11245,18 +11245,18 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/promptfoo/promptfoo.git",
       "skillPath": "plugins/promptfoo/skills/promptfoo-provider-setup/SKILL.md",
-      "skillFolderHash": "9b7497b7e93e4da5d853ecde04d861819060883c",
+      "skillFolderHash": "2625fff05776bbd37913d0fd579c7fa63157e37b",
       "installedAt": "2026-08-23T17:22:18.829Z",
-      "updatedAt": "2026-12-08T18:17:55.077Z"
+      "updatedAt": "2026-12-15T01:30:24.040Z"
     },
     "promptfoo-redteam-setup": {
       "source": "promptfoo/promptfoo",
       "sourceType": "github",
       "sourceUrl": "https://github.com/promptfoo/promptfoo.git",
       "skillPath": "plugins/promptfoo/skills/promptfoo-redteam-setup/SKILL.md",
-      "skillFolderHash": "b16c1512dc123a07cfd00bc1e26ae1062e7fb2c2",
+      "skillFolderHash": "ad96bfc8d63505021f539eb7eb6037e794493e1b",
       "installedAt": "2026-08-23T17:22:36.994Z",
-      "updatedAt": "2026-12-08T18:18:06.036Z"
+      "updatedAt": "2026-12-15T01:30:29.984Z"
     },
     "promptfoo-redteam-run": {
       "source": "promptfoo/promptfoo",
@@ -11913,9 +11913,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/cloudflare/security-audit-skill.git",
       "skillPath": "skills/security-audit/SKILL.md",
-      "skillFolderHash": "c6fdebdf88c1098f17d5c1943f3c548547b20d56",
+      "skillFolderHash": "2ab4c0e64182a0691c6c26ec58deb5ee2572000c",
       "installedAt": "2026-09-17T07:53:01.148Z",
-      "updatedAt": "2026-12-10T22:34:59.696Z"
+      "updatedAt": "2026-12-15T01:30:31.670Z"
     },
     "video-use": {
       "source": "browser-use/video-use",
@@ -12606,9 +12606,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/GoogleChrome/modern-web-guidance.git",
       "skillPath": "skills/modern-web-guidance/SKILL.md",
-      "skillFolderHash": "ab1fd09aa5c32e4d395b4cedd2a6660d06caf098",
+      "skillFolderHash": "2b24eced9111ad682a74731e01e22ea9f4d939d7",
       "installedAt": "2026-11-10T21:09:24.000Z",
-      "updatedAt": "2026-12-07T19:12:41.238Z"
+      "updatedAt": "2026-12-15T01:30:34.481Z"
     },
     "chrome-extensions": {
       "source": "GoogleChrome/modern-web-guidance",
