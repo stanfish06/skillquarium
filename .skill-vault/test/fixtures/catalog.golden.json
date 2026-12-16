@@ -5272,7 +5272,7 @@
   {
    "key": "databricks-jobs",
    "name": "databricks-jobs",
-   "description": "Develop and deploy Lakeflow Jobs on Databricks via DABs, Python SDK, or the CLI. Use when creating jobs with AI Function tasks, notebooks, Python wheels, SQL, dbt, or pipelines. Invoke BEFORE starting implementation. For configurable compute, also use databricks-serverless.",
+   "description": "Create and update Lakeflow Jobs: tasks, triggers, schedules, parameters, notifications, retries, timeouts, compute, and run-as. Diagnose failed, incorrect, or slow runs and run history. Use for passing results between tasks and task-value size limits, trigger recommendations, Lakeflow integrations, approved remediation plans, and document-processing workflows with native AI Function tasks for parsing, classification, or extraction.",
    "directory": "skills/databricks-jobs",
    "category": "analytics-engineering",
    "claude_enabled": null,
@@ -6779,7 +6779,7 @@
   {
    "key": "elasticsearch-esql",
    "name": "elasticsearch-esql",
-   "description": "Execute ES|QL (Elasticsearch Query Language) queries, use when the user wants to query Elasticsearch data, analyze logs, aggregate metrics, explore data, or create charts and dashboards from ES|QL results.",
+   "description": "Write and run ES|QL (Elasticsearch Query Language) queries: discover the schema, choose commands the cluster version supports, and execute them through the elastic CLI. Use when the user wants to query, search, or analyze Elasticsearch data, aggregate logs or metrics (including TS and PROMQL on time series data streams), translate Query DSL to ES|QL, or build ES|QL for Kibana charts and dashboards.",
    "directory": "skills/elasticsearch-esql",
    "category": "analytics-engineering",
    "claude_enabled": null,
@@ -11982,7 +11982,7 @@
   {
    "key": "logfire-ui",
    "name": "logfire-ui",
-   "description": "Open or return Logfire project pages, live views, trace links, and Explore pages in the Codex browser without querying telemetry first. Use this skill when the user asks to \"open in Logfire\", \"show in the live view\", \"open Explore\", \"open the UI\", \"show in Codex\", \"use the browser\", \"give me a link\", or asks for a Logfire GUI/browser/live-view presentation of a project, time range, service, span, trace, log, or filter. If \"show\" or \"view\" wording is ambiguous, ask whether the user wants a UI view or query analysis.",
+   "description": "Open or return Logfire project pages, live views, trace links, and Explore pages without querying telemetry first. Use this skill when the user asks to \"open in Logfire\", \"show in the live view\", \"open Explore\", \"open the UI\", \"show in Codex\", \"use the browser\", \"give me a link\", or asks for a Logfire GUI/browser/live-view presentation of a project, time range, service, span, trace, log, or filter. If \"show\" or \"view\" wording is ambiguous, ask whether the user wants a UI view or query analysis.",
    "directory": "skills/logfire-ui",
    "category": "analytics-engineering",
    "claude_enabled": null,

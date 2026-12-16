@@ -4,11 +4,11 @@
   "skills": 2288,
   "expert_profiles": 503,
   "nodes": 2361,
-  "edges": 17198,
+  "edges": 17196,
   "generic_names_blocked": 32,
-  "tier1_edges": 5097,
-  "tier2_edges": 805,
-  "alias_edges": 4803,
+  "tier1_edges": 5096,
+  "tier2_edges": 806,
+  "alias_edges": 4801,
   "discipline_edges": 599,
   "ambiguous_aliases": 38,
   "artifact_edges": 548,
@@ -17,16 +17,16 @@
   "observations": 0,
   "mean_skill_degree": 5.96,
   "median_skill_degree": 4,
-  "orphan_count": 122,
-  "orphan_rate": 0.0533,
+  "orphan_count": 121,
+  "orphan_rate": 0.0529,
   "by_provenance": {
-   "EXTRACTED": 16412,
+   "EXTRACTED": 16410,
    "ASSERTED": 668,
    "INFERRED": 118
   },
   "by_relation": {
    "in_domain": 2288,
-   "references": 13576,
+   "references": 13574,
    "in_discipline": 599,
    "touches": 548,
    "has_step": 69,
@@ -7364,7 +7364,7 @@
    "id": "databricks-jobs",
    "type": "Skill",
    "label": "databricks-jobs",
-   "description": "Develop and deploy Lakeflow Jobs on Databricks via DABs, Python SDK, or the CLI. Use when creating jobs with AI Function tasks, notebooks, Python wheels, SQL, dbt, or pipelines. Invoke BEFORE starting implementation. For configurable compute, also use databricks-serverless.",
+   "description": "Create and update Lakeflow Jobs: tasks, triggers, schedules, parameters, notifications, retries, timeouts, compute, and run-as. Diagnose failed, incorrect, or slow runs and run history. Use for passing results between tasks and task-value size limits, trigger recommendations, Lakeflow integrations, approved remediation plans, and document-processing workflows with native AI Function tasks for parsing, classification, or extraction.",
    "source": "skills/databricks-jobs/SKILL.md",
    "aliases": [
     "databricks jobs"
@@ -9612,7 +9612,7 @@
    "id": "elasticsearch-esql",
    "type": "Skill",
    "label": "elasticsearch-esql",
-   "description": "> Execute ES|QL (Elasticsearch Query Language) queries, use when the user wants to query Elasticsearch data, analyze logs, aggregate metrics, explore data, or create charts and dashboards from ES|QL results.",
+   "description": "> Write and run ES|QL (Elasticsearch Query Language) queries: discover the schema, choose commands the cluster version supports, and execute them through the elastic CLI. Use when the user wants to query, search, or analyze Elasticsearch data, aggregate logs or metrics (including TS and PROMQL on time series data streams), translate Query DSL to ES|QL, or build ES|QL for Kibana charts and dashboards.",
    "source": "skills/elasticsearch-esql/SKILL.md",
    "aliases": [
     "elasticsearch esql"
@@ -16707,7 +16707,7 @@
    "id": "logfire-ui",
    "type": "Skill",
    "label": "logfire-ui",
-   "description": "Open or return Logfire project pages, live views, trace links, and Explore pages in the Codex browser without querying telemetry first. Use this skill when the user asks to \"open in Logfire\", \"show in the live view\", \"open Explore\", \"open the UI\", \"show in Codex\", \"use the browser\", \"give me a link\", or asks for a Logfire GUI/browser/live-view presentation of a project, time range, service, span, trace, log, or filter. If \"show\" or \"view\" wording is ambiguous, ask whether the user wants a UI view or query analysis.",
+   "description": "Open or return Logfire project pages, live views, trace links, and Explore pages without querying telemetry first. Use this skill when the user asks to \"open in Logfire\", \"show in the live view\", \"open Explore\", \"open the UI\", \"show in Codex\", \"use the browser\", \"give me a link\", or asks for a Logfire GUI/browser/live-view presentation of a project, time range, service, span, trace, log, or filter. If \"show\" or \"view\" wording is ambiguous, ask whether the user wants a UI view or query analysis.",
    "source": "skills/logfire-ui/SKILL.md",
    "aliases": [
     "logfire ui"
@@ -36109,15 +36109,6 @@
   {
    "src": "agent-browser",
    "rel": "references",
-   "dst": "logfire-ui",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "agent-browser named in logfire-ui/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "agent-browser",
-   "rel": "references",
    "dst": "next-dev-loop",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -48767,15 +48758,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "browser-use named in langchain-managed-deep-agents/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "browser-use",
-   "rel": "references",
-   "dst": "logfire-ui",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "browser-use named in logfire-ui/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -65971,10 +65953,28 @@
   {
    "src": "databricks-jobs",
    "rel": "references",
+   "dst": "databricks-pipelines",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "databricks-pipelines named in databricks-jobs/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "databricks-jobs",
+   "rel": "references",
    "dst": "databricks-python-sdk",
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "databricks-jobs named in databricks-python-sdk/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "databricks-jobs",
+   "rel": "references",
+   "dst": "running-dbt-commands",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "running-dbt-commands named in databricks-jobs/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -66389,6 +66389,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "databricks-pipelines named in databricks-docs/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "databricks-pipelines",
+   "rel": "references",
+   "dst": "databricks-jobs",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "databricks-pipelines named in databricks-jobs/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -74647,28 +74656,19 @@
   {
    "src": "elasticsearch-esql",
    "rel": "references",
-   "dst": "grafana-oss",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of grafana-oss appears in elasticsearch-esql/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "elasticsearch-esql",
-   "rel": "references",
-   "dst": "prometheus",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "prometheus named in elasticsearch-esql/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "elasticsearch-esql",
-   "rel": "references",
    "dst": "promql",
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "promql named in elasticsearch-esql/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "elasticsearch-esql",
+   "rel": "references",
+   "dst": "query",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "query referenced in code/link context in elasticsearch-esql/SKILL.md",
    "status": "accepted"
   },
   {
@@ -74678,6 +74678,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "elasticsearch-index-design",
+   "rel": "references",
+   "dst": "query",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "query referenced in code/link context in elasticsearch-index-design/SKILL.md",
    "status": "accepted"
   },
   {
@@ -90523,15 +90532,6 @@
   {
    "src": "grafana-oss",
    "rel": "references",
-   "dst": "elasticsearch-esql",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of grafana-oss appears in elasticsearch-esql/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "grafana-oss",
-   "rel": "references",
    "dst": "fleet-management",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -92255,15 +92255,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "domain from vault/notes layout",
-   "status": "accepted"
-  },
-  {
-   "src": "handoff",
-   "rel": "references",
-   "dst": "logfire-ui",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "handoff referenced in code/link context in logfire-ui/SKILL.md",
    "status": "accepted"
   },
   {
@@ -103316,33 +103307,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "domain from vault/notes layout",
-   "status": "accepted"
-  },
-  {
-   "src": "logfire-ui",
-   "rel": "references",
-   "dst": "agent-browser",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "agent-browser named in logfire-ui/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "logfire-ui",
-   "rel": "references",
-   "dst": "browser-use",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "browser-use named in logfire-ui/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "logfire-ui",
-   "rel": "references",
-   "dst": "handoff",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "handoff referenced in code/link context in logfire-ui/SKILL.md",
    "status": "accepted"
   },
   {
@@ -138358,15 +138322,6 @@
   {
    "src": "prometheus",
    "rel": "references",
-   "dst": "elasticsearch-esql",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "prometheus named in elasticsearch-esql/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "prometheus",
-   "rel": "references",
    "dst": "fleet-management",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -143906,6 +143861,24 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "duckdb-docs named in query/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "query",
+   "rel": "references",
+   "dst": "elasticsearch-esql",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "query referenced in code/link context in elasticsearch-esql/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "query",
+   "rel": "references",
+   "dst": "elasticsearch-index-design",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "query referenced in code/link context in elasticsearch-index-design/SKILL.md",
    "status": "accepted"
   },
   {
@@ -151655,6 +151628,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "running-dbt-commands",
+   "rel": "references",
+   "dst": "databricks-jobs",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "running-dbt-commands named in databricks-jobs/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -189648,7 +189630,6 @@
   "dotnet-pinvoke",
   "earnings-prep",
   "edit-article",
-  "elasticsearch-index-design",
   "encode-skill",
   "epigraphdb-skill",
   "eqtl-catalogue-skill",
@@ -189670,6 +189651,7 @@
   "genome-match",
   "git-guardrails-claude-code",
   "gnucobol-mainframe-batch",
+  "handoff",
   "hibernate-upgrade",
   "imc-tuning-rules",
   "internal-comms",
@@ -189706,7 +189688,6 @@
   "request-refactor-plan",
   "rivet-sdk",
   "rnacentral-skill",
-  "running-dbt-commands",
   "scholar-evaluation",
   "screenshot-cli",
   "setup-local-sdk",

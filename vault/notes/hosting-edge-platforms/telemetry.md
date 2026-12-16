@@ -28,7 +28,7 @@ created: 2026-08-07
 - [fetch-and-send-data](../../notes/dotnet-development/fetch-and-send-data.md) — Implement API calls and async request lifecycles in Blazor components
 - [logfire-instrumentation](../../notes/analytics-engineering/logfire-instrumentation.md) — Add Pydantic Logfire observability to application code — traces, logs, metrics, and AI/agent spans
 - [logfire-query](../../notes/analytics-engineering/logfire-query.md) — Query and analyze Logfire telemetry data — traces, logs, spans, metrics, summaries, and SQL results
-- [logfire-ui](../../notes/analytics-engineering/logfire-ui.md) — Open or return Logfire project pages, live views, trace links, and Explore pages in the Codex browser without querying telemetry first
+- [logfire-ui](../../notes/analytics-engineering/logfire-ui.md) — Open or return Logfire project pages, live views, trace links, and Explore pages without querying telemetry first
 - [microbenchmarking](../../notes/dotnet-development/microbenchmarking.md) — Activate this skill when BenchmarkDotNet (BDN) is involved in the task — creating, running, configuring, or reviewing BDN benchmarks
 - [private-connectivity](../../notes/cloud-devops/private-connectivity.md) — Set up private network connectivity to Grafana Cloud — AWS PrivateLink, Azure Private Link, GCP Private Service Connect, and Private Data Source Connect (PDC)
 

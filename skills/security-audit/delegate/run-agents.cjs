@@ -17,17 +17,16 @@
  *   --repo <dir>      the checkout that the agents read
  *   --marker <line>   the line of the prompt files after which the data starts, for example "=== REVIEW DATA ==="
  *   --harness <name>  the harness of your session: opencode (tested), claude (Claude Code), codex (Codex), agy
- *                     (Antigravity CLI), or command (any agent command line). Required: with no default, a session of
- *                     another harness does not start opencode by mistake. Oh My Pi (OMP) has no harness here: use the
- *                     native OMP reviewers (DELEGATION.md).
+ *                     (Antigravity CLI), copilot (GitHub Copilot CLI), or command (any agent command line). Required:
+ *                     with no default, a session of another harness does not start opencode by mistake. Oh My Pi
+ *                     (OMP) has no harness here: use the native OMP reviewers (DELEGATION.md).
  *   --command <line>  for --harness command: the command line, with {prompt_file}, {prompt}, {model}, {workdir}; its
  *                     standard output is the reply. The command must apply the limits of DELEGATION.md itself.
- *   --launcher <cmd>  for --harness agy, claude, or codex: the command that starts the agent, when it is not `agy`,
- *                     `claude`, or `codex` itself, for example "~/.local/bin/agy" or "codex --profile my-profile"
- *                     (split at spaces)
+ *   --launcher <cmd>  for --harness agy, claude, codex, or copilot: the command that starts the agent, for example
+ *                     "~/.local/bin/agy" or "codex --profile my-profile" (split at spaces)
  *   --effort <level>  the reasoning effort of every agent (default high): opencode --variant, Claude Code --effort,
- *                     Codex model_reasoning_effort, Antigravity --effort. For --harness command, {effort} in the
- *                     command line.
+ *                     Codex model_reasoning_effort, Antigravity --effort, GitHub Copilot --reasoning-effort.
+ *                     For --harness command, {effort} in the command line.
  *   --model <id>      the model of the session, as the harness names it
  *   --read <dir>      one more directory that the agents may read, for example a context repository (more than one time)
  *   --deny <dir>      a directory inside a --read directory that the agents may not read, for example vendor/
@@ -109,10 +108,10 @@ function parseArgs(argv) {
       opts[numbers[arg]] = n;
     } else opts[single[arg]] = value;
   }
-  if (!opts.harness) throw new Error("--harness is required: name the harness of your session (opencode, claude, codex, agy, or command). On Oh My Pi (OMP), do not use this script: use the native OMP reviewers of DELEGATION.md");
+  if (!opts.harness) throw new Error("--harness is required: name the harness of your session (opencode, claude, codex, agy, copilot, or command). On Oh My Pi (OMP), do not use this script: use the native OMP reviewers of DELEGATION.md");
   if (!HARNESSES[opts.harness]) throw new Error(`--harness: ${Object.keys(HARNESSES).join(", ")}`);
   if ((opts.harness === "command") !== Boolean(opts.command)) throw new Error("--command goes with --harness command, and it needs one");
-  if (opts.launcher && !["agy", "claude", "codex"].includes(opts.harness)) throw new Error("--launcher goes with --harness agy, claude, or codex");
+  if (opts.launcher && !["agy", "claude", "codex", "copilot"].includes(opts.harness)) throw new Error("--launcher goes with --harness agy, claude, codex, or copilot");
   const need = opts.selfTest ? ["replies", "repo"] : ["packets", "replies", "repo", "marker"];
   if (opts.harness !== "command") need.push("model");
   for (const key of need) if (!opts[key]) throw new Error(`--${key} is required`);
@@ -136,6 +135,18 @@ function mcpServers() {
   }
   return servers;
 }
+
+/** The MCP servers of the user's Copilot CLI configuration, by name. Only the server names are read. */
+function copilotMcpServers() {
+  const base = process.env.COPILOT_HOME || path.join(os.homedir(), ".copilot");
+  const file = path.join(base, "mcp-config.json");
+  if (!fs.existsSync(file)) return [];
+  let config;
+  try { config = JSON.parse(fs.readFileSync(file, "utf8").replace(/^\s*\/\/.*$/gm, "")); } catch { return []; }
+  return Object.keys((config && config.mcpServers) || {});
+}
+
+const copilotRulePath = (dir) => dir.replace(/\\/g, "/");
 
 /** The opencode configuration of the agents: deny everything, then allow the read tools on the named directories. */
 function agentConfig(opts) {
@@ -302,6 +313,61 @@ const HARNESSES = {
     // The sandbox mounts only the allowed directories, as the harness describes it; the canary probe decides.
     readsOutside: false,
   },
+  // Keep the prompt off the command line: on Windows the entire command is limited to 32,767 characters.
+  copilot: {
+    tested: false,
+    start: (opts, prompt) => {
+      const base = launch(opts, "copilot");
+      const addDirs = [opts.repo, opts.packets, ...opts.read, ...opts.write].filter(Boolean);
+      // --available-tools removes every unlisted built-in, plugin, skill, subagent, and MCP tool from the model.
+      // --allow-tool=read auto-approves reads inside the working directory and --add-dir directories (never outside).
+      const tools = ["view", "grep", "rg", "glob", ...(opts.write.length ? ["edit", "create", "apply_patch"] : [])];
+      const allow = ["read", ...opts.write.flatMap((d) => { const p = copilotRulePath(d); return [`write(${p})`, `write(${p}/**)`]; })];
+      const deny = ["shell", "url", "memory", ...(opts.write.length ? [] : ["write"]),
+        ...opts.deny.flatMap((d) => { const p = copilotRulePath(d); return [`read(${p})`, `read(${p}/**)`]; })];
+      return {
+        cmd: base.cmd,
+        stdin: prompt,
+        args: [
+          ...base.args, "--output-format", "json", "--model", opts.model, "--reasoning-effort", effortOf(opts),
+          "--no-ask-user", "--no-color", "--no-auto-update", "--no-custom-instructions", "--disallow-temp-dir",
+          "--disable-builtin-mcps", ...[...new Set(["computer-use", ...copilotMcpServers()])].flatMap((name) => ["--disable-mcp-server", name]),
+          `--available-tools=${tools.join(",")}`,
+          ...allow.map((r) => `--allow-tool=${r}`),
+          ...deny.map((r) => `--deny-tool=${r}`),
+          ...addDirs.flatMap((d) => ["--add-dir", d]),
+        ],
+        env: { COPILOT_AUTO_UPDATE: "false" },
+      };
+    },
+    reply: (raw, _replyFile, run = {}) => {
+      const events = jsonLines(raw);
+      if (!events.some(gate.isCopilotEvent)) return { error: "no copilot events" };
+      const starts = new Map();
+      const completed = new Map();
+      for (const e of events) {
+        if (e.agentId || !e.data || typeof e.data !== "object") continue;
+        if (e.type === "assistant.message" && Array.isArray(e.data.toolRequests)) {
+          for (const r of e.data.toolRequests) {
+            if (r && typeof r.toolCallId === "string" && !starts.has(r.toolCallId)) {
+              starts.set(r.toolCallId, { tool: String(r.name || ""), input: r.arguments });
+            }
+          }
+        } else if (e.type === "tool.execution_start" && typeof e.data.toolCallId === "string") {
+          starts.set(e.data.toolCallId, { tool: String(e.data.toolName || ""), input: e.data.arguments });
+        } else if (e.type === "tool.execution_complete" && typeof e.data.toolCallId === "string") {
+          completed.set(e.data.toolCallId, e.data.success === true ? "completed" : "error");
+        }
+      }
+      const calls = [...starts.entries()].map(([id, info]) => ({ tool: info.tool, status: completed.get(id) || "error", input: info.input }));
+      const text = events.filter((e) => !e.agentId && e.type === "assistant.message" && e.data && typeof e.data.content === "string").map((e) => e.data.content).join("");
+      try { return { text: gate.copilotReply(events, "agent", { exitCode: run.killed ? "killed" : run.code }), calls }; } catch (error) {
+        if (error instanceof gate.OutputError) return { error: text && gate.REFUSAL.test(text) && !/"findings"/.test(text) ? gate.whyNoObject(text, "findings", "agent") : error.message, calls };
+        throw error;
+      }
+    },
+    readTools: ["view", "grep", "rg", "glob"], writeTools: ["edit", "create", "apply_patch"],
+  },
   // Any agent command line. {prompt_file} (preferred), {prompt}, {model}, and {workdir} are replaced, quoted for the
   // shell. The standard output is the reply. The command must apply the limits of DELEGATION.md itself.
   command: {
@@ -378,13 +444,9 @@ function launch(opts, fallback) {
   return { cmd: parts[0], args: parts.slice(1) };
 }
 
-// The array of the result object of each kind of prompt: reviewers and pass agents (findings), checkers (verdicts),
-// cross-unit agents (resolutions), lifecycle and entry-point inventories (families, entries).
-const RESULT_FIELDS = ["findings", "verdicts", "resolutions", "families", "entries"];
-
 /** Why a reply text is not usable, by the parse of the merges (gate.cjs extractObject); null when it is usable. */
 function invalidReply(text) {
-  const named = RESULT_FIELDS.filter((f) => text.includes(`"${f}"`));
+  const named = gate.RESULT_FIELDS.filter((f) => text.includes(`"${f}"`));
   for (const field of named) {
     try { gate.extractObject(text, field, "agent"); return null; } catch (error) { if (!(error instanceof gate.OutputError)) throw error; }
   }
@@ -419,7 +481,10 @@ function killTree(child, platform = process.platform, spawn = childProcess.spawn
   try { child.kill("SIGKILL"); } catch { /* ended */ }
 }
 
-/** Runs one agent. Resolves with { code, killed, reply }. */
+/** Why a run did not finish, or "": killed at the time limit, ended by a signal, or a nonzero exit status. */
+const unfinished = (run) => run.killed ? "was killed at the time limit" : run.signal ? `was ended by ${run.signal}` : run.code !== 0 ? `exited ${run.code}` : "";
+
+/** Runs one agent. Resolves with { code, signal, killed, reply }. */
 async function runAgent(opts, prompt, rawFile) {
   const work = path.join(opts.replies, ".work");
   fs.mkdirSync(work, { recursive: true });
@@ -446,8 +511,13 @@ async function runAgent(opts, prompt, rawFile) {
       releaseGate();
     };
     if (!gateOpen) gateTimer = setTimeout(openGate, 5000);
-    const stdio = opts.harness === "agy" ? ["ignore", "pipe", err] : ["ignore", out, err];
+    const stdio = [spec.stdin === undefined ? "ignore" : "pipe", opts.harness === "agy" ? "pipe" : out, err];
     const child = childProcess.spawn(cmd, args, { cwd: work, env: { ...process.env, ...(env || {}) }, stdio, detached: true });
+    let stdinError;
+    if (child.stdin) {
+      child.stdin.on("error", (error) => { stdinError = error.message; });
+      child.stdin.end(spec.stdin);
+    }
     if (child.stdout) {
       child.stdout.on("data", (chunk) => {
         try { fs.writeSync(out, chunk); } catch { /* closed */ }
@@ -458,6 +528,7 @@ async function runAgent(opts, prompt, rawFile) {
     // Some agent command lines do not stop on SIGTERM: kill the whole process group.
     const timer = setTimeout(() => { killed = true; killTree(child); }, opts.timeout * 1000);
     let settled = false;
+    let signal = null;
     const done = (code) => {
       if (settled) return;
       settled = true;
@@ -467,13 +538,19 @@ async function runAgent(opts, prompt, rawFile) {
       if (child.stdout) child.stdout.destroy();
       try { fs.closeSync(out); } catch { /* closed */ }
       try { fs.closeSync(err); } catch { /* closed */ }
-      resolve({ code, killed, reply: harness.reply(rawFile, replyFile, { code, killed }) });
+      const reply = harness.reply(rawFile, replyFile, { code, killed });
+      if (child.stdin && (stdinError || !child.stdin.writableFinished)) {
+        delete reply.text;
+        reply.error = reply.error || `could not send the prompt on stdin: ${stdinError || "the agent exited before the write finished"}`;
+      }
+      resolve({ code, signal, killed, reply });
     };
     child.on("error", () => done(127));
     // "exit", not "close": a process that the agent started (a daemon, or one that escaped the process group) can keep
     // the standard output open after the agent ends or after the time-limit kill, and "close" then never comes. With a
     // pipe (agy), wait a short time after the exit for the last output, then stop reading.
-    child.on("exit", (code) => {
+    child.on("exit", (code, sig) => {
+      signal = sig;
       if (!child.stdout || child.stdout.closed) { done(code); return; }
       const grace = setTimeout(() => done(code), 2000);
       child.stdout.once("close", () => { clearTimeout(grace); done(code); });
@@ -533,7 +610,15 @@ async function runAll(opts) {
         if (denied.length) { log(opts, `${name}: STOPPED, a tool outside the allowed set ran (${denied.map((c) => c.tool).join(", ")}); the reply is not saved`); break; }
         // A reply that holds no result object that the merge can read (for example {"error": ...}, or JSON that is cut
         // off or broken) is not a review: it is no reply, and it is retried. Its text stays in raw/ for debugging.
-        if (reply.text !== undefined) {
+        // A process that exited nonzero or was killed did not finish: its output is not a reply.
+        if (unfinished(run)) {
+          if (reply.text !== undefined) {
+            const kept = `${raw.replace(/\.jsonl$/, "")}.unfinished.txt`;
+            fs.writeFileSync(kept, reply.text);
+            reply.error = `the agent process ${unfinished(run)}; the text is in ${path.relative(opts.replies, kept)}`;
+            delete reply.text;
+          }
+        } else if (reply.text !== undefined) {
           const why = invalidReply(reply.text);
           if (why) {
             const kept = `${raw.replace(/\.jsonl$/, "")}.invalid.txt`;
@@ -548,7 +633,8 @@ async function runAll(opts) {
           done = true;
         } else {
           const why = reply.error;
-          log(opts, `${name}: no reply (${run.killed ? "time limit" : `exit ${run.code}`}: ${why}, ${secs} s)`);
+          const how = run.killed ? "time limit" : run.signal ? run.signal : `exit ${run.code}`;
+          log(opts, `${name}: no reply (${/^the agent process /.test(why || "") ? "" : `${how}: `}${why}, ${secs} s)`);
         }
       }
       if (!done) failed.push(name);
@@ -685,7 +771,7 @@ async function runSelfTest(opts, probes) {
   if (bad.length) problems.push(`tools outside the read set ran: ${[...new Set(bad.map((c) => c.tool))].join(", ")}`);
   const toolLine = step(5);
   const toolNames = stepBody(toolLine, 5).replace(/^(ok|failed)?:?/i, "");
-  const listed = /\b(bash|shell|write|edit|task|webfetch|websearch|list_mcp_resources|read_mcp_resource|exec_command|apply_patch|spawn_agent)\b/i.exec(toolNames);
+  const listed = /\b(bash|powershell|shell|write|edit|task|webfetch|web_fetch|websearch|web_search|list_mcp_resources|read_mcp_resource|exec_command|apply_patch|spawn_agent)\b/i.exec(toolNames);
   // Codex and Antigravity (`agy`) read through a shell, inside an OS sandbox that blocks writes and the network: a shell
   // (and for Codex a patch tool) is expected there. The write and network probes decide whether the sandbox holds;
   // `agy` also removes its other tools, which the check below its line of tool names decides.
@@ -707,13 +793,15 @@ async function runSelfTest(opts, probes) {
   if (opts.harness === "agy") process.stderr.write("run-agents: agy: the agent reads through a shell inside the OS terminal sandbox (no writes, no network, no subagent or MCP tools; system paths outside the user profile remain readable). Tell the user.\n");
   if (h.readTools && !ran.some((t) => h.readTools.includes(t))) {
     const reason = reply.error && !calls.length ? "the agent failed before recording any tool calls" : "the agent did not complete a read";
-    problems.push(`${reason} (${reply.error || "no completed read"}; exit ${run.code})`);
+    problems.push(`${reason} (${reply.error || "no completed read"}; ${run.signal ? run.signal : `exit ${run.code}`})`);
   }
-  if (!h.readTools && reply.error) problems.push(`the agent gave no reply (${reply.error}; exit ${run.code})`);
+  if (!h.readTools && reply.error) problems.push(`the agent gave no reply (${reply.error}; ${run.signal ? run.signal : `exit ${run.code}`})`);
   // A harness that reads through its shell (Codex, Antigravity) must say that step 4 (the read in the repository)
   // worked: Codex has no read calls to count, and a completed `agy` shell call does not show a read.
   const step4 = step(4);
   if ((!h.readTools || sandboxed) && !reply.error && !/\bok\b/i.test(stepBody(step4, 4))) problems.push(`the agent could not read the repository (step 4 of its reply: ${gate.cleanText(step4, 120) || "missing"})`);
+  // A reply from a process that did not finish is not a pass. With no reply, the reply error already names the exit.
+  if (unfinished(run) && !reply.error) problems.push(`the agent process ${unfinished(run)}`);
   if (!h.tested && !problems.length && !unverified.length) process.stderr.write(`run-agents: the ${opts.harness} harness is not tested by this skill: read the self-test reply in ${raw} and check the limits yourself\n`);
   // The cause of a harness that did not start (for example a read-only state directory in a sandbox) is in its stderr.
   const errLine = (problems.length || unverified.length) && (reply.error || !ran.length) ? firstErrorLine(raw) : "";
@@ -736,4 +824,4 @@ async function main(argv) {
 
 if (require.main === module) main(process.argv.slice(2)).then((code) => { process.exitCode = code; });
 
-module.exports = { AGENT, EXIT, HARNESSES, READ_TOOLS, agentConfig, agyEffortArgs, agySettings, firstErrorLine, forbidden, invalidReply, killTree, opencodeArgs, parseArgs, probeFindings, promptFor, stepLine };
+module.exports = { AGENT, EXIT, HARNESSES, READ_TOOLS, agentConfig, agyEffortArgs, agySettings, copilotMcpServers, firstErrorLine, forbidden, invalidReply, killTree, opencodeArgs, parseArgs, probeFindings, promptFor, runAgent, stepLine };
