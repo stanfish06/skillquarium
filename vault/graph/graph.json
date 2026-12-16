@@ -6,9 +6,9 @@
   "nodes": 2361,
   "edges": 17198,
   "generic_names_blocked": 32,
-  "tier1_edges": 5098,
+  "tier1_edges": 5097,
   "tier2_edges": 805,
-  "alias_edges": 4802,
+  "alias_edges": 4803,
   "discipline_edges": 599,
   "ambiguous_aliases": 38,
   "artifact_edges": 548,
@@ -11256,7 +11256,7 @@
    "id": "find-skills",
    "type": "Skill",
    "label": "find-skills",
-   "description": "Helps users discover and install agent skills when they ask questions like \\\"how do I do X\\\", \\\"find a skill for X\\\", \\\"is there a skill that can...\\\", or express interest in extending capabilities. Use when the user is looking for functionality that might exist as an installable skill.",
+   "description": "Helps users discover and install agent skills. Use when the user asks to find or install a skill, or asks whether one exists for a task. Skip ordinary how-to questions that need no new capability.",
    "source": "skills/find-skills/SKILL.md",
    "aliases": [
     "find skills"
@@ -18734,7 +18734,7 @@
    "id": "migrate-vstest-to-mtp",
    "type": "Skill",
    "label": "migrate-vstest-to-mtp",
-   "description": "> Use this skill before answering, planning, or editing whenever .NET tests or CI are switching from VSTest to Microsoft.Testing.Platform (MTP), or an MTP migration behaves differently. Triggers include \"switch from VSTest\"; MSTest/NUnit/xUnit MTP enablement; OutputType=Exe only for test projects in Directory.Build.props; EnableMSTestRunner, EnableNUnitRunner, UseMicrosoftTestingPlatformRunner, or YTest.MTP.XUnit2; .NET 10 global.json test.runner and TestingPlatformDotnetTestSupport; translating VSTest filters, logger, coverage, blame, or dump arguments; replacing VSTest@3; and exit code 8 or zero tests. Also use for xUnit v3 MTP filters during a v2-to-v3 upgrade. Do not use for framework conversion, TFM, UWP, or WinUI.",
+   "description": "> Use this skill before answering, planning, or editing whenever .NET tests or CI are switching from VSTest to Microsoft.Testing.Platform (MTP), or an MTP migration behaves differently. Triggers include \"switch from VSTest\"; MSTest/NUnit/xUnit MTP enablement; OutputType=Exe only for test projects in Directory.Build.props; EnableMSTestRunner, EnableNUnitRunner, UseMicrosoftTestingPlatformRunner, or YTest.MTP.XUnit2; .NET 10 global.json test.runner and TestingPlatformDotnetTestSupport; translating VSTest filters, logger, coverage, blame, or dump arguments; replacing VSTest@3; and exit code 8 or zero tests. Also use for xUnit v3 MTP filters during a v2-to-v3 upgrade. Do not use for framework conversion, TFM, UWP, or WinUI, or for moving .runsettings content into testconfig.json (use migrate-runsettings-to-testconfig).",
    "source": "skills/migrate-vstest-to-mtp/SKILL.md",
    "aliases": [
     "migrate vstest to mtp"
@@ -24064,7 +24064,7 @@
    "id": "prisma-compute",
    "type": "Skill",
    "label": "prisma-compute",
-   "description": "Deploy and operate apps on Prisma Compute with the Prisma 8 CLI. Use whenever the user mentions Prisma Compute, deploying or hosting a Prisma app, `prisma deploy`, `prisma dev module.ts`, Prisma Composer apps (`module.ts`, `compute()`, the `composer` section of `prisma.config.ts`), preview stages, deploy on push (`prisma git connect`, `prisma/cloud-deploy-action`), `prisma service` logs, versions, rollback, or custom domains, `project env`, `PRISMA_SERVICE_TOKEN`, regions, 504s, sleeping instances, or `waitUntil`; also when a project still uses the removed `@prisma/cli app deploy`, `prisma.compute.ts`, `defineComputeConfig`, `compute:deploy`, or `build logs` surface.",
+   "description": "Deploy and operate apps on Prisma Compute with the Prisma 8 CLI. Use whenever the user mentions Prisma Compute, deploying or hosting an app on Prisma (\"deploy my app\", \"put it online\"), `prisma deploy`, the `service` section of `prisma.config.ts`, `prisma dev`, Prisma Composer apps (`module.ts`, `compute()`, the `composer` section of `prisma.config.ts`), preview environments, deploy on push (Prisma Builds, `prisma git connect`, `prisma/cloud-deploy-action`), `prisma build list`, `prisma service` logs, versions, rollback, or custom domains, `project env`, `PRISMA_SERVICE_TOKEN`, regions, 504s, sleeping instances, or `waitUntil`; also when a project still uses the removed `@prisma/cli app deploy`, `prisma.compute.ts`, `defineComputeConfig`, or `compute:deploy` surface, or the old `prisma deploy module.ts --stage` form.",
    "source": "skills/prisma-compute/SKILL.md",
    "aliases": [
     "prisma compute"
@@ -64963,6 +64963,15 @@
   {
    "src": "databricks-app-design",
    "rel": "references",
+   "dst": "databricks-lakebase",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of databricks-app-design appears in databricks-lakebase/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "databricks-app-design",
+   "rel": "references",
    "dst": "hex",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -65975,6 +65984,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "databricks-lakebase",
+   "rel": "references",
+   "dst": "databricks-app-design",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of databricks-app-design appears in databricks-lakebase/SKILL.md",
    "status": "accepted"
   },
   {
@@ -122203,15 +122221,6 @@
   {
    "src": "nextjs",
    "rel": "references",
-   "dst": "prisma-compute",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "nextjs named in prisma-compute/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "nextjs",
-   "rel": "references",
    "dst": "react-and-nextjs-data-visualization",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -137381,15 +137390,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "auth referenced in code/link context in prisma-compute/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "prisma-compute",
-   "rel": "references",
-   "dst": "nextjs",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "nextjs named in prisma-compute/SKILL.md body",
    "status": "accepted"
   },
   {

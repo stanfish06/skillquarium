@@ -1248,9 +1248,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/skills.git",
       "skillPath": "skills/find-skills/SKILL.md",
-      "skillFolderHash": "76a98a285cb0434f3d39e1a873823556330e398b",
+      "skillFolderHash": "58cfe75d8ea41708ad2d4b8e8985e1c6358b3c68",
       "installedAt": "2026-05-20T16:01:24.522Z",
-      "updatedAt": "2026-08-10T04:44:55.413Z"
+      "updatedAt": "2026-12-16T02:15:42.523Z"
     },
     "agent-browser": {
       "source": "openai/plugins",
@@ -3167,9 +3167,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/dotnet/skills.git",
       "skillPath": "plugins/dotnet-test-migration/skills/migrate-vstest-to-mtp/SKILL.md",
-      "skillFolderHash": "aff4fcc793d4281fb70eb5eeda6aeda76ecb3365",
+      "skillFolderHash": "2626e9083bbc44d6d5401408cc77d9fc03091206",
       "installedAt": "2026-07-21T05:32:59.981Z",
-      "updatedAt": "2026-12-11T23:23:23.838Z"
+      "updatedAt": "2026-12-16T02:15:44.589Z"
     },
     "migrate-xunit-to-mstest": {
       "source": "dotnet/skills",
@@ -3185,9 +3185,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/dotnet/skills.git",
       "skillPath": "plugins/dotnet-test-migration/skills/migrate-xunit-to-xunit-v3/SKILL.md",
-      "skillFolderHash": "0f7ec25c5bec052f5a73b858d4cf9bc0183099a9",
+      "skillFolderHash": "9ea5d21815fc8148e5b36deb67a6d1fa4a3d05a9",
       "installedAt": "2026-07-21T05:32:59.983Z",
-      "updatedAt": "2026-10-10T12:48:51.683Z"
+      "updatedAt": "2026-12-16T02:15:47.047Z"
     },
     "minimal-api-file-upload": {
       "source": "dotnet/skills",
@@ -8774,9 +8774,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/max-sixty/worktrunk.git",
       "skillPath": "skills/worktrunk/SKILL.md",
-      "skillFolderHash": "4e714432d938e353e62381fae337b71865b98321",
+      "skillFolderHash": "0bcf41b9f3ce4f68febb222d47e5a6017d715ebb",
       "installedAt": "2026-08-13T09:15:09.693Z",
-      "updatedAt": "2026-12-15T01:30:06.953Z"
+      "updatedAt": "2026-12-16T02:15:50.069Z"
     },
     "ast-grep": {
       "source": "ast-grep/agent-skill",
@@ -9252,9 +9252,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "skillPath": "skills/engineering/implement/SKILL.md",
-      "skillFolderHash": "32be9fae74e687e927c5ed2c7ebe72e8ba40180b",
+      "skillFolderHash": "13f634ff0bde6f39cc7dc02bd775e9b685b70178",
       "installedAt": "2026-08-20T03:52:19.206Z",
-      "updatedAt": "2026-12-05T15:35:46.335Z"
+      "updatedAt": "2026-12-16T02:15:50.829Z"
     },
     "improve-codebase-architecture": {
       "source": "mattpocock/skills",
@@ -9509,9 +9509,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/Imbad0202/academic-research-skills.git",
       "skillPath": "academic-paper/SKILL.md",
-      "skillFolderHash": "9069e21383e126134fee9e354dba9eb444bbcd90",
+      "skillFolderHash": "7390bc4792bf3219c6c3bc4a3faff06922d50de6",
       "installedAt": "2026-08-21T01:50:31.544Z",
-      "updatedAt": "2026-12-15T01:30:11.645Z"
+      "updatedAt": "2026-12-16T02:15:54.408Z"
     },
     "academic-paper-reviewer": {
       "source": "Imbad0202/academic-research-skills",
@@ -9563,9 +9563,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/prisma/skills.git",
       "skillPath": "prisma-compute/SKILL.md",
-      "skillFolderHash": "1685137da79771ddbdd81fc53a20e9c456c31988",
+      "skillFolderHash": "a6157def09a039a2a4c34db3aaa5de19487ba9b2",
       "installedAt": "2026-08-23T17:16:28.743Z",
-      "updatedAt": "2026-11-09T16:12:56.835Z"
+      "updatedAt": "2026-12-16T02:15:55.348Z"
     },
     "prisma-database-setup": {
       "source": "prisma/skills",
@@ -9608,9 +9608,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/prisma/skills.git",
       "skillPath": "prisma-postgres-setup/SKILL.md",
-      "skillFolderHash": "c90d4dba316de69504bf745886279aff7e4e5527",
+      "skillFolderHash": "3f7318b3bfbbeecf5f992cbc21bb7c8214d0b445",
       "installedAt": "2026-08-23T17:16:28.788Z",
-      "updatedAt": "2026-12-11T23:23:57.989Z"
+      "updatedAt": "2026-12-16T02:15:56.097Z"
     },
     "prisma-upgrade-v7": {
       "source": "prisma/skills",
@@ -10452,9 +10452,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-apps/SKILL.md",
-      "skillFolderHash": "2c6d3ff1840e91328cfafa53a4524500e25f268c",
+      "skillFolderHash": "53d6768620c2f3c3063262fd3126507f4fef0538",
       "installedAt": "2026-08-23T17:20:36.114Z",
-      "updatedAt": "2026-12-11T23:24:09.373Z"
+      "updatedAt": "2026-12-16T02:15:58.559Z"
     },
     "databricks-apps-python": {
       "source": "databricks/databricks-agent-skills",
@@ -10551,9 +10551,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-lakebase/SKILL.md",
-      "skillFolderHash": "8d8290be6534f3bb94dca845d2dcd424bc5a04b6",
+      "skillFolderHash": "d56221d1fc4b8e4569822fbcdf626fb8f1a92274",
       "installedAt": "2026-08-23T17:20:36.164Z",
-      "updatedAt": "2026-12-11T23:24:21.367Z"
+      "updatedAt": "2026-12-16T02:16:00.633Z"
     },
     "databricks-lakeflow-connect": {
       "source": "databricks/databricks-agent-skills",
@@ -10605,9 +10605,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-pipelines/SKILL.md",
-      "skillFolderHash": "4a44e35e677c45d070e95eaf638730526ace9126",
+      "skillFolderHash": "d2c05f5043c8b4b94e6d0768336838c755060473",
       "installedAt": "2026-08-23T17:20:36.191Z",
-      "updatedAt": "2026-12-15T01:30:16.990Z"
+      "updatedAt": "2026-12-16T02:16:05.405Z"
     },
     "databricks-python-sdk": {
       "source": "databricks/databricks-agent-skills",
@@ -10920,9 +10920,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/neo4j-contrib/neo4j-skills.git",
       "skillPath": "neo4j-spark-skill/SKILL.md",
-      "skillFolderHash": "2ae9b032f9be71500259296ffff050f8c4ffcda4",
+      "skillFolderHash": "5a2c7270596e3342f77405ee3a5b7ce7be7ba610",
       "installedAt": "2026-08-23T17:20:44.810Z",
-      "updatedAt": "2026-11-27T16:38:08.517Z"
+      "updatedAt": "2026-12-16T02:16:06.604Z"
     },
     "neo4j-spring-data-skill": {
       "source": "neo4j-contrib/neo4j-skills",
@@ -11913,9 +11913,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/cloudflare/security-audit-skill.git",
       "skillPath": "skills/security-audit/SKILL.md",
-      "skillFolderHash": "2ab4c0e64182a0691c6c26ec58deb5ee2572000c",
+      "skillFolderHash": "c84851562c857e20cfa80ed59bf5f5f10e336119",
       "installedAt": "2026-09-17T07:53:01.148Z",
-      "updatedAt": "2026-12-15T01:30:31.670Z"
+      "updatedAt": "2026-12-16T02:16:10.613Z"
     },
     "video-use": {
       "source": "browser-use/video-use",
@@ -13048,9 +13048,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/convex/agent-skills.git",
       "skillPath": "skills/convex-expert/SKILL.md",
-      "skillFolderHash": "83046631c27d490baec82cdd01fcb70b0b0f5dcf",
+      "skillFolderHash": "0bafd18a6cebefc51988bf7c2aa2f5c4486fbaa4",
       "installedAt": "2026-12-07T14:50:52.118Z",
-      "updatedAt": "2026-12-07T14:50:52.118Z"
+      "updatedAt": "2026-12-16T02:16:11.292Z"
     },
     "tailscale": {
       "source": "tailscale/tailscale-skill",
