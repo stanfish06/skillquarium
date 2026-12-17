@@ -245,20 +245,35 @@ function skillFiles(root: string): string[] {
   return files.sort();
 }
 
+export interface ProfilePin {
+  repo: string;
+  commit: string;
+  /** `source-path`, the profile's file upstream; empty when absent. */
+  path: string;
+}
+
+/** The `source-repo`/`source-commit` pin of an imported profile's SKILL.md; null unless both are set. */
+export function profilePin(text: string): ProfilePin | null {
+  let repo = "";
+  let commit = "";
+  let path = "";
+  // Only the head of the file: the frontmatter, never the body.
+  for (const line of universalNewlines(text).split("\n").slice(0, 41)) {
+    const stripped = pyStrip(line);
+    if (stripped.startsWith("source-repo:")) repo = pyStrip(stripped.slice("source-repo:".length));
+    else if (stripped.startsWith("source-commit:")) commit = pyStrip(stripped.slice("source-commit:".length));
+    else if (stripped.startsWith("source-path:")) path = pyStrip(stripped.slice("source-path:".length));
+  }
+  return repo && commit ? { repo, commit, path } : null;
+}
+
 /** Imported profiles pin their provenance in frontmatter instead of the lock: repo -> commit -> count. */
 export function pinnedProfiles(root: string): Map<string, Map<string, number>> {
   const byRepo = new Map<string, Map<string, number>>();
   for (const file of skillFiles(root)) {
-    let repo = "";
-    let commit = "";
-    // Only the head of the file: the frontmatter, never the body.
-    for (const line of universalNewlines(readFileSync(file, "utf8")).split("\n").slice(0, 41)) {
-      const stripped = pyStrip(line);
-      if (stripped.startsWith("source-repo:")) repo = pyStrip(stripped.slice("source-repo:".length));
-      else if (stripped.startsWith("source-commit:"))
-        commit = pyStrip(stripped.slice("source-commit:".length));
-    }
-    if (!repo || !commit) continue;
+    const pin = profilePin(readFileSync(file, "utf8"));
+    if (!pin) continue;
+    const { repo, commit } = pin;
     const commits = byRepo.get(repo) ?? new Map<string, number>();
     commits.set(commit, (commits.get(commit) ?? 0) + 1);
     byRepo.set(repo, commits);

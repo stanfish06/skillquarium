@@ -20,6 +20,7 @@ const config: Config = {
   embed: { url: "http://127.0.0.1:1", model: null, batchSize: 16, timeoutMs: 100, retries: 0 },
   tokenizer: { bin: "skill-tokenizer", vocabSize: 4000 },
   query: { k: 8, rrfK: 60, bpeExtra: 5, weights: { lexical: 1, fuzzy: 1 } },
+  tui: { theme: "default" },
 };
 
 function vault(): { root: string; ctx: Context; out: string[]; err: string[] } {

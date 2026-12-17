@@ -19,7 +19,7 @@ A toggle writes `disable-model-invocation` in `SKILL.md` for Claude Code and `po
 
 `./skillquarium` opens the interface. Switch tabs with Tab, `1` and `2`, or a click.
 
-- **Skills.** Lists every skill with its state and Tier 1 score. In the score column, green passed, red failed and yellow is incomplete. `*` means the skill changed after the scan and `-` means it was never scanned.
+- **Skills.** Lists every skill with its state and Tier 1 score. In the score column, green passed, red failed and yellow is incomplete. `*` means the skill changed after the scan and `-` means it was never scanned. The details show where the skill came from: its entry in `.skill-lock.json` or `.skill-vault/data/renamed-skills.json`, or the commit an imported profile pins in its frontmatter. The upstream repo, the upstream folder and the local directory are links. Click one to open it, or modifier-click it in a terminal with OSC 8 hyperlinks.
 - **Benchmarks.** Shows the results of [eval runs](../eval/README.md).
 
 | Key, in the Skills tab | Action |
@@ -32,9 +32,12 @@ A toggle writes `disable-model-invocation` in `SKILL.md` for Claude Code and `po
 | `F`, `G` | Next status filter, next category. Shift goes back |
 | Ctrl-S, Ctrl-R | Save all states, reload them |
 | Ctrl-P | Reset before a commit |
+| `T` | Switch between the `default` and `c64` themes |
 | `Q`, Esc | Quit |
 
 When the marked rows have different states, toggling turns them all on. If all are on, it turns them all off.
+
+The theme choice is saved as `tui.theme` in `.skill-vault/config.local.json`.
 
 ## Commands
 

@@ -7,14 +7,15 @@ A library of 2,200+ AI agent skills, installed at `~/.agents` and linked into ea
 <table width="100%">
   <tr>
     <th>Obsidian graph</th>
-    <th>Skillquarium TUI</th>
+    <th>Skillquarium TUI, default and c64 themes</th>
   </tr>
   <tr>
-    <td width="50%">
+    <td width="35%">
       <img src="./screenshot.png" width="300" alt="Obsidian graph view of the skill vault" />
     </td>
-    <td width="50%">
-      <img src="./skill-toggle.png" width="300" alt="Skillquarium TUI: skill toggles and benchmark results" />
+    <td width="65%">
+      <img src="./skill-toggle.png" width="560" alt="Skillquarium TUI: skill list with toggles and Tier 1 grades, detail pane with lock status and linked source" />
+      <img src="./skill-toggle-c64.png" width="560" alt="Skillquarium TUI in the black and white c64 theme" />
     </td>
   </tr>
 </table>
