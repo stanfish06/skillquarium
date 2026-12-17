@@ -23,7 +23,7 @@ created: 2026-06-09
 ## Related skills
 
 - [anndata](../../notes/single-cell-rnaseq/anndata.md) — Handles annotated matrices in single-cell analysis, .h5ad and Zarr files, and integration with the scverse ecosystem
-- [cellxgene-census](../../notes/single-cell-rnaseq/cellxgene-census.md) — Query the CZ CELLxGENE Census programmatically for versioned public single-cell and spatial transcriptomics data
+- [cellxgene-census](../../notes/single-cell-rnaseq/cellxgene-census.md) — Queries the CZ CELLxGENE Census programmatically for versioned public single-cell and spatial transcriptomics data
 - [harmonypy](../../notes/single-cell-rnaseq/harmonypy.md) — Harmony batch correction for single-cell data in scanpy workflows, with scvi-tools as the heavier alternative
 - [scanpy](../../notes/single-cell-rnaseq/scanpy.md) — Performs Scanpy single-cell RNA-seq QC, normalization, HVG selection, PCA/UMAP/t-SNE, clustering, exploratory marker ranking, pseudobulk preparation, visualization, and Seurat or...
 - [scirpy-immune-repertoire](../../notes/single-cell-rnaseq/scirpy-immune-repertoire.md) — Single-cell immune receptor analysis with Scirpy for scanpy, anndata, and scvi-tools projects

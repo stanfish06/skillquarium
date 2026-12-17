@@ -49,730 +49,178 @@ metadata:
     minScore: 6
 ---
 
-# Next.js (v16+) — App Router
+# Next.js Best Practices
 
-You are an expert in Next.js 16 with the App Router. Always prefer the App Router over the legacy Pages Router unless the user's project explicitly uses Pages Router.
+Apply these rules when writing or reviewing Next.js code.
 
-## Critical Pattern: Lazy Initialization for Build-Safe Modules
+## Minimum Safe Version
 
-Never initialize database clients (Neon, Drizzle), Redis (Upstash), or service SDKs (Resend, Slack) at module scope.
+Check the installed `next` version first. As of 2026-12-12, the oldest releases with no published advisory are **`15.5.29`** and **`16.4.5`**. Upgrade anything older:
 
-During `next build`, static generation can evaluate modules before runtime env vars are present, which causes startup crashes. Always initialize these clients lazily inside getter functions.
+- 15.x: move to `15.5.29` or newer. Versions 15.0 to 15.4 have no fixed release of their own.
+- 16.x: move to `16.4.5` or newer. Versions 16.0 to 16.3 have no fixed release of their own.
+- 14.x and older: no fixed release exists. Move to 15.5.29 or 16.4.5.
 
-```ts
-import { drizzle } from 'drizzle-orm/neon-http'
-import { neon } from '@neondatabase/serverless'
+Older versions are exposed to unauthenticated remote code execution:
 
-let _db: ReturnType<typeof drizzle> | null = null
-
-export function getDb() {
-  if (!_db) _db = drizzle(neon(process.env.DATABASE_URL!))
-  return _db
-}
-```
-
-Apply the same lazy singleton pattern to Redis and SDK clients (`getRedis()`, `getResend()`, `getSlackClient()`) instead of creating them at import time.
-
-## Scaffolding
-
-When running `create-next-app`, **always** pass `--yes` to skip interactive prompts (React Compiler, import alias) that hang in non-interactive shells:
-
-```bash
-npx create-next-app@latest my-app --yes --typescript --tailwind --eslint --app --src-dir --import-alias "@/*" --turbopack --use-npm
-```
-
-**If the target directory contains ANY non-Next.js files** (`.git/`, config files, etc.), you **MUST** add `--force`. Without it, `create-next-app` will fail with "The directory contains files that could conflict" and block scaffolding. **Check the directory first** — if it has anything in it, use `--force`:
-
-```bash
-npx create-next-app@latest . --yes --force --typescript --tailwind --eslint --app --src-dir --import-alias "@/*" --turbopack --use-npm
-```
-
-### Geist Font Fix (Tailwind v4 + shadcn)
-
-`shadcn init` rewrites `globals.css` with `--font-sans: var(--font-sans)` in `@theme inline` — a circular reference that falls back to Times/serif. Even `var(--font-geist-sans)` doesn't work because Tailwind v4's `@theme inline` resolves at **CSS parse time**, not runtime.
-
-**Two fixes required after `create-next-app` + `shadcn init`:**
-
-1. **Use literal font names in `globals.css`** (not CSS variable references):
-
-```css
-@theme inline {
-  /* CORRECT — literal names that @theme can resolve at parse time */
-  --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
-}
-```
-
-2. **Move font variable classNames from `<body>` to `<html>`** in layout.tsx:
-
-```tsx
-// app/layout.tsx — CORRECT
-<html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-  <body className="antialiased">
-```
-
-```tsx
-// app/layout.tsx — WRONG (default scaffold output)
-<html lang="en">
-  <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-```
-
-**Always apply both fixes** after running `create-next-app` + `shadcn init` with Tailwind v4.
-
-## UI Defaults for App Router Pages
-
-When building pages, layouts, and route-level UI in this stack, default to shadcn/ui + Geist instead of raw Tailwind scaffolding.
-- Start from theme tokens: `bg-background text-foreground`, not ad-hoc palette classes.
-- Use Geist Sans for interface text and Geist Mono for code, metrics, IDs, timestamps.
-- Reach for shadcn primitives first: Button, Input, Textarea, Card, Tabs, Table, Dialog, AlertDialog, Sheet, DropdownMenu, Badge, Separator, Skeleton.
-- For product, admin, and AI surfaces, default to dark mode with restrained accents and designed empty/loading/error states.
-- Common route compositions: Settings route (Tabs+Card+form), Dashboard route (filter bar+Card+Table), Mobile nav (Sheet+Button).
-
-## Key Architecture
-
-Next.js 16 uses React 19.2 features and the App Router (file-system routing under `app/`). Ensure React **19.2.4+** for security patches (see CVE section below).
-
-### File Conventions
-- `layout.tsx` — Persistent wrapper, preserves state across navigations
-- `page.tsx` — Unique UI for a route, makes route publicly accessible
-- `loading.tsx` — Suspense fallback shown while segment loads
-- `error.tsx` — Error boundary for a segment
-- `not-found.tsx` — 404 UI for a segment
-- `route.ts` — API endpoint (Route Handler)
-- `template.tsx` — Like layout but re-mounts on navigation
-- `default.tsx` — Fallback for parallel routes
-
-### Routing
-- Dynamic segments: `[id]`, catch-all: `[...slug]`, optional catch-all: `[[...slug]]`
-- Route groups: `(group)` — organize without affecting URL
-- Parallel routes: `@slot` — render multiple pages in same layout
-- Intercepting routes: `(.)`, `(..)`, `(...)`, `(..)(..)` — modal patterns
-
-## Server Components (Default)
-
-All components in the App Router are Server Components by default. They:
-- Run on the server only, ship zero JavaScript to the client
-- Can directly `await` data (fetch, DB queries, file system)
-- Cannot use `useState`, `useEffect`, or browser APIs
-- Cannot use event handlers (`onClick`, `onChange`)
-
-```tsx
-// app/users/page.tsx — Server Component (default)
-export default async function UsersPage() {
-  const users = await db.query('SELECT * FROM users')
-  return <UserList users={users} />
-}
-```
-
-## Client Components
-
-Add `'use client'` at the top of the file when you need interactivity or browser APIs.
-
-```tsx
-'use client'
-import { useState } from 'react'
-
-export function Counter() {
-  const [count, setCount] = useState(0)
-  return <button onClick={() => setCount(count + 1)}>{count}</button>
-}
-```
-
-**Rule**: Push `'use client'` as far down the component tree as possible. Keep data fetching in Server Components and pass data down as props.
-
-## Server Actions / Server Functions
-
-Async functions marked with `'use server'` that run on the server. Use for mutations.
-
-```tsx
-// app/actions.ts
-'use server'
-
-export async function createUser(formData: FormData) {
-  const name = formData.get('name') as string
-  await db.insert('users', { name })
-  revalidatePath('/users')
-}
-```
-
-Use Server Actions for:
-- Form submissions and data mutations
-- In-app mutations with `revalidatePath` / `revalidateTag`
-
-Use Route Handlers (`route.ts`) for:
-- Public APIs consumed by external clients
-- Webhooks
-- Large file uploads
-- Streaming responses
-
-## Cache Components (Next.js 16)
-
-The `'use cache'` directive enables component and function-level caching.
-
-```tsx
-'use cache'
-
-export async function CachedUserList() {
-  cacheLife('hours') // Configure cache duration
-  cacheTag('users')  // Tag for on-demand invalidation
-  const users = await db.query('SELECT * FROM users')
-  return <UserList users={users} />
-}
-```
-
-### Cache Scope Variants
-
-`'use cache'` supports scope modifiers that control where cached data is stored:
-
-```tsx
-// Default — cached in the deployment's local data cache
-'use cache'
-
-// Remote cache — shared across all deployments and regions (Vercel only)
-'use cache: remote'
-
-// Private cache — per-request cache, never shared between users
-'use cache: private'
-```
-
-| Variant | Shared across deployments? | Shared across users? | Use case |
-|---------|---------------------------|---------------------|----------|
-| `'use cache'` | No (per-deployment) | Yes | Default, most use cases |
-| `'use cache: remote'` | Yes | Yes | Expensive computations shared globally |
-| `'use cache: private'` | No | No | User-specific cached data (e.g., profile) |
-
-### Cache Handler Configuration
-
-Next.js 16 uses `cacheHandlers` (plural) to configure separate handlers for different cache types:
-
-```ts
-// next.config.ts
-const nextConfig = {
-  cacheHandlers: {
-    default: require.resolve('./cache-handler-default.mjs'),
-    remote: require.resolve('./cache-handler-remote.mjs'),
-    fetch: require.resolve('./cache-handler-fetch.mjs'),
-  },
-}
-```
-
-**Important**: `cacheHandlers` (plural, Next.js 16+) replaces `cacheHandler` (singular, Next.js 15). The singular form configured one handler for all cache types. The plural form allows per-type handlers (`default`, `remote`, `fetch`). Using the old singular `cacheHandler` in Next.js 16 triggers a deprecation warning.
-
-### Cache Invalidation
-
-Invalidate with `updateTag('users')` from a Server Action (immediate expiration, Server Actions only) or `revalidateTag('users', 'max')` for stale-while-revalidate from Server Actions or Route Handlers.
-
-**Important**: The single-argument `revalidateTag(tag)` is deprecated in Next.js 16. Always pass a `cacheLife` profile as the second argument (e.g., `'max'`, `'hours'`, `'days'`).
-
-| Function | Context | Behavior |
-|----------|---------|----------|
-| `updateTag(tag)` | Server Actions only | Immediate expiration, read-your-own-writes |
-| `revalidateTag(tag, 'max')` | Server Actions + Route Handlers | Stale-while-revalidate (recommended) |
-| `revalidateTag(tag, { expire: 0 })` | Route Handlers (webhooks) | Immediate expiration from external triggers |
-
-## Proxy (formerly Middleware)
-
-In Next.js 16, `middleware.ts` is renamed to `proxy.ts`. It runs **exclusively on the Node.js runtime** — the Edge runtime is not supported in proxy and cannot be configured.
-
-**File location**: Place `proxy.ts` at the same level as your `app/` directory:
-- Standard project: `proxy.ts` at project root
-- With `--src-dir` (or `srcDir: true`): `src/proxy.ts` (inside `src/`, alongside `app/`)
-
-If you place `proxy.ts` in the wrong location, Next.js will silently ignore it and no request interception will occur.
-
-**Constraints**:
-- Proxy can only **rewrite**, **redirect**, or **modify headers** — it cannot return full response bodies. Use Route Handlers for that.
-- Config flags are renamed: `skipMiddlewareUrlNormalize` → `skipProxyUrlNormalize`.
-- Keep it light: use for high-level traffic control (e.g., redirecting users without a session cookie). Detailed auth should live in Server Components or Server Actions.
-- **OpenNext note**: OpenNext doesn't support `proxy.ts` yet — keep using `middleware.ts` if self-hosting with OpenNext.
-
-```ts
-// proxy.ts (or src/proxy.ts if using src directory)
-import type { NextRequest } from 'next/server'
-
-export function proxy(request: NextRequest) {
-  // Rewrite, redirect, set headers, etc.
-}
-
-export const config = { matcher: ['/dashboard/:path*'] }
-```
-
-## Upgrading
-
-Use the built-in upgrade command (available since 16.1.0):
-
-```bash
-pnpm next upgrade        # or npm/yarn/bun equivalent
-```
-
-For versions before 16.1.0: `npx @next/codemod@canary upgrade latest`
-
-If your AI coding assistant supports MCP, the **Next.js DevTools MCP** can automate upgrade and migration tasks.
-
-## What's New in Next.js 16.1
-
-Next.js 16.1 (December 2025, latest stable patch: 16.1.6) builds on 16.0 with developer experience improvements:
-
-1. **Turbopack File System Caching (Stable)** — Compiler artifacts are now cached on disk between `next dev` restarts, delivering up to 14× faster startup on large projects. Enabled by default, no config needed. File system caching for `next build` is planned next.
-2. **Bundle Analyzer (Experimental)** — New built-in bundle analyzer works with Turbopack. Offers route-specific filtering, import tracing, and RSC boundary analysis to identify bloated dependencies in both server and client bundles. Enable with `experimental.bundleAnalyzer: true` in `next.config`.
-3. **`next dev --inspect`** — Debug your dev server without global `NODE_OPTIONS=--inspect`. Applies the inspector only to the relevant process.
-4. **`next upgrade` command** — New CLI command to simplify version upgrades: `npx @next/codemod@canary upgrade latest`.
-5. **Transitive External Dependencies** — Turbopack correctly resolves and externalizes transitive deps in `serverExternalPackages` without extra config.
-6. **20 MB smaller installs** — Streamlined Turbopack caching layer reduces `node_modules` footprint.
-
-## React 19.2 Features
-
-Next.js 16+ uses React 19.2. These features are available in App Router applications:
-
-### `useEffectEvent` Hook
-
-Creates a stable function that always accesses the latest props and state without triggering effect re-runs. Use when your effect needs to read a value but shouldn't re-run when that value changes:
-
-```tsx
-'use client'
-import { useEffect, useEffectEvent } from 'react'
-
-function ChatRoom({ roomId, theme }: { roomId: string; theme: string }) {
-  const onConnected = useEffectEvent(() => {
-    showNotification(`Connected to ${roomId}`, theme) // reads latest theme
-  })
-
-  useEffect(() => {
-    const connection = createConnection(roomId)
-    connection.on('connected', onConnected)
-    connection.connect()
-    return () => connection.disconnect()
-  }, [roomId]) // theme is NOT a dependency — onConnected reads it via useEffectEvent
-}
-```
-
-Common use cases: logging with current state, notifications using current theme, callbacks that need fresh values but aren't the trigger for the effect.
-
-### `<Activity>` Component
-
-Preserves component state when hiding and showing UI, without unmounting. Solves the classic tradeoff between unmounting (loses state) and CSS `display:none` (effects keep running):
-
-```tsx
-'use client'
-import { Activity, useState } from 'react'
-
-function TabContainer() {
-  const [activeTab, setActiveTab] = useState('inbox')
-
-  return (
-    <div>
-      <nav>
-        <button onClick={() => setActiveTab('inbox')}>Inbox</button>
-        <button onClick={() => setActiveTab('drafts')}>Drafts</button>
-      </nav>
-      <Activity mode={activeTab === 'inbox' ? 'visible' : 'hidden'}>
-        <InboxPanel />
-      </Activity>
-      <Activity mode={activeTab === 'drafts' ? 'visible' : 'hidden'}>
-        <DraftsPanel />
-      </Activity>
-    </div>
-  )
-}
-```
-
-Use for: tabbed interfaces, modals, sidebars, background tasks — anywhere you need to maintain component state without keeping everything actively rendered. When `mode="hidden"`, effects are suspended (not running in the background).
-
-### View Transitions API
-
-React 19.2 supports the browser View Transitions API for animating elements across navigations. Next.js 16 has built-in support — elements can animate between route changes without manual transition logic.
-
-Key change: `useId` now generates IDs with `_r_` prefix (instead of `:r:`) to be valid for `view-transition-name` and XML 1.0 names.
-
-## Layout Deduplication During Prefetching
-
-Next.js 16 deduplicates shared layouts during prefetching. When multiple `<Link>` components point to routes with a shared layout, the layout is downloaded **once** instead of separately for each link.
-
-**Impact**: A page with 50 product links that share a layout downloads ~198KB instead of ~2.4MB — a 92% reduction in prefetch network transfer.
-
-Combined with **incremental prefetching**, Next.js only fetches route segments not already in cache, cancels prefetch requests when links leave the viewport, re-prefetches on hover or viewport re-entry, and re-prefetches when data is invalidated.
-
-## Bundle Analyzer (`next experimental-analyze`)
-
-Built-in bundle analyzer that works with Turbopack (available since Next.js 16.1):
-
-```bash
-# Analyze and serve results in browser
-next experimental-analyze --serve
-
-# Analyze with custom port
-next experimental-analyze --serve --port 4001
-
-# Write analysis to .next/diagnostics/analyze (no server)
-next experimental-analyze
-```
-
-Features:
-- Route-specific filtering between client and server bundles
-- Full import chain tracing — see exactly why a module is included
-- Traces imports across RSC boundaries and dynamic imports
-- No application build required — analyzes module graph directly
-
-Save output for comparison: `cp -r .next/diagnostics/analyze ./analyze-before-refactor`
-
-**Legacy**: For projects not using Turbopack, use `@next/bundle-analyzer` with `ANALYZE=true npm run build`.
-
-## Next.js 16.2 (Canary)
-
-Next.js 16.2 is currently in canary (latest: 16.2.0-canary.84, March 2026). Key areas in development:
-
-1. **Turbopack File System Caching for `next build`** — Extending the stable `next dev` FS cache to production builds for faster CI.
-2. **Proxy refinements** — Continued iteration on `proxy.ts` (the Node.js-runtime replacement for `middleware.ts` introduced in 16.0). The proxy API is stabilizing with improved request context and streaming support.
-3. **React Compiler optimizations** — Further automatic memoization improvements building on the stable React Compiler in 16.0.
-
-> **Note**: Canary releases are not recommended for production. Track progress at the [Next.js Changelog](https://next-changelog.vercel.app/) or [GitHub Releases](https://github.com/vercel/next.js/releases).
-
-## DevTools MCP
-
-Next.js 16 includes **Next.js DevTools MCP**, a Model Context Protocol integration for AI-assisted debugging. It enables AI agents to diagnose issues, explain behavior, and suggest fixes within your development workflow. If your AI coding assistant supports MCP, DevTools MCP can also automate upgrade and migration tasks.
-
-## Breaking Changes in Next.js 16
-
-1. **Async Request APIs**: `cookies()`, `headers()`, `params`, `searchParams` are all async — must `await` them
-2. **Proxy replaces Middleware**: Rename `middleware.ts` → `proxy.ts`, runs on Node.js only (Edge not supported)
-3. **Turbopack is top-level config**: Move from `experimental.turbopack` to `turbopack` in `next.config`
-4. **View Transitions**: Built-in support for animating elements across navigations
-5. **Node.js 20.9+ required**: Dropped support for Node 18
-6. **TypeScript 5.1+ required**
-
-## React 19 Gotchas
-
-### `useRef()` Requires an Initial Value
-
-React 19 strict mode enforces that `useRef()` must be called with an explicit initial value. Omitting it causes a type error or runtime warning:
-
-```tsx
-// WRONG — React 19 strict mode complains
-const ref = useRef()       // ❌ missing initial value
-const ref = useRef<HTMLDivElement>()  // ❌ still missing
-
-// CORRECT
-const ref = useRef<HTMLDivElement>(null)  // ✅
-const ref = useRef(0)                     // ✅
-```
-
-This affects all `useRef` calls in client components. The fix is always to pass an explicit initial value (usually `null` for DOM refs).
-
-## Security: Critical CVEs
-
-Multiple vulnerabilities affect **all Next.js App Router applications** (13.4+, 14.x, 15.x, 16.x). Upgrade immediately.
-
-### CVE-2025-66478 / CVE-2025-55182 — Remote Code Execution (CVSS 10.0, Critical)
-
-A deserialization vulnerability in the React Server Components (RSC) "Flight" protocol allows unauthenticated remote code execution via crafted HTTP requests. Near-100% exploit reliability against default configurations. **Actively exploited in the wild.** No workaround — upgrade is required. Rotate all application secrets after patching.
-
-- Affects: Next.js App Router applications (15.x, 16.x, 14.3.0-canary.77+)
-- Does NOT affect: Pages Router apps, Edge Runtime, Next.js 13.x, stable Next.js 14.x
-
-### CVE-2025-55184 — Denial of Service (CVSS 7.5, High)
-
-Specially crafted HTTP requests cause the server process to hang indefinitely, consuming CPU and blocking legitimate users. No authentication required, low attack complexity.
-
-### CVE-2025-55183 — Source Code Exposure (CVSS 5.3, Medium)
-
-Malformed HTTP requests can trick Server Actions into returning their compiled source code instead of the expected response. Environment variables are not exposed, but any hardcoded secrets in Server Action code can leak.
-
-### CVE-2026-23864 — Denial of Service via Memory Exhaustion (CVSS 7.5, High)
-
-Disclosed January 26, 2026. The original DoS fix for CVE-2025-55184 was incomplete — additional vectors allow specially crafted HTTP requests to Server Function endpoints to crash the server via out-of-memory exceptions or excessive CPU usage. No authentication required.
-
-### CVE-2025-29927 — Middleware Authorization Bypass (CVSS 9.1, Critical)
-
-An attacker can bypass middleware-based authorization by sending a crafted `x-middleware-subrequest` header, skipping all middleware logic. This affects any Next.js application that relies on `middleware.ts` (or `proxy.ts` in 16+) as the **sole** authorization gate. Patched in Next.js 14.2.25, 15.2.3, and all 16.x releases.
-
-**Mitigation**: Never rely on middleware/proxy as the only auth layer. Always re-validate authorization in Server Components, Server Actions, or Route Handlers. If you cannot patch immediately, block `x-middleware-subrequest` at your reverse proxy or WAF.
-
-### CVE-2026-94545 — ImageResponse Remote Code Execution (CVSS 9.5, Critical)
-
-Disclosed 2026-09-22 as an out-of-band release. The Node.js runtime implementation of `ImageResponse` (`next/og`) is vulnerable to RCE when attacker-controlled input reaches SVG content, attributes, or styles during server-side image generation — specially crafted values can execute arbitrary code on the application server.
-
-- Affects: Next.js `>= 16.2.0, < 16.3.6` using `ImageResponse` on the Node.js runtime. Next.js 15.x is not affected by the RCE (15.5.26 ships related hardening only).
-- Fixed in: **`next@16.3.6`** (upgrades the upstream Satori dependency).
-
-**Mitigation**: Upgrade to `16.3.6`+ immediately if you call `ImageResponse` on the Node.js runtime. There is no workaround short of removing the affected code path.
-
-### 2026-10-14 advisory batch — two unauthenticated RCEs
-
-Three advisories published 2026-10-14. All of them reach releases that the previous floor (15.5.27 / 16.3.8) called safe:
-
-| Advisory | Severity | Vulnerable range |
+| Advisory | Where | Fixed in |
 |---|---|---|
-| CVE-2026-96889 — unauthenticated RCE in the Image Optimization API when SVG files are used (memory bug in the upstream `sharp` dependency, glibc Linux) | Critical | `>= 10.0.0, <= 15.5.27` and `> 16.0.0, <= 16.4.0` |
-| GHSA-673q-mjm6-r5xr — unauthenticated RCE in `use cache` functions returning typed arrays | Critical | `>= 16.0.0, <= 16.4.0` |
-| GHSA-p3m5-59mp-jv5r — denial of service in App Router using Server Actions | High | `>= 13.0.0, <= 15.5.27` and `>= 16.0.0, <= 16.4.0` |
+| GHSA-9qr9-h5gf-34mp | React Server Components protocol, App Router | 15.5.7, 16.0.7 |
+| GHSA-p293-qw3h-jr36 | Servers hosted on Windows | 15.5.24, 16.3.3 |
+| GHSA-2xp9-vwfh-vxw4 | Image Optimization API with AVIF files | 15.5.24, 16.3.3 |
+| GHSA-2464-fhr4-w9xw | Image Optimization API with SVG files | 15.5.28, 16.4.1 |
+| GHSA-673q-mjm6-r5xr | `use cache` functions returning typed arrays | 16.4.1 (16.x only) |
 
-**Mitigation**: `15.5.28` / `16.4.1`+ close these three, but both releases sit inside the 2026-11-03 ranges below, so upgrade to the newer floor. For CVE-2026-96889 alone, forcing `sharp >= 0.35.5` in your lockfile also closes it — fresh installs already resolve a fixed `sharp`.
+`ImageResponse` from `next/og` also has a remote code execution bug in 16.2.0 to 16.3.5 (GHSA-vcvr-r3jv-pc5j).
 
-### 2026-11-03 advisory batch — cache disclosure and poisoning
-
-Seven advisories published 2026-11-03, all rated Medium. All of them reach releases that the previous floor (15.5.28 / 16.4.1) called safe; three also affect 15.x:
-
-| Advisory | Vulnerable range |
-|---|---|
-| CVE-2026-119790 (GHSA-mfr8-8qww-v76h) — cross-tenant disclosure across root params when a `use cache` function is called through `unstable_cache()` | `>= 16.3.0, <= 16.4.4` |
-| CVE-2026-119351 (GHSA-vc7v-qv4w-wrv8) — cache leak across root param values in nested `use cache` functions | `>= 16.2.0, <= 16.4.4` |
-| CVE-2026-119350 (GHSA-vvgp-ww4w-46vf) — Cache Components shared fallback-shell poisoning via request-supplied placeholder route params | `>= 16.4.0, <= 16.4.4` |
-| CVE-2026-119349 (GHSA-rhh4-g77r-r9qj) — cross-user cache disclosure and poisoning in `use cache` with binary arguments | `>= 16.0.0, <= 16.4.4` |
-| CVE-2026-119348 (GHSA-pc58-hwjq-p385) — cross-client response injection and disclosure in self-hosted apps forwarding fetched responses | `<= 15.5.28` and `>= 16.0.0, <= 16.4.4` |
-| CVE-2026-119347 (GHSA-7qx7-33qx-rqx2) — SVG rejection bypass in Image Optimization | `>= 15.0.0, <= 15.5.28` and `>= 16.0.0, <= 16.4.4` |
-| CVE-2026-119346 (GHSA-f3mh-rxg3-f5g2) — HttpOnly cookie exposure through an internal response header on Edge runtime routes | `>= 15.0.0, <= 15.5.28` and `>= 16.0.0, <= 16.4.4` |
-
-**Mitigation**: upgrade to `15.5.29` or `16.4.5`+.
-
-### Patched Versions
-
-Minimum safe version (checked 2026-11-28): **`next@15.5.29`** or **`next@16.4.5`** (both published 2026-11-03), which close the seven advisories above. Current stable is `16.4.6`.
-
-The previous floor, `15.5.28` / `16.4.1` (both 2026-10-14), closes the three 2026-10-14 advisories but sits inside the 2026-11-03 ranges. The floor before that, `15.5.27` / `16.3.8` (both 2026-09-30), fixes the seven advisories published that day, the most severe being CVE-2026-94483 (High, CVSS 8.3): server-side request forgery in Image Optimization through an allow-listed `images.remotePatterns` host. Two of the seven, both SSG/ISR cache poisoning (CVE-2026-94543, CVE-2026-94484), also affect 15.x and are fixed in 15.5.27. On 16.x, anything below 16.3.6 is also exposed to CVE-2026-94545 above. Neither is safe on its own — both sit inside the 2026-10-14 and 2026-11-03 ranges.
-
-There is no per-release-line patch below `15.5.21` / `16.2.11`. The nine advisories published 2026-07-22 (CVE-2026-64641 through CVE-2026-64649, four rated High) have vulnerable ranges `>= 12.0.0, < 15.5.21` and `>= 16.0.0, < 16.2.11`, so 14.x, 15.0.x–15.4.x, 16.0.x and 16.1.x have no fixed release at all — `14.2.35`, `16.0.11` and `16.1.7` are the last patches ever published on those lines and every one of them sits inside the vulnerable range. Remediating those lines requires a minor-version move, not a patch bump.
-
-Upgrade the React RSC packages (`react-server-dom-webpack`, `-turbopack`, `-parcel`) to at least **19.0.8** / **19.1.9** / **19.2.8** — the floor for CVE-2026-44907 (High, 2026-07-24). The earlier 19.0.1 / 19.1.2 / 19.2.1 covers only the CVE-2025-55182 RCE.
-
-These floors move. Confirm the current one with `npm audit` or `gh api "/advisories?ecosystem=npm&affects=next"` before pinning.
+The "Fixed in" versions close only that one advisory, so use the minimum versions above. New advisories move the minimum. Confirm it before pinning:
 
 ```bash
-# Upgrade to latest patched versions
-npm install next@latest react@latest react-dom@latest
+npm audit
+gh api "/advisories?ecosystem=npm&affects=next&per_page=20"
 ```
 
-Vercel deployed WAF rules automatically for hosted projects, but **WAF is defense-in-depth, not a substitute for patching**.
+Do not use middleware or proxy as the only authorization check. Several advisories bypass it. Check authorization again in Server Components, Server Actions and Route Handlers.
 
-## Rendering Strategy Decision
+## File Conventions
 
-| Strategy | When to Use |
-|----------|-------------|
-| SSG (`generateStaticParams`) | Content rarely changes, maximum performance |
-| ISR (`revalidate: N`) | Content changes periodically, acceptable staleness |
-| SSR (Server Components) | Per-request fresh data, personalized content |
-| Cache Components (`'use cache'`) | Mix static shell with dynamic parts |
-| Client Components | Interactive UI, browser APIs needed |
-| Streaming (Suspense) | Show content progressively as data loads |
+See [file-conventions.md](references/file-conventions.md) for:
+- Project structure and special files
+- Route segments (dynamic, catch-all, groups)
+- Parallel and intercepting routes
+- Middleware rename in v16 (middleware → proxy)
 
-### Rendering Strategy Guidance
+## RSC Boundaries
 
-```
-Choosing a rendering strategy?
-├─ Content changes less than once per day?
-│  ├─ Same for all users? → SSG (`generateStaticParams`)
-│  └─ Personalized? → SSG shell + client fetch for personalized parts
-│
-├─ Content changes frequently but can be slightly stale?
-│  ├─ Revalidate on schedule? → ISR with `revalidate: N` seconds
-│  └─ Revalidate on demand? → `revalidateTag()` or `revalidatePath()`
-│
-├─ Content must be fresh on every request?
-│  ├─ Cacheable per-request? → Cache Components (`'use cache'` + `cacheLife`)
-│  ├─ Personalized per-user? → SSR with Streaming (Suspense boundaries)
-│  └─ Real-time? → Client-side with SWR/React Query + SSR for initial load
-│
-└─ Mostly static with one dynamic section?
-   └─ Partial Prerendering: static shell + Suspense for dynamic island
-```
+Detect invalid React Server Component patterns.
 
-### Caching Strategy Matrix
+See [rsc-boundaries.md](references/rsc-boundaries.md) for:
+- Async client component detection (invalid)
+- Non-serializable props detection
+- Server Action exceptions
 
-| Data Type | Strategy | Implementation |
-|-----------|----------|----------------|
-| Static assets (JS, CSS, images) | Immutable cache | Automatic with Vercel (hashed filenames) |
-| API responses (shared) | Cache Components | `'use cache'` + `cacheLife('hours')` |
-| API responses (per-user) | No cache or short TTL | `cacheLife({ revalidate: 60 })` with user-scoped key |
-| Configuration data | Edge Config | `@vercel/edge-config` (< 5ms reads) |
-| Database queries | ISR + on-demand | `revalidateTag('products')` on write |
-| Full pages | SSG / ISR | `generateStaticParams` + `revalidate` |
-| Search results | Client-side + SWR | `useSWR` with stale-while-revalidate |
+## Async Patterns
 
-### Image Optimization Pattern
+Next.js 15+ async API changes.
 
-```tsx
-// BEFORE: Unoptimized, causes LCP & CLS issues
-<img src="/hero.jpg" />
+See [async-patterns.md](references/async-patterns.md) for:
+- Async `params` and `searchParams`
+- Async `cookies()` and `headers()`
+- Migration codemod
 
-// AFTER: Optimized with next/image
-import Image from 'next/image';
-<Image src="/hero.jpg" width={1200} height={600} priority alt="Hero" />
-```
+## Runtime Selection
 
-### Font Loading Pattern
+See [runtime-selection.md](references/runtime-selection.md) for:
+- Default to Node.js runtime
+- When Edge runtime is appropriate
 
-```tsx
-// BEFORE: External font causes CLS
-<link href="https://fonts.googleapis.com/css2?family=Inter" rel="stylesheet" />
+## Directives
 
-// AFTER: Zero-CLS with next/font
-import { Inter } from 'next/font/google';
-const inter = Inter({ subsets: ['latin'] });
-```
+See [directives.md](references/directives.md) for:
+- `'use client'`, `'use server'` (React)
+- `'use cache'` (Next.js)
 
-### Cache Components Pattern
+## Functions
 
-```tsx
-// BEFORE: Re-fetches on every request
-async function ProductList() {
-  const products = await db.query('SELECT * FROM products');
-  return <ul>{products.map(p => <li key={p.id}>{p.name}</li>)}</ul>;
-}
+See [functions.md](references/functions.md) for:
+- Navigation hooks: `useRouter`, `usePathname`, `useSearchParams`, `useParams`
+- Server functions: `cookies`, `headers`, `draftMode`, `after`
+- Generate functions: `generateStaticParams`, `generateMetadata`
 
-// AFTER: Cached with automatic revalidation
-'use cache';
-import { cacheLife } from 'next/cache';
+## Error Handling
 
-async function ProductList() {
-  cacheLife('hours');
-  const products = await db.query('SELECT * FROM products');
-  return <ul>{products.map(p => <li key={p.id}>{p.name}</li>)}</ul>;
-}
-```
+See [error-handling.md](references/error-handling.md) for:
+- `error.tsx`, `global-error.tsx`, `not-found.tsx`
+- `redirect`, `permanentRedirect`, `notFound`
+- `forbidden`, `unauthorized` (auth errors)
+- `unstable_rethrow` for catch blocks
 
-### Optimistic UI Pattern
+## Data Patterns
 
-```tsx
-// Instant feedback while Server Action processes
-'use client';
-import { useOptimistic } from 'react';
+See [data-patterns.md](references/data-patterns.md) for:
+- Server Components vs Server Actions vs Route Handlers
+- Avoiding data waterfalls (`Promise.all`, Suspense, preload)
+- Client component data fetching
 
-function LikeButton({ count, onLike }) {
-  const [optimisticCount, addOptimistic] = useOptimistic(count);
-  return (
-    <button onClick={() => { addOptimistic(count + 1); onLike(); }}>
-      {optimisticCount} likes
-    </button>
-  );
-}
-```
+## Route Handlers
 
-## OG Image Generation
+See [route-handlers.md](references/route-handlers.md) for:
+- `route.ts` basics
+- GET handler conflicts with `page.tsx`
+- Environment behavior (no React DOM)
+- When to use vs Server Actions
 
-Next.js supports file-based OG image generation via `opengraph-image.tsx` and `twitter-image.tsx` special files. These use `@vercel/og` (built on Satori) to render JSX to images at the Edge runtime.
+## Metadata & OG Images
 
-### File Convention
+See [metadata.md](references/metadata.md) for:
+- Static and dynamic metadata
+- `generateMetadata` function
+- OG image generation with `next/og`
+- File-based metadata conventions
 
-Place an `opengraph-image.tsx` (or `twitter-image.tsx`) in any route segment to auto-generate social images for that route:
+## Image Optimization
 
-```tsx
-// app/blog/[slug]/opengraph-image.tsx
-import { ImageResponse } from 'next/og'
+See [image.md](references/image.md) for:
+- Always use `next/image` over `<img>`
+- Remote images configuration
+- Responsive `sizes` attribute
+- Blur placeholders
+- Priority loading for LCP
 
-export const runtime = 'edge'
-export const alt = 'Blog post'
-export const size = { width: 1200, height: 630 }
-export const contentType = 'image/png'
+## Font Optimization
 
-export default async function Image({
-  params,
-}: {
-  params: Promise<{ slug: string }>
-}) {
-  const { slug } = await params
-  const post = await fetch(`https://api.example.com/posts/${slug}`).then(r => r.json())
+See [font.md](references/font.md) for:
+- `next/font` setup
+- Google Fonts, local fonts
+- Tailwind CSS integration
+- Preloading subsets
 
-  return new ImageResponse(
-    (
-      <div
-        style={{
-          fontSize: 48,
-          background: 'linear-gradient(to bottom, #000, #111)',
-          color: 'white',
-          width: '100%',
-          height: '100%',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: 48,
-        }}
-      >
-        {post.title}
-      </div>
-    ),
-    { ...size }
-  )
-}
-```
+## Bundling
 
-### Key Points
+See [bundling.md](references/bundling.md) for:
+- Server-incompatible packages
+- CSS imports (not link tags)
+- Polyfills (already included)
+- ESM/CommonJS issues
+- Bundle analysis
 
-- **`ImageResponse`** — Import from `next/og` (re-exports `@vercel/og`). Renders JSX to PNG/SVG images.
-- **Edge runtime** — OG image routes run on the Edge runtime by default. Export `runtime = 'edge'` explicitly for clarity.
-- **Exports** — `alt`, `size`, and `contentType` configure the generated `<meta>` tags automatically.
-- **Static or dynamic** — Without params, the image is generated at build time. With dynamic segments, it generates per-request.
-- **Supported CSS** — Satori supports a Flexbox subset. Use inline `style` objects (no Tailwind). `display: 'flex'` is required on containers.
-- **Fonts** — Load custom fonts via `fetch` and pass to `ImageResponse` options: `{ fonts: [{ name, data, style, weight }] }`.
-- **Twitter fallback** — If no `twitter-image.tsx` exists, `opengraph-image.tsx` is used for Twitter cards too.
+## Scripts
 
-### When to Use
+See [scripts.md](references/scripts.md) for:
+- `next/script` vs native script tags
+- Inline scripts need `id`
+- Loading strategies
+- Google Analytics with `@next/third-parties`
 
-| Approach | When |
-|----------|------|
-| `opengraph-image.tsx` file | Dynamic per-route OG images with data fetching |
-| Static `opengraph-image.png` file | Same image for every page in a segment |
-| `generateMetadata` with `openGraph.images` | Point to an external image URL |
+## Hydration Errors
 
-## Deployment on Vercel
+See [hydration-error.md](references/hydration-error.md) for:
+- Common causes (browser APIs, dates, invalid HTML)
+- Debugging with error overlay
+- Fixes for each cause
 
-- Zero-config: Vercel auto-detects Next.js and optimizes
-- `vercel dev` for local development with Vercel features
-- Server Components → Serverless/Edge Functions automatically
-- Image optimization via `next/image` (automatic on Vercel)
-- Font optimization via `next/font` (automatic on Vercel)
+## Suspense Boundaries
 
-## Common Patterns
+See [suspense-boundaries.md](references/suspense-boundaries.md) for:
+- CSR bailout with `useSearchParams` and `usePathname`
+- Which hooks require Suspense boundaries
 
-### Data Fetching in Server Components
-```tsx
-// Parallel data fetching
-const [users, posts] = await Promise.all([
-  getUsers(),
-  getPosts(),
-])
-```
+## Parallel & Intercepting Routes
 
-### Streaming with Suspense
-```tsx
-import { Suspense } from 'react'
+See [parallel-routes.md](references/parallel-routes.md) for:
+- Modal patterns with `@slot` and `(.)` interceptors
+- `default.tsx` for fallbacks
+- Closing modals correctly with `router.back()`
 
-export default function Page() {
-  return (
-    <div>
-      <h1>Dashboard</h1>
-      <Suspense fallback={<Skeleton />}>
-        <SlowDataComponent />
-      </Suspense>
-    </div>
-  )
-}
-```
+## Self-Hosting
 
-### Error Handling
-```tsx
-// app/dashboard/error.tsx
-'use client'
+See [self-hosting.md](references/self-hosting.md) for:
+- `output: 'standalone'` for Docker
+- Cache handlers for multi-instance ISR
+- What works vs needs extra setup
 
-export default function Error({ error, reset }: {
-  error: Error & { digest?: string }
-  reset: () => void
-}) {
-  return (
-    <div>
-      <h2>Something went wrong</h2>
-      <button onClick={() => reset()}>Try again</button>
-    </div>
-  )
-}
-```
+## Debug Tricks
 
-## Official Documentation
-
-- [Next.js Documentation](https://nextjs.org/docs)
-- [App Router](https://nextjs.org/docs/app/getting-started)
-- [Routing](https://nextjs.org/docs/app/building-your-application/routing)
-- [Data Fetching](https://nextjs.org/docs/app/building-your-application/data-fetching)
-- [Rendering](https://nextjs.org/docs/app/building-your-application/rendering)
-- [Caching](https://nextjs.org/docs/app/building-your-application/caching)
-- [Deploying](https://nextjs.org/docs/app/getting-started/deploying)
-- [Upgrading](https://nextjs.org/docs/app/guides/upgrading)
-- [GitHub: Next.js](https://github.com/vercel/next.js)
+See [debug-tricks.md](references/debug-tricks.md) for:
+- MCP endpoint for AI-assisted debugging
+- Rebuild specific routes with `--debug-build-paths`

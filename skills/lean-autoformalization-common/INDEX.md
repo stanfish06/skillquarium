@@ -23,5 +23,5 @@ Begin with `lean-workflow` when you need routing. Use narrow proof/search/style
 skills directly for local tasks. The graph and audit workflow is appropriate
 for source-facing formalizations that need exact mathematical correspondence.
 
-See [README.md](https://github.com/scottnarmstrong/LeanAutoformalizationSkills/blob/1837b95b3d5a9fd8d311367603902ad7fe261adf/README.md) for installation and examples, and
+See [README.md](https://github.com/scottnarmstrong/LeanAutoformalizationSkills/blob/ad66167fc8997111c3e227a50bdbca622ce69d20/README.md) for installation and examples, and
 [SOURCES.md](SOURCES.md) for public-source attribution.

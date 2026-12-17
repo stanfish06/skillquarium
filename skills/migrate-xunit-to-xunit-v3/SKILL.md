@@ -120,7 +120,7 @@ Verify target framework compatibility: xUnit.net v3 requires **.NET 8+** or **.N
 
     The `xunit` → `xunit.v3` and `xunit.core` → `xunit.v3.core` mappings apply only to runnable test projects. Both packages bring in a build target that fails any project whose `OutputType` is not `Exe` ("If this is not a test project, reference xunit.v3.extensibility.core instead"). For a test library (shared test-support or extension code that stays a library, including `netstandard2.0`), replace `xunit`/`xunit.core` with `xunit.v3.extensibility.core`, plus `xunit.v3.assert` only if it uses `Assert` and `xunit.analyzers` only if it needs the analyzers. Every runnable test project that consumes such a library must reference `xunit.v3` directly; it no longer gets the framework through the library.
 
-2. Query the configured package source and pin the latest stable versions that actually exist. Also update `xunit.runner.visualstudio` only for VSTest projects; do not add it to MTP projects.
+2. Query the configured package source (`dotnet package search <id> --exact-match`, run from the project directory) and pin the latest stable versions that actually exist there. Do not read versions from the nuget.org HTTP API: restore uses the configured feeds, which may lag nuget.org or block network access, so a nuget.org-only version fails with `NU1102`. Also update `xunit.runner.visualstudio` only for VSTest projects; do not add it to MTP projects.
 
 ### Step 3: Set `OutputType` to `Exe`
 

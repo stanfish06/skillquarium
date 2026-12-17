@@ -4,9 +4,8 @@ Adapted from the `create-kit-v3` skill in docker/sandbox-kit-spec at
 `4d932451613f8df89c8468e2bb7c5286882897ca`; publishing and signing have not
 been re-run. Local build/conformance and source-load attempts are recorded in
 [the authenticated results](../checks/authenticated-results.md). See [sources.md](sources.md)
-for provenance and limits. Do not
-use `sbx kit push` or `sbx kit sign` for a v3 kit; publishing and signing
-here use `docker buildx` and `cosign`.
+for provenance and limits. Do not use `sbx kit push` or `sbx kit sign` for
+a v3 kit; publishing and signing here use `docker buildx` and `cosign`.
 
 ## Before you push
 
@@ -25,10 +24,9 @@ registry-specific and outside the source material. So:
 
 ## Publishing is the build
 
-A kit is an OCI artifact and the frontend has already written its
+A v3 kit is an OCI image and the frontend has already written its
 annotations, staged sources and config, so the thing in the registry is the
-kit: there is no pack step, no sidecar artifact and no `kit push` subcommand
-to look for. Add `--push` to the build that produced the kit you verified:
+kit. Add `--push` to the build that produced the kit you verified:
 
 ```sh
 docker buildx build --builder kit-builder . -f <kit>.yaml \

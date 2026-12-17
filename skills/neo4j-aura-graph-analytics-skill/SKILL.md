@@ -10,7 +10,7 @@ description: Serverless Aura Graph Analytics (AGA) GDS Sessions — covers GdsSe
   Does NOT cover the embedded GDS plugin on Aura Pro or self-managed Neo4j — use neo4j-gds-skill.
   Does NOT handle Cypher authoring — use neo4j-cypher-skill.
   Does NOT cover Snowflake Graph Analytics — use neo4j-snowflake-graph-analytics-skill.
-version: 1.0.14
+version: 1.0.16
 allowed-tools: Bash WebFetch
 ---
 
@@ -48,7 +48,7 @@ allowed-tools: Bash WebFetch
 
 ## Defaults
 
-- `graphdatascience >= 2.0` required; `>= 2.4` recommended
+- `graphdatascience >= 2.0` required; `>= 2.5` recommended
 - 2.0 endpoints: no `v2` prefix — `gds.page_rank.*`, `gds.graph.node_properties.*`, `gds.graph.construct(...)`
 - Use snake_case parameters end-to-end
 - Call `gds.verify_connectivity()` after session creation — verifies session and, if attached, the source DB
@@ -63,7 +63,7 @@ allowed-tools: Bash WebFetch
 ## Installation
 
 ```bash
-pip install "graphdatascience>=2.4"     # 2.4 is the current stable release
+pip install "graphdatascience>=2.5"     # 2.5 is the current stable release
 ```
 
 2.0–2.2 require: Python >= 3.10, `neo4j` driver 5.26–7.0, pandas 2–3, pyarrow 21–25, numpy <3. 2.3: Python >= 3.11 and < 3.16 (3.10 dropped), pyarrow >= 22 and < 27 — stay on 2.2 for Python 3.10. 2.4: pyarrow >= 26.0.1 and < 27 (CVE-2026-111497 fix).
@@ -94,6 +94,8 @@ Migration guide: [Neo4j GDS Python client 2.0 migration](https://neo4j.com/docs/
 2.3 additions: `get_or_create` attaches to Aura virtual graph instances (type auto-detected; pass `uri=` + `aura_instance_id=`); `DbmsConnectionInfo(uri=...)` used as-is for AuraDB instead of replaced by Aura API connection URL; graphs projected via AuraDB Cypher API usable from Python client and vice versa (preview); `gds.graph.project.cypher` on query matching no data reports no graph created.
 
 2.4 additions: `result_as_vector=True` on `fast_rp` / `node2vec` / `hash_gnn` / `graph_sage` stream/mutate/write + session `compute` → Neo4j `VECTOR` values instead of `LIST<FLOAT>` (GDS 2026.11+); `patience` on `graph_sage.train` (early-stop after N consecutive epochs below `tolerance`, default `1`); `project.native` accepts single string or list for labels/types/properties; `page_rank.compute(username=...)`; `QueryType` / `AlgorithmCategory` are `StrEnum` → `str(AlgorithmCategory.X)` returns raw value, compares equal to string.
+
+2.5 additions: `DbmsConnectionInfo(driver=<neo4j.Driver>, aura_instance_id=...)` reuses an already-connected driver (session never closes it; `aura_instance_id` required); `project.native` / `native_async` honor `concurrency` + `batch_size` (≤ 2.4 silently used DB defaults: 4 threads, 16384 rows/batch) and accept `read_concurrency` (store read parallelism; effective on Aura DB 2026.11+, ignored by older DBs); `dag.longest_path` / `dag.topological_sort` / `scale_properties` expose `compute` (job handle → mutate/write/stream); `Neo4jQueryRunner.create_for_db` accepts `neo4j.auth_management.AuthManager` as `auth`.
 
 ---
 
@@ -156,6 +158,7 @@ from datetime import timedelta
 db_connection = DbmsConnectionInfo.from_env()
 # Explicit: DbmsConnectionInfo(aura_instance_id=..., username=..., password=...)
 # Virtual graph instance [2.3]: DbmsConnectionInfo(uri="neo4j+s://...", aura_instance_id=..., username=..., password=...)
+# Existing driver [2.5]: DbmsConnectionInfo(driver=driver, aura_instance_id=...)  # caller closes driver
 
 gds = sessions.get_or_create(
     session_name="my-analysis",
@@ -235,9 +238,11 @@ G, result = gds.graph.project.native(
     ["KNOWS"],                               # relationship_type_filter
     node_properties=["age", "score"],
     undirected_relationship_types=["KNOWS"],
+    concurrency=8,                           # session-side; AGA uses all session CPUs by default — usually leave unset
+    read_concurrency=8,                      # DB store read parallelism; lower under DB load (Aura DB 2026.11+)
 )
 ```
-Attached sessions only. Use `project.native` for label/type-filtered projections; use `project.cypher` for transformations, computed properties, or `UNION` heterogeneous patterns.
+Attached sessions only. Use `project.native` for label/type-filtered projections; use `project.cypher` for transformations, computed properties, or `UNION` heterogeneous patterns. `concurrency` is session-side — AGA uses all available session CPUs by default; leave it unset unless capping. `read_concurrency` (client 2.5+, also `native_async`) forwards to the DB as `readConcurrency` and sets DB store read parallelism — effective on Aura DB 2026.11+, ignored by older DBs. It consumes DB resources: keep it low, lower it when parallel queries run on the DB, and route the projection to a read secondary when available (the client pins projection jobs to the DB's read connection).
 
 **AuraDB Cypher API projection:**
 ```cypher

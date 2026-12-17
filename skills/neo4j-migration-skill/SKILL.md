@@ -9,7 +9,7 @@ description: Migrates Neo4j driver code and Cypher queries from older versions (
   Does NOT cover DB administration or server ops — use neo4j-cli-tools-skill.
   Does NOT provision new Neo4j instances — use neo4j-getting-started-skill.
 allowed-tools: WebFetch Bash
-version: 1.0.15
+version: 1.0.16
 ---
 
 ## When to Use
@@ -331,12 +331,12 @@ Full migration guide: [references/go-driver.md](references/go-driver.md)
 | 2026.08+ | Cypher 25 | Yes | `UUID` type + string interpolation added; `UUID` properties require driver >= 6.2 (Python >= 6.3) — older drivers return placeholder `MAP` and warn `03N95`; 2026.08 bundles Java driver 6.2.1; **skip 2026.08.0** (query-failure bug) — target 2026.08.1+ |
 | 2026.09+ | Cypher 25 | Yes | `SEARCH` clause accepts `FULLTEXT INDEX`; page cache reserves full `server.memory.pagecache.size` at startup |
 | 2026.10+ | Cypher 25 | Yes | `db.index.fulltext.queryNodes` / `queryRelationships` deprecated → `SEARCH ... FULLTEXT INDEX`; map addition `map1 + map2`; legacy Browser removed from distribution in 2026.11.0 (new Browser only) |
-| 2026.11+ | Cypher 25 | Yes | Chronological operators `IS [NOT] BEFORE/AFTER/SAME INSTANT/SAME REPRESENTATION`; `coll.hasAllOf/hasAnyOf/hasNoneOf()`, `coll.zip()`; `abac.plugin.user_tags()`; GenAI `ai.text.classify/score/predicate/decide()`; Community Edition gets limited `block` format as new default store format |
+| 2026.11+ | Cypher 25 | Yes | Chronological operators `IS [NOT] BEFORE/AFTER/SAME INSTANT/SAME REPRESENTATION`; `coll.hasAllOf/hasAnyOf/hasNoneOf()`, `coll.zip()`; `abac.plugin.user_tags()`; GenAI `ai.text.classify/score/predicate/decide()`; Community Edition gets limited `block` format as new default store format (new dbs only; set `db.format=aligned` to keep old) → `VECTOR` properties storable in Community, `UUID` still Enterprise-only; `server.bolt.connection_keep_alive_streaming_scheduling_interval` deprecated — remove from `neo4j.conf` |
 | Self-managed after 2026 LTS | Cypher 25 | Yes | Default native-user password minimum 8 → 16 chars (pin `dbms.security.auth_minimum_password_length` to keep old value); new installs default query log format PLAIN → JSON (existing `server-logs.xml` kept) — update log parsers |
 | Aura after 2026.12 LTS | Cypher 25 | Yes | `dbms.components()` switches from fixed `5.27` to calendar version (e.g. `2027.01`) — fix code (incl. Kafka/Spark/GraphQL integrations) that parses a `5.x` string |
 | Aura 2027.01 | Cypher 25 | Yes | Native-user password minimum 8 → 16 chars on create/change |
 
-Store format: no changes between 4.4 and 2026.x. `block` format default for new Enterprise dbs since 5.22. `high_limit` and `standard` deprecated in 5.23, removed after 2026 LTS — Neo4j refuses to start on a `high_limit` store after that LTS; run offline `neo4j-admin database migrate --to-format=block <db>` on or before the LTS.
+Store format: no changes between 4.4 and 2026.x. `block` format default for new Enterprise dbs since 5.22, new Community dbs since 2026.11. `high_limit` and `standard` deprecated in 5.23, removed after 2026 LTS — Neo4j refuses to start on a `high_limit` store after that LTS; run offline `neo4j-admin database migrate --to-format=block <db>` on or before the LTS.
 
 Server JVM: 2026.x runs on Java SE 21 or 25; Java 21 support ends with the 2026 LTS — move servers to Java 25 [2026.08 deprecation].
 

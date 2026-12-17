@@ -118,8 +118,9 @@ skills-lock.json
 # githubnext/agentics clone the agentic-workflows skill reads templates from.
 /skills/agentic-workflows/templates/
 
-# no docs
+# Docs folders are ignored inside skills and tracked at the repo root.
 docs/
+!/docs/
 
 # Secrets — never commit
 vercel-api.txt

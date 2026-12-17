@@ -1,0 +1,26 @@
+{
+  "name": "Skillquarium",
+  "langs": [
+    "en"
+  ],
+  "modules": [
+    {
+      "path": ".skill-vault",
+      "stack": "Bun, TypeScript"
+    },
+    {
+      "path": "eval",
+      "stack": "Bun, TypeScript, mise, Nix"
+    }
+  ],
+  "skip": [
+    "node_modules",
+    ".git",
+    "skills",
+    "vault",
+    "fixtures",
+    "archive",
+    "tasks",
+    ".github"
+  ]
+}

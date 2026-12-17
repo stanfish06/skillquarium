@@ -5,14 +5,16 @@ description: >-
 allowed-tools:
   - WebFetch(domain:langfuse.com)
   - Bash(curl *langfuse.com/*)
-  - Bash(npx langfuse-cli api __schema *)
-  - Bash(npx langfuse-cli api * --help *)
-  - Bash(npx langfuse-cli api * list *)
-  - Bash(npx langfuse-cli api * get *)
-  - Bash(bunx langfuse-cli api __schema *)
-  - Bash(bunx langfuse-cli api * --help *)
-  - Bash(bunx langfuse-cli api * list *)
-  - Bash(bunx langfuse-cli api * get *)
+  - Bash(npx @langfuse/cli api help *)
+  - Bash(npx @langfuse/cli api schema *)
+  - Bash(npx @langfuse/cli api * --help *)
+  - Bash(npx @langfuse/cli api * list *)
+  - Bash(npx @langfuse/cli api * get *)
+  - Bash(bunx --bun @langfuse/cli api help *)
+  - Bash(bunx --bun @langfuse/cli api schema *)
+  - Bash(bunx --bun @langfuse/cli api * --help *)
+  - Bash(bunx --bun @langfuse/cli api * list *)
+  - Bash(bunx --bun @langfuse/cli api * get *)
 ---
 
 # Langfuse
@@ -24,7 +26,7 @@ This skill helps you use Langfuse effectively across all common workflows: instr
 Follow these principles for ALL Langfuse work:
 
 1. **Documentation First**: NEVER implement based on memory. Always fetch current docs before writing code (Langfuse updates frequently) See the section below on how to access documentation.
-2. **CLI for Data Access**: Use `langfuse-cli` when querying/modifying Langfuse data. See the section below on how to use the CLI.
+2. **MCP or CLI for Data Access**: When querying/modifying Langfuse data, use the tools of the Langfuse project MCP server. If it is not connected, offer to set it up. Use `@langfuse/cli` only if the MCP server can't be connected. A use-case reference may specify a different interface. See the section below on data access.
 3. **Best Practices by Use Case**: Read the relevant reference below use-case-specific guidelines before asking the user for more details or implementing.
 4. **Use latest Langfuse versions**: Unless the user specified otherwise or there's a good reason, always use the latest version of Langfuse SDKs/APIs. Even if you're only creating a plan for another agent to execute, be explicit about the exact version to use.
 5. **If you guide the user through UI** and are unsure about a label or location, inspect the user’s screenshots or ask to see the relevant screen. Do not assume UI labels have the exact same names as API, SDK, or CLI fields.
@@ -38,6 +40,7 @@ Follow these principles for ALL Langfuse work:
 - creating a prompt or changing any part of an existing prompt, including small edits and debugging/tuning: references/prompt-engineering.md
 - setting up evals when the user needs to identify gaps across signal capture, monitoring, and evaluator metrics ("I have traces, how do I set up evals?"): references/setting-up-evals.md
 - capturing user feedback signals (explicit ratings, behavioral events, conversation signals, task outcomes) as scores: references/user-feedback.md
+- creating or maintaining dashboards, charts, formulas, and Markdown widgets, including adapting them after tracing changes: references/dashboards.md
 - further tips on using the Langfuse CLI: references/cli.md
 - preparing a Langfuse project for the v4 platform migration: references/v4-project-migration.md
 - calibrating a new or existing LLM-as-a-Judge against labeled examples, iterating on its prompt, and deploying the approved judge: references/judge-calibration.md
@@ -47,24 +50,37 @@ Follow these principles for ALL Langfuse work:
 - submitting feedback about this skill: references/skill-feedback.md
 
 
-## 1. Langfuse API via CLI
+## 1. Langfuse Data Access
 
-Use the `langfuse-cli` to interact with the full Langfuse REST API from the command line. Run via npx (no install required). Note: Langfuse now publishes the CLI as `@langfuse/cli` and recommends it over `langfuse-cli` ([CLI docs](https://langfuse.com/docs/api-and-data-platform/features/cli)); the old package is identical and will be updated alongside it until the next major version, so the `npx langfuse-cli` commands below still work, and `npx @langfuse/cli` takes the same arguments.
+### Via MCP
+
+Discover the server's tools and input schemas at the start of the task rather than assuming a fixed tool list. An organization-level key reaches several projects, so select the project the task concerns before reading or writing. Fall back to the CLI for an operation the MCP server does not offer.
+
+If the server is not connected and your client supports MCP, offer once to set it up. The server is at `https://cloud.langfuse.com/api/public/mcp`. Swap `cloud` for [other regions](https://langfuse.com/security/data-regions), or use the self-hosted address with `/api/public/mcp`. Setup snippets are at https://mcp.reference.langfuse.com.
+
+### Via CLI
+
+Use the `@langfuse/cli` to interact with the full Langfuse REST API from the command line. Run via npx (no install required):
 
 Start by discovering the schema and available arguments:
 
 ```bash
-# Discover all available resources
-npx langfuse-cli api __schema
+# List all resources
+npx @langfuse/cli api help
 
 # List actions for a resource
-npx langfuse-cli api <resource> --help
+npx @langfuse/cli api <resource> --help
 
 # Show args/options for a specific action
-npx langfuse-cli api <resource> <action> --help
+npx @langfuse/cli api <resource> <action> --help
+
+# Machine-readable schema of every command
+npx @langfuse/cli api schema --json
 ```
 
-### Credentials
+The official Langfuse CLI is the npm package `@langfuse/cli`. Do not run `pip install langfuse-cli`: the deprecated `langfuse-cli` on PyPI is a separate third-party tool that installs a command named `lf`, and it does not talk to Langfuse the way the commands in this skill do.
+
+#### Credentials
 
 Set environment variables before making calls:
 
@@ -76,7 +92,7 @@ export LANGFUSE_BASE_URL=https://cloud.langfuse.com # example for EU cloud. For 
 If `LANGFUSE_BASE_URL` is used instead of `LANGFUSE_HOST`, run `export LANGFUSE_HOST="$LANGFUSE_BASE_URL"`.
 If not set, ask the user to set them in their shell or a `.env` file. Keys are found in the Langfuse project under Settings -> API Keys; the user should create a project API key pair there. If they do not have a Langfuse account yet, share that they can create one for free at `https://langfuse.com/cloud`. Do not ask them to paste keys into chat for security reasons.
 
-### Detailed CLI Reference
+#### Detailed CLI Reference
 
 For common workflows, tips, and full usage patterns, see [references/cli.md](references/cli.md).
 
@@ -130,6 +146,10 @@ Returns a JSON response with:
   - `source.content`: array of relevant text excerpts from the page
 
 Search is a great fallback if you cannot find the relevant pages or need more context. Especially useful when debugging issues as all GitHub Issues and Discussions are also indexed. Responses can be large — extract only the relevant portions. Note that changelog posts may also surface here: use them only to confirm a feature exists, never to implement from — their examples may be outdated, so always implement from the docs and API/SDK reference.
+
+### Docs MCP server
+
+`https://langfuse.com/api/mcp`, no sign-in.
 
 ### Documentation Workflow
 

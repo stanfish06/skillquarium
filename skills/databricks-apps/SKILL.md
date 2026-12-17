@@ -4,6 +4,8 @@ description: "Build apps on Databricks Apps platform. Use when asked to create d
 compatibility: Requires databricks CLI (>= v0.294.0)
 metadata:
   version: "0.1.6"
+  cli_command_groups: "apps"
+  project_files: "app.yaml, app.yml, */app.yaml, */app.yml"
 parent: databricks-core
 ---
 
@@ -40,11 +42,14 @@ Build apps that deploy to Databricks Apps platform.
 | Using `useAnalyticsQuery` | [AppKit SDK](references/appkit/appkit-sdk.md) |
 | Querying a governed UC Metric View | [Metric Views Guide](references/appkit/metric-views.md) |
 | Adding API endpoints | [Custom Endpoints Guide](references/appkit/custom-endpoints.md) |
+| Typed OLTP schema, transactions and authorized operations (beta) | [Database Plugin](references/appkit/database.md) |
+| Database migrations, dev branches and `appkit db` commands | [Database Workflow](references/appkit/database-workflow.md) |
 | Using Lakebase (OLTP database) | [Lakebase Guide](references/appkit/lakebase.md) |
 | Adding Genie chat / Genie-powered apps | [Genie Guide](references/appkit/genie.md) — follow the Genie agent workflow below |
-| Using Model Serving (ML inference) | [Model Serving Guide](references/appkit/model-serving.md) |
+| Calling a foundation model by Unity Catalog name (model services), or a custom model endpoint | [Model Serving Guide](references/appkit/model-serving.md) |
 | Generating or editing images (text-to-image, image-to-image) | [Image Generation Guide](references/appkit/image-generation.md) |
-| Hosting an AI agent (tool-using chatbot, **beta**) | [Agents Guide](references/appkit/agents.md) — import from `@databricks/appkit/beta` |
+| Hosting an AI agent, or chat and streaming model calls (**beta**) | [Agents Guide](references/appkit/agents.md) — import from `@databricks/appkit/beta` |
+| Serving the app's tools to MCP clients (Claude, Genie One via Unity Gateway) (**beta**, AppKit 0.114.0 or later) | [MCP Guide](references/appkit/mcp.md) — import from `@databricks/appkit/beta`; scaffold with `databricks apps init --version 0.114.0` or later |
 | Typed data contracts (proto-first design) | [Proto-First Guide](references/appkit/proto-first.md) and [Plugin Contracts](references/appkit/proto-contracts.md) |
 | Managing files in UC Volumes | [Files Guide](references/appkit/files.md) |
 | Triggering / monitoring Lakeflow Jobs from the app | [Jobs Guide](references/appkit/jobs.md) |
@@ -73,7 +78,7 @@ Build apps that deploy to Databricks Apps platform.
 ## Project Structure (after `databricks apps init --features lakebase`)
 - `server/server.ts` — backend with Lakebase pool + Express routes
 - `client/src/App.tsx` — React frontend
-- `app.yaml` — manifest with `database` resource declaration
+- `app.yaml` — runtime config: the start command and `env` entries (`LAKEBASE_ENDPOINT` with `valueFrom: postgres` receives the Lakebase endpoint path; `postgres` is the app resource declared in `databricks.yml`, and the platform injects the `PG*` connection variables for it)
 - `package.json` — includes `@databricks/lakebase` dependency
 - Note: **No `config/queries/`** — Lakebase apps use `appkit.lakebase.query()` in Express routes, not SQL files
 
@@ -89,7 +94,7 @@ If the user's app description involves storing or persisting data — forms, CRU
 2. If confirmed, **ask whether to reuse an existing Lakebase project or create a new one** (same as the Genie flow below) — never create one silently. Use the **`databricks-lakebase`** skill to obtain the branch and database resource names:
    - **Reusing:** list with `databricks postgres list-projects`, then `list-branches` / `list-databases`, and let the user pick the project, branch, and database; confirm which schema the app will own (a fresh/dedicated schema avoids the service-principal ownership conflict).
    - **Creating:** create a new project (it auto-provisions a `production` branch + `databricks_postgres` database).
-3. Scaffold with `--features lakebase` and pass `--set lakebase.postgres.branch=<BRANCH_NAME> --set lakebase.postgres.database=<DATABASE_NAME>`.
+3. Choose one Postgres plugin. For typed schema and managed migrations, follow the [Database Plugin](references/appkit/database.md), including its manual setup when the template hides `database`. Never register `database()` with `lakebase()` or combine `--features database` with `--features lakebase`. For the legacy pool plugin, scaffold with `--features lakebase` and pass `--set lakebase.postgres.branch=<BRANCH_NAME> --set lakebase.postgres.database=<DATABASE_NAME>`.
 4. If the app **also** reads from Unity Catalog tables, proceed to the Data Access Decision Gate below to determine whether to add `--features analytics` or use Lakebase synced tables.
 
 Do NOT add Lakebase to analytics, dashboard, or visualization apps unless the user explicitly requests persistent write-back storage. Read-only data display, filters, and preferences do not require a database.
@@ -136,12 +141,12 @@ After completing the decision gate above, use this routing table:
 - **Read analytics data → need computation before display**: Still use `useAnalyticsQuery`, transform client-side
 - **Read a governed UC Metric View (semantic layer)**: Use the `useMetricView` hook + `config/metric-views/definitions.json` — see [Metric Views](references/appkit/metric-views.md)
 - **Read lakehouse data at low latency (lookups, search, catalogs)**: Use Lakebase synced tables — see [Lakebase Guide](references/appkit/lakebase.md)
-- **Read/write persistent data (users, orders, CRUD state)**: Use Lakebase via Express routes in `onPluginsReady` — see [Lakebase Guide](references/appkit/lakebase.md)
+- **Read/write persistent data (users, orders, CRUD state)**: Use the [Database plugin](references/appkit/database.md) for typed operations and migrations, or the [Lakebase plugin](references/appkit/lakebase.md) for existing raw-pool apps, not both
 - **Natural language query interface over tables (Genie)**: Use `genie()` plugin — see [Genie Guide](references/appkit/genie.md)
-- **Call ML model endpoint**: Use `serving()` plugin — see [Model Serving Guide](references/appkit/model-serving.md)
-- **Call a foundation model / UC model service (`system.ai.*`)**: Declare a `uc_securable` (`MODEL_SERVICE`) resource and call the service name on `/ai-gateway/mlflow/v1` — see [Unity Catalog model services](references/appkit/model-serving.md#unity-catalog-model-services) and the `databricks-unity-gateway` skill (not `serving()`, which takes serving-endpoint names)
+- **Call a foundation model / UC model service (`system.ai.*`)**: Declare a `uc_securable` (`MODEL_SERVICE`) resource and call the service name on `/ai-gateway/mlflow/v1` — see [Unity Catalog model services](references/appkit/model-serving.md#unity-catalog-model-services) and the `databricks-unity-gateway` skill
 - **Generate or edit images from a prompt**: streaming Express route (or an `agents` tool for chat UIs) + native `fetch` to an image-capable Foundation Model — see [Image Generation Guide](references/appkit/image-generation.md)
-- **AI agent that *calls tools* (SQL, files, Genie, MCP), delegates to sub-agents, or streams a multi-turn chat with human-in-the-loop approval**: Use the `agents()` plugin (import from `@databricks/appkit/beta`, **beta**) — see [Agents Guide](references/appkit/agents.md)
+- **Call a custom model endpoint that returns one JSON response (`pyfunc`, `sklearn`: predictions, classification, embeddings)**: custom Express route in `onPluginsReady` that posts to `/serving-endpoints/<name>/invocations` — see [Custom model endpoints](references/appkit/model-serving.md#custom-model-endpoints)
+- **Chat or streaming model calls on a streaming custom or external-model endpoint, or an AI agent that *calls tools* (SQL, files, Genie, MCP), delegates to sub-agents, or streams a multi-turn chat with human-in-the-loop approval**: Use the `agents()` plugin (import from `@databricks/appkit/beta`, **beta**) — see [Agents Guide](references/appkit/agents.md)
 - **Trigger or monitor a Lakeflow Job from the app**: Use the `jobs()` plugin — see [Jobs Guide](references/appkit/jobs.md)
 - **⚠️ NEVER add custom endpoints to run SELECT queries against the warehouse** — always use SQL files in `config/queries/`
 - **⚠️ NEVER use `useAnalyticsQuery` for Lakebase data** — it queries the SQL warehouse only

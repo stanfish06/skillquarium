@@ -20,6 +20,7 @@ created: 2026-07-21
 
 ## Related skills
 
+- [migrate-dotnet10-to-dotnet11](../../notes/dotnet-development/migrate-dotnet10-to-dotnet11.md) — Migrate a .NET 10 project or solution to .NET 11 and resolve all breaking changes
 - [migrate-dotnet8-to-dotnet9](../../notes/dotnet-development/migrate-dotnet8-to-dotnet9.md) — Migrate a .NET 8 project to .NET 9 and resolve all breaking changes
 
 %% ---8<--- personal notes below are preserved on re-run ---8<--- %%

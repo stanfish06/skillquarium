@@ -3,7 +3,7 @@
   {
    "key": "academic-paper",
    "name": "academic-paper",
-   "description": "12-agent academic paper writing pipeline. 11 modes (full/plan/outline/revision/revision-coach/abstract/lit-review/format-convert/citation-check/disclosure/rebuttal-audit). 6 paper types, 5 citation formats, bilingual abstracts, LaTeX/DOCX-via-Pandoc/PDF output. Style Calibration + Writing Quality Check + Anti-Patterns with IRON RULE markers. Triggers: write paper, academic paper, guide my paper, parse reviews, I got reviewer comments, revision roadmap, should we push back, conference rebuttal, grant panel response, audit my rebuttal, check my response draft, AI disclosure, check citations, citation check, check my references, verify references, look over the refs, \u5beb\u8ad6\u6587, \u5b78\u8853\u8ad6\u6587, \u5f15\u5c0e\u6211\u5beb\u8ad6\u6587, \u5be9\u67e5\u610f\u898b, \u6211\u6536\u5230\u5be9\u67e5\u610f\u898b, \u4fee\u8a02\u8def\u7dda\u5716, \u8a55\u4f30\u56de\u8986, \u6aa2\u67e5\u5f15\u7528, \u5f15\u7528\u6aa2\u67e5, \u6aa2\u67e5\u53c3\u8003\u6587\u737b, \u6838\u5c0d\u6587\u737b, \ub17c\ubb38 \uc791\uc131, \ucd08\ub85d \uc791\uc131, \ub17c\ubb38 \uc218\uc815, \ub17c\ubb38 \uacc4\ud68d\uc744 \ub3c4\uc640\uc918, \uc2ec\uc0ac \uc758\uacac\uc744 \ubc1b\uc558\uc5b4, \uc2ec\uc0ac \uc758\uacac \ubc18\uc601, \ub2f5\ubcc0\uc11c \uc810\uac80, AI \uc0ac\uc6a9 \uace0\uc9c0, \uc778\uc6a9 \ud655\uc778, \uc778\uc6a9 \ud615\uc2dd \uac80\uc0ac, enmendar mi art\u00edculo, redactar art\u00edculo, gu\u00eda mi art\u00edculo, analizar rese\u00f1as, auditar mi respuesta, verificar borrador de respuesta, verificar citas, divulgaci\u00f3n de IA.",
+   "description": "12-agent academic writing pipeline. 11 modes (full/plan/outline/revision/revision-coach/abstract/lit-review/format-convert/citation-check/disclosure/rebuttal-audit). 6 paper types, 5 citation formats, bilingual abstracts, LaTeX/DOCX-via-Pandoc/PDF output. Style Calibration + Writing Quality Check + Anti-Patterns with IRON RULE markers. Triggers: write paper, academic paper, edit part of my paper, guide my paper, parse reviews, I got reviewer comments, revision roadmap, should we push back, conference rebuttal, grant panel response, audit my rebuttal, check my response draft, AI disclosure, check citations, citation check, check my references, verify references, look over the refs, \u5beb\u8ad6\u6587, \u5b78\u8853\u8ad6\u6587, \u5f15\u5c0e\u6211\u5beb\u8ad6\u6587, \u5be9\u67e5\u610f\u898b, \u6211\u6536\u5230\u5be9\u67e5\u610f\u898b, \u4fee\u8a02\u8def\u7dda\u5716, \u8a55\u4f30\u56de\u8986, \u6aa2\u67e5\u5f15\u7528, \u5f15\u7528\u6aa2\u67e5, \u6aa2\u67e5\u53c3\u8003\u6587\u737b, \u6838\u5c0d\u6587\u737b, \ub17c\ubb38 \uc791\uc131, \ucd08\ub85d \uc791\uc131, \ub17c\ubb38 \uc218\uc815, \ub17c\ubb38 \uacc4\ud68d\uc744 \ub3c4\uc640\uc918, \uc2ec\uc0ac \uc758\uacac\uc744 \ubc1b\uc558\uc5b4, \uc2ec\uc0ac \uc758\uacac \ubc18\uc601, \ub2f5\ubcc0\uc11c \uc810\uac80, AI \uc0ac\uc6a9 \uace0\uc9c0, \uc778\uc6a9 \ud655\uc778, \uc778\uc6a9 \ud615\uc2dd \uac80\uc0ac, enmendar mi art\u00edculo, redactar art\u00edculo, gu\u00eda mi art\u00edculo, analizar rese\u00f1as, auditar mi respuesta, verificar borrador de respuesta, verificar citas, divulgaci\u00f3n de IA.",
    "directory": "skills/academic-paper",
    "category": "academic-pipelines",
    "claude_enabled": null,
@@ -2533,7 +2533,7 @@
   {
    "key": "building-pydantic-ai-agents",
    "name": "building-pydantic-ai-agents",
-   "description": "Build AI agents with Pydantic AI \u2014 tools, capabilities (including on-demand loading), structured output, streaming, testing, and multi-agent patterns. Use when the user mentions Pydantic AI, imports pydantic_ai, or asks to build an AI agent, add tools/capabilities, defer capability loading, stream output, define agents from YAML, or test agent behavior.",
+   "description": "Build AI agents with Pydantic AI \u2014 tools, capabilities (including on-demand loading), workspaces, structured output, streaming, testing, and multi-agent patterns. Use when the user mentions Pydantic AI, imports pydantic_ai, or asks to build an AI agent, add tools/capabilities, attach a workspace, defer capability loading, stream output, define agents from YAML, or test agent behavior.",
    "directory": "skills/building-pydantic-ai-agents",
    "category": "ml-ai",
    "claude_enabled": null,
@@ -3017,7 +3017,7 @@
   {
    "key": "cellxgene-census",
    "name": "cellxgene-census",
-   "description": "Query the CZ CELLxGENE Census programmatically for versioned public single-cell and spatial transcriptomics data. Use when you need population-scale cell metadata, gene expression slices, Census summary counts, source H5AD URIs/downloads, embeddings, spatial Census data, or reference atlas comparisons across organisms, tissues, diseases, assays, and cell types. For analyzing your own local single-cell data use scanpy, anndata, or scvi-tools.",
+   "description": "Queries the CZ CELLxGENE Census programmatically for versioned public single-cell and spatial transcriptomics data. Use when you need population-scale cell metadata, gene expression slices, Census summary counts, source H5AD URIs/downloads, embeddings, spatial Census data, or reference atlas comparisons across organisms, tissues, diseases, assays, and cell types. For analyzing your own local single-cell data use scanpy, anndata, or scvi-tools.",
    "directory": "skills/cellxgene-census",
    "category": "single-cell-rnaseq",
    "claude_enabled": null,
@@ -5272,7 +5272,7 @@
   {
    "key": "databricks-jobs",
    "name": "databricks-jobs",
-   "description": "Develop and deploy Lakeflow Jobs on Databricks via DABs, Python SDK, or the CLI. Use when creating jobs with AI Function tasks, notebooks, Python wheels, SQL, dbt, or pipelines. Invoke BEFORE starting implementation. For configurable compute, also use databricks-serverless.",
+   "description": "Create and update Lakeflow Jobs: tasks, triggers, schedules, parameters, notifications, retries, timeouts, compute, and run-as. Diagnose failed, incorrect, or slow runs and run history. Use for passing results between tasks and task-value size limits, trigger recommendations, Lakeflow integrations, approved remediation plans, and document-processing workflows with native AI Function tasks for parsing, classification, or extraction.",
    "directory": "skills/databricks-jobs",
    "category": "analytics-engineering",
    "claude_enabled": null,
@@ -6779,7 +6779,7 @@
   {
    "key": "elasticsearch-esql",
    "name": "elasticsearch-esql",
-   "description": "Execute ES|QL (Elasticsearch Query Language) queries, use when the user wants to query Elasticsearch data, analyze logs, aggregate metrics, explore data, or create charts and dashboards from ES|QL results.",
+   "description": "Write and run ES|QL (Elasticsearch Query Language) queries: discover the schema, choose commands the cluster version supports, and execute them through the elastic CLI. Use when the user wants to query, search, or analyze Elasticsearch data, aggregate logs or metrics (including TS and PROMQL on time series data streams), translate Query DSL to ES|QL, or build ES|QL for Kibana charts and dashboards.",
    "directory": "skills/elasticsearch-esql",
    "category": "analytics-engineering",
    "claude_enabled": null,
@@ -7428,7 +7428,7 @@
   {
    "key": "esm",
    "name": "esm",
-   "description": "Use when working directly with the `esm` Python SDK, ESM3 or ESMC model IDs, Forge/Biohub inference clients, or ESMFold2 folding workflows.",
+   "description": "Uses the Biohub esm Python SDK for ESM3 protein generation, ESMC embeddings, and ESMFold2 all-atom folding. Applies to local model inference and Biohub hosted clients, including former Forge workflows; distinguishes the separate legacy fair-esm distribution.",
    "directory": "skills/esm",
    "category": "drug-discovery-chem",
    "claude_enabled": null,
@@ -7464,17 +7464,6 @@
    "description": "Submit compact EVA REST requests for species metadata and archived variant lookups. Use when a user wants concise European Variation Archive summaries",
    "directory": "skills/eva-skill",
    "category": "bio-databases-platforms",
-   "claude_enabled": null,
-   "codex_enabled": null,
-   "state": "local",
-   "error": null
-  },
-  {
-   "key": "eval-engineering",
-   "name": "eval-engineering",
-   "description": "Inspect an agent repository and optional traces, interview the user, write reviewed Task Specs, build and audit Harbor tasks, and bootstrap reusable project World Knowledge Skills. Use for agent evals, benchmark design, Task generation, controlled Environments, synthetic data, Verifiers, Harbor runs, calibration, or continuous benchmark maintenance.",
-   "directory": "skills/eval-engineering",
-   "category": "ml-ai",
    "claude_enabled": null,
    "codex_enabled": null,
    "state": "local",
@@ -7604,7 +7593,7 @@
   {
    "key": "exp-test-maintainability",
    "name": "exp-test-maintainability",
-   "description": "Detects duplicate boilerplate, copy-paste tests, and structural maintainability issues across .NET test suites. Use when the user asks to reduce repetition, consolidate similar test methods, convert copy-paste tests to data-driven parameterized tests, suggest a better test structure, or identify refactoring opportunities. Identifies repeated construction, assertion patterns, copy-paste methods convertible to DataRow/Theory/TestCase, redundant setup/teardown, and shared infrastructure. Produces an analysis report with concrete before/after suggestions. Works with MSTest, xUnit, NUnit, and TUnit. DO NOT USE FOR: writing new tests (use writing-mstest-tests), reviewing test quality or anti-patterns (use test-anti-patterns), or deep mock auditing (use exp-mock-usage-analysis).",
+   "description": "Detects duplicate boilerplate, copy-paste tests, and structural maintainability issues across .NET test suites. Use when the user asks to reduce repetition, consolidate similar test methods, convert copy-paste tests to data-driven parameterized tests, suggest a better test structure, or identify refactoring opportunities. Identifies repeated construction, assertion patterns, copy-paste methods convertible to DataRow/Theory/TestCase, redundant setup/teardown, and shared infrastructure. Produces an analysis report with concrete before/after suggestions. Works with MSTest, xUnit, NUnit, and TUnit. DO NOT USE FOR: writing new tests (use test-authoring), reviewing test quality or anti-patterns (use test-review), or deep mock auditing (use exp-mock-usage-analysis).",
    "directory": "skills/exp-test-maintainability",
    "category": "dotnet-development",
    "claude_enabled": null,
@@ -7989,7 +7978,7 @@
   {
    "key": "find-skills",
    "name": "find-skills",
-   "description": "Helps users discover and install agent skills when they ask questions like \"how do I do X\", \"find a skill for X\", \"is there a skill that can...\", or express interest in extending capabilities. Use when the user is looking for functionality that might exist as an installable skill.",
+   "description": "Helps users discover and install agent skills. Use when the user asks to find or install a skill, or asks whether one exists for a task. Skip ordinary how-to questions that need no new capability.",
    "directory": "skills/find-skills",
    "category": "vault-meta",
    "claude_enabled": null,
@@ -10728,7 +10717,7 @@
   {
    "key": "infographics",
    "name": "infographics",
-   "description": "Create professional infographics using Nano Banana Pro AI with smart iterative refinement. Uses Gemini 3 Pro for quality review. Integrates research-lookup and web search for accurate data. Supports 10 infographic types, 8 industry styles, and colorblind-safe palettes.",
+   "description": "Creates and reviews infographics with Nano Banana 2 via OpenRouter. Use for statistical summaries, timelines, comparisons, processes, and visual explanations with supplied data or optional Sonar research. Supports ten layouts, eight style presets, reference images, and accessible palette starting points.",
    "directory": "skills/infographics",
    "category": "documents-office",
    "claude_enabled": null,
@@ -11333,7 +11322,7 @@
   {
    "key": "lamindb",
    "name": "lamindb",
-   "description": "Use when working with LaminDB, the open-source lineage-native lakehouse for biological datasets and models. Covers setup, artifact registration, query/search, lineage tracking, validation, ontology-backed annotation with Bionty, collections, branches, storage, and workflow integrations.",
+   "description": "Manages biological datasets and models with LaminDB, including artifact registration, lineage tracking, schema validation, Bionty ontology annotation, query/search, collections, branches, storage, and workflow integrations. Use for reproducible biological data curation or a LaminDB lakehouse.",
    "directory": "skills/lamindb",
    "category": "bio-databases-platforms",
    "claude_enabled": null,
@@ -11375,10 +11364,32 @@
    "error": null
   },
   {
+   "key": "langchain-eval-engineering",
+   "name": "langchain-eval-engineering",
+   "description": "Inspect an agent repository and optional traces, interview the user, write reviewed Task Specs, build and audit Harbor tasks, and bootstrap reusable project World Knowledge Skills. Use for agent evals, benchmark design, Task generation, controlled Environments, synthetic data, Verifiers, Harbor runs, calibration, or continuous benchmark maintenance.",
+   "directory": "skills/langchain-eval-engineering",
+   "category": "ml-ai",
+   "claude_enabled": null,
+   "codex_enabled": null,
+   "state": "local",
+   "error": null
+  },
+  {
    "key": "langchain-fundamentals",
    "name": "langchain-fundamentals",
    "description": "Create LangChain agents with create_agent, define tools, and use middleware for human-in-the-loop and error handling.",
    "directory": "skills/langchain-fundamentals",
+   "category": "ml-ai",
+   "claude_enabled": null,
+   "codex_enabled": null,
+   "state": "local",
+   "error": null
+  },
+  {
+   "key": "langchain-managed-deep-agents",
+   "name": "langchain-managed-deep-agents",
+   "description": "Use when building, configuring, testing, migrating to, or deploying a LangSmith Managed Agent (called Managed Deep Agents in earlier docs) with the mda CLI (Python or TypeScript), or working from a LangSmith Studio export.",
+   "directory": "skills/langchain-managed-deep-agents",
    "category": "ml-ai",
    "claude_enabled": null,
    "codex_enabled": null,
@@ -11520,7 +11531,7 @@
   {
    "key": "langsmith-online-eval-engineering",
    "name": "langsmith-online-eval-engineering",
-   "description": "Iteratively inspect traces, interview the user, and create LangSmith online evaluators one at a time. Use specifically for creating online evaluators for use within LangSmith -- use \"eval-engineering\" for Harbor-style online evaluations.",
+   "description": "Iteratively inspect traces, interview the user, and create LangSmith online evaluators one at a time. Use specifically for creating online evaluators for use within LangSmith -- use \"langchain-eval-engineering\" for Harbor-style online evaluations.",
    "directory": "skills/langsmith-online-eval-engineering",
    "category": "ml-ai",
    "claude_enabled": null,
@@ -11630,7 +11641,7 @@
   {
    "key": "lean-orchestrator",
    "name": "lean-orchestrator",
-   "description": "Coordinate a large multi-agent Lean 4 formalization around exact author-approved declarations, source-level dependency graphs, independent statement audits, bounded proof tasks, and safe landings. Use when planning or running parallel Lean work, reviewing proof status, landing integrated results, keeping concurrent builds from overloading the machine, or repairing a campaign affected by statement drift or hypothesis smuggling.",
+   "description": "Coordinate a large multi-agent Lean 4 formalization around exact author-approved declarations, source-level dependency graphs, independent statement audits, bounded proof tasks, and safe landings. Use when planning or running parallel Lean work, reviewing proof status, landing integrated results through a build-and-landing pipeline, keeping concurrent builds from overloading the machine, or repairing a campaign affected by statement drift or hypothesis smuggling.",
    "directory": "skills/lean-orchestrator",
    "category": "data-science-compute",
    "claude_enabled": null,
@@ -11971,7 +11982,7 @@
   {
    "key": "logfire-ui",
    "name": "logfire-ui",
-   "description": "Open or return Logfire project pages, live views, trace links, and Explore pages in the Codex browser without querying telemetry first. Use this skill when the user asks to \"open in Logfire\", \"show in the live view\", \"open Explore\", \"open the UI\", \"show in Codex\", \"use the browser\", \"give me a link\", or asks for a Logfire GUI/browser/live-view presentation of a project, time range, service, span, trace, log, or filter. If \"show\" or \"view\" wording is ambiguous, ask whether the user wants a UI view or query analysis.",
+   "description": "Open or return Logfire project pages, live views, trace links, and Explore pages without querying telemetry first. Use this skill when the user asks to \"open in Logfire\", \"show in the live view\", \"open Explore\", \"open the UI\", \"show in Codex\", \"use the browser\", \"give me a link\", or asks for a Logfire GUI/browser/live-view presentation of a project, time range, service, span, trace, log, or filter. If \"show\" or \"view\" wording is ambiguous, ask whether the user wants a UI view or query analysis.",
    "directory": "skills/logfire-ui",
    "category": "analytics-engineering",
    "claude_enabled": null,
@@ -12271,17 +12282,6 @@
    "description": "Expert-thinking profile for Mammalogist (field / observational / museum systematics / telemetry): Reasons from mammalian life history and detectability-limited sampling through ASM MDD taxonomy, Sherman/camera-trap/SCR survey design, occupancy and SECR models, bat acoustic validation, and museum voucher discipline while treating trap heterogeneity, camera autocorrelation, closure violation, and WNS decontamination...",
    "directory": "skills/mammalogist",
    "category": "scientific-expert-profiles",
-   "claude_enabled": null,
-   "codex_enabled": null,
-   "state": "local",
-   "error": null
-  },
-  {
-   "key": "managed-deep-agents",
-   "name": "managed-deep-agents",
-   "description": "Use when building, testing, or deploying Managed Deep Agents in LangSmith. Walks a user through their first agent end to end \u2014 interviewing them about what they want to build, mapping it onto what MDA can actually do, then scaffolding and deploying it with the mda CLI. Routes to the official docs page for each capability: instructions, skills, tools, MCP, connections, middleware, sandboxes, browser use, memory, identity, subagents, schedules, channels, runtime, Context Hub, deploy, and evals.",
-   "directory": "skills/managed-deep-agents",
-   "category": "ml-ai",
    "claude_enabled": null,
    "codex_enabled": null,
    "state": "local",
@@ -13038,7 +13038,7 @@
   {
    "key": "medchem",
    "name": "medchem",
-   "description": "Medicinal chemistry filters for compound triage. Apply drug-likeness rules (Lipinski, Veber, CNS), structural alert catalogs (PAINS, NIBR, ChEMBL), complexity metrics, and the medchem query language for library filtering.",
+   "description": "Applies medicinal chemistry filters for compound triage, using drug-likeness rules (Lipinski, Veber, CNS), structural alert catalogs (PAINS, NIBR, ChEMBL), complexity metrics, and the medchem query language for library filtering.",
    "directory": "skills/medchem",
    "category": "drug-discovery-chem",
    "claude_enabled": null,
@@ -13368,7 +13368,7 @@
   {
    "key": "migrate-dotnet10-to-dotnet11",
    "name": "migrate-dotnet10-to-dotnet11",
-   "description": "Migrate a .NET 10 project or solution to .NET 11 and resolve all breaking changes. This is a MIGRATION skill \u2014 use it when upgrading from .NET 10 to .NET 11, NOT for writing new programs. USE FOR: upgrading TargetFramework from net10.0 to net11.0, fixing build errors after updating the .NET 11 SDK, resolving source-breaking and behavioral changes in .NET 11 runtime, C# 15 compiler, and EF Core 11, adapting to updated minimum hardware requirements (x86-64-v2, Arm64 LSE), and updating CI/CD pipelines and Dockerfiles for .NET 11. DO NOT USE FOR: .NET Framework migrations, upgrading from .NET 9 or earlier, greenfield .NET 11 projects, or cosmetic modernization unrelated to the upgrade. NOTE: .NET 11 is in preview. Covers breaking changes through Preview 3.",
+   "description": "Migrate a .NET 10 project or solution to .NET 11 and resolve all breaking changes. USE FOR: upgrading TargetFramework from net10.0 to net11.0, fixing build errors and new warnings after updating to the .NET 11 SDK (EditContext.Validate obsolete, BL0011-BL0016, NU1510, SYSLIB0063-SYSLIB0066, NETSDK1242), resolving source and behavioral changes in .NET 11 / C# 15 / ASP.NET Core 11 / EF Core 11, such as double-to-decimal conversion and Math.Round results, automatic CSRF protection on form posts, Cosmos sync calls that throw, and the x86-64-v2 minimum hardware requirement, and updating CI/CD pipelines and Dockerfiles for .NET 11. DO NOT USE FOR: .NET Framework migrations, upgrading from .NET 9 or earlier (use migrate-dotnet9-to-dotnet10 first), greenfield .NET 11 projects, or cosmetic modernization unrelated to the upgrade.",
    "directory": "skills/migrate-dotnet10-to-dotnet11",
    "category": "dotnet-development",
    "claude_enabled": null,
@@ -13467,7 +13467,7 @@
   {
    "key": "migrate-vstest-to-mtp",
    "name": "migrate-vstest-to-mtp",
-   "description": "Use this skill before answering, planning, or editing whenever .NET tests or CI are switching from VSTest to Microsoft.Testing.Platform (MTP), or an MTP migration behaves differently. Triggers include \"switch from VSTest\"; MSTest/NUnit/xUnit MTP enablement; OutputType=Exe only for test projects in Directory.Build.props; EnableMSTestRunner, EnableNUnitRunner, UseMicrosoftTestingPlatformRunner, or YTest.MTP.XUnit2; .NET 10 global.json test.runner and TestingPlatformDotnetTestSupport; translating VSTest filters, logger, coverage, blame, or dump arguments; replacing VSTest@3; and exit code 8 or zero tests. Also use for xUnit v3 MTP filters during a v2-to-v3 upgrade. Do not use for framework conversion, TFM, UWP, or WinUI.",
+   "description": "Use this skill before answering, planning, or editing whenever .NET tests or CI are switching from VSTest to Microsoft.Testing.Platform (MTP), or an MTP migration behaves differently. Triggers include \"switch from VSTest\"; MSTest/NUnit/xUnit MTP enablement; OutputType=Exe only for test projects in Directory.Build.props; EnableMSTestRunner, EnableNUnitRunner, UseMicrosoftTestingPlatformRunner, or YTest.MTP.XUnit2; .NET 10 global.json test.runner and TestingPlatformDotnetTestSupport; translating VSTest filters, logger, coverage, blame, or dump arguments; replacing VSTest@3; and exit code 8 or zero tests. Also use for xUnit v3 MTP filters during a v2-to-v3 upgrade. Do not use for framework conversion, TFM, UWP, or WinUI, or for moving .runsettings content into testconfig.json (use migrate-runsettings-to-testconfig).",
    "directory": "skills/migrate-vstest-to-mtp",
    "category": "dotnet-development",
    "claude_enabled": null,
@@ -13819,7 +13819,7 @@
   {
    "key": "molfeat",
    "name": "molfeat",
-   "description": "Molecular featurization for ML (100+ featurizers). ECFP, MACCS, descriptors, pretrained models (ChemBERTa), convert SMILES to features, for QSAR and molecular ML.",
+   "description": "Featurizes small molecules with Molfeat for QSAR/QSPR, chemical similarity, virtual screening, and molecular ML. Covers ECFP/MACCS fingerprints, RDKit descriptors, pharmacophores, pretrained embeddings, configuration persistence, and molecule-to-label alignment.",
    "directory": "skills/molfeat",
    "category": "drug-discovery-chem",
    "claude_enabled": null,
@@ -14391,7 +14391,7 @@
   {
    "key": "neo4j-agent-memory-skill",
    "name": "neo4j-agent-memory-skill",
-   "description": "Authoritative reference for the neo4j-agent-memory Python package \u2014 a graph-native memory system for AI agents built on Neo4j \u2014 and for the hosted service (NAMS) at memory.neo4jlabs.com. Use this skill whenever the user mentions neo4j-agent-memory, agent memory with Neo4j, context graphs, the POLE+O model, MemoryClient/MemorySettings, the memory MCP server, or any of the framework integrations (LangChain, PydanticAI, CrewAI, AWS Strands, Google ADK, Microsoft Agent Framework, OpenAI Agents, LlamaIndex). Also use when the user mentions the hosted service at memory.neo4jlabs.com, NAMS, the Neo4j Agent Memory Service, the `nams_` API key prefix, or the hosted MCP endpoint. Also use when writing documentation, blog posts, tutorials, PRDs, or code samples for the project, when comparing agent memory approaches, or when positioning graph-native memory against vector-only approaches \u2014 even if the user doesn't explicitly name the package. Does NOT handle GraphRAG pipelines \u2014 use neo4j-graphrag-skill.",
+   "description": "Build, upgrade, or document graph-native agent memory with neo4j-agent-memory Python 0.9.0 or Neo4j Agent Memory Service (NAMS) at memory.neo4jlabs.com.",
    "directory": "skills/neo4j-agent-memory-skill",
    "category": "analytics-engineering",
    "claude_enabled": null,
@@ -14424,7 +14424,7 @@
   {
    "key": "neo4j-aura-provisioning-skill",
    "name": "neo4j-aura-provisioning-skill",
-   "description": "Provisions and manages Neo4j Aura instances via CLI (aura-cli v1.7+) or REST API.",
+   "description": "Connects to and manages Neo4j Aura with neo4j-cli. Use before importing Aura",
    "directory": "skills/neo4j-aura-provisioning-skill",
    "category": "analytics-engineering",
    "claude_enabled": null,
@@ -15667,7 +15667,7 @@
   {
    "key": "officecli-financial-model",
    "name": "officecli-financial-model",
-   "description": "Use this skill when the user wants to build a financial model \u2014 3-statement model, DCF valuation, LBO, SaaS unit economics, sensitivity / scenario analysis, debt schedule, or fundraising projections \u2014 in Excel. Trigger on: 'financial model', '3-statement model', 'P&L + BS + CF', 'DCF', 'WACC', 'NPV', 'terminal value', 'LBO', 'debt schedule', 'cash sweep', 'MOIC', 'IRR / XIRR', 'sensitivity table', 'scenario analysis', 'ARR model', 'unit economics', 'CAC / LTV', 'cap table forecast'. Output is a single formula-driven .xlsx. This skill is a scene layer on top of officecli-xlsx \u2014 it inherits every xlsx v2 rule (4-color code, visual floor, number formats, cache-drift, Known Issues, Delivery Gate minimum cycle). DO NOT invoke for a simple budget tracker, CSV dump, or operational KPI sheet \u2014 route those to officecli-xlsx base.",
+   "description": "Use this skill when the user wants to build a financial model \u2014 3-statement model, DCF valuation, LBO, SaaS unit economics, sensitivity / scenario analysis, debt schedule, or fundraising projections \u2014 in Excel. Trigger on: 'financial model', '3-statement model', 'P&L + BS + CF', 'DCF', 'WACC', 'NPV', 'terminal value', 'LBO', 'debt schedule', 'cash sweep', 'MOIC', 'IRR / XIRR', 'sensitivity table', 'scenario analysis', 'ARR model', 'unit economics', 'CAC / LTV', 'cap table forecast'. Output is a single formula-driven .xlsx. This skill is a scene layer on top of officecli-xlsx \u2014 it inherits every officecli-xlsx rule (4-color code, visual floor, number formats, Known Issues, QA minimum cycle). DO NOT invoke for a simple budget tracker, CSV dump, or operational KPI sheet \u2014 route those to officecli-xlsx base.",
    "directory": "skills/officecli-financial-model",
    "category": "documents-office",
    "claude_enabled": null,
@@ -17383,7 +17383,7 @@
   {
    "key": "prisma-compute",
    "name": "prisma-compute",
-   "description": "Deploy and operate apps on Prisma Compute with the Prisma 8 CLI. Use whenever the user mentions Prisma Compute, deploying or hosting a Prisma app, `prisma deploy`, `prisma dev module.ts`, Prisma Composer apps (`module.ts`, `compute()`, the `composer` section of `prisma.config.ts`), preview stages, deploy on push (`prisma git connect`, `prisma/cloud-deploy-action`), `prisma service` logs, versions, rollback, or custom domains, `project env`, `PRISMA_SERVICE_TOKEN`, regions, 504s, sleeping instances, or `waitUntil`; also when a project still uses the removed `@prisma/cli app deploy`, `prisma.compute.ts`, `defineComputeConfig`, `compute:deploy`, or `build logs` surface.",
+   "description": "Deploy and operate apps on Prisma Compute with the Prisma 8 CLI. Use whenever the user mentions Prisma Compute, deploying or hosting an app on Prisma (\"deploy my app\", \"put it online\"), `prisma deploy`, the `service` section of `prisma.config.ts`, `prisma dev`, Prisma Composer apps (`module.ts`, `compute()`, the `composer` section of `prisma.config.ts`), preview environments, deploy on push (Prisma Builds, `prisma git connect`, `prisma/cloud-deploy-action`), `prisma build list`, `prisma service` logs, versions, rollback, or custom domains, `project env`, `PRISMA_SERVICE_TOKEN`, regions, 504s, sleeping instances, or `waitUntil`; also when a project still uses the removed `@prisma/cli app deploy`, `prisma.compute.ts`, `defineComputeConfig`, or `compute:deploy` surface, or the old `prisma deploy module.ts --stage` form.",
    "directory": "skills/prisma-compute",
    "category": "software-dev",
    "claude_enabled": null,
@@ -19880,7 +19880,7 @@
   {
    "key": "scholar-evaluation",
    "name": "scholar-evaluation",
-   "description": "Systematically evaluate scholarly work using the ScholarEval framework, providing structured assessment across research quality dimensions including problem formulation, methodology, analysis, and writing with quantitative scoring and actionable feedback.",
+   "description": "Provides qualitative-first, evidence-traceable developmental review of scholarly works and audit low-stakes research-assessment rubrics with optional local quality controls. Never use for ranking people or consequential decisions.",
    "directory": "skills/scholar-evaluation",
    "category": "research-writing",
    "claude_enabled": null,
@@ -19924,7 +19924,7 @@
   {
    "key": "scientific-schematics",
    "name": "scientific-schematics",
-   "description": "Create publication-quality scientific diagrams using Nano Banana 2 AI with smart iterative refinement. Uses Gemini 3.1 Pro Preview for quality review. Only regenerates if quality is below threshold for your document type. Specialized in neural network architectures, system diagrams, flowcharts, biological pathways, and complex scientific visualizations.",
+   "description": "Generates scientific diagram drafts using Nano Banana 2 AI with smart iterative refinement. Uses Gemini 3.7 Flash for quality review. Refines when the review requests improvement, with at most two generations. Specialized in neural network architectures, system diagrams, flowcharts, biological pathways, and complex scientific visualizations.",
    "directory": "skills/scientific-schematics",
    "category": "research-writing",
    "claude_enabled": null,
@@ -19935,7 +19935,7 @@
   {
    "key": "scientific-slides",
    "name": "scientific-slides",
-   "description": "Build slide decks and presentations for research talks. Use this for making PowerPoint slides, conference presentations, seminar talks, research presentations, thesis defense slides, or any scientific talk. Provides slide structure, design templates, timing guidance, and visual validation. Works with PowerPoint and LaTeX Beamer.",
+   "description": "Builds slide decks and presentations for research talks. Used for making PowerPoint slides, conference presentations, seminar talks, research presentations, thesis defense slides, or any scientific talk. Provides slide structure, design templates, timing guidance, and visual validation. Works with PowerPoint and LaTeX Beamer.",
    "directory": "skills/scientific-slides",
    "category": "research-writing",
    "claude_enabled": null,

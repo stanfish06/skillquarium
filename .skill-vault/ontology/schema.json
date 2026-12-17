@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "iri_base": "https://skillquarium.dev/ontology/",
-  "note": "TBox for the vault knowledge graph. Deliberately OWL 2 RL-shaped (forward-chaining rules, no tableaux reasoning) — see docs/superpowers/specs/2026-08-12-vault-knowledge-graph-design.md sec. 3.",
+  "note": "TBox for the vault knowledge graph. Deliberately OWL 2 RL-shaped (forward-chaining rules, no tableaux reasoning) — see record D12 in docs/design.md.",
 
   "entity_types": {
     "Skill": {

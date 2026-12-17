@@ -8,7 +8,7 @@ description: Use when reading from or writing to Neo4j with Apache Spark or Data
   examples, Databricks cluster config, Databricks secrets for credentials, Delta Lake to Neo4j
   pipelines. Does NOT handle Cypher authoring — use neo4j-cypher-skill. Does NOT handle the Python
   bolt driver — use neo4j-driver-python-skill. Does NOT handle GDS algorithms — use neo4j-gds-skill.
-version: 1.0.4
+version: 1.0.5
 allowed-tools: Bash WebFetch
 ---
 
@@ -28,6 +28,7 @@ allowed-tools: Bash WebFetch
 - **Cypher query writing** → `neo4j-cypher-skill`
 - **GDS graph algorithms** → `neo4j-gds-skill`
 - **Spring Boot + Neo4j** → `neo4j-spring-data-skill`
+- **AWS Glue Visual ETL** → `neo4j-aws-glue-skill`
 
 ---
 

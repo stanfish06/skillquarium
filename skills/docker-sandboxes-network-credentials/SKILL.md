@@ -2,7 +2,7 @@
 name: docker-sandboxes-network-credentials
 description: Use this skill when configuring what a Docker Sandboxes (`sbx`) sandbox can reach on the network or which credentials it authenticates with, even if the user just says they want to "let the agent call an internal API", "block all network access", "give the agent a GitHub token", or "use a private registry image for a sandbox". Covers `sbx policy init/allow/deny/ls/inspect/log/check/rm network` (global and per-sandbox egress rules, deny-over-allow precedence) and `sbx secret set/set-custom/ls/rm/import` (service secrets, dynamic secrets via --ref/--command, and registry pull credentials with their host-pulls-only-by-default injection scope).
 license: Apache-2.0
-compatibility: Standalone `sbx` CLI (not the legacy `docker sandbox` plugin wrapper). Source-verified against repository docker/sandboxes (github.com/docker/sandboxes) @ commit df5c96ba60484fa2c375469dbac912c205da6c37. Cross-checked against an installed sbx v0.42.0-503-g951b7f6d7 (commit 951b7f6d7f6bb260fac15077b607109ffe8ae012, older than the pinned source); no source-only differences were found for the commands this skill covers. `docker_help` does not cover standalone `sbx` syntax.
+compatibility: Standalone `sbx` CLI (not the legacy `docker sandbox` plugin wrapper). Source-verified against repository docker/sandboxes (github.com/docker/sandboxes) @ commit df5c96ba60484fa2c375469dbac912c205da6c37 and cross-checked against the v0.56.0 standalone CLI help. See references/sources.md for version-specific differences. `docker_help` does not cover standalone `sbx` syntax.
 ---
 
 # Docker Sandboxes: Network Policy & Credentials
@@ -54,14 +54,15 @@ Do not use this skill when:
   is the recommended starting point (typical dev traffic — AI services,
   package registries — allowed). This is a one-time setup.
 - **`sbx policy reset` is destructive: it deletes the entire local policy
-  store and stops the daemon and every currently running sandbox.** The
-  daemon restarts on the next daemon-backed command. It is not a lightweight way to "start over" or a
-  routine diagnostic step — never propose it as a first troubleshooting
-  move for a single misbehaving rule. Use targeted `sbx policy rm network`
-  (by `--id` or `--resource`) to remove one rule instead; reserve
-  `sbx policy reset` for when the policy store itself needs to be rebuilt
-  from scratch, and warn the user that it will stop running sandboxes
-  before running it.
+  store and restarts the daemon immediately.** Running sandboxes are stopped
+  when the daemon shuts down, and an interactive terminal is then prompted to
+  choose a new global network policy. It is not a lightweight way to "start
+  over" or a routine diagnostic step — never propose it as a first
+  troubleshooting move for a single misbehaving rule. Use targeted
+  `sbx policy rm network` (by `--id` or `--resource`) to remove one rule
+  instead; reserve `sbx policy reset` for when the policy store itself needs
+  to be rebuilt from scratch, and warn the user that it will stop running
+  sandboxes before running it.
 - Add rules with `sbx policy allow network RESOURCES` /
   `sbx policy deny network RESOURCES`. `RESOURCES` is a comma-separated list
   of exact hosts, `*.example.com` single-label wildcards, `**.example.com`
@@ -73,8 +74,11 @@ Do not use this skill when:
   sbx policy deny network ads.example.com
   ```
 - **Deny always wins over allow** for the same hostname/CIDR when both
-  match. An allowed hostname is not checked against CIDR deny rules for its
-  resolved IP.
+  match. A direct connection to an allowed hostname is also checked against
+  CIDR rules for its resolved IP address, and a deny on either takes
+  precedence. Connections through an upstream proxy that resolves the
+  hostname are checked by hostname only. Do not assume the resolved-IP CIDR
+  check applies to that proxy path.
 - A rule applies globally by default. Pass `--sandbox NAME` to scope it to
   one sandbox's local policy instead:
   ```bash

@@ -1,6 +1,7 @@
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { z } from "zod";
+import { THEME_NAMES, type ThemeName } from "./tui/theme";
 
 // Layers, lowest to highest: schema defaults, .skill-vault/config.json (committed),
 // .skill-vault/config.local.json (gitignored), then SKILLQUARIUM_* / CLAUDE_SKILLS_DIR /
@@ -37,6 +38,11 @@ const Schema = z.strictObject({
           fuzzy: z.number().default(1),
         })
         .prefault({}),
+    })
+    .prefault({}),
+  tui: z
+    .strictObject({
+      theme: z.enum(THEME_NAMES).default("default"),
     })
     .prefault({}),
 });
@@ -95,4 +101,13 @@ export async function loadConfig(root: string): Promise<Config> {
     throw new Error(`config: ${issues.join("; ")}`);
   }
   return parsed.data;
+}
+
+/** Record the TUI theme in config.local.json, keeping every other key of that file. */
+export async function saveLocalTheme(root: string, theme: ThemeName): Promise<void> {
+  const path = join(root, ".skill-vault/config.local.json");
+  const local = await readLayer(path);
+  const tui = isObj(local.tui) ? local.tui : {};
+  local.tui = { ...tui, theme };
+  await Bun.write(path, `${JSON.stringify(local, null, 2)}\n`);
 }

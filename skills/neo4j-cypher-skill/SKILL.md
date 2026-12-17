@@ -8,7 +8,7 @@ description: Generates, optimizes, and validates Cypher 25 queries for Neo4j 202
   Does NOT cover DB administration or server ops — use neo4j-cli-tools-skill.
   Does NOT cover Cypher on the relate embedded engine — use the relate skill.
 compatibility: Neo4j >= 2025.06 for Cypher 25 (CYPHER 25 prefix, match modes); omit the prefix below 2025.06
-version: 1.0.34
+version: 1.0.35
 ---
 
 ## When to Use
@@ -235,7 +235,7 @@ MATCH (sess:Session {sessionId: uuid($uuidString)})   // STRING 8-4-4-4-12 → U
 RETURN toString(sess.sessionId) AS sessionId,
        uuid.mostSignificantBits(uuid(toString(sess.sessionId))) AS msb  // accessor needs a typed UUID, not a raw property
 ```
-`UUID` properties require Neo4j 2026.08+ and block store format (Enterprise; default on Aura). Community (aligned/standard format) can compute and return `uuid()` but cannot store it → store `randomUUID()` or `toString(uuid())`. Drivers < 6.2 (Python < 6.3) return a placeholder `MAP` plus warning `03N95 Neo.ClientNotification.UnknownType`; otherwise keep `randomUUID()` STRING ids.
+`UUID` properties require Neo4j 2026.08+ and block store format (Enterprise; default on Aura). Community (any store format, incl. block 2026.11+) can compute and return `uuid()` but cannot store it → store `randomUUID()` or `toString(uuid())`. Drivers < 6.2 (Python < 6.3) return a placeholder `MAP` plus warning `03N95 Neo.ClientNotification.UnknownType`; otherwise keep `randomUUID()` STRING ids.
 
 ### Spatial / Point
 ```cypher

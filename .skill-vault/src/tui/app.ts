@@ -1,34 +1,27 @@
 import {
   BoxRenderable,
+  fg,
   InputRenderable,
   InputRenderableEvents,
   LinearScrollAccel,
+  link,
   ScrollBoxRenderable,
+  StyledText,
   TextAttributes,
   TextRenderable,
   type CliRenderer,
   type KeyEvent,
+  type LineInfo,
   type MouseEvent,
+  type TextChunk,
+  underline,
 } from "@opentui/core"
 
 import type { Tier1View } from "../eval/tier1Results"
 import type { Catalog, Product, SkillBackend, SkillRecord } from "./backend"
 import type { ArmStats, BenchRow, EvalRun, EvalSource } from "./evalruns"
-
-const COLORS = {
-  background: "#111318",
-  panel: "#181b22",
-  panelAlt: "#20242d",
-  border: "#4b5563",
-  accent: "#7dd3fc",
-  selected: "#263449",
-  text: "#e5e7eb",
-  muted: "#9ca3af",
-  enabled: "#86efac",
-  disabled: "#fca5a5",
-  mixed: "#fde68a",
-  error: "#f0abfc",
-}
+import { type DetailLine, ProvenanceIndex, provenanceDetail } from "./provenance"
+import { nextTheme, type Palette, type Theme, type ThemeName, THEMES } from "./theme"
 
 const NAME_COLUMN_GROW = 3
 const CATEGORY_COLUMN_GROW = 2
@@ -76,17 +69,17 @@ export function tier1Label(view: Tier1View | undefined): string {
   return view.stale ? `${base}*` : base
 }
 
-function tier1Color(view: Tier1View | undefined): string {
-  if (!view || view.stale) return COLORS.muted
+function tier1Color(view: Tier1View | undefined, c: Palette): string {
+  if (!view || view.stale) return c.muted
   switch (view.status) {
     case "passed":
-      return COLORS.enabled
+      return c.enabled
     case "failed":
-      return COLORS.disabled
+      return c.disabled
     case "incomplete":
-      return COLORS.mixed
+      return c.mixed
     case "error":
-      return COLORS.error
+      return c.error
   }
 }
 
@@ -195,8 +188,8 @@ export function filterSkills(
     .map((entry) => entry.skill)
 }
 
-function stateColor(skill: SkillRecord): string {
-  return COLORS[skill.state]
+function stateColor(skill: SkillRecord, c: Palette): string {
+  return c[skill.state]
 }
 
 function productLabel(enabled: boolean | null): string {
@@ -204,9 +197,9 @@ function productLabel(enabled: boolean | null): string {
   return enabled ? "● on" : "○ off"
 }
 
-function productColor(enabled: boolean | null): string {
-  if (enabled === null) return COLORS.error
-  return enabled ? COLORS.enabled : COLORS.disabled
+function productColor(enabled: boolean | null, c: Palette): string {
+  if (enabled === null) return c.error
+  return enabled ? c.enabled : c.disabled
 }
 
 export interface BenchItem {
@@ -243,8 +236,8 @@ const delta = (base: ArmStats, skill: ArmStats | null, field: "subset" | "full")
   const value = (skill[field] - base[field]) * 100
   return `${value >= 0 ? "+" : ""}${value.toFixed(1)}`
 }
-const deltaColor = (text: string) =>
-  text.startsWith("+") && text !== "+0.0" ? COLORS.enabled : text.startsWith("-") && text !== "-" ? COLORS.disabled : COLORS.muted
+const deltaColor = (text: string, c: Palette) =>
+  text.startsWith("+") && text !== "+0.0" ? c.enabled : text.startsWith("-") && text !== "-" ? c.disabled : c.muted
 const gate = (stats: ArmStats) => `${stats.ok}/${stats.gated}`
 const num = (value: number | null | undefined) => (value === null || value === undefined ? "-" : String(Math.round(value)))
 const modelName = (model: string) => model.split("/").pop() ?? model
@@ -266,6 +259,50 @@ interface SkillRow {
   tier1: TextRenderable
 }
 
+export interface AppOptions {
+  initialQuery?: string
+  evalSource?: EvalSource
+  tier1?: Tier1State
+  provenance?: ProvenanceIndex
+  theme?: ThemeName
+  /** Opens a clicked link; defaults to the platform opener. */
+  openUrl?: (url: string) => void
+  /** Persists the theme chosen with T; throws to report a failed save. */
+  saveTheme?: (name: ThemeName) => void
+}
+
+/** Hand a URL to the desktop opener without waiting for it. */
+export function openExternal(url: string): void {
+  const command =
+    process.platform === "darwin"
+      ? ["open", url]
+      : process.platform === "win32"
+        ? ["cmd", "/c", "start", "", url]
+        : ["xdg-open", url]
+  Bun.spawn(command, { stdio: ["ignore", "ignore", "ignore"] }).unref()
+}
+
+/**
+ * The link under a cell of a wrapped text renderable. `lineStartCols` holds each visual line's
+ * column offset into the whole text, a newline counting as one column, so the offset is matched
+ * against the chunks' cumulative display widths.
+ */
+export function linkAt(chunks: readonly TextChunk[], info: LineInfo, col: number, row: number): string | null {
+  const start = info.lineStartCols[row]
+  const width = info.lineWidthCols[row]
+  if (start === undefined || width === undefined || col < 0 || col >= width) return null
+  const target = start + col
+  let offset = 0
+  for (const chunk of chunks) {
+    const span = Bun.stringWidth(chunk.text.replaceAll("\n", " "))
+    if (target < offset + span) return chunk.link?.url ?? null
+    offset += span
+  }
+  return null
+}
+
+const plain = (text: string): TextChunk => ({ __isChunk: true, text })
+
 export class SkillquariumApp {
   private catalogData: Catalog
   private query = ""
@@ -279,25 +316,25 @@ export class SkillquariumApp {
   private resetArmedAt = 0
   private activeTab: Tab = "skills"
 
-  private readonly root: BoxRenderable
-  private readonly search: InputRenderable
-  private readonly summary: TextRenderable
-  private readonly statusButton: ButtonParts
-  private readonly categoryButton: ButtonParts
-  private readonly tabButtons: Record<Tab, ButtonParts>
-  private readonly skillsView: BoxRenderable
-  private readonly list: ScrollBoxRenderable
-  private readonly detail: TextRenderable
-  private readonly shortcuts: TextRenderable
-  private readonly message: TextRenderable
+  private root!: BoxRenderable
+  private search!: InputRenderable
+  private summary!: TextRenderable
+  private statusButton!: ButtonParts
+  private categoryButton!: ButtonParts
+  private tabButtons!: Record<Tab, ButtonParts>
+  private skillsView!: BoxRenderable
+  private list!: ScrollBoxRenderable
+  private detail!: TextRenderable
+  private shortcuts!: TextRenderable
+  private message!: TextRenderable
   private rows: BoxRenderable[] = []
   // one row per skill, built once and re-parented when the filter changes
   private readonly skillRows = new Map<string, SkillRow>()
 
-  private readonly benchView: BoxRenderable
-  private readonly benchRunButton: ButtonParts
-  private readonly benchList: ScrollBoxRenderable
-  private readonly benchDetail: TextRenderable
+  private benchView!: BoxRenderable
+  private benchRunButton!: ButtonParts
+  private benchList!: ScrollBoxRenderable
+  private benchDetail!: TextRenderable
   private benchRows: BoxRenderable[] = []
   private benchRowByKey = new Map<string, BoxRenderable>()
   private benchItems: BenchItem[] = []
@@ -307,32 +344,73 @@ export class SkillquariumApp {
   private runIndex = -1
   private run: EvalRun | null = null
   private benchError: string | null = null
-  private readonly help: BoxRenderable
-  private readonly overlay: BoxRenderable
-  private readonly overlayScroll: ScrollBoxRenderable
-  private readonly overlayText: TextRenderable
+  private help!: BoxRenderable
+  private overlay!: BoxRenderable
+  private overlayScroll!: ScrollBoxRenderable
+  private overlayText!: TextRenderable
+
+  private theme: Theme
+  private readonly evalSource?: EvalSource
+  private readonly tier1: Tier1State
+  private readonly provenance: ProvenanceIndex
+  private readonly openUrl: (url: string) => void
+  private readonly saveTheme?: (name: ThemeName) => void
 
   constructor(
     private readonly renderer: CliRenderer,
     private readonly backend: SkillBackend,
     catalog: Catalog,
-    initialQuery = "",
-    private readonly evalSource?: EvalSource,
-    private readonly tier1: Tier1State = { views: new Map(), error: null },
+    options: AppOptions = {},
   ) {
     this.catalogData = catalog
     this.categories = ["all", ...catalog.categories]
-    this.query = initialQuery
+    this.query = options.initialQuery ?? ""
+    this.evalSource = options.evalSource
+    this.tier1 = options.tier1 ?? { views: new Map(), error: null }
+    this.provenance = options.provenance ?? new ProvenanceIndex({}, {})
+    this.theme = THEMES[options.theme ?? "default"]
+    this.openUrl = options.openUrl ?? openExternal
+    this.saveTheme = options.saveTheme
 
+    this.build()
+    this.renderer.keyInput.on("keypress", this.handleKey)
+    this.applyFilters()
+    this.updateTabChrome()
+    this.search.focus()
+    void this.loadBench()
+  }
+
+  private get c(): Palette {
+    return this.theme.colors
+  }
+
+  /** Text the app draws itself, cased for the theme. */
+  private label(text: string): string {
+    return this.theme.upper ? text.toUpperCase() : text
+  }
+
+  /** Every renderable, colored from `this.theme`; `switchTheme` tears this tree down and calls it again. */
+  private build(): void {
+    const renderer = this.renderer
+    // the frame shows around the screen only when its color differs from the background
     this.root = new BoxRenderable(renderer, {
       id: "skillquarium-app",
       width: "100%",
       height: "100%",
       flexDirection: "column",
-      backgroundColor: COLORS.background,
-      padding: 1,
+      backgroundColor: this.c.frame,
+      paddingX: this.theme.frameX,
+      paddingY: this.theme.frameY,
+    })
+    const screen = new BoxRenderable(renderer, {
+      id: "screen",
+      width: "100%",
+      flexGrow: 1,
+      flexDirection: "column",
+      backgroundColor: this.c.background,
       gap: 1,
     })
+    this.root.add(screen)
 
     const heading = new BoxRenderable(renderer, {
       id: "heading",
@@ -344,8 +422,8 @@ export class SkillquariumApp {
     heading.add(
       new TextRenderable(renderer, {
         id: "title",
-        content: "Skillquarium",
-        fg: COLORS.accent,
+        content: this.theme.title,
+        fg: this.c.accent,
         attributes: TextAttributes.BOLD,
         height: 1,
       }),
@@ -353,11 +431,11 @@ export class SkillquariumApp {
     this.summary = new TextRenderable(renderer, {
       id: "summary",
       content: "",
-      fg: COLORS.muted,
+      fg: this.c.muted,
       height: 1,
     })
     heading.add(this.summary)
-    this.root.add(heading)
+    screen.add(heading)
 
     const tabs = new BoxRenderable(renderer, {
       id: "tabs",
@@ -366,21 +444,24 @@ export class SkillquariumApp {
       flexDirection: "row",
       gap: 1,
     })
+    const tabResting = (tab: Tab) => () => (tab === this.activeTab ? this.c.tabActive : this.c.button)
     this.tabButtons = {
-      skills: this.createButton("tab-skills", "1 Skills", 12, () => this.showTab("skills")),
-      bench: this.createButton("tab-bench", "2 Benchmarks", 15, () => this.showTab("bench")),
+      skills: this.createButton("tab-skills", "1 Skills", 12, () => this.showTab("skills"), tabResting("skills")),
+      bench: this.createButton("tab-bench", "2 Benchmarks", 15, () => this.showTab("bench"), tabResting("bench")),
     }
     tabs.add(this.tabButtons.skills.box)
     tabs.add(this.tabButtons.bench.box)
     tabs.add(
       new TextRenderable(renderer, {
         id: "tabs-help",
-        content: "Tab switches",
-        fg: COLORS.muted,
+        content: this.label("Tab switches"),
+        fg: this.c.muted,
+        flexGrow: 1,
         height: 1,
       }),
     )
-    this.root.add(tabs)
+    tabs.add(this.createButton("theme", `Theme: ${this.theme.name}`, 16, () => this.switchTheme()).box)
+    screen.add(tabs)
 
     this.skillsView = new BoxRenderable(renderer, {
       id: "skills-view",
@@ -394,9 +475,9 @@ export class SkillquariumApp {
       id: "search-bar",
       width: "100%",
       height: 3,
-      borderStyle: "rounded",
-      borderColor: COLORS.border,
-      backgroundColor: COLORS.panel,
+      borderStyle: this.theme.border,
+      borderColor: this.c.border,
+      backgroundColor: this.c.panel,
       paddingX: 1,
       flexDirection: "row",
       alignItems: "center",
@@ -405,21 +486,21 @@ export class SkillquariumApp {
     searchBar.add(
       new TextRenderable(renderer, {
         id: "search-label",
-        content: "Search",
-        fg: COLORS.muted,
+        content: this.label("Search"),
+        fg: this.c.muted,
         width: 7,
         height: 1,
       }),
     )
     this.search = new InputRenderable(renderer, {
       id: "search-input",
-      value: initialQuery,
-      placeholder: "fuzzy find by name, description, or category…",
+      value: this.query,
+      placeholder: this.label("fuzzy find by name, description, or category…"),
       flexGrow: 1,
-      backgroundColor: COLORS.panelAlt,
-      focusedBackgroundColor: COLORS.selected,
-      textColor: COLORS.text,
-      cursorColor: COLORS.accent,
+      backgroundColor: this.c.panelAlt,
+      focusedBackgroundColor: this.c.selected,
+      textColor: this.c.text,
+      cursorColor: this.c.accent,
     })
     this.search.on(InputRenderableEvents.INPUT, (value: string) => {
       this.query = value
@@ -435,9 +516,9 @@ export class SkillquariumApp {
       id: "filters",
       width: "100%",
       height: 3,
-      borderStyle: "rounded",
-      borderColor: COLORS.border,
-      backgroundColor: COLORS.panel,
+      borderStyle: this.theme.border,
+      borderColor: this.c.border,
+      backgroundColor: this.c.panel,
       paddingX: 1,
       flexDirection: "row",
       alignItems: "center",
@@ -446,8 +527,8 @@ export class SkillquariumApp {
     filters.add(
       new TextRenderable(renderer, {
         id: "filter-label",
-        content: "Filters",
-        fg: COLORS.muted,
+        content: this.label("Filters"),
+        fg: this.c.muted,
         width: 7,
         height: 1,
       }),
@@ -464,8 +545,8 @@ export class SkillquariumApp {
     filters.add(
       new TextRenderable(renderer, {
         id: "filter-help",
-        content: "click / Ctrl-click to cycle",
-        fg: COLORS.muted,
+        content: this.label("click / Ctrl-click to cycle"),
+        fg: this.c.muted,
         flexGrow: 1,
         flexBasis: 0,
         minWidth: 0,
@@ -491,11 +572,11 @@ export class SkillquariumApp {
       minWidth: 56,
       flexShrink: 1,
       height: "100%",
-      borderStyle: "rounded",
-      borderColor: COLORS.border,
-      title: " Skills ",
-      titleColor: COLORS.accent,
-      backgroundColor: COLORS.panel,
+      borderStyle: this.theme.border,
+      borderColor: this.c.border,
+      title: this.label(" Skills "),
+      titleColor: this.c.accent,
+      backgroundColor: this.c.panel,
       flexDirection: "column",
       // no overflow: "hidden": OpenTUI 0.5.1 offsets a bordered box's hit-grid
       // scissor by its border and the scrollbar column loses mouse events
@@ -505,31 +586,31 @@ export class SkillquariumApp {
       width: "100%",
       height: 1,
       flexDirection: "row",
-      backgroundColor: COLORS.panelAlt,
+      backgroundColor: this.c.panelAlt,
       // match the scrollbox's 1-cell scrollbar inset
       paddingRight: 1,
     })
-    columns.add(this.tableCell("column-mark", "Mark", COLORS.muted, undefined, undefined, MARK_COLUMN_WIDTH))
+    columns.add(this.tableCell("column-mark", this.label("Mark"), this.c.muted, undefined, undefined, MARK_COLUMN_WIDTH))
     columns.add(
-      this.tableCell("column-name", "Skill", COLORS.muted, NAME_COLUMN_GROW, NAME_COLUMN_MIN_WIDTH, undefined, 2),
+      this.tableCell("column-name", this.label("Skill"), this.c.muted, NAME_COLUMN_GROW, NAME_COLUMN_MIN_WIDTH, undefined, 2),
     )
     columns.add(
-      this.tableCell("column-category", "Category", COLORS.muted, CATEGORY_COLUMN_GROW, CATEGORY_COLUMN_MIN_WIDTH),
+      this.tableCell("column-category", this.label("Category"), this.c.muted, CATEGORY_COLUMN_GROW, CATEGORY_COLUMN_MIN_WIDTH),
     )
-    columns.add(this.tableCell("column-claude", "Claude", COLORS.muted, undefined, undefined, PRODUCT_COLUMN_WIDTH))
-    columns.add(this.tableCell("column-codex", "Codex", COLORS.muted, undefined, undefined, PRODUCT_COLUMN_WIDTH))
-    columns.add(this.tableCell("column-tier1", "Tier 1", COLORS.muted, undefined, undefined, TIER1_COLUMN_WIDTH))
+    columns.add(this.tableCell("column-claude", this.label("Claude"), this.c.muted, undefined, undefined, PRODUCT_COLUMN_WIDTH))
+    columns.add(this.tableCell("column-codex", this.label("Codex"), this.c.muted, undefined, undefined, PRODUCT_COLUMN_WIDTH))
+    columns.add(this.tableCell("column-tier1", this.label("Tier 1"), this.c.muted, undefined, undefined, TIER1_COLUMN_WIDTH))
     listPanel.add(columns)
     this.list = this.createScrollList("skill-list")
     this.installScrollbarDrag(this.list)
     listPanel.add(this.list)
     content.add(listPanel)
 
-    const detailPanel = this.createDetailPanel("detail-panel", " Details ")
+    const detailPanel = this.createDetailPanel("detail-panel", this.label(" Details "))
     this.detail = detailPanel.text
     content.add(detailPanel.box)
     this.skillsView.add(content)
-    this.root.add(this.skillsView)
+    screen.add(this.skillsView)
 
     this.benchView = new BoxRenderable(renderer, {
       id: "bench-view",
@@ -543,15 +624,15 @@ export class SkillquariumApp {
       id: "bench-bar",
       width: "100%",
       height: 3,
-      borderStyle: "rounded",
-      borderColor: COLORS.border,
-      backgroundColor: COLORS.panel,
+      borderStyle: this.theme.border,
+      borderColor: this.c.border,
+      backgroundColor: this.c.panel,
       paddingX: 1,
       flexDirection: "row",
       alignItems: "center",
       gap: 1,
     })
-    benchBar.add(new TextRenderable(renderer, { id: "bench-run-label", content: "Run", fg: COLORS.muted, width: 4, height: 1 }))
+    benchBar.add(new TextRenderable(renderer, { id: "bench-run-label", content: this.label("Run"), fg: this.c.muted, width: 4, height: 1 }))
     benchBar.add(this.createButton("bench-prev", "‹", 3, () => void this.cycleRun(-1)).box)
     this.benchRunButton = this.createButton("bench-run", "", 44, () => void this.cycleRun(1))
     benchBar.add(this.benchRunButton.box)
@@ -560,8 +641,8 @@ export class SkillquariumApp {
     benchBar.add(
       new TextRenderable(renderer, {
         id: "bench-help",
-        content: "[ ] switch run   eval/README.md explains the columns",
-        fg: COLORS.muted,
+        content: this.label("[ ] switch run   eval/README.md explains the columns"),
+        fg: this.c.muted,
         flexGrow: 1,
         flexBasis: 0,
         minWidth: 0,
@@ -586,11 +667,11 @@ export class SkillquariumApp {
       minWidth: 56,
       flexShrink: 1,
       height: "100%",
-      borderStyle: "rounded",
-      borderColor: COLORS.border,
-      title: " Benchmarked skills ",
-      titleColor: COLORS.accent,
-      backgroundColor: COLORS.panel,
+      borderStyle: this.theme.border,
+      borderColor: this.c.border,
+      title: this.label(" Benchmarked skills "),
+      titleColor: this.c.accent,
+      backgroundColor: this.c.panel,
       flexDirection: "column",
     })
     const benchColumns = new BoxRenderable(renderer, {
@@ -598,7 +679,7 @@ export class SkillquariumApp {
       width: "100%",
       height: 1,
       flexDirection: "row",
-      backgroundColor: COLORS.panelAlt,
+      backgroundColor: this.c.panelAlt,
       paddingRight: 1,
     })
     for (const cell of this.benchCells("bench-column", {
@@ -610,7 +691,7 @@ export class SkillquariumApp {
       full: "full% b→s",
       dSubset: "Δskill",
       dFull: "Δfull",
-    })) {
+    }, undefined, true)) {
       benchColumns.add(cell)
     }
     benchPanel.add(benchColumns)
@@ -618,11 +699,11 @@ export class SkillquariumApp {
     this.installScrollbarDrag(this.benchList)
     benchPanel.add(this.benchList)
     benchContent.add(benchPanel)
-    const benchDetailPanel = this.createDetailPanel("bench-detail-panel", " Result ")
+    const benchDetailPanel = this.createDetailPanel("bench-detail-panel", this.label(" Result "))
     this.benchDetail = benchDetailPanel.text
     benchContent.add(benchDetailPanel.box)
     this.benchView.add(benchContent)
-    this.root.add(this.benchView)
+    screen.add(this.benchView)
 
     this.help = new BoxRenderable(renderer, {
       id: "bench-help-overlay",
@@ -632,11 +713,11 @@ export class SkillquariumApp {
       width: "80%",
       zIndex: 10,
       visible: false,
-      borderStyle: "rounded",
-      borderColor: COLORS.accent,
-      title: " Benchmark columns ",
-      titleColor: COLORS.accent,
-      backgroundColor: COLORS.panelAlt,
+      borderStyle: this.theme.border,
+      borderColor: this.c.accent,
+      title: this.label(" Benchmark columns "),
+      titleColor: this.c.accent,
+      backgroundColor: this.c.panelAlt,
       padding: 1,
       onMouseDown: (event) => {
         event.stopPropagation()
@@ -646,7 +727,7 @@ export class SkillquariumApp {
     this.help.add(
       new TextRenderable(renderer, {
         id: "bench-help-text",
-        fg: COLORS.text,
+        fg: this.c.text,
         width: "100%",
         content: [
           "skill%     percent of the traits specified in the skill that the code implements",
@@ -666,7 +747,7 @@ export class SkillquariumApp {
         ].join("\n"),
       }),
     )
-    this.root.add(this.help)
+    screen.add(this.help)
 
     // Enter on the Skills tab: the selected skill's full detail, scrollable, above both panes
     this.overlay = new BoxRenderable(renderer, {
@@ -678,12 +759,12 @@ export class SkillquariumApp {
       bottom: 3,
       zIndex: 20,
       visible: false,
-      borderStyle: "rounded",
-      borderColor: COLORS.accent,
-      titleColor: COLORS.accent,
-      bottomTitle: " ↑↓ scroll   Q/Esc close ",
+      borderStyle: this.theme.border,
+      borderColor: this.c.accent,
+      titleColor: this.c.accent,
+      bottomTitle: this.label(" ↑↓ scroll   Q/Esc close "),
       bottomTitleAlignment: "right",
-      backgroundColor: COLORS.panelAlt,
+      backgroundColor: this.c.panelAlt,
       flexDirection: "column",
       paddingLeft: 1,
       // keep clicks off the rows underneath
@@ -692,13 +773,15 @@ export class SkillquariumApp {
     this.overlayScroll = this.createScrollList("skill-overlay-scroll")
     this.overlayText = new TextRenderable(renderer, {
       id: "skill-overlay-text",
-      fg: COLORS.text,
+      fg: this.c.text,
       width: "100%",
       content: "",
     })
+    const overlayText = this.overlayText
+    overlayText.onMouseDown = (event) => this.openLinkAt(overlayText, event)
     this.overlayScroll.add(this.overlayText)
     this.overlay.add(this.overlayScroll)
-    this.root.add(this.overlay)
+    screen.add(this.overlay)
 
     const footer = new BoxRenderable(renderer, {
       id: "footer",
@@ -709,25 +792,20 @@ export class SkillquariumApp {
     this.shortcuts = new TextRenderable(renderer, {
       id: "shortcuts",
       content: "",
-      fg: COLORS.muted,
+      fg: this.c.muted,
       height: 1,
     })
     footer.add(this.shortcuts)
     this.message = new TextRenderable(renderer, {
       id: "message",
-      content: "Ready",
-      fg: COLORS.accent,
+      content: this.theme.ready,
+      fg: this.c.accent,
       height: 1,
     })
     footer.add(this.message)
-    this.root.add(footer)
+    screen.add(footer)
 
     this.renderer.root.add(this.root)
-    this.renderer.keyInput.on("keypress", this.handleKey)
-    this.applyFilters()
-    this.updateTabChrome()
-    this.search.focus()
-    void this.loadBench()
   }
 
   private cellText(
@@ -784,25 +862,29 @@ export class SkillquariumApp {
     content: string,
     width: number,
     action: (event: MouseEvent) => void,
+    // tabs rest on the selected color while active
+    resting: () => string = () => this.c.button,
   ): ButtonParts {
     const box = new BoxRenderable(this.renderer, {
       id: `button-${id}`,
       width,
       height: 1,
-      backgroundColor: COLORS.panelAlt,
+      backgroundColor: resting(),
       onMouseDown: (event) => {
         event.stopPropagation()
         this.search?.blur()
         action(event)
       },
       onMouseOver: () => {
-        box.backgroundColor = COLORS.selected
+        box.backgroundColor = this.c.buttonHover
+        label.fg = this.c.buttonHoverText
       },
       onMouseOut: () => {
-        box.backgroundColor = COLORS.panelAlt
+        box.backgroundColor = resting()
+        this.updateTabChrome()
       },
     })
-    const label = this.cellText(`button-${id}-label`, ` ${content}`, "100%", COLORS.text)
+    const label = this.cellText(`button-${id}-label`, ` ${this.label(content)}`, "100%", this.c.buttonText)
     box.add(label)
     return { box, label }
   }
@@ -818,8 +900,8 @@ export class SkillquariumApp {
       scrollbarOptions: {
         showArrows: false,
         trackOptions: {
-          foregroundColor: COLORS.accent,
-          backgroundColor: COLORS.panelAlt,
+          foregroundColor: this.c.accent,
+          backgroundColor: this.c.panelAlt,
         },
       },
       contentOptions: {
@@ -839,11 +921,11 @@ export class SkillquariumApp {
       flexShrink: 1,
       minWidth: 28,
       height: "100%",
-      borderStyle: "rounded",
-      borderColor: COLORS.border,
+      borderStyle: this.theme.border,
+      borderColor: this.c.border,
       title,
-      titleColor: COLORS.accent,
-      backgroundColor: COLORS.panel,
+      titleColor: this.c.accent,
+      backgroundColor: this.c.panel,
       overflow: "hidden",
     })
     const inner = new BoxRenderable(this.renderer, {
@@ -856,10 +938,11 @@ export class SkillquariumApp {
     const text = new TextRenderable(this.renderer, {
       id: id === "detail-panel" ? "detail-text" : `${id}-text`,
       content: "",
-      fg: COLORS.text,
+      fg: this.c.text,
       width: "100%",
       height: "100%",
     })
+    text.onMouseDown = (event) => this.openLinkAt(text, event)
     inner.add(text)
     box.add(inner)
     return { box, text }
@@ -905,17 +988,17 @@ export class SkillquariumApp {
       width: "100%",
       height: 1,
       flexDirection: "row",
-      backgroundColor: isSelected() ? COLORS.selected : COLORS.panel,
+      backgroundColor: isSelected() ? this.c.selected : this.c.panel,
       onMouseDown: (event) => {
         event.stopPropagation()
         this.search.blur()
         onSelect()
       },
       onMouseOver: () => {
-        if (!isSelected()) row.backgroundColor = COLORS.panelAlt
+        if (!isSelected()) row.backgroundColor = this.c.hover
       },
       onMouseOut: () => {
-        if (!isSelected()) row.backgroundColor = COLORS.panel
+        if (!isSelected()) row.backgroundColor = this.c.panel
       },
       onMouseScroll: (event) => {
         const direction = event.scroll?.direction
@@ -955,21 +1038,23 @@ export class SkillquariumApp {
     const skill = this.selectedSkill()
     if (!skill) return false
     this.overlay.title = ` ${skill.name} `
-    this.overlayText.content = this.detailLines(skill).slice(2).join("\n")
+    this.overlayText.content = this.styled(this.detailLines(skill).slice(2))
     return true
   }
 
   private updateTabChrome(): void {
     for (const [tab, parts] of Object.entries(this.tabButtons) as [Tab, ButtonParts][]) {
       const active = tab === this.activeTab
-      parts.box.backgroundColor = active ? COLORS.selected : COLORS.panelAlt
-      parts.label.fg = active ? COLORS.accent : COLORS.text
+      parts.box.backgroundColor = active ? this.c.tabActive : this.c.button
+      parts.label.fg = active ? this.c.tabActiveText : this.c.buttonText
     }
-    this.shortcuts.content = this.overlay.visible
-      ? "↑↓ PgUp PgDn Home End scroll   Q/Esc/Enter close"
-      : this.activeTab === "skills"
-        ? "/ search   ↑↓ move   Enter details   M mark   C Claude   X Codex   Space both   F status   G category   Ctrl-S/R/P   Tab benchmarks   Q quit"
-        : "↑↓ move   [ ] switch run   ? columns   Tab skills   Q quit"
+    this.shortcuts.content = this.label(
+      this.overlay.visible
+        ? "↑↓ PgUp PgDn Home End scroll   Q/Esc/Enter close   click a link to open it"
+        : this.activeTab === "skills"
+          ? "/ search   ↑↓ move   Enter details   M mark   C Claude   X Codex   Space both   F status   G category   Ctrl-S/R/P   T theme   Tab benchmarks   Q quit"
+          : "↑↓ move   [ ] switch run   ? columns   T theme   Tab skills   Q quit",
+    )
     this.updateSummary()
   }
 
@@ -1007,7 +1092,7 @@ export class SkillquariumApp {
     for (const skill of this.filtered) {
       const entry = this.skillRow(skill)
       this.setMarkCell(entry, this.markedKeys.has(skill.key))
-      entry.row.backgroundColor = skill.key === this.selectedKey ? COLORS.selected : COLORS.panel
+      entry.row.backgroundColor = skill.key === this.selectedKey ? this.c.selected : this.c.panel
       this.list.add(entry.row)
       this.rows.push(entry.row)
     }
@@ -1021,10 +1106,8 @@ export class SkillquariumApp {
       if (cached.skill !== skill) {
         cached.skill = skill
         cached.name.content = skill.name
-        cached.name.fg = stateColor(skill)
         cached.category.content = skill.category
-        this.setProductCell(cached.claude, skill.claude_enabled)
-        this.setProductCell(cached.codex, skill.codex_enabled)
+        this.paintRow(cached)
       }
       return cached
     }
@@ -1037,15 +1120,15 @@ export class SkillquariumApp {
       (amount) => this.moveSelection(amount),
     )
     const cells = [
-      this.tableCell(`mark-${key}`, "[ ]", COLORS.muted, undefined, undefined, MARK_COLUMN_WIDTH),
-      this.tableCell(`name-${key}`, skill.name, stateColor(skill), NAME_COLUMN_GROW, NAME_COLUMN_MIN_WIDTH, undefined, 2),
-      this.tableCell(`category-${key}`, skill.category, COLORS.muted, CATEGORY_COLUMN_GROW, CATEGORY_COLUMN_MIN_WIDTH),
+      this.tableCell(`mark-${key}`, "[ ]", this.c.muted, undefined, undefined, MARK_COLUMN_WIDTH),
+      this.tableCell(`name-${key}`, skill.name, stateColor(skill, this.c), NAME_COLUMN_GROW, NAME_COLUMN_MIN_WIDTH, undefined, 2),
+      this.tableCell(`category-${key}`, skill.category, this.c.muted, CATEGORY_COLUMN_GROW, CATEGORY_COLUMN_MIN_WIDTH),
       this.productCell(skill, "claude", PRODUCT_COLUMN_WIDTH),
       this.productCell(skill, "codex", PRODUCT_COLUMN_WIDTH),
       this.tableCell(
         `tier1-${key}`,
         tier1Label(this.tier1.views.get(key)),
-        tier1Color(this.tier1.views.get(key)),
+        tier1Color(this.tier1.views.get(key), this.c),
         undefined,
         undefined,
         TIER1_COLUMN_WIDTH,
@@ -1068,16 +1151,27 @@ export class SkillquariumApp {
     return entry
   }
 
+  /** Every theme-dependent color of a cached row; the row background is set where it is placed. */
+  private paintRow(entry: SkillRow): void {
+    const { skill } = entry
+    entry.name.fg = stateColor(skill, this.c)
+    entry.category.fg = this.c.muted
+    this.setProductCell(entry.claude, skill.claude_enabled)
+    this.setProductCell(entry.codex, skill.codex_enabled)
+    entry.tier1.fg = tier1Color(this.tier1.views.get(skill.key), this.c)
+    entry.mark.fg = entry.marked ? this.c.accent : this.c.muted
+  }
+
   private setMarkCell(entry: SkillRow, marked: boolean): void {
     if (entry.marked === marked) return
     entry.marked = marked
     entry.mark.content = marked ? "[x]" : "[ ]"
-    entry.mark.fg = marked ? COLORS.accent : COLORS.muted
+    entry.mark.fg = marked ? this.c.accent : this.c.muted
   }
 
   private setProductCell(label: TextRenderable, enabled: boolean | null): void {
     label.content = productLabel(enabled)
-    label.fg = productColor(enabled)
+    label.fg = productColor(enabled, this.c)
   }
 
   private productCell(skill: SkillRecord, product: Exclude<Product, "both">, width: number): BoxRenderable {
@@ -1096,13 +1190,13 @@ export class SkillquariumApp {
         void this.toggleProduct(product, skill.key)
       },
       onMouseOver: () => {
-        box.backgroundColor = COLORS.selected
+        box.backgroundColor = this.c.selected
       },
       onMouseOut: () => {
         box.backgroundColor = "transparent"
       },
     })
-    box.add(this.cellText(`${product}-${skill.key}-label`, productLabel(enabled), "100%", productColor(enabled)))
+    box.add(this.cellText(`${product}-${skill.key}-label`, productLabel(enabled), "100%", productColor(enabled, this.c)))
     return box
   }
 
@@ -1111,10 +1205,10 @@ export class SkillquariumApp {
     this.selectedKey = key
     if (previous) {
       const previousRow = this.skillRows.get(previous)?.row
-      if (previousRow) previousRow.backgroundColor = COLORS.panel
+      if (previousRow) previousRow.backgroundColor = this.c.panel
     }
     const row = this.skillRows.get(key)?.row
-    if (row) row.backgroundColor = COLORS.selected
+    if (row) row.backgroundColor = this.c.selected
     this.updateDetail()
   }
 
@@ -1125,11 +1219,70 @@ export class SkillquariumApp {
       this.detail.content = "No skills match the active filters."
       return
     }
-    this.detail.content = this.detailLines(skill).join("\n")
+    this.detail.content = this.styled(this.detailLines(skill))
+  }
+
+  private styled(lines: DetailLine[]): StyledText {
+    const chunks: TextChunk[] = []
+    lines.forEach((line, index) => {
+      const end = index < lines.length - 1 ? "\n" : ""
+      if (typeof line === "string") {
+        chunks.push(plain(line + end))
+        return
+      }
+      chunks.push(plain(line.prefix), link(line.url)(underline(fg(this.c.link)(line.text))), plain(end))
+    })
+    return new StyledText(chunks)
+  }
+
+  private openLinkAt(text: TextRenderable, event: MouseEvent): void {
+    const url = linkAt(text.content.chunks, text.lineInfo, event.x - text.screenX, event.y - text.screenY)
+    if (!url) return
+    event.stopPropagation()
+    try {
+      this.openUrl(url)
+      this.setMessage(`Opened ${url}`)
+    } catch (error) {
+      this.setMessage(`Error opening ${url}: ${error instanceof Error ? error.message : String(error)}`)
+    }
+  }
+
+  /**
+   * Rebuild the layout in the next theme; query, filters, selection, marks, tab, and run carry over.
+   * The cached skill rows (one per skill, about 18k renderables) are detached, repainted, and reused:
+   * destroying and recreating them took about 900 ms on a 2,274-skill vault.
+   */
+  private switchTheme(): void {
+    const name = nextTheme(this.theme.name)
+    const searchFocused = this.renderer.currentFocusedRenderable === this.search
+    const overlayOpen = this.overlay.visible
+    const helpOpen = this.help.visible
+    for (const row of this.rows) this.list.remove(row)
+    this.rows = []
+    this.benchRows = []
+    this.benchRowByKey.clear()
+    this.root.destroyRecursively()
+
+    this.theme = THEMES[name]
+    for (const entry of this.skillRows.values()) this.paintRow(entry)
+    this.build()
+    this.applyFilters()
+    this.rebuildBenchRows()
+    this.showTab(this.activeTab)
+    if (helpOpen) this.toggleHelp(true)
+    if (overlayOpen) this.showOverlay(true)
+    if (searchFocused) this.search.focus()
+    if (this.selectedKey) this.list.scrollChildIntoView(`skill-${this.selectedKey}`)
+    try {
+      this.saveTheme?.(name)
+      this.setMessage(`Theme ${name}`)
+    } catch (error) {
+      this.setMessage(`Theme ${name}; not saved: ${error instanceof Error ? error.message : String(error)}`)
+    }
   }
 
   // first two lines are the name and a blank; the overlay shows the name in its title
-  private detailLines(skill: SkillRecord): string[] {
+  private detailLines(skill: SkillRecord): DetailLine[] {
     return [
       skill.name,
       "",
@@ -1137,12 +1290,13 @@ export class SkillquariumApp {
       `State     ${skill.state}`,
       `Claude    ${productLabel(skill.claude_enabled)}`,
       `Codex     ${productLabel(skill.codex_enabled)}`,
+      ...provenanceDetail(this.provenance.get(skill), this.provenance.error),
       // above the description, which can run past the bottom of the pane
       ...tier1Detail(skill.key, this.tier1),
       "",
       skill.description,
       "",
-      skill.directory,
+      { prefix: "", text: skill.directory, url: `file://${encodeURI(skill.directory)}` },
       skill.error ? `\nError: ${skill.error}` : "",
     ]
   }
@@ -1164,8 +1318,8 @@ export class SkillquariumApp {
   }
 
   private updateFilterLabels(): void {
-    this.statusButton.label.content = ` Status: ${this.statusFilter}`
-    this.categoryButton.label.content = ` Category: ${this.categoryFilter}`
+    this.statusButton.label.content = ` ${this.label(`Status: ${this.statusFilter}`)}`
+    this.categoryButton.label.content = ` ${this.label(`Category: ${this.categoryFilter}`)}`
   }
 
   private cycleStatus(direction: number): void {
@@ -1374,10 +1528,14 @@ export class SkillquariumApp {
 
   private benchCells(
     prefix: string,
-    text: Record<"skill" | "task" | "model" | "gate" | "subset" | "full" | "dSubset" | "dFull", string>,
-    colors?: Partial<Record<keyof typeof text, string>>,
+    labels: Record<"skill" | "task" | "model" | "gate" | "subset" | "full" | "dSubset" | "dFull", string>,
+    colors?: Partial<Record<keyof typeof labels, string>>,
+    header = false,
   ): BoxRenderable[] {
-    const color = (field: keyof typeof text) => colors?.[field] ?? COLORS.muted
+    const text = header
+      ? (Object.fromEntries(Object.entries(labels).map(([field, value]) => [field, this.label(value)])) as typeof labels)
+      : labels
+    const color = (field: keyof typeof text) => colors?.[field] ?? this.c.muted
     return [
       this.tableCell(`${prefix}-skill`, text.skill, color("skill"), BENCH_SKILL_GROW, BENCH_TEXT_MIN_WIDTH, undefined, 2),
       this.tableCell(`${prefix}-task`, text.task, color("task"), BENCH_TEXT_GROW, BENCH_TEXT_MIN_WIDTH),
@@ -1419,14 +1577,14 @@ export class SkillquariumApp {
           dFull,
         },
         {
-          skill: r ? COLORS.text : COLORS.muted,
-          task: COLORS.text,
-          model: COLORS.muted,
-          gate: r && r.withSkill && r.withSkill.ok === 0 ? COLORS.disabled : COLORS.text,
-          subset: COLORS.text,
-          full: COLORS.text,
-          dSubset: deltaColor(dSubset),
-          dFull: deltaColor(dFull),
+          skill: r ? this.c.text : this.c.muted,
+          task: this.c.text,
+          model: this.c.muted,
+          gate: r && r.withSkill && r.withSkill.ok === 0 ? this.c.disabled : this.c.text,
+          subset: this.c.text,
+          full: this.c.text,
+          dSubset: deltaColor(dSubset, this.c),
+          dFull: deltaColor(dFull, this.c),
         },
       )
       for (const cell of cells) row.add(cell)
@@ -1443,10 +1601,10 @@ export class SkillquariumApp {
     this.benchSelectedKey = key
     if (previous) {
       const previousRow = this.benchRowByKey.get(previous)
-      if (previousRow) previousRow.backgroundColor = COLORS.panel
+      if (previousRow) previousRow.backgroundColor = this.c.panel
     }
     const row = this.benchRowByKey.get(key)
-    if (row) row.backgroundColor = COLORS.selected
+    if (row) row.backgroundColor = this.c.selected
     this.updateBenchDetail()
   }
 
@@ -1585,6 +1743,10 @@ export class SkillquariumApp {
     }
     if (key.name === "2") {
       this.showTab("bench")
+      return
+    }
+    if (key.name === "t" && !this.help.visible) {
+      this.switchTheme()
       return
     }
     if (this.help.visible) {

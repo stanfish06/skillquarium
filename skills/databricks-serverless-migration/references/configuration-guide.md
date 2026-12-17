@@ -187,15 +187,14 @@ Budget policies replace cluster policies for cost attribution and control on ser
 
 ### Creating Budget Policies
 
-Budget policies are configured by workspace admins via the Databricks UI or API:
+Budget policies are configured by admins via the Databricks UI or API:
 
 ```bash
-# List existing budget policies
-databricks budget-policies list
+# List existing budget policies (an account-level command: use an account profile)
+databricks account budget-policy list
 
-# Assign a budget policy to a job
-databricks jobs update <job-id> \
-  --json '{"budget_policy_id": "<policy-id>"}'
+# Assign a budget policy to a job (replace 12345 with the job ID)
+databricks jobs update --json '{"job_id": 12345, "new_settings": {"budget_policy_id": "<policy-id>"}}'
 ```
 
 ### Using Budget Policies for Cost Attribution
@@ -276,9 +275,9 @@ Workload → What type?
 ### Setting Performance Mode
 
 ```bash
-# Via Databricks CLI for a job:
-databricks jobs update <job-id> \
-  --json '{"tasks": [{"task_key": "etl", "environment_key": "default", "compute": {"serverless": {"performance_mode": "STANDARD"}}}]}'
+# Via Databricks CLI for a job (replace 12345 with the job ID):
+databricks jobs update \
+  --json '{"job_id": 12345, "new_settings": {"performance_target": "STANDARD"}}'
 ```
 
 In the Databricks UI:

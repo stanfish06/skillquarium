@@ -2667,10 +2667,6 @@
       "claude_enabled": false,
       "codex_enabled": false
     },
-    "eval-engineering": {
-      "claude_enabled": false,
-      "codex_enabled": false
-    },
     "eval-performance": {
       "claude_enabled": true,
       "codex_enabled": true
@@ -4067,7 +4063,15 @@
       "claude_enabled": false,
       "codex_enabled": false
     },
+    "langchain-eval-engineering": {
+      "claude_enabled": false,
+      "codex_enabled": false
+    },
     "langchain-fundamentals": {
+      "claude_enabled": false,
+      "codex_enabled": false
+    },
+    "langchain-managed-deep-agents": {
       "claude_enabled": false,
       "codex_enabled": false
     },
@@ -4376,10 +4380,6 @@
       "codex_enabled": true
     },
     "mammalogist": {
-      "claude_enabled": false,
-      "codex_enabled": false
-    },
-    "managed-deep-agents": {
       "claude_enabled": false,
       "codex_enabled": false
     },

@@ -33,18 +33,25 @@ decision, and rule metadata columns.
 
 ## 2. Confirm deny-over-allow precedence
 
+Create the sandbox used for the scoped checks, then put the allow and deny
+in different scopes: the local CLI refuses an opposite rule for the same
+resource in the same scope.
+
 ```bash
+sbx --app-name "${APP:?}" run --name policy-check -d shell "$WORK"
 sbx --app-name "${APP:?}" policy allow network example.com
-sbx --app-name "${APP:?}" policy deny network example.com
+sbx --app-name "${APP:?}" policy deny network --sandbox policy-check example.com
+sbx --app-name "${APP:?}" policy check network --sandbox policy-check example.com --verbose
 sbx --app-name "${APP:?}" policy check network example.com --verbose
 ```
-Pass: `check network` reports the request would be **denied** — the deny rule
-wins even though an allow rule for the same host also exists.
+Pass: the sandbox-context check reports **denied** because the sandbox-scoped
+deny narrows the global allow, while the global check (no `--sandbox`) still
+reports **allowed**. An allow and deny for the same resource in the same
+scope would be refused, so do not test precedence that way.
 
 ## 3. Confirm a per-sandbox deny only narrows, never widens
 
 ```bash
-sbx --app-name "${APP:?}" run --name policy-check -d shell "$WORK"
 sbx --app-name "${APP:?}" policy allow network internal.example.com               # globally allowed
 sbx --app-name "${APP:?}" policy check network internal.example.com                # confirm: allowed globally
 sbx --app-name "${APP:?}" policy deny network --sandbox policy-check internal.example.com
@@ -117,9 +124,10 @@ sbx --app-name "${APP:?}" policy ls --wide
 Pass: only the targeted rule is gone; every other rule and every other
 running sandbox under this isolated app is untouched. Contrast with
 `sbx policy reset`, which this runbook never runs against a shared/default
-daemon because it deletes the whole policy store and stops every running
-sandbox — reserve it for genuinely rebuilding the store from scratch, on an
-isolated app you are prepared to lose state on.
+daemon because it deletes the whole policy store and restarts the daemon
+immediately, stopping every running sandbox — reserve it for genuinely
+rebuilding the store from scratch, on an isolated app you are prepared to
+lose state on.
 
 ## 7. Clean up (consented removal of this runbook's own isolated app and sandbox)
 

@@ -4,31 +4,31 @@
   "skills": 2288,
   "expert_profiles": 503,
   "nodes": 2361,
-  "edges": 17158,
+  "edges": 17186,
   "generic_names_blocked": 32,
-  "tier1_edges": 5113,
-  "tier2_edges": 806,
-  "alias_edges": 4777,
+  "tier1_edges": 5093,
+  "tier2_edges": 805,
+  "alias_edges": 4801,
   "discipline_edges": 599,
-  "ambiguous_aliases": 36,
-  "artifact_edges": 546,
+  "ambiguous_aliases": 38,
+  "artifact_edges": 548,
   "asserted_edges": 0,
   "recipes": 7,
   "observations": 0,
-  "mean_skill_degree": 5.95,
+  "mean_skill_degree": 5.96,
   "median_skill_degree": 4,
-  "orphan_count": 125,
-  "orphan_rate": 0.0546,
+  "orphan_count": 121,
+  "orphan_rate": 0.0529,
   "by_provenance": {
-   "EXTRACTED": 16372,
+   "EXTRACTED": 16400,
    "ASSERTED": 668,
    "INFERRED": 118
   },
   "by_relation": {
    "in_domain": 2288,
-   "references": 13538,
+   "references": 13564,
    "in_discipline": 599,
-   "touches": 546,
+   "touches": 548,
    "has_step": 69,
    "co_occurs_with": 96,
    "chains_to": 22
@@ -45,7 +45,7 @@
    "id": "academic-paper",
    "type": "Skill",
    "label": "academic-paper",
-   "description": "12-agent academic paper writing pipeline. 11 modes (full/plan/outline/revision/revision-coach/abstract/lit-review/format-convert/citation-check/disclosure/rebuttal-audit). 6 paper types, 5 citation formats, bilingual abstracts, LaTeX/DOCX-via-Pandoc/PDF output. Style Calibration + Writing Quality Check + Anti-Patterns with IRON RULE markers. Triggers: write paper, academic paper, guide my paper, parse reviews, I got reviewer comments, revision roadmap, should we push back, conference rebuttal, grant panel response, audit my rebuttal, check my response draft, AI disclosure, check citations, citation check, check my references, verify references, look over the refs, 寫論文, 學術論文, 引導我寫論文, 審查意見, 我收到審查意見, 修訂路線圖, 評估回覆, 檢查引用, 引用檢查, 檢查參考文獻, 核對文獻, 논문 작성, 초록 작성, 논문 수정, 논문 계획을 도와줘, 심사 의견을 받았어, 심사 의견 반영, 답변서 점검, AI 사용 고지, 인용 확인, 인용 형식 검사, enmendar mi artículo, redactar artículo, guía mi artículo, analizar reseñas, auditar mi respuesta, verificar borrador de respuesta, verificar citas, divulgación de IA.",
+   "description": "12-agent academic writing pipeline. 11 modes (full/plan/outline/revision/revision-coach/abstract/lit-review/format-convert/citation-check/disclosure/rebuttal-audit). 6 paper types, 5 citation formats, bilingual abstracts, LaTeX/DOCX-via-Pandoc/PDF output. Style Calibration + Writing Quality Check + Anti-Patterns with IRON RULE markers. Triggers: write paper, academic paper, edit part of my paper, guide my paper, parse reviews, I got reviewer comments, revision roadmap, should we push back, conference rebuttal, grant panel response, audit my rebuttal, check my response draft, AI disclosure, check citations, citation check, check my references, verify references, look over the refs, 寫論文, 學術論文, 引導我寫論文, 審查意見, 我收到審查意見, 修訂路線圖, 評估回覆, 檢查引用, 引用檢查, 檢查參考文獻, 核對文獻, 논문 작성, 초록 작성, 논문 수정, 논문 계획을 도와줘, 심사 의견을 받았어, 심사 의견 반영, 답변서 점검, AI 사용 고지, 인용 확인, 인용 형식 검사, enmendar mi artículo, redactar artículo, guía mi artículo, analizar reseñas, auditar mi respuesta, verificar borrador de respuesta, verificar citas, divulgación de IA.",
    "source": "skills/academic-paper/SKILL.md",
    "aliases": [
     "academic paper"
@@ -3612,7 +3612,7 @@
    "id": "building-pydantic-ai-agents",
    "type": "Skill",
    "label": "building-pydantic-ai-agents",
-   "description": "Build AI agents with Pydantic AI — tools, capabilities (including on-demand loading), structured output, streaming, testing, and multi-agent patterns. Use when the user mentions Pydantic AI, imports pydantic_ai, or asks to build an AI agent, add tools/capabilities, defer capability loading, stream output, define agents from YAML, or test agent behavior.",
+   "description": "Build AI agents with Pydantic AI — tools, capabilities (including on-demand loading), workspaces, structured output, streaming, testing, and multi-agent patterns. Use when the user mentions Pydantic AI, imports pydantic_ai, or asks to build an AI agent, add tools/capabilities, attach a workspace, defer capability loading, stream output, define agents from YAML, or test agent behavior.",
    "source": "skills/building-pydantic-ai-agents/SKILL.md",
    "aliases": [
     "building pydantic ai agents"
@@ -4282,7 +4282,7 @@
    "id": "cellxgene-census",
    "type": "Skill",
    "label": "cellxgene-census",
-   "description": "Query the CZ CELLxGENE Census programmatically for versioned public single-cell and spatial transcriptomics data. Use when you need population-scale cell metadata, gene expression slices, Census summary counts, source H5AD URIs/downloads, embeddings, spatial Census data, or reference atlas comparisons across organisms, tissues, diseases, assays, and cell types. For analyzing your own local single-cell data use scanpy, anndata, or scvi-tools.",
+   "description": "Queries the CZ CELLxGENE Census programmatically for versioned public single-cell and spatial transcriptomics data. Use when you need population-scale cell metadata, gene expression slices, Census summary counts, source H5AD URIs/downloads, embeddings, spatial Census data, or reference atlas comparisons across organisms, tissues, diseases, assays, and cell types. For analyzing your own local single-cell data use scanpy, anndata, or scvi-tools.",
    "source": "skills/cellxgene-census/SKILL.md",
    "aliases": [
     "cellxgene",
@@ -7364,7 +7364,7 @@
    "id": "databricks-jobs",
    "type": "Skill",
    "label": "databricks-jobs",
-   "description": "Develop and deploy Lakeflow Jobs on Databricks via DABs, Python SDK, or the CLI. Use when creating jobs with AI Function tasks, notebooks, Python wheels, SQL, dbt, or pipelines. Invoke BEFORE starting implementation. For configurable compute, also use databricks-serverless.",
+   "description": "Create and update Lakeflow Jobs: tasks, triggers, schedules, parameters, notifications, retries, timeouts, compute, and run-as. Diagnose failed, incorrect, or slow runs and run history. Use for passing results between tasks and task-value size limits, trigger recommendations, Lakeflow integrations, approved remediation plans, and document-processing workflows with native AI Function tasks for parsing, classification, or extraction.",
    "source": "skills/databricks-jobs/SKILL.md",
    "aliases": [
     "databricks jobs"
@@ -8182,7 +8182,6 @@
    "aliases": [
     "devcontainer setup",
     "node",
-    "python",
     "rust"
    ],
    "uses": 0,
@@ -9613,7 +9612,7 @@
    "id": "elasticsearch-esql",
    "type": "Skill",
    "label": "elasticsearch-esql",
-   "description": "> Execute ES|QL (Elasticsearch Query Language) queries, use when the user wants to query Elasticsearch data, analyze logs, aggregate metrics, explore data, or create charts and dashboards from ES|QL results.",
+   "description": "> Write and run ES|QL (Elasticsearch Query Language) queries: discover the schema, choose commands the cluster version supports, and execute them through the elastic CLI. Use when the user wants to query, search, or analyze Elasticsearch data, aggregate logs or metrics (including TS and PROMQL on time series data streams), translate Query DSL to ES|QL, or build ES|QL for Kibana charts and dashboards.",
    "source": "skills/elasticsearch-esql/SKILL.md",
    "aliases": [
     "elasticsearch esql"
@@ -10510,7 +10509,7 @@
    "id": "esm",
    "type": "Skill",
    "label": "esm",
-   "description": "Use when working directly with the `esm` Python SDK, ESM3 or ESMC model IDs, Forge/Biohub inference clients, or ESMFold2 folding workflows.",
+   "description": "Uses the Biohub esm Python SDK for ESM3 protein generation, ESMC embeddings, and ESMFold2 all-atom folding. Applies to local model inference and Biohub hosted clients, including former Forge workflows; distinguishes the separate legacy fair-esm distribution.",
    "source": "skills/esm/SKILL.md",
    "aliases": [
     "esm3",
@@ -10556,21 +10555,6 @@
    "source": "skills/eva-skill/SKILL.md",
    "aliases": [
     "eva skill"
-   ],
-   "uses": 0,
-   "successes": 0,
-   "success_rate": null,
-   "last_used": null,
-   "deprecated": false
-  },
-  {
-   "id": "eval-engineering",
-   "type": "Skill",
-   "label": "eval-engineering",
-   "description": "Inspect an agent repository and optional traces, interview the user, write reviewed Task Specs, build and audit Harbor tasks, and bootstrap reusable project World Knowledge Skills. Use for agent evals, benchmark design, Task generation, controlled Environments, synthetic data, Verifiers, Harbor runs, calibration, or continuous benchmark maintenance.",
-   "source": "skills/eval-engineering/SKILL.md",
-   "aliases": [
-    "eval engineering"
    ],
    "uses": 0,
    "successes": 0,
@@ -10747,7 +10731,7 @@
    "id": "exp-test-maintainability",
    "type": "Skill",
    "label": "exp-test-maintainability",
-   "description": "Detects duplicate boilerplate, copy-paste tests, and structural maintainability issues across .NET test suites. Use when the user asks to reduce repetition, consolidate similar test methods, convert copy-paste tests to data-driven parameterized tests, suggest a better test structure, or identify refactoring opportunities. Identifies repeated construction, assertion patterns, copy-paste methods convertible to DataRow/Theory/TestCase, redundant setup/teardown, and shared infrastructure. Produces an analysis report with concrete before/after suggestions. Works with MSTest, xUnit, NUnit, and TUnit. DO NOT USE FOR: writing new tests (use writing-mstest-tests), reviewing test quality or anti-patterns (use test-anti-patterns), or deep mock auditing (use exp-mock-usage-analysis).",
+   "description": "Detects duplicate boilerplate, copy-paste tests, and structural maintainability issues across .NET test suites. Use when the user asks to reduce repetition, consolidate similar test methods, convert copy-paste tests to data-driven parameterized tests, suggest a better test structure, or identify refactoring opportunities. Identifies repeated construction, assertion patterns, copy-paste methods convertible to DataRow/Theory/TestCase, redundant setup/teardown, and shared infrastructure. Produces an analysis report with concrete before/after suggestions. Works with MSTest, xUnit, NUnit, and TUnit. DO NOT USE FOR: writing new tests (use test-authoring), reviewing test quality or anti-patterns (use test-review), or deep mock auditing (use exp-mock-usage-analysis).",
    "source": "skills/exp-test-maintainability/SKILL.md",
    "aliases": [
     "exp test maintainability"
@@ -10857,8 +10841,7 @@
    "aliases": [
     "expo module",
     "kotlin",
-    "swift",
-    "typescript"
+    "swift"
    ],
    "uses": 0,
    "successes": 0,
@@ -11273,7 +11256,7 @@
    "id": "find-skills",
    "type": "Skill",
    "label": "find-skills",
-   "description": "Helps users discover and install agent skills when they ask questions like \\\"how do I do X\\\", \\\"find a skill for X\\\", \\\"is there a skill that can...\\\", or express interest in extending capabilities. Use when the user is looking for functionality that might exist as an installable skill.",
+   "description": "Helps users discover and install agent skills. Use when the user asks to find or install a skill, or asks whether one exists for a task. Skip ordinary how-to questions that need no new capability.",
    "source": "skills/find-skills/SKILL.md",
    "aliases": [
     "find skills"
@@ -15007,7 +14990,7 @@
    "id": "infographics",
    "type": "Skill",
    "label": "infographics",
-   "description": "Create professional infographics using Nano Banana Pro AI with smart iterative refinement. Uses Gemini 3 Pro for quality review. Integrates research-lookup and web search for accurate data. Supports 10 infographic types, 8 industry styles, and colorblind-safe palettes.",
+   "description": "Creates and reviews infographics with Nano Banana 2 via OpenRouter. Use for statistical summaries, timelines, comparisons, processes, and visual explanations with supplied data or optional Sonar research. Supports ten layouts, eight style presets, reference images, and accessible palette starting points.",
    "source": "skills/infographics/SKILL.md",
    "aliases": [],
    "uses": 0,
@@ -15833,7 +15816,7 @@
    "id": "lamindb",
    "type": "Skill",
    "label": "lamindb",
-   "description": "Use when working with LaminDB, the open-source lineage-native lakehouse for biological datasets and models. Covers setup, artifact registration, query/search, lineage tracking, validation, ontology-backed annotation with Bionty, collections, branches, storage, and workflow integrations.",
+   "description": "Manages biological datasets and models with LaminDB, including artifact registration, lineage tracking, schema validation, Bionty ontology annotation, query/search, collections, branches, storage, and workflow integrations. Use for reproducible biological data curation or a LaminDB lakehouse.",
    "source": "skills/lamindb/SKILL.md",
    "aliases": [],
    "uses": 0,
@@ -15888,6 +15871,21 @@
    "deprecated": false
   },
   {
+   "id": "langchain-eval-engineering",
+   "type": "Skill",
+   "label": "langchain-eval-engineering",
+   "description": "Inspect an agent repository and optional traces, interview the user, write reviewed Task Specs, build and audit Harbor tasks, and bootstrap reusable project World Knowledge Skills. Use for agent evals, benchmark design, Task generation, controlled Environments, synthetic data, Verifiers, Harbor runs, calibration, or continuous benchmark maintenance.",
+   "source": "skills/langchain-eval-engineering/SKILL.md",
+   "aliases": [
+    "langchain eval engineering"
+   ],
+   "uses": 0,
+   "successes": 0,
+   "success_rate": null,
+   "last_used": null,
+   "deprecated": false
+  },
+  {
    "id": "langchain-fundamentals",
    "type": "Skill",
    "label": "langchain-fundamentals",
@@ -15895,6 +15893,21 @@
    "source": "skills/langchain-fundamentals/SKILL.md",
    "aliases": [
     "langchain fundamentals"
+   ],
+   "uses": 0,
+   "successes": 0,
+   "success_rate": null,
+   "last_used": null,
+   "deprecated": false
+  },
+  {
+   "id": "langchain-managed-deep-agents",
+   "type": "Skill",
+   "label": "langchain-managed-deep-agents",
+   "description": "Use when building, configuring, testing, migrating to, or deploying a LangSmith Managed Agent (called Managed Deep Agents in earlier docs) with the mda CLI (Python or TypeScript), or working from a LangSmith Studio export.",
+   "source": "skills/langchain-managed-deep-agents/SKILL.md",
+   "aliases": [
+    "langchain managed deep agents"
    ],
    "uses": 0,
    "successes": 0,
@@ -16082,7 +16095,7 @@
    "id": "langsmith-online-eval-engineering",
    "type": "Skill",
    "label": "langsmith-online-eval-engineering",
-   "description": "Iteratively inspect traces, interview the user, and create LangSmith online evaluators one at a time. Use specifically for creating online evaluators for use within LangSmith -- use \"eval-engineering\" for Harbor-style online evaluations.",
+   "description": "Iteratively inspect traces, interview the user, and create LangSmith online evaluators one at a time. Use specifically for creating online evaluators for use within LangSmith -- use \"langchain-eval-engineering\" for Harbor-style online evaluations.",
    "source": "skills/langsmith-online-eval-engineering/SKILL.md",
    "aliases": [
     "langsmith online eval engineering"
@@ -16232,7 +16245,7 @@
    "id": "lean-orchestrator",
    "type": "Skill",
    "label": "lean-orchestrator",
-   "description": "Coordinate a large multi-agent Lean 4 formalization around exact author-approved declarations, source-level dependency graphs, independent statement audits, bounded proof tasks, and safe landings. Use when planning or running parallel Lean work, reviewing proof status, landing integrated results, keeping concurrent builds from overloading the machine, or repairing a campaign affected by statement drift or hypothesis smuggling.",
+   "description": "Coordinate a large multi-agent Lean 4 formalization around exact author-approved declarations, source-level dependency graphs, independent statement audits, bounded proof tasks, and safe landings. Use when planning or running parallel Lean work, reviewing proof status, landing integrated results through a build-and-landing pipeline, keeping concurrent builds from overloading the machine, or repairing a campaign affected by statement drift or hypothesis smuggling.",
    "source": "skills/lean-orchestrator/SKILL.md",
    "aliases": [
     "lean orchestrator"
@@ -16694,7 +16707,7 @@
    "id": "logfire-ui",
    "type": "Skill",
    "label": "logfire-ui",
-   "description": "Open or return Logfire project pages, live views, trace links, and Explore pages in the Codex browser without querying telemetry first. Use this skill when the user asks to \"open in Logfire\", \"show in the live view\", \"open Explore\", \"open the UI\", \"show in Codex\", \"use the browser\", \"give me a link\", or asks for a Logfire GUI/browser/live-view presentation of a project, time range, service, span, trace, log, or filter. If \"show\" or \"view\" wording is ambiguous, ask whether the user wants a UI view or query analysis.",
+   "description": "Open or return Logfire project pages, live views, trace links, and Explore pages without querying telemetry first. Use this skill when the user asks to \"open in Logfire\", \"show in the live view\", \"open Explore\", \"open the UI\", \"show in Codex\", \"use the browser\", \"give me a link\", or asks for a Logfire GUI/browser/live-view presentation of a project, time range, service, span, trace, log, or filter. If \"show\" or \"view\" wording is ambiguous, ask whether the user wants a UI view or query analysis.",
    "source": "skills/logfire-ui/SKILL.md",
    "aliases": [
     "logfire ui"
@@ -17098,21 +17111,6 @@
    "description": "> Expert-thinking profile for Mammalogist (field / observational / museum systematics / telemetry): Reasons from mammalian life history and detectability-limited sampling through ASM MDD taxonomy, Sherman/camera-trap/SCR survey design, occupancy and SECR models, bat acoustic validation, and museum voucher discipline while treating trap heterogeneity, camera autocorrelation, closure violation, and WNS decontamination...",
    "source": "skills/mammalogist/SKILL.md",
    "aliases": [],
-   "uses": 0,
-   "successes": 0,
-   "success_rate": null,
-   "last_used": null,
-   "deprecated": false
-  },
-  {
-   "id": "managed-deep-agents",
-   "type": "Skill",
-   "label": "managed-deep-agents",
-   "description": "Use when building, testing, or deploying Managed Deep Agents in LangSmith. Walks a user through their first agent end to end — interviewing them about what they want to build, mapping it onto what MDA can actually do, then scaffolding and deploying it with the mda CLI. Routes to the official docs page for each capability: instructions, skills, tools, MCP, connections, middleware, sandboxes, browser use, memory, identity, subagents, schedules, channels, runtime, Context Hub, deploy, and evals.",
-   "source": "skills/managed-deep-agents/SKILL.md",
-   "aliases": [
-    "managed deep agents"
-   ],
    "uses": 0,
    "successes": 0,
    "success_rate": null,
@@ -18143,9 +18141,14 @@
    "id": "medchem",
    "type": "Skill",
    "label": "medchem",
-   "description": "Medicinal chemistry filters for compound triage. Apply drug-likeness rules (Lipinski, Veber, CNS), structural alert catalogs (PAINS, NIBR, ChEMBL), complexity metrics, and the medchem query language for library filtering.",
+   "description": "Applies medicinal chemistry filters for compound triage, using drug-likeness rules (Lipinski, Veber, CNS), structural alert catalogs (PAINS, NIBR, ChEMBL), complexity metrics, and the medchem query language for library filtering.",
    "source": "skills/medchem/SKILL.md",
-   "aliases": [],
+   "aliases": [
+    "lipinski",
+    "nibr",
+    "pains",
+    "veber"
+   ],
    "uses": 0,
    "successes": 0,
    "success_rate": null,
@@ -18596,7 +18599,7 @@
    "id": "migrate-dotnet10-to-dotnet11",
    "type": "Skill",
    "label": "migrate-dotnet10-to-dotnet11",
-   "description": "> Migrate a .NET 10 project or solution to .NET 11 and resolve all breaking changes. This is a MIGRATION skill — use it when upgrading from .NET 10 to .NET 11, NOT for writing new programs. USE FOR: upgrading TargetFramework from net10.0 to net11.0, fixing build errors after updating the .NET 11 SDK, resolving source-breaking and behavioral changes in .NET 11 runtime, C# 15 compiler, and EF Core 11, adapting to updated minimum hardware requirements (x86-64-v2, Arm64 LSE), and updating CI/CD pipelines and Dockerfiles for .NET 11. DO NOT USE FOR: .NET Framework migrations, upgrading from .NET 9 or earlier, greenfield .NET 11 projects, or cosmetic modernization unrelated to the upgrade. NOTE: .NET 11 is in preview. Covers breaking changes through Preview 3.",
+   "description": "> Migrate a .NET 10 project or solution to .NET 11 and resolve all breaking changes. USE FOR: upgrading TargetFramework from net10.0 to net11.0, fixing build errors and new warnings after updating to the .NET 11 SDK (EditContext.Validate obsolete, BL0011-BL0016, NU1510, SYSLIB0063-SYSLIB0066, NETSDK1242), resolving source and behavioral changes in .NET 11 / C# 15 / ASP.NET Core 11 / EF Core 11, such as double-to-decimal conversion and Math.Round results, automatic CSRF protection on form posts, Cosmos sync calls that throw, and the x86-64-v2 minimum hardware requirement, and updating CI/CD pipelines and Dockerfiles for .NET 11. DO NOT USE FOR: .NET Framework migrations, upgrading from .NET 9 or earlier (use migrate-dotnet9-to-dotnet10 first), greenfield .NET 11 projects, or cosmetic modernization unrelated to the upgrade.",
    "source": "skills/migrate-dotnet10-to-dotnet11/SKILL.md",
    "aliases": [
     "migrate dotnet10 to dotnet11"
@@ -18731,7 +18734,7 @@
    "id": "migrate-vstest-to-mtp",
    "type": "Skill",
    "label": "migrate-vstest-to-mtp",
-   "description": "> Use this skill before answering, planning, or editing whenever .NET tests or CI are switching from VSTest to Microsoft.Testing.Platform (MTP), or an MTP migration behaves differently. Triggers include \"switch from VSTest\"; MSTest/NUnit/xUnit MTP enablement; OutputType=Exe only for test projects in Directory.Build.props; EnableMSTestRunner, EnableNUnitRunner, UseMicrosoftTestingPlatformRunner, or YTest.MTP.XUnit2; .NET 10 global.json test.runner and TestingPlatformDotnetTestSupport; translating VSTest filters, logger, coverage, blame, or dump arguments; replacing VSTest@3; and exit code 8 or zero tests. Also use for xUnit v3 MTP filters during a v2-to-v3 upgrade. Do not use for framework conversion, TFM, UWP, or WinUI.",
+   "description": "> Use this skill before answering, planning, or editing whenever .NET tests or CI are switching from VSTest to Microsoft.Testing.Platform (MTP), or an MTP migration behaves differently. Triggers include \"switch from VSTest\"; MSTest/NUnit/xUnit MTP enablement; OutputType=Exe only for test projects in Directory.Build.props; EnableMSTestRunner, EnableNUnitRunner, UseMicrosoftTestingPlatformRunner, or YTest.MTP.XUnit2; .NET 10 global.json test.runner and TestingPlatformDotnetTestSupport; translating VSTest filters, logger, coverage, blame, or dump arguments; replacing VSTest@3; and exit code 8 or zero tests. Also use for xUnit v3 MTP filters during a v2-to-v3 upgrade. Do not use for framework conversion, TFM, UWP, or WinUI, or for moving .runsettings content into testconfig.json (use migrate-runsettings-to-testconfig).",
    "source": "skills/migrate-vstest-to-mtp/SKILL.md",
    "aliases": [
     "migrate vstest to mtp"
@@ -19212,7 +19215,7 @@
    "id": "molfeat",
    "type": "Skill",
    "label": "molfeat",
-   "description": "Molecular featurization for ML (100+ featurizers). ECFP, MACCS, descriptors, pretrained models (ChemBERTa), convert SMILES to features, for QSAR and molecular ML.",
+   "description": "Featurizes small molecules with Molfeat for QSAR/QSPR, chemical similarity, virtual screening, and molecular ML. Covers ECFP/MACCS fingerprints, RDKit descriptors, pharmacophores, pretrained embeddings, configuration persistence, and molecule-to-label alignment.",
    "source": "skills/molfeat/SKILL.md",
    "aliases": [],
    "uses": 0,
@@ -19993,7 +19996,7 @@
    "id": "neo4j-agent-memory-skill",
    "type": "Skill",
    "label": "neo4j-agent-memory-skill",
-   "description": "Authoritative reference for the neo4j-agent-memory Python package — a graph-native memory system for AI agents built on Neo4j — and for the hosted service (NAMS) at memory.neo4jlabs.com. Use this skill whenever the user mentions neo4j-agent-memory, agent memory with Neo4j, context graphs, the POLE+O model, MemoryClient/MemorySettings, the memory MCP server, or any of the framework integrations (LangChain, PydanticAI, CrewAI, AWS Strands, Google ADK, Microsoft Agent Framework, OpenAI Agents, LlamaIndex). Also use when the user mentions the hosted service at memory.neo4jlabs.com, NAMS, the Neo4j Agent Memory Service, the `nams_` API key prefix, or the hosted MCP endpoint. Also use when writing documentation, blog posts, tutorials, PRDs, or code samples for the project, when comparing agent memory approaches, or when positioning graph-native memory against vector-only approaches — even if the user doesn't explicitly name the package. Does NOT handle GraphRAG pipelines — use neo4j-graphrag-skill.",
+   "description": "Build, upgrade, or document graph-native agent memory with neo4j-agent-memory Python 0.9.0 or Neo4j Agent Memory Service (NAMS) at memory.neo4jlabs.com. Use for MemoryClient, MemorySettings, Bolt vs NAMS, session distillation, hybrid context retrieval, POLE+O ontologies, reasoning traces, context graphs, the memory MCP server, and framework integrations such as LangChain and Pydantic AI. Does NOT handle GraphRAG pipelines — use neo4j-graphrag-skill.",
    "source": "skills/neo4j-agent-memory-skill/SKILL.md",
    "aliases": [
     "nams",
@@ -20039,7 +20042,7 @@
    "id": "neo4j-aura-provisioning-skill",
    "type": "Skill",
    "label": "neo4j-aura-provisioning-skill",
-   "description": "Provisions and manages Neo4j Aura instances via CLI (aura-cli v1.7+) or REST API. Use when creating, pausing, resuming, resizing, or deleting AuraDB Free/Professional/Business Critical/VDC instances; downloading credentials; scripting CI/CD pipelines; polling async status; or using the Terraform neo4j-labs/neo4jaura provider. Covers auth setup (client credentials OAuth2), credential lifecycle (download once — never recoverable), instance type selection, region codes, and Python provisioning scripts. Does NOT handle Cypher queries — use neo4j-cypher-skill. Does NOT cover Graph Data Science algorithms — use neo4j-gds-skill or neo4j-aura-graph-analytics-skill. Does NOT cover neo4j-admin/cypher-shell — use neo4j-cli-tools-skill.",
+   "description": "Connects to and manages Neo4j Aura with neo4j-cli. Use before importing Aura API credentials, selecting a project/workspace, creating AuraDB Free/Professional/Business Critical/VDC instances, verifying database access, or pausing, resuming, resizing and deleting instances. Covers file-based credential handoff, Free-tier configuration, approval boundaries, async status and CI/CD provisioning; links REST and Terraform alternatives. Does NOT author Cypher or import datasets — use neo4j-cypher-skill or neo4j-import-skill. Does NOT cover Graph Data Science — use neo4j-gds-skill or neo4j-aura-graph-analytics-skill. Does NOT cover neo4j-admin/cypher-shell — use neo4j-cli-tools-skill.",
    "source": "skills/neo4j-aura-provisioning-skill/SKILL.md",
    "aliases": [
     "neo4j aura provisioning skill"
@@ -20084,7 +20087,7 @@
    "id": "neo4j-document-import-skill",
    "type": "Skill",
    "label": "neo4j-document-import-skill",
-   "description": "Ingests unstructured and semi-structured documents into Neo4j as a knowledge graph. Use when chunking PDFs, HTML, plain text, or Markdown; extracting entities and relationships from text with an LLM (SimpleKGPipeline, neo4j-graphrag); loading JSON via apoc.load.json; building Document→Chunk→Entity graph structures; or connecting LangChain/LlamaIndex document loaders to Neo4j. Covers neo4j-graphrag SimpleKGPipeline, LLM Graph Builder web UI, entity resolution, chunking strategies, and graph schema design for RAG pipelines. Does NOT handle structured CSV/relational import — use neo4j-import-skill. Does NOT handle GraphRAG retrieval after ingestion — use neo4j-graphrag-skill. Does NOT handle vector index creation — use neo4j-vector-search-skill.",
+   "description": "Ingests unstructured and semi-structured documents into Neo4j as a knowledge graph. Use when chunking PDFs, HTML, plain text, or Markdown; extracting entities and relationships from text with an LLM (SimpleKGPipeline, neo4j-graphrag); loading JSON via apoc.load.json; building Document→Chunk→Entity graph structures; or connecting LangChain/LlamaIndex document loaders to Neo4j. Covers neo4j-graphrag SimpleKGPipeline, LLM Graph Builder web UI, entity resolution, chunking strategies, and graph schema design for RAG pipelines. Does NOT handle structured CSV/relational import — use neo4j-import-skill. Does NOT handle GraphRAG retrieval after ingestion — use neo4j-graphrag-skill. Does NOT handle vector index creation — use neo4j-vector-index-skill.",
    "source": "skills/neo4j-document-import-skill/SKILL.md",
    "aliases": [
     "neo4j document import skill"
@@ -20238,7 +20241,7 @@
    "id": "neo4j-graphrag-skill",
    "type": "Skill",
    "label": "neo4j-graphrag-skill",
-   "description": "Build GraphRAG retrieval pipelines on Neo4j using the neo4j-graphrag Python package (v1.16.0+). Covers retriever selection (VectorRetriever, HybridRetriever, VectorCypherRetriever, HybridCypherRetriever, Text2CypherRetriever, ToolsRetriever), external vector DB retrievers (Weaviate, Pinecone, Qdrant), retrieval_query Cypher fragments, query_params, filters, GraphRAG pipeline wiring (GraphRAG + LLM + prompt), all LLM providers (OpenAI, Anthropic, VertexAI, Bedrock, Cohere, Mistral, Ollama), embedder setup, index creation, token usage tracking, Cypher 25 SEARCH clause, and LangChain/LlamaIndex integration. Does NOT handle KG construction — use neo4j-document-import-skill. Does NOT handle plain vector search — use neo4j-vector-index-skill. Does NOT handle GDS analytics — use neo4j-gds-skill. Does NOT handle agent memory — use neo4j-agent-memory-skill.",
+   "description": "Build GraphRAG retrieval pipelines on Neo4j using the neo4j-graphrag Python package (v1.22.0+). Covers retriever selection (VectorRetriever, HybridRetriever, VectorCypherRetriever, HybridCypherRetriever, Text2CypherRetriever, ToolsRetriever), external vector DB retrievers (Weaviate, Pinecone, Qdrant), retrieval_query Cypher fragments, query_params, filters, GraphRAG pipeline wiring (GraphRAG + LLM + prompt), all LLM providers (OpenAI, Anthropic, Gemini/VertexAI, Bedrock, Cohere, Mistral, Ollama), embedder setup, index creation, token usage tracking, Cypher 25 SEARCH clause, and LangChain/LlamaIndex integration. Does NOT handle KG construction — use neo4j-document-import-skill. Does NOT handle plain vector search — use neo4j-vector-index-skill. Does NOT handle GDS analytics — use neo4j-gds-skill. Does NOT handle agent memory — use neo4j-agent-memory-skill.",
    "source": "skills/neo4j-graphrag-skill/SKILL.md",
    "aliases": [
     "neo4j graphrag skill"
@@ -20268,7 +20271,7 @@
    "id": "neo4j-kafka-skill",
    "type": "Skill",
    "label": "neo4j-kafka-skill",
-   "description": "Configure and operate the Neo4j Connector for Kafka (sink + source) and the native Neo4j CDC API. Covers Cypher/Pattern/CUD sink strategies, CDC-based and query-based source, exactly-once semantics, DLQ error handling, Confluent Cloud managed connector, schema registry (Avro/JSON), and native db.cdc.query cursor-loop patterns (Neo4j 5.13+ Enterprise/Aura BC/VDC). Use when streaming Kafka events into Neo4j, streaming Neo4j changes to Kafka, or querying Neo4j change events without Kafka. Does NOT handle Cypher query authoring — use neo4j-cypher-skill. Does NOT handle bulk CSV/file import — use neo4j-import-skill. Does NOT handle GDS algorithms — use neo4j-gds-skill.",
+   "description": "Configure and operate the Neo4j Connector for Kafka (sink + source) and the native Neo4j CDC API. Covers Cypher/Pattern/CUD sink strategies, CDC-based and query-based source, exactly-once semantics, DLQ error handling, Confluent Cloud managed connector, schema registry (Avro/JSON), and native db.cdc.query cursor-loop patterns (Neo4j 5.17+ Enterprise/Aura BC/VDC). Use when streaming Kafka events into Neo4j, streaming Neo4j changes to Kafka, or querying Neo4j change events without Kafka. Does NOT handle Cypher query authoring — use neo4j-cypher-skill. Does NOT handle bulk CSV/file import — use neo4j-import-skill. Does NOT handle GDS algorithms — use neo4j-gds-skill.",
    "source": "skills/neo4j-kafka-skill/SKILL.md",
    "aliases": [
     "neo4j kafka skill"
@@ -21729,7 +21732,7 @@
    "id": "officecli-financial-model",
    "type": "Skill",
    "label": "officecli-financial-model",
-   "description": "Use this skill when the user wants to build a financial model — 3-statement model, DCF valuation, LBO, SaaS unit economics, sensitivity / scenario analysis, debt schedule, or fundraising projections — in Excel. Trigger on: 'financial model', '3-statement model', 'P&L + BS + CF', 'DCF', 'WACC', 'NPV', 'terminal value', 'LBO', 'debt schedule', 'cash sweep', 'MOIC', 'IRR / XIRR', 'sensitivity table', 'scenario analysis', 'ARR model', 'unit economics', 'CAC / LTV', 'cap table forecast'. Output is a single formula-driven .xlsx. This skill is a scene layer on top of officecli-xlsx — it inherits every xlsx v2 rule (4-color code, visual floor, number formats, cache-drift, Known Issues, Delivery Gate minimum cycle). DO NOT invoke for a simple budget tracker, CSV dump, or operational KPI sheet — route those to officecli-xlsx base.",
+   "description": "Use this skill when the user wants to build a financial model — 3-statement model, DCF valuation, LBO, SaaS unit economics, sensitivity / scenario analysis, debt schedule, or fundraising projections — in Excel. Trigger on: 'financial model', '3-statement model', 'P&L + BS + CF', 'DCF', 'WACC', 'NPV', 'terminal value', 'LBO', 'debt schedule', 'cash sweep', 'MOIC', 'IRR / XIRR', 'sensitivity table', 'scenario analysis', 'ARR model', 'unit economics', 'CAC / LTV', 'cap table forecast'. Output is a single formula-driven .xlsx. This skill is a scene layer on top of officecli-xlsx — it inherits every officecli-xlsx rule (4-color code, visual floor, number formats, Known Issues, QA minimum cycle). DO NOT invoke for a simple budget tracker, CSV dump, or operational KPI sheet — route those to officecli-xlsx base.",
    "source": "skills/officecli-financial-model/SKILL.md",
    "aliases": [
     "officecli financial model"
@@ -24061,7 +24064,7 @@
    "id": "prisma-compute",
    "type": "Skill",
    "label": "prisma-compute",
-   "description": "Deploy and operate apps on Prisma Compute with the Prisma 8 CLI. Use whenever the user mentions Prisma Compute, deploying or hosting a Prisma app, `prisma deploy`, `prisma dev module.ts`, Prisma Composer apps (`module.ts`, `compute()`, the `composer` section of `prisma.config.ts`), preview stages, deploy on push (`prisma git connect`, `prisma/cloud-deploy-action`), `prisma service` logs, versions, rollback, or custom domains, `project env`, `PRISMA_SERVICE_TOKEN`, regions, 504s, sleeping instances, or `waitUntil`; also when a project still uses the removed `@prisma/cli app deploy`, `prisma.compute.ts`, `defineComputeConfig`, `compute:deploy`, or `build logs` surface.",
+   "description": "Deploy and operate apps on Prisma Compute with the Prisma 8 CLI. Use whenever the user mentions Prisma Compute, deploying or hosting an app on Prisma (\"deploy my app\", \"put it online\"), `prisma deploy`, the `service` section of `prisma.config.ts`, `prisma dev`, Prisma Composer apps (`module.ts`, `compute()`, the `composer` section of `prisma.config.ts`), preview environments, deploy on push (Prisma Builds, `prisma git connect`, `prisma/cloud-deploy-action`), `prisma build list`, `prisma service` logs, versions, rollback, or custom domains, `project env`, `PRISMA_SERVICE_TOKEN`, regions, 504s, sleeping instances, or `waitUntil`; also when a project still uses the removed `@prisma/cli app deploy`, `prisma.compute.ts`, `defineComputeConfig`, or `compute:deploy` surface, or the old `prisma deploy module.ts --stage` form.",
    "source": "skills/prisma-compute/SKILL.md",
    "aliases": [
     "prisma compute"
@@ -27503,7 +27506,7 @@
    "id": "scholar-evaluation",
    "type": "Skill",
    "label": "scholar-evaluation",
-   "description": "Systematically evaluate scholarly work using the ScholarEval framework, providing structured assessment across research quality dimensions including problem formulation, methodology, analysis, and writing with quantitative scoring and actionable feedback.",
+   "description": "Provides qualitative-first, evidence-traceable developmental review of scholarly works and audit low-stakes research-assessment rubrics with optional local quality controls. Never use for ranking people or consequential decisions.",
    "source": "skills/scholar-evaluation/SKILL.md",
    "aliases": [
     "scholar evaluation"
@@ -27563,7 +27566,7 @@
    "id": "scientific-schematics",
    "type": "Skill",
    "label": "scientific-schematics",
-   "description": "Create publication-quality scientific diagrams using Nano Banana 2 AI with smart iterative refinement. Uses Gemini 3.1 Pro Preview for quality review. Only regenerates if quality is below threshold for your document type. Specialized in neural network architectures, system diagrams, flowcharts, biological pathways, and complex scientific visualizations.",
+   "description": "Generates scientific diagram drafts using Nano Banana 2 AI with smart iterative refinement. Uses Gemini 3.7 Flash for quality review. Refines when the review requests improvement, with at most two generations. Specialized in neural network architectures, system diagrams, flowcharts, biological pathways, and complex scientific visualizations.",
    "source": "skills/scientific-schematics/SKILL.md",
    "aliases": [
     "scientific schematics"
@@ -27578,7 +27581,7 @@
    "id": "scientific-slides",
    "type": "Skill",
    "label": "scientific-slides",
-   "description": "Build slide decks and presentations for research talks. Use this for making PowerPoint slides, conference presentations, seminar talks, research presentations, thesis defense slides, or any scientific talk. Provides slide structure, design templates, timing guidance, and visual validation. Works with PowerPoint and LaTeX Beamer.",
+   "description": "Builds slide decks and presentations for research talks. Used for making PowerPoint slides, conference presentations, seminar talks, research presentations, thesis defense slides, or any scientific talk. Provides slide structure, design templates, timing guidance, and visual validation. Works with PowerPoint and LaTeX Beamer.",
    "source": "skills/scientific-slides/SKILL.md",
    "aliases": [
     "scientific slides"
@@ -34827,15 +34830,6 @@
   },
   {
    "src": "academic-paper",
-   "rel": "references",
-   "dst": "peer-review",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "peer-review named in academic-paper/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "academic-paper",
    "rel": "touches",
    "dst": "artifact:bibliography",
    "weight": 1,
@@ -36115,15 +36109,6 @@
   {
    "src": "agent-browser",
    "rel": "references",
-   "dst": "logfire-ui",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "agent-browser named in logfire-ui/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "agent-browser",
-   "rel": "references",
    "dst": "next-dev-loop",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -36484,6 +36469,15 @@
   {
    "src": "agents-sdk",
    "rel": "references",
+   "dst": "langchain-managed-deep-agents",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "agents-sdk named in langchain-managed-deep-agents/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "agents-sdk",
+   "rel": "references",
    "dst": "sandbox-sdk",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -36776,6 +36770,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "ai-sdk named in ai-gateway/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "ai-gateway",
+   "rel": "references",
+   "dst": "building-pydantic-ai-agents",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "ai-gateway named in building-pydantic-ai-agents/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -37456,6 +37459,15 @@
   {
    "src": "alerting-irm",
    "rel": "references",
+   "dst": "langchain-managed-deep-agents",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of alerting-irm appears in langchain-managed-deep-agents/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "alerting-irm",
+   "rel": "references",
    "dst": "llm-agent-security-redteam",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -37478,15 +37490,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "loki named in alerting-irm/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "alerting-irm",
-   "rel": "references",
-   "dst": "managed-deep-agents",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of alerting-irm appears in managed-deep-agents/SKILL.md",
    "status": "accepted"
   },
   {
@@ -37523,15 +37526,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "curated alias of alerting-irm appears in netlify-forms/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "alerting-irm",
-   "rel": "references",
-   "dst": "nextjs",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of alerting-irm appears in nextjs/SKILL.md",
    "status": "accepted"
   },
   {
@@ -38752,6 +38746,15 @@
   {
    "src": "android-performance",
    "rel": "references",
+   "dst": "expo-module",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in android-performance/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "android-performance",
+   "rel": "references",
    "dst": "protobuf",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -38765,6 +38768,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "android-tombstone-symbolication",
+   "rel": "references",
+   "dst": "expo-module",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in android-tombstone-symbolication/SKILL.md",
    "status": "accepted"
   },
   {
@@ -39787,6 +39799,15 @@
   {
    "src": "apollo-ios",
    "rel": "references",
+   "dst": "expo-module",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in apollo-ios/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "apollo-ios",
+   "rel": "references",
    "dst": "graphql-operations",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -39818,6 +39839,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "apollo-kotlin",
+   "rel": "references",
+   "dst": "expo-module",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in apollo-kotlin/SKILL.md",
    "status": "accepted"
   },
   {
@@ -40169,6 +40199,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "apple-crash-symbolication",
+   "rel": "references",
+   "dst": "expo-module",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in apple-crash-symbolication/SKILL.md",
    "status": "accepted"
   },
   {
@@ -41420,6 +41459,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "curated alias of cognitive-scientist appears in astronomer/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "astronomer",
+   "rel": "references",
+   "dst": "expo-module",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in astronomer/SKILL.md",
    "status": "accepted"
   },
   {
@@ -42797,6 +42845,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "auth referenced in code/link context in migrating-dbt-core-to-fusion/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "auth",
+   "rel": "references",
+   "dst": "neo4j-aura-graph-analytics-skill",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "auth referenced in code/link context in neo4j-aura-graph-analytics-skill/SKILL.md",
    "status": "accepted"
   },
   {
@@ -48706,19 +48763,10 @@
   {
    "src": "browser-use",
    "rel": "references",
-   "dst": "logfire-ui",
+   "dst": "langchain-managed-deep-agents",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "browser-use named in logfire-ui/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "browser-use",
-   "rel": "references",
-   "dst": "managed-deep-agents",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "browser-use named in managed-deep-agents/SKILL.md body",
+   "justification": "browser-use named in langchain-managed-deep-agents/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -49169,6 +49217,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "build-run-debug named in docker/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "build-run-debug",
+   "rel": "references",
+   "dst": "expo-module",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in build-run-debug/SKILL.md",
    "status": "accepted"
   },
   {
@@ -49822,6 +49879,15 @@
   {
    "src": "building-pydantic-ai-agents",
    "rel": "references",
+   "dst": "ai-gateway",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "ai-gateway named in building-pydantic-ai-agents/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "building-pydantic-ai-agents",
+   "rel": "references",
    "dst": "crewai",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -49835,6 +49901,24 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "building-pydantic-ai-agents named in langgraph/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "building-pydantic-ai-agents",
+   "rel": "references",
+   "dst": "logfire-instrumentation",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "logfire-instrumentation named in building-pydantic-ai-agents/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "building-pydantic-ai-agents",
+   "rel": "references",
+   "dst": "opentelemetry",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "opentelemetry named in building-pydantic-ai-agents/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -50222,6 +50306,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "jest named in bun/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "bun",
+   "rel": "references",
+   "dst": "langfuse",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "bun named in langfuse/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -51055,6 +51148,15 @@
   {
    "src": "catalyst-by-zoho",
    "rel": "references",
+   "dst": "expo-module",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in catalyst-by-zoho/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "catalyst-by-zoho",
+   "rel": "references",
    "dst": "supabase",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -51401,15 +51503,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "curated alias of caveman appears in m14-mental-model/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "caveman",
-   "rel": "references",
-   "dst": "managed-deep-agents",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of caveman appears in managed-deep-agents/SKILL.md",
    "status": "accepted"
   },
   {
@@ -52351,28 +52444,10 @@
   {
    "src": "cellxgene-census",
    "rel": "references",
-   "dst": "filter-syntax",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "filter-syntax named in cellxgene-census/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "cellxgene-census",
-   "rel": "references",
    "dst": "gget",
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "curated alias of cellxgene-census appears in gget/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "cellxgene-census",
-   "rel": "references",
-   "dst": "lamindb",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of cellxgene-census appears in lamindb/SKILL.md",
    "status": "accepted"
   },
   {
@@ -52422,29 +52497,11 @@
   },
   {
    "src": "cellxgene-census",
-   "rel": "references",
-   "dst": "spatialdata-squidpy",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of spatialdata-squidpy appears in cellxgene-census/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "cellxgene-census",
    "rel": "touches",
    "dst": "artifact:h5ad",
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "AnnData / .h5ad named in cellxgene-census/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "cellxgene-census",
-   "rel": "touches",
-   "dst": "artifact:sumstats",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "GWAS summary statistics named in cellxgene-census/SKILL.md",
    "status": "accepted"
   },
   {
@@ -53017,6 +53074,15 @@
   {
    "src": "chemical-biologist",
    "rel": "references",
+   "dst": "medchem",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of medchem appears in chemical-biologist/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "chemical-biologist",
+   "rel": "references",
    "dst": "proteomics",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -53219,6 +53285,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "curated alias of diffdock appears in cheminformatician/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "cheminformatician",
+   "rel": "references",
+   "dst": "medchem",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of medchem appears in cheminformatician/SKILL.md",
    "status": "accepted"
   },
   {
@@ -53930,6 +54005,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "chunk named in llamaindex-development/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "chunk",
+   "rel": "references",
+   "dst": "molfeat",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "chunk named in molfeat/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -56869,15 +56953,6 @@
   {
    "src": "cloudflare",
    "rel": "references",
-   "dst": "lamindb",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "cloudflare named in lamindb/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "cloudflare",
-   "rel": "references",
    "dst": "langgraph-cli",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -58057,6 +58132,15 @@
   {
    "src": "code-testing-extensions",
    "rel": "references",
+   "dst": "expo-module",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in code-testing-extensions/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "code-testing-extensions",
+   "rel": "references",
    "dst": "jest",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -58160,6 +58244,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "codeql named in code-audit/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "codeql",
+   "rel": "references",
+   "dst": "expo-module",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in codeql/SKILL.md",
    "status": "accepted"
   },
   {
@@ -61466,6 +61559,15 @@
    "status": "accepted"
   },
   {
+   "src": "constant-time-analysis",
+   "rel": "references",
+   "dst": "expo-module",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in constant-time-analysis/SKILL.md",
+   "status": "accepted"
+  },
+  {
    "src": "constant-time-testing",
    "rel": "in_domain",
    "dst": "domain:security-auditing",
@@ -62759,15 +62861,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "crewai named in mlflow-onboarding/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "crewai",
-   "rel": "references",
-   "dst": "neo4j-agent-memory-skill",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "crewai named in neo4j-agent-memory-skill/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -64852,6 +64945,15 @@
   {
    "src": "databricks-app-design",
    "rel": "references",
+   "dst": "databricks-lakebase",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of databricks-app-design appears in databricks-lakebase/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "databricks-app-design",
+   "rel": "references",
    "dst": "hex",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -65176,15 +65278,6 @@
   {
    "src": "databricks-core",
    "rel": "references",
-   "dst": "databricks-dabs",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "databricks-dabs named in databricks-core/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "databricks-core",
-   "rel": "references",
    "dst": "databricks-data-discovery",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -65372,6 +65465,15 @@
    "status": "accepted"
   },
   {
+   "src": "databricks-core",
+   "rel": "references",
+   "dst": "telemetry",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "telemetry named in databricks-core/SKILL.md body",
+   "status": "accepted"
+  },
+  {
    "src": "databricks-dabs",
    "rel": "in_domain",
    "dst": "domain:analytics-engineering",
@@ -65396,15 +65498,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "curated alias of databricks-dabs appears in databricks-apps-python/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "databricks-dabs",
-   "rel": "references",
-   "dst": "databricks-core",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "databricks-dabs named in databricks-core/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -65860,10 +65953,28 @@
   {
    "src": "databricks-jobs",
    "rel": "references",
+   "dst": "databricks-pipelines",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "databricks-pipelines named in databricks-jobs/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "databricks-jobs",
+   "rel": "references",
    "dst": "databricks-python-sdk",
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "databricks-jobs named in databricks-python-sdk/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "databricks-jobs",
+   "rel": "references",
+   "dst": "running-dbt-commands",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "running-dbt-commands named in databricks-jobs/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -65873,6 +65984,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "databricks-lakebase",
+   "rel": "references",
+   "dst": "databricks-app-design",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of databricks-app-design appears in databricks-lakebase/SKILL.md",
    "status": "accepted"
   },
   {
@@ -66269,6 +66389,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "databricks-pipelines named in databricks-docs/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "databricks-pipelines",
+   "rel": "references",
+   "dst": "databricks-jobs",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "databricks-pipelines named in databricks-jobs/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -66706,28 +66835,10 @@
   {
    "src": "datamol",
    "rel": "references",
-   "dst": "firecrawl-parse",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of firecrawl-parse appears in datamol/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "datamol",
-   "rel": "references",
-   "dst": "matplotlib",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "matplotlib referenced in code/link context in datamol/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "datamol",
-   "rel": "references",
    "dst": "medchem",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "medchem named in datamol/SKILL.md body",
+   "justification": "datamol named in medchem/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -66746,15 +66857,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "rdkit named in datamol/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "datamol",
-   "rel": "references",
-   "dst": "xlsx",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "xlsx named in datamol/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -67633,15 +67735,6 @@
   {
    "src": "deep-agents-core",
    "rel": "references",
-   "dst": "managed-deep-agents",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "deep-agents-core named in managed-deep-agents/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "deep-agents-core",
-   "rel": "references",
    "dst": "pytest",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -68045,15 +68138,6 @@
    "status": "accepted"
   },
   {
-   "src": "deepagents-python-quickstart",
-   "rel": "references",
-   "dst": "managed-deep-agents",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "managed-deep-agents named in deepagents-python-quickstart/SKILL.md body",
-   "status": "accepted"
-  },
-  {
    "src": "deepagents-typescript-quickstart",
    "rel": "in_domain",
    "dst": "domain:ml-ai",
@@ -68087,15 +68171,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "langgraph named in deepagents-typescript-quickstart/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "deepagents-typescript-quickstart",
-   "rel": "references",
-   "dst": "managed-deep-agents",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "managed-deep-agents named in deepagents-typescript-quickstart/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -68938,15 +69013,6 @@
   {
    "src": "design-md-library",
    "rel": "references",
-   "dst": "eval-engineering",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of design-md-library appears in eval-engineering/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "design-md-library",
-   "rel": "references",
    "dst": "figma-design-to-code",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -69059,6 +69125,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "curated alias of design-md-library appears in improve-ui/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "design-md-library",
+   "rel": "references",
+   "dst": "langchain-eval-engineering",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of design-md-library appears in langchain-eval-engineering/SKILL.md",
    "status": "accepted"
   },
   {
@@ -71494,28 +71569,10 @@
   {
    "src": "docker-expert",
    "rel": "references",
-   "dst": "kubernetes-specialist",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "kubernetes-specialist named in docker-expert/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "docker-expert",
-   "rel": "references",
    "dst": "nextjs",
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "nextjs named in docker-expert/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "docker-expert",
-   "rel": "references",
-   "dst": "performance-optimization",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "performance-optimization named in docker-expert/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -74599,28 +74656,19 @@
   {
    "src": "elasticsearch-esql",
    "rel": "references",
-   "dst": "grafana-oss",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of grafana-oss appears in elasticsearch-esql/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "elasticsearch-esql",
-   "rel": "references",
-   "dst": "prometheus",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "prometheus named in elasticsearch-esql/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "elasticsearch-esql",
-   "rel": "references",
    "dst": "promql",
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "promql named in elasticsearch-esql/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "elasticsearch-esql",
+   "rel": "references",
+   "dst": "query",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "query referenced in code/link context in elasticsearch-esql/SKILL.md",
    "status": "accepted"
   },
   {
@@ -74630,6 +74678,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "elasticsearch-index-design",
+   "rel": "references",
+   "dst": "query",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "query referenced in code/link context in elasticsearch-index-design/SKILL.md",
    "status": "accepted"
   },
   {
@@ -75616,15 +75673,6 @@
   {
    "src": "embl-ebi-ols",
    "rel": "references",
-   "dst": "lamindb",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of embl-ebi-ols appears in lamindb/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "embl-ebi-ols",
-   "rel": "references",
    "dst": "ontology-term-resolution",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -76124,6 +76172,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "emil-write-swift named in emil-ask-emil/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "emil-ask-emil",
+   "rel": "references",
+   "dst": "expo-module",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in emil-ask-emil/SKILL.md",
    "status": "accepted"
   },
   {
@@ -76916,6 +76973,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "emil-write-swift named in emil-ask-emil/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "emil-write-swift",
+   "rel": "references",
+   "dst": "expo-module",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in emil-write-swift/SKILL.md",
    "status": "accepted"
   },
   {
@@ -78424,10 +78490,10 @@
   {
    "src": "esm",
    "rel": "references",
-   "dst": "optimize-for-gpu",
+   "dst": "nextjs",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "curated alias of optimize-for-gpu appears in esm/SKILL.md",
+   "justification": "esm named in nextjs/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -78472,7 +78538,7 @@
    "dst": "transformers",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "esm named in transformers/SKILL.md body",
+   "justification": "transformers named in esm/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -78491,6 +78557,24 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "esm named in vite/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "esm",
+   "rel": "touches",
+   "dst": "artifact:fasta",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "FASTA sequences named in esm/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "esm",
+   "rel": "touches",
+   "dst": "artifact:msa",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "Multiple sequence alignment named in esm/SKILL.md",
    "status": "accepted"
   },
   {
@@ -78608,33 +78692,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "domain from vault/notes layout",
-   "status": "accepted"
-  },
-  {
-   "src": "eval-engineering",
-   "rel": "in_domain",
-   "dst": "domain:ml-ai",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "domain from vault/notes layout",
-   "status": "accepted"
-  },
-  {
-   "src": "eval-engineering",
-   "rel": "references",
-   "dst": "design-md-library",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of design-md-library appears in eval-engineering/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "eval-engineering",
-   "rel": "references",
-   "dst": "langsmith-online-eval-engineering",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "eval-engineering named in langsmith-online-eval-engineering/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -79052,24 +79109,6 @@
    "status": "accepted"
   },
   {
-   "src": "exp-test-maintainability",
-   "rel": "references",
-   "dst": "test-anti-patterns",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "test-anti-patterns named in exp-test-maintainability/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "exp-test-maintainability",
-   "rel": "references",
-   "dst": "writing-mstest-tests",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "writing-mstest-tests named in exp-test-maintainability/SKILL.md body",
-   "status": "accepted"
-  },
-  {
    "src": "experimental-physicist",
    "rel": "in_discipline",
    "dst": "discipline:physics-astronomy",
@@ -79324,10 +79363,325 @@
   {
    "src": "expo-module",
    "rel": "references",
+   "dst": "android-performance",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in android-performance/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "expo-module",
+   "rel": "references",
+   "dst": "android-tombstone-symbolication",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in android-tombstone-symbolication/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "expo-module",
+   "rel": "references",
+   "dst": "apollo-ios",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in apollo-ios/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "expo-module",
+   "rel": "references",
+   "dst": "apollo-kotlin",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in apollo-kotlin/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "expo-module",
+   "rel": "references",
+   "dst": "apple-crash-symbolication",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in apple-crash-symbolication/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "expo-module",
+   "rel": "references",
+   "dst": "astronomer",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in astronomer/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "expo-module",
+   "rel": "references",
+   "dst": "build-run-debug",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in build-run-debug/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "expo-module",
+   "rel": "references",
+   "dst": "catalyst-by-zoho",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in catalyst-by-zoho/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "expo-module",
+   "rel": "references",
+   "dst": "code-testing-extensions",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in code-testing-extensions/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "expo-module",
+   "rel": "references",
+   "dst": "codeql",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in codeql/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "expo-module",
+   "rel": "references",
+   "dst": "constant-time-analysis",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in constant-time-analysis/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "expo-module",
+   "rel": "references",
+   "dst": "emil-ask-emil",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in emil-ask-emil/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "expo-module",
+   "rel": "references",
+   "dst": "emil-write-swift",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in emil-write-swift/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "expo-module",
+   "rel": "references",
    "dst": "expo-ui-swift-ui",
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "expo-module named in expo-ui-swift-ui/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "expo-module",
+   "rel": "references",
+   "dst": "figma-generate-design",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in figma-generate-design/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "expo-module",
+   "rel": "references",
+   "dst": "figma-swiftui",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in figma-swiftui/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "expo-module",
+   "rel": "references",
+   "dst": "find-untested-sources",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in find-untested-sources/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "expo-module",
+   "rel": "references",
+   "dst": "high-energy-astrophysicist",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in high-energy-astrophysicist/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "expo-module",
+   "rel": "references",
+   "dst": "ios-simulator-browser",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in ios-simulator-browser/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "expo-module",
+   "rel": "references",
+   "dst": "macos-reverse",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in macos-reverse/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "expo-module",
+   "rel": "references",
+   "dst": "mobile-reverse",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in mobile-reverse/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "expo-module",
+   "rel": "references",
+   "dst": "neo4j-driver-java-skill",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in neo4j-driver-java-skill/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "expo-module",
+   "rel": "references",
+   "dst": "reverse-skill-router",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in reverse-skill-router/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "expo-module",
+   "rel": "references",
+   "dst": "swiftpm-macos",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in swiftpm-macos/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "expo-module",
+   "rel": "references",
+   "dst": "swiftui-liquid-glass",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in swiftui-liquid-glass/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "expo-module",
+   "rel": "references",
+   "dst": "swiftui-patterns",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in swiftui-patterns/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "expo-module",
+   "rel": "references",
+   "dst": "swiftui-view-refactor",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in swiftui-view-refactor/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "expo-module",
+   "rel": "references",
+   "dst": "telemetry",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in telemetry/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "expo-module",
+   "rel": "references",
+   "dst": "test-analysis-extensions",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in test-analysis-extensions/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "expo-module",
+   "rel": "references",
+   "dst": "test-anti-patterns",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in test-anti-patterns/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "expo-module",
+   "rel": "references",
+   "dst": "test-smell-detection",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in test-smell-detection/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "expo-module",
+   "rel": "references",
+   "dst": "test-tagging",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in test-tagging/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "expo-module",
+   "rel": "references",
+   "dst": "test-triage",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in test-triage/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "expo-module",
+   "rel": "references",
+   "dst": "view-refactor",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in view-refactor/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "expo-module",
+   "rel": "references",
+   "dst": "zoom-virtual-agent-android",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in zoom-virtual-agent-android/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "expo-module",
+   "rel": "references",
+   "dst": "zoom-virtual-agent-ios",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in zoom-virtual-agent-ios/SKILL.md",
    "status": "accepted"
   },
   {
@@ -80071,6 +80425,15 @@
   {
    "src": "figma-generate-design",
    "rel": "references",
+   "dst": "expo-module",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in figma-generate-design/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "figma-generate-design",
+   "rel": "references",
    "dst": "figma-code-connect",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -80273,6 +80636,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "curated alias of design-md-library appears in figma-swiftui/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "figma-swiftui",
+   "rel": "references",
+   "dst": "expo-module",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in figma-swiftui/SKILL.md",
    "status": "accepted"
   },
   {
@@ -80575,15 +80947,6 @@
   {
    "src": "filter-syntax",
    "rel": "references",
-   "dst": "cellxgene-census",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "filter-syntax named in cellxgene-census/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "filter-syntax",
-   "rel": "references",
    "dst": "migrate-xunit-to-xunit-v3",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -80750,6 +81113,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "find-untested-sources named in dotnet-coverage-analysis/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "find-untested-sources",
+   "rel": "references",
+   "dst": "expo-module",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in find-untested-sources/SKILL.md",
    "status": "accepted"
   },
   {
@@ -81758,15 +82130,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "curated alias of firecrawl-parse appears in comp-sheet/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "firecrawl-parse",
-   "rel": "references",
-   "dst": "datamol",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of firecrawl-parse appears in datamol/SKILL.md",
    "status": "accepted"
   },
   {
@@ -85318,15 +85681,6 @@
   {
    "src": "geist",
    "rel": "references",
-   "dst": "nextjs",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "geist named in nextjs/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "geist",
-   "rel": "references",
    "dst": "predictingthepast",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -85970,6 +86324,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "genmol-nim named in drug-discovery-pipeline/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "genmol-nim",
+   "rel": "references",
+   "dst": "medchem",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of medchem appears in genmol-nim/SKILL.md",
    "status": "accepted"
   },
   {
@@ -90169,15 +90532,6 @@
   {
    "src": "grafana-oss",
    "rel": "references",
-   "dst": "elasticsearch-esql",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of grafana-oss appears in elasticsearch-esql/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "grafana-oss",
-   "rel": "references",
    "dst": "fleet-management",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -91904,15 +92258,6 @@
    "status": "accepted"
   },
   {
-   "src": "handoff",
-   "rel": "references",
-   "dst": "logfire-ui",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "handoff referenced in code/link context in logfire-ui/SKILL.md",
-   "status": "accepted"
-  },
-  {
    "src": "hardware-security",
    "rel": "in_domain",
    "dst": "domain:security-auditing",
@@ -93049,15 +93394,6 @@
   {
    "src": "hf-cli",
    "rel": "references",
-   "dst": "lamindb",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of hf-cli appears in lamindb/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "hf-cli",
-   "rel": "references",
    "dst": "langchain-dependencies",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -93071,6 +93407,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "curated alias of hf-cli appears in llama-cpp/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "hf-cli",
+   "rel": "references",
+   "dst": "molfeat",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of hf-cli appears in molfeat/SKILL.md",
    "status": "accepted"
   },
   {
@@ -93287,6 +93632,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "astrophysicist named in high-energy-astrophysicist/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "high-energy-astrophysicist",
+   "rel": "references",
+   "dst": "expo-module",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in high-energy-astrophysicist/SKILL.md",
    "status": "accepted"
   },
   {
@@ -93917,15 +94271,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "curated alias of hf-cli appears in huggingface-datasets/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "huggingface-datasets",
-   "rel": "references",
-   "dst": "lamindb",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "huggingface-datasets named in lamindb/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -96370,15 +96715,6 @@
   {
    "src": "infographics",
    "rel": "references",
-   "dst": "research-lookup",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "research-lookup named in infographics/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "infographics",
-   "rel": "references",
    "dst": "scientific-schematics",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -96473,24 +96809,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "infra-postgres named in infra-clickhouse/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "infra-postgres",
-   "rel": "references",
-   "dst": "prototype",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "prototype named in infra-postgres/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "infra-postgres",
-   "rel": "references",
-   "dst": "run-tests",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "run-tests named in infra-postgres/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -97292,6 +97610,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "ios-simulator-browser",
+   "rel": "references",
+   "dst": "expo-module",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in ios-simulator-browser/SKILL.md",
    "status": "accepted"
   },
   {
@@ -99385,15 +99712,6 @@
   {
    "src": "kubernetes-specialist",
    "rel": "references",
-   "dst": "docker-expert",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "kubernetes-specialist named in docker-expert/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "kubernetes-specialist",
-   "rel": "references",
    "dst": "performance-optimization",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -99502,73 +99820,10 @@
   {
    "src": "lamindb",
    "rel": "references",
-   "dst": "cellxgene-census",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of cellxgene-census appears in lamindb/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "lamindb",
-   "rel": "references",
-   "dst": "cloudflare",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "cloudflare named in lamindb/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "lamindb",
-   "rel": "references",
-   "dst": "embl-ebi-ols",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of embl-ebi-ols appears in lamindb/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "lamindb",
-   "rel": "references",
-   "dst": "hf-cli",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of hf-cli appears in lamindb/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "lamindb",
-   "rel": "references",
-   "dst": "huggingface-datasets",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "huggingface-datasets named in lamindb/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "lamindb",
-   "rel": "references",
    "dst": "nextflow",
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "nextflow named in lamindb/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "lamindb",
-   "rel": "references",
-   "dst": "scvi-tools",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "scvi-tools named in lamindb/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "lamindb",
-   "rel": "references",
-   "dst": "spatialdata-squidpy",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of spatialdata-squidpy appears in lamindb/SKILL.md",
    "status": "accepted"
   },
   {
@@ -99583,19 +99838,19 @@
   {
    "src": "lamindb",
    "rel": "touches",
-   "dst": "artifact:ehr",
+   "dst": "artifact:h5ad",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "Electronic health record named in lamindb/SKILL.md",
+   "justification": "AnnData / .h5ad named in lamindb/SKILL.md",
    "status": "accepted"
   },
   {
    "src": "lamindb",
    "rel": "touches",
-   "dst": "artifact:h5ad",
+   "dst": "artifact:manuscript",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "AnnData / .h5ad named in lamindb/SKILL.md",
+   "justification": "Manuscript named in lamindb/SKILL.md",
    "status": "accepted"
   },
   {
@@ -99752,6 +100007,42 @@
    "status": "accepted"
   },
   {
+   "src": "langchain-eval-engineering",
+   "rel": "in_domain",
+   "dst": "domain:ml-ai",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "langchain-eval-engineering",
+   "rel": "references",
+   "dst": "design-md-library",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of design-md-library appears in langchain-eval-engineering/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "langchain-eval-engineering",
+   "rel": "references",
+   "dst": "langchain-managed-deep-agents",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "langchain-eval-engineering named in langchain-managed-deep-agents/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "langchain-eval-engineering",
+   "rel": "references",
+   "dst": "langsmith-online-eval-engineering",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "langchain-eval-engineering named in langsmith-online-eval-engineering/SKILL.md body",
+   "status": "accepted"
+  },
+  {
    "src": "langchain-fundamentals",
    "rel": "in_domain",
    "dst": "domain:ml-ai",
@@ -99803,6 +100094,69 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "zod named in langchain-fundamentals/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "langchain-managed-deep-agents",
+   "rel": "in_domain",
+   "dst": "domain:ml-ai",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "langchain-managed-deep-agents",
+   "rel": "references",
+   "dst": "agents-sdk",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "agents-sdk named in langchain-managed-deep-agents/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "langchain-managed-deep-agents",
+   "rel": "references",
+   "dst": "alerting-irm",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of alerting-irm appears in langchain-managed-deep-agents/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "langchain-managed-deep-agents",
+   "rel": "references",
+   "dst": "browser-use",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "browser-use named in langchain-managed-deep-agents/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "langchain-managed-deep-agents",
+   "rel": "references",
+   "dst": "langchain-eval-engineering",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "langchain-eval-engineering named in langchain-managed-deep-agents/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "langchain-managed-deep-agents",
+   "rel": "references",
+   "dst": "langgraph",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "langgraph named in langchain-managed-deep-agents/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "langchain-managed-deep-agents",
+   "rel": "references",
+   "dst": "slack",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "slack named in langchain-managed-deep-agents/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -99934,10 +100288,19 @@
   {
    "src": "langfuse",
    "rel": "references",
+   "dst": "bun",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "bun named in langfuse/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "langfuse",
+   "rel": "references",
    "dst": "langgraph",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "langgraph named in langfuse/SKILL.md body",
+   "justification": "langfuse named in langgraph/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -99947,15 +100310,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "langfuse named in llm-observability-evals/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "langfuse",
-   "rel": "references",
-   "dst": "query",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "query referenced in code/link context in langfuse/SKILL.md",
    "status": "accepted"
   },
   {
@@ -100087,6 +100441,15 @@
   {
    "src": "langgraph",
    "rel": "references",
+   "dst": "langchain-managed-deep-agents",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "langgraph named in langchain-managed-deep-agents/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "langgraph",
+   "rel": "references",
    "dst": "langchain-middleware",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -100099,7 +100462,7 @@
    "dst": "langfuse",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "langgraph named in langfuse/SKILL.md body",
+   "justification": "langfuse named in langgraph/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -100168,15 +100531,6 @@
   {
    "src": "langgraph",
    "rel": "references",
-   "dst": "managed-deep-agents",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "langgraph named in managed-deep-agents/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "langgraph",
-   "rel": "references",
    "dst": "mlflow-onboarding",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -100217,15 +100571,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "langgraph named in langgraph-cli/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "langgraph-cli",
-   "rel": "references",
-   "dst": "managed-deep-agents",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "langgraph-cli named in managed-deep-agents/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -100456,10 +100801,10 @@
   {
    "src": "langsmith-online-eval-engineering",
    "rel": "references",
-   "dst": "eval-engineering",
+   "dst": "langchain-eval-engineering",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "eval-engineering named in langsmith-online-eval-engineering/SKILL.md body",
+   "justification": "langchain-eval-engineering named in langsmith-online-eval-engineering/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -101950,15 +102295,6 @@
   {
    "src": "literature-review",
    "rel": "references",
-   "dst": "scholar-evaluation",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "literature-review named in scholar-evaluation/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "literature-review",
-   "rel": "references",
    "dst": "scientific-brainstorming",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -102814,6 +103150,15 @@
   {
    "src": "logfire-instrumentation",
    "rel": "references",
+   "dst": "building-pydantic-ai-agents",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "logfire-instrumentation named in building-pydantic-ai-agents/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "logfire-instrumentation",
+   "rel": "references",
    "dst": "cloudflare",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -102953,33 +103298,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "domain from vault/notes layout",
-   "status": "accepted"
-  },
-  {
-   "src": "logfire-ui",
-   "rel": "references",
-   "dst": "agent-browser",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "agent-browser named in logfire-ui/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "logfire-ui",
-   "rel": "references",
-   "dst": "browser-use",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "browser-use named in logfire-ui/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "logfire-ui",
-   "rel": "references",
-   "dst": "handoff",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "handoff referenced in code/link context in logfire-ui/SKILL.md",
    "status": "accepted"
   },
   {
@@ -104920,6 +105238,15 @@
   {
    "src": "macos-reverse",
    "rel": "references",
+   "dst": "expo-module",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in macos-reverse/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "macos-reverse",
+   "rel": "references",
    "dst": "ghidra-reverse",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -105158,105 +105485,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "telemetry named in mammalogist/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "managed-deep-agents",
-   "rel": "in_domain",
-   "dst": "domain:ml-ai",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "domain from vault/notes layout",
-   "status": "accepted"
-  },
-  {
-   "src": "managed-deep-agents",
-   "rel": "references",
-   "dst": "alerting-irm",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of alerting-irm appears in managed-deep-agents/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "managed-deep-agents",
-   "rel": "references",
-   "dst": "browser-use",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "browser-use named in managed-deep-agents/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "managed-deep-agents",
-   "rel": "references",
-   "dst": "caveman",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of caveman appears in managed-deep-agents/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "managed-deep-agents",
-   "rel": "references",
-   "dst": "deep-agents-core",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "deep-agents-core named in managed-deep-agents/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "managed-deep-agents",
-   "rel": "references",
-   "dst": "deepagents-python-quickstart",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "managed-deep-agents named in deepagents-python-quickstart/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "managed-deep-agents",
-   "rel": "references",
-   "dst": "deepagents-typescript-quickstart",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "managed-deep-agents named in deepagents-typescript-quickstart/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "managed-deep-agents",
-   "rel": "references",
-   "dst": "langgraph",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "langgraph named in managed-deep-agents/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "managed-deep-agents",
-   "rel": "references",
-   "dst": "langgraph-cli",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "langgraph-cli named in managed-deep-agents/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "managed-deep-agents",
-   "rel": "references",
-   "dst": "slack",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "slack named in managed-deep-agents/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "managed-deep-agents",
-   "rel": "references",
-   "dst": "supabase",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "supabase named in managed-deep-agents/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -108457,15 +108685,6 @@
   {
    "src": "matplotlib",
    "rel": "references",
-   "dst": "datamol",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "matplotlib referenced in code/link context in datamol/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "matplotlib",
-   "rel": "references",
    "dst": "differential-expression",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -109330,10 +109549,55 @@
   {
    "src": "medchem",
    "rel": "references",
+   "dst": "chemical-biologist",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of medchem appears in chemical-biologist/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "medchem",
+   "rel": "references",
+   "dst": "cheminformatician",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of medchem appears in cheminformatician/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "medchem",
+   "rel": "references",
    "dst": "datamol",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "medchem named in datamol/SKILL.md body",
+   "justification": "datamol named in medchem/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "medchem",
+   "rel": "references",
+   "dst": "genmol-nim",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of medchem appears in genmol-nim/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "medchem",
+   "rel": "references",
+   "dst": "medicinal-chemist",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of medchem appears in medicinal-chemist/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "medchem",
+   "rel": "references",
+   "dst": "natural-products-chemist",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of medchem appears in natural-products-chemist/SKILL.md",
    "status": "accepted"
   },
   {
@@ -109613,6 +109877,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "curated alias of environmental-chemist appears in medicinal-chemist/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "medicinal-chemist",
+   "rel": "references",
+   "dst": "medchem",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of medchem appears in medicinal-chemist/SKILL.md",
    "status": "accepted"
   },
   {
@@ -111562,10 +111835,19 @@
   {
    "src": "migrate-dotnet10-to-dotnet11",
    "rel": "references",
-   "dst": "run-tests",
+   "dst": "migrate-dotnet9-to-dotnet10",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "run-tests named in migrate-dotnet10-to-dotnet11/SKILL.md body",
+   "justification": "migrate-dotnet9-to-dotnet10 named in migrate-dotnet10-to-dotnet11/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "migrate-dotnet10-to-dotnet11",
+   "rel": "references",
+   "dst": "playwright-best-practices",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of playwright-best-practices appears in migrate-dotnet10-to-dotnet11/SKILL.md",
    "status": "accepted"
   },
   {
@@ -111602,6 +111884,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "migrate-dotnet9-to-dotnet10",
+   "rel": "references",
+   "dst": "migrate-dotnet10-to-dotnet11",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "migrate-dotnet9-to-dotnet10 named in migrate-dotnet10-to-dotnet11/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -112579,6 +112870,15 @@
   {
    "src": "mobile-reverse",
    "rel": "references",
+   "dst": "expo-module",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in mobile-reverse/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "mobile-reverse",
+   "rel": "references",
    "dst": "macos-reverse",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -112718,6 +113018,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "modern-python named in marimo/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "modern-python",
+   "rel": "references",
+   "dst": "molfeat",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "modern-python named in molfeat/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -113551,10 +113860,37 @@
   {
    "src": "molfeat",
    "rel": "references",
+   "dst": "chunk",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "chunk named in molfeat/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "molfeat",
+   "rel": "references",
    "dst": "datamol",
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "datamol named in molfeat/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "molfeat",
+   "rel": "references",
+   "dst": "hf-cli",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of hf-cli appears in molfeat/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "molfeat",
+   "rel": "references",
+   "dst": "modern-python",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "modern-python named in molfeat/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -113578,19 +113914,19 @@
   {
    "src": "molfeat",
    "rel": "references",
-   "dst": "torch-geometric",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "torch-geometric named in molfeat/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "molfeat",
-   "rel": "references",
    "dst": "transformers",
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "transformers named in molfeat/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "molfeat",
+   "rel": "touches",
+   "dst": "artifact:parquet",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "Columnar table named in molfeat/SKILL.md",
    "status": "accepted"
   },
   {
@@ -114977,6 +115313,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "curated alias of mass-spectrometrist appears in natural-products-chemist/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "natural-products-chemist",
+   "rel": "references",
+   "dst": "medchem",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of medchem appears in natural-products-chemist/SKILL.md",
    "status": "accepted"
   },
   {
@@ -117043,15 +117388,6 @@
   {
    "src": "neo4j-agent-memory-skill",
    "rel": "references",
-   "dst": "crewai",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "crewai named in neo4j-agent-memory-skill/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "neo4j-agent-memory-skill",
-   "rel": "references",
    "dst": "neo4j-cypher-skill",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -117091,7 +117427,7 @@
    "dst": "neo4j-mcp-skill",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "neo4j-agent-memory-skill named in neo4j-mcp-skill/SKILL.md body",
+   "justification": "neo4j-mcp-skill named in neo4j-agent-memory-skill/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -117101,24 +117437,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "curated alias of neo4j-agent-memory-skill appears in neuropharmacologist/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "neo4j-agent-memory-skill",
-   "rel": "references",
-   "dst": "observability",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "observability referenced in code/link context in neo4j-agent-memory-skill/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "neo4j-agent-memory-skill",
-   "rel": "references",
-   "dst": "opentelemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "opentelemetry named in neo4j-agent-memory-skill/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -117137,15 +117455,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "curated alias of neo4j-agent-memory-skill appears in toxicologist/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "neo4j-agent-memory-skill",
-   "rel": "references",
-   "dst": "transformers",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "transformers named in neo4j-agent-memory-skill/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -117205,6 +117514,15 @@
   {
    "src": "neo4j-aura-graph-analytics-skill",
    "rel": "references",
+   "dst": "auth",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "auth referenced in code/link context in neo4j-aura-graph-analytics-skill/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "neo4j-aura-graph-analytics-skill",
+   "rel": "references",
    "dst": "neo4j-aura-agent-skill",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -117245,15 +117563,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "neo4j-snowflake-graph-analytics-skill named in neo4j-aura-graph-analytics-skill/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "neo4j-aura-graph-analytics-skill",
-   "rel": "references",
-   "dst": "network-scientist",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of network-scientist appears in neo4j-aura-graph-analytics-skill/SKILL.md",
    "status": "accepted"
   },
   {
@@ -117317,6 +117626,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "neo4j-gds-skill named in neo4j-aura-provisioning-skill/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "neo4j-aura-provisioning-skill",
+   "rel": "references",
+   "dst": "neo4j-import-skill",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "neo4j-import-skill named in neo4j-aura-provisioning-skill/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -117727,6 +118045,15 @@
   {
    "src": "neo4j-document-import-skill",
    "rel": "references",
+   "dst": "neo4j-vector-index-skill",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "neo4j-vector-index-skill named in neo4j-document-import-skill/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "neo4j-document-import-skill",
+   "rel": "references",
    "dst": "vacuum-science-technology-engineer",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -117812,6 +118139,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "neo4j-driver-java-skill",
+   "rel": "references",
+   "dst": "expo-module",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in neo4j-driver-java-skill/SKILL.md",
    "status": "accepted"
   },
   {
@@ -118409,12 +118745,30 @@
    "status": "accepted"
   },
   {
+   "src": "neo4j-graphrag-skill",
+   "rel": "references",
+   "dst": "transformers",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "transformers named in neo4j-graphrag-skill/SKILL.md body",
+   "status": "accepted"
+  },
+  {
    "src": "neo4j-import-skill",
    "rel": "in_domain",
    "dst": "domain:analytics-engineering",
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "neo4j-import-skill",
+   "rel": "references",
+   "dst": "neo4j-aura-provisioning-skill",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "neo4j-import-skill named in neo4j-aura-provisioning-skill/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -118540,7 +118894,7 @@
    "dst": "neo4j-agent-memory-skill",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "neo4j-agent-memory-skill named in neo4j-mcp-skill/SKILL.md body",
+   "justification": "neo4j-mcp-skill named in neo4j-agent-memory-skill/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -119072,6 +119426,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "neo4j-vector-index-skill named in neo4j-cypher-skill/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "neo4j-vector-index-skill",
+   "rel": "references",
+   "dst": "neo4j-document-import-skill",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "neo4j-vector-index-skill named in neo4j-document-import-skill/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -119819,15 +120182,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "curated alias of network-scientist appears in muon-multiomics-singlecell/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "network-scientist",
-   "rel": "references",
-   "dst": "neo4j-aura-graph-analytics-skill",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of network-scientist appears in neo4j-aura-graph-analytics-skill/SKILL.md",
    "status": "accepted"
   },
   {
@@ -121624,15 +121978,6 @@
   {
    "src": "nextjs",
    "rel": "references",
-   "dst": "alerting-irm",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of alerting-irm appears in nextjs/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "nextjs",
-   "rel": "references",
    "dst": "apollo-client",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -121678,19 +122023,19 @@
   {
    "src": "nextjs",
    "rel": "references",
-   "dst": "find-skills",
+   "dst": "esm",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "nextjs named in find-skills/SKILL.md body",
+   "justification": "esm named in nextjs/SKILL.md body",
    "status": "accepted"
   },
   {
    "src": "nextjs",
    "rel": "references",
-   "dst": "geist",
+   "dst": "find-skills",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "geist named in nextjs/SKILL.md body",
+   "justification": "nextjs named in find-skills/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -121786,15 +122131,6 @@
   {
    "src": "nextjs",
    "rel": "references",
-   "dst": "prisma-compute",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "nextjs named in prisma-compute/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "nextjs",
-   "rel": "references",
    "dst": "react-and-nextjs-data-visualization",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -121840,24 +122176,6 @@
   {
    "src": "nextjs",
    "rel": "references",
-   "dst": "shadcn",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "shadcn named in nextjs/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "nextjs",
-   "rel": "references",
-   "dst": "slack",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "slack named in nextjs/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "nextjs",
-   "rel": "references",
    "dst": "source-driven-development",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -121870,7 +122188,7 @@
    "dst": "turbopack",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "turbopack named in nextjs/SKILL.md body",
+   "justification": "nextjs named in turbopack/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -125089,15 +125407,6 @@
   {
    "src": "observability",
    "rel": "references",
-   "dst": "neo4j-agent-memory-skill",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "observability referenced in code/link context in neo4j-agent-memory-skill/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "observability",
-   "rel": "references",
    "dst": "next-forge",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -127078,6 +127387,15 @@
   {
    "src": "opentelemetry",
    "rel": "references",
+   "dst": "building-pydantic-ai-agents",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "opentelemetry named in building-pydantic-ai-agents/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "opentelemetry",
+   "rel": "references",
    "dst": "clickstack-otel-collector",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -127208,15 +127526,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "ncc named in opentelemetry/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "opentelemetry",
-   "rel": "references",
-   "dst": "neo4j-agent-memory-skill",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "opentelemetry named in neo4j-agent-memory-skill/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -127622,15 +127931,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "curated alias of optimize-for-gpu appears in domain-ml/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "optimize-for-gpu",
-   "rel": "references",
-   "dst": "esm",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of optimize-for-gpu appears in esm/SKILL.md",
    "status": "accepted"
   },
   {
@@ -129413,6 +129713,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "scientific-agents referenced in code/link context in palliative-care-researcher/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "palliative-care-researcher",
+   "rel": "references",
+   "dst": "scientific-schematics",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of palliative-care-researcher appears in scientific-schematics/SKILL.md",
    "status": "accepted"
   },
   {
@@ -131389,15 +131698,6 @@
   {
    "src": "peer-review",
    "rel": "references",
-   "dst": "academic-paper",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "peer-review named in academic-paper/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "peer-review",
-   "rel": "references",
    "dst": "academic-paper-reviewer",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -131528,15 +131828,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "peer-review named in research-lookup/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "peer-review",
-   "rel": "references",
-   "dst": "scholar-evaluation",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "peer-review named in scholar-evaluation/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -131897,15 +132188,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "performance-optimization named in dask/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "performance-optimization",
-   "rel": "references",
-   "dst": "docker-expert",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "performance-optimization named in docker-expert/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -134791,6 +135073,15 @@
   {
    "src": "playwright-best-practices",
    "rel": "references",
+   "dst": "migrate-dotnet10-to-dotnet11",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of playwright-best-practices appears in migrate-dotnet10-to-dotnet11/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "playwright-best-practices",
+   "rel": "references",
    "dst": "minimal-api-file-upload",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -136366,6 +136657,15 @@
   {
    "src": "pptx",
    "rel": "references",
+   "dst": "scientific-slides",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "pptx named in scientific-slides/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "pptx",
+   "rel": "references",
    "dst": "sharepoint",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -136982,15 +137282,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "auth referenced in code/link context in prisma-compute/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "prisma-compute",
-   "rel": "references",
-   "dst": "nextjs",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "nextjs named in prisma-compute/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -137954,15 +138245,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "prometheus named in dpm-finder/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "prometheus",
-   "rel": "references",
-   "dst": "elasticsearch-esql",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "prometheus named in elasticsearch-esql/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -139997,15 +140279,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "prototype named in infra-clickhouse/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "prototype",
-   "rel": "references",
-   "dst": "infra-postgres",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "prototype named in infra-postgres/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -143521,6 +143794,24 @@
   {
    "src": "query",
    "rel": "references",
+   "dst": "elasticsearch-esql",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "query referenced in code/link context in elasticsearch-esql/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "query",
+   "rel": "references",
+   "dst": "elasticsearch-index-design",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "query referenced in code/link context in elasticsearch-index-design/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "query",
+   "rel": "references",
    "dst": "entry-point-analyzer",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -143561,15 +143852,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "install-duckdb named in query/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "query",
-   "rel": "references",
-   "dst": "langfuse",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "query referenced in code/link context in langfuse/SKILL.md",
    "status": "accepted"
   },
   {
@@ -148903,15 +149185,6 @@
   {
    "src": "research-lookup",
    "rel": "references",
-   "dst": "infographics",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "research-lookup named in infographics/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "research-lookup",
-   "rel": "references",
    "dst": "literature-review",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -149951,6 +150224,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "email-security named in reverse-skill-router/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "reverse-skill-router",
+   "rel": "references",
+   "dst": "expo-module",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in reverse-skill-router/SKILL.md",
    "status": "accepted"
   },
   {
@@ -151054,15 +151336,6 @@
   {
    "src": "run-tests",
    "rel": "references",
-   "dst": "infra-postgres",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "run-tests named in infra-postgres/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "run-tests",
-   "rel": "references",
    "dst": "k6-perf-test-website",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -151094,15 +151367,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "run-tests named in mcp-csharp-test/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "run-tests",
-   "rel": "references",
-   "dst": "migrate-dotnet10-to-dotnet11",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "run-tests named in migrate-dotnet10-to-dotnet11/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -151283,6 +151547,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "running-dbt-commands",
+   "rel": "references",
+   "dst": "databricks-jobs",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "running-dbt-commands named in databricks-jobs/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -152507,33 +152780,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "domain from vault/notes layout",
-   "status": "accepted"
-  },
-  {
-   "src": "scholar-evaluation",
-   "rel": "references",
-   "dst": "literature-review",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "literature-review named in scholar-evaluation/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "scholar-evaluation",
-   "rel": "references",
-   "dst": "peer-review",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "peer-review named in scholar-evaluation/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "scholar-evaluation",
-   "rel": "references",
-   "dst": "scientific-schematics",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "scientific-schematics named in scholar-evaluation/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -157255,6 +157501,15 @@
   {
    "src": "scientific-schematics",
    "rel": "references",
+   "dst": "palliative-care-researcher",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of palliative-care-researcher appears in scientific-schematics/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "scientific-schematics",
+   "rel": "references",
    "dst": "paper-2-web",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -157291,37 +157546,10 @@
   {
    "src": "scientific-schematics",
    "rel": "references",
-   "dst": "scholar-evaluation",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "scientific-schematics named in scholar-evaluation/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "scientific-schematics",
-   "rel": "references",
    "dst": "scientific-critical-thinking",
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "scientific-schematics named in scientific-critical-thinking/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "scientific-schematics",
-   "rel": "references",
-   "dst": "scientific-visualization",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "scientific-visualization named in scientific-schematics/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "scientific-schematics",
-   "rel": "references",
-   "dst": "transformers",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "transformers named in scientific-schematics/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -157340,6 +157568,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "scientific-slides",
+   "rel": "references",
+   "dst": "pptx",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "pptx named in scientific-slides/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -157466,15 +157703,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "scientific-visualization named in plotly/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "scientific-visualization",
-   "rel": "references",
-   "dst": "scientific-schematics",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "scientific-visualization named in scientific-schematics/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -159176,15 +159404,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "scvi-tools named in harmonypy/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "scvi-tools",
-   "rel": "references",
-   "dst": "lamindb",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "scvi-tools named in lamindb/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -161998,15 +162217,6 @@
   {
    "src": "shadcn",
    "rel": "references",
-   "dst": "nextjs",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "shadcn named in nextjs/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "shadcn",
-   "rel": "references",
    "dst": "pnpm",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -164104,6 +164314,15 @@
   {
    "src": "slack",
    "rel": "references",
+   "dst": "langchain-managed-deep-agents",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "slack named in langchain-managed-deep-agents/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "slack",
+   "rel": "references",
    "dst": "llm-agent-security-redteam",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -164117,15 +164336,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "slack named in logistics-rules-to-optimization/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "slack",
-   "rel": "references",
-   "dst": "managed-deep-agents",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "slack named in managed-deep-agents/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -164153,15 +164363,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "slack named in netlify-forms/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "slack",
-   "rel": "references",
-   "dst": "nextjs",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "slack named in nextjs/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -165193,28 +165394,10 @@
   {
    "src": "spatialdata-squidpy",
    "rel": "references",
-   "dst": "cellxgene-census",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of spatialdata-squidpy appears in cellxgene-census/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "spatialdata-squidpy",
-   "rel": "references",
    "dst": "dask",
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "dask named in spatialdata-squidpy/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "spatialdata-squidpy",
-   "rel": "references",
-   "dst": "lamindb",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of spatialdata-squidpy appears in lamindb/SKILL.md",
    "status": "accepted"
   },
   {
@@ -167704,15 +167887,6 @@
   {
    "src": "supabase",
    "rel": "references",
-   "dst": "managed-deep-agents",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "supabase named in managed-deep-agents/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "supabase",
-   "rel": "references",
    "dst": "supabase-postgres-best-practices",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -168674,12 +168848,30 @@
    "status": "accepted"
   },
   {
+   "src": "swiftpm-macos",
+   "rel": "references",
+   "dst": "expo-module",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in swiftpm-macos/SKILL.md",
+   "status": "accepted"
+  },
+  {
    "src": "swiftui-liquid-glass",
    "rel": "in_domain",
    "dst": "domain:mobile-native-dev",
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "swiftui-liquid-glass",
+   "rel": "references",
+   "dst": "expo-module",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in swiftui-liquid-glass/SKILL.md",
    "status": "accepted"
   },
   {
@@ -168725,6 +168917,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "curated alias of databricks-app-design appears in swiftui-patterns/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "swiftui-patterns",
+   "rel": "references",
+   "dst": "expo-module",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in swiftui-patterns/SKILL.md",
    "status": "accepted"
   },
   {
@@ -168779,6 +168980,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "swiftui-view-refactor",
+   "rel": "references",
+   "dst": "expo-module",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in swiftui-view-refactor/SKILL.md",
    "status": "accepted"
   },
   {
@@ -170611,6 +170821,15 @@
   {
    "src": "telemetry",
    "rel": "references",
+   "dst": "databricks-core",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "telemetry named in databricks-core/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "telemetry",
+   "rel": "references",
    "dst": "databricks-zerobus-ingest",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -170651,6 +170870,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "telemetry named in edr-bypass-re/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "telemetry",
+   "rel": "references",
+   "dst": "expo-module",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in telemetry/SKILL.md",
    "status": "accepted"
   },
   {
@@ -171646,6 +171874,15 @@
   {
    "src": "test-analysis-extensions",
    "rel": "references",
+   "dst": "expo-module",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in test-analysis-extensions/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "test-analysis-extensions",
+   "rel": "references",
    "dst": "gap-analysis",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -171799,10 +172036,10 @@
   {
    "src": "test-anti-patterns",
    "rel": "references",
-   "dst": "exp-test-maintainability",
+   "dst": "expo-module",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "test-anti-patterns named in exp-test-maintainability/SKILL.md body",
+   "justification": "curated alias of expo-module appears in test-anti-patterns/SKILL.md",
    "status": "accepted"
   },
   {
@@ -172123,6 +172360,15 @@
   {
    "src": "test-smell-detection",
    "rel": "references",
+   "dst": "expo-module",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in test-smell-detection/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "test-smell-detection",
+   "rel": "references",
    "dst": "grade-tests",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -172222,6 +172468,15 @@
   {
    "src": "test-tagging",
    "rel": "references",
+   "dst": "expo-module",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in test-tagging/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "test-tagging",
+   "rel": "references",
    "dst": "gap-analysis",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -172307,6 +172562,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "test-triage",
+   "rel": "references",
+   "dst": "expo-module",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in test-triage/SKILL.md",
    "status": "accepted"
   },
   {
@@ -173455,15 +173719,6 @@
   {
    "src": "torch-geometric",
    "rel": "references",
-   "dst": "molfeat",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "torch-geometric named in molfeat/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "torch-geometric",
-   "rel": "references",
    "dst": "neo4j-snowflake-graph-analytics-skill",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -173818,7 +174073,7 @@
    "dst": "esm",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "esm named in transformers/SKILL.md body",
+   "justification": "transformers named in esm/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -173914,10 +174169,10 @@
   {
    "src": "transformers",
    "rel": "references",
-   "dst": "neo4j-agent-memory-skill",
+   "dst": "neo4j-graphrag-skill",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "transformers named in neo4j-agent-memory-skill/SKILL.md body",
+   "justification": "transformers named in neo4j-graphrag-skill/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -173972,15 +174227,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "transformers named in reinforcement-learning-researcher/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "transformers",
-   "rel": "references",
-   "dst": "scientific-schematics",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "transformers named in scientific-schematics/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -174655,7 +174901,7 @@
    "dst": "nextjs",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "turbopack named in nextjs/SKILL.md body",
+   "justification": "nextjs named in turbopack/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -183841,6 +184087,15 @@
   {
    "src": "view-refactor",
    "rel": "references",
+   "dst": "expo-module",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in view-refactor/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "view-refactor",
+   "rel": "references",
    "dst": "swiftui-patterns",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -186730,15 +186985,6 @@
   {
    "src": "writing-mstest-tests",
    "rel": "references",
-   "dst": "exp-test-maintainability",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "writing-mstest-tests named in exp-test-maintainability/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "writing-mstest-tests",
-   "rel": "references",
    "dst": "grade-tests",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -187436,15 +187682,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "data-visualization named in xlsx/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "xlsx",
-   "rel": "references",
-   "dst": "datamol",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "xlsx named in datamol/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -188971,6 +189208,15 @@
   {
    "src": "zoom-virtual-agent-android",
    "rel": "references",
+   "dst": "expo-module",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in zoom-virtual-agent-android/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "zoom-virtual-agent-android",
+   "rel": "references",
    "dst": "zoom-contact-center-android",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -188984,6 +189230,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "zoom-virtual-agent-ios",
+   "rel": "references",
+   "dst": "expo-module",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of expo-module appears in zoom-virtual-agent-ios/SKILL.md",
    "status": "accepted"
   },
   {
@@ -189262,7 +189517,6 @@
   "adaptyv",
   "airtable-overview",
   "algorithmic-art",
-  "apple-crash-symbolication",
   "base44-troubleshooter",
   "bio-ppt-generate",
   "biobankjapan-phewas-skill",
@@ -189286,7 +189540,6 @@
   "dotnet-pinvoke",
   "earnings-prep",
   "edit-article",
-  "elasticsearch-index-design",
   "encode-skill",
   "epigraphdb-skill",
   "eqtl-catalogue-skill",
@@ -189308,11 +189561,11 @@
   "genome-match",
   "git-guardrails-claude-code",
   "gnucobol-mainframe-batch",
+  "handoff",
   "hibernate-upgrade",
   "imc-tuning-rules",
   "internal-comms",
   "ios-app-intents",
-  "ios-simulator-browser",
   "ipd-skill",
   "iris-development",
   "magicpath",
@@ -189345,7 +189598,7 @@
   "request-refactor-plan",
   "rivet-sdk",
   "rnacentral-skill",
-  "running-dbt-commands",
+  "scholar-evaluation",
   "screenshot-cli",
   "setup-local-sdk",
   "shopify-hydrogen",
@@ -189357,11 +189610,9 @@
   "soul2dna",
   "sqlite-expert",
   "statistical-and-uncertainty-visualization",
-  "swiftpm-macos",
   "swiftui-ui-patterns",
   "system-text-json-net11",
   "tailscale",
-  "test-triage",
   "thread-abort-migration",
   "to-questionnaire",
   "tpmi-phewas-skill",
@@ -189497,6 +189748,10 @@
    "paleoclimatologist",
    "quaternary-scientist"
   ],
+  "python": [
+   "devcontainer-setup",
+   "langchain-managed-deep-agents"
+  ],
   "react": [
    "databricks-app-design",
    "web-artifacts-builder"
@@ -189524,6 +189779,10 @@
   "tla+": [
    "computer-scientist",
    "distributed-systems-researcher"
+  ],
+  "typescript": [
+   "expo-module",
+   "langchain-managed-deep-agents"
   ],
   "uv-vis": [
    "physical-chemist",

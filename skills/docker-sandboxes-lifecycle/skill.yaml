@@ -1,6 +1,6 @@
 schema: v1
 id: docker-sandboxes-lifecycle
-version: 0.1.2
+version: 0.1.3
 title: 'Docker Sandboxes: Local Lifecycle & Workspace Isolation'
 description: Create, reattach to, and tear down local `sbx` sandboxes; choose workspace bind-mount vs --clone isolation.
 owns:

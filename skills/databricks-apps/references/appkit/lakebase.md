@@ -2,6 +2,8 @@
 
 Use Lakebase when your app needs **persistent read/write storage** — forms, CRUD operations, user-generated data. For analytics dashboards reading from a SQL warehouse, use `config/queries/` instead.
 
+> **Never register `lakebase()` with `database()` or combine `--features lakebase` with `--features database`.** Both bind `LAKEBASE_ENDPOINT`. For typed entities, authorized operations and managed migrations, use the [Database plugin](database.md) instead of this raw-pool workflow.
+
 ## When to Use Lakebase vs Analytics
 
 | Pattern | Use Case | Data Source |
@@ -127,7 +129,7 @@ my-app/
 ├── client/
 │   └── src/
 │       └── App.tsx     # React frontend
-├── app.yaml            # Manifest with database resource declaration
+├── app.yaml            # Runtime config and env entries
 └── package.json        # Includes @databricks/lakebase dependency
 ```
 

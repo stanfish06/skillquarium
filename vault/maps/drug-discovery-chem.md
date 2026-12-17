@@ -47,7 +47,7 @@ created: 2026-06-13
 - [diffdock-nim](../notes/drug-discovery-chem/diffdock-nim.md) — Run DiffDock molecular docking via NVIDIA NIM to predict small-molecule binding poses against protein targets
 - [drug-discovery-pipeline](../notes/drug-discovery-chem/drug-discovery-pipeline.md) — NOTE: molecule and target inputs and your NGC_API_KEY are transmitted to external NVIDIA-hosted API endpoints on every call
 - [drug-repurposing-screen](../notes/drug-discovery-chem/drug-repurposing-screen.md) — Objective-driven pooled viability screen analysis: QC, hit calling, context-selectivity, biomarker sweep, and ranked repurposing candidates
-- [esm](../notes/drug-discovery-chem/esm.md) — Use when working directly with the `esm` Python SDK, ESM3 or ESMC model IDs, Forge/Biohub inference clients, or ESMFold2 folding workflows
+- [esm](../notes/drug-discovery-chem/esm.md) — Uses the Biohub esm Python SDK for ESM3 protein generation, ESMC embeddings, and ESMFold2 all-atom folding
 - [foldseek-structural-search](../notes/drug-discovery-chem/foldseek-structural-search.md) — Performs 3D structural searches of proteins against various databases (PDB, AlphaFold, CATH, MGnify, etc.) using the Foldseek API
 - [genmol-nim](../notes/drug-discovery-chem/genmol-nim.md) — Generate novel drug-like molecules using the GenMol NIM microservice
 - [hmdb-skill](../notes/drug-discovery-chem/hmdb-skill.md) — Submit compact HMDB search requests for metabolites, proteins, diseases, and pathways
@@ -59,10 +59,10 @@ created: 2026-06-13
 - [kermt-monitor](../notes/drug-discovery-chem/kermt-monitor.md) — Check progress for a detached KERMT run (pretrain, finetune, or any kermt_run_detached invocation)
 - [kermt-pretrain-scratch](../notes/drug-discovery-chem/kermt-pretrain-scratch.md) — Pretrain a fresh KERMT model from scratch on a user-provided corpus
 - [kermt-setup](../notes/drug-discovery-chem/kermt-setup.md) — Bootstrap the KERMT agent environment — verify host docker + nvidia-container-toolkit, build the kermt:latest image from the repo's Dockerfile if it doesn't yet exist, and run a GPU...
-- [medchem](../notes/drug-discovery-chem/medchem.md) — Medicinal chemistry filters for compound triage
+- [medchem](../notes/drug-discovery-chem/medchem.md) — Applies medicinal chemistry filters for compound triage, using drug-likeness rules (Lipinski, Veber, CNS), structural alert catalogs (PAINS, NIBR, ChEMBL), complexity metrics, and the...
 - [molecular-docking](../notes/drug-discovery-chem/molecular-docking.md) — Use when running classical protein-ligand docking with AutoDock Vina, smina, or GNINA, including receptor or ligand preparation, search-box setup, docking, pose analysis, virtual...
 - [molecular-dynamics](../notes/drug-discovery-chem/molecular-dynamics.md) — Runs and analyzes molecular dynamics simulations with OpenMM and MDAnalysis
-- [molfeat](../notes/drug-discovery-chem/molfeat.md) — Molecular featurization for ML (100+ featurizers)
+- [molfeat](../notes/drug-discovery-chem/molfeat.md) — Featurizes small molecules with Molfeat for QSAR/QSPR, chemical similarity, virtual screening, and molecular ML
 - [molmim-nim](../notes/drug-discovery-chem/molmim-nim.md) — Use this skill for MolMIM, NVIDIA's BioNeMo NIM microservice for small-molecule latent-space generation and optimization
 - [nvmolkit-usage](../notes/drug-discovery-chem/nvmolkit-usage.md) — Write code that calls the installed nvMolKit Python API for GPU-accelerated, batched RDKit-style operations - Morgan fingerprints, Tanimoto/cosine similarity, ETKDG conformer...
 - [omics-target-evidence-mapper](../notes/drug-discovery-chem/omics-target-evidence-mapper.md) — Aggregate public target-level evidence across omics and translational sources for research triage

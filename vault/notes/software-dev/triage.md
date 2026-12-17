@@ -31,7 +31,7 @@ created: 2026-06-20
 - [incident-response](../../notes/cloud-devops/incident-response.md) — Run an incident response workflow — triage, communicate, and write postmortem
 - [libfuzzer](../../notes/security-auditing/libfuzzer.md) — Sets up and runs libFuzzer, the coverage-guided fuzzer built into LLVM, on C/C++ code that compiles with Clang
 - [matlab-define-toolbox-api](../../notes/matlab-development/matlab-define-toolbox-api.md) — Scan a folder, triage files into include/exclude, identify the public API, and produce a toolboxSpecification.m Interface Spec — all in one pass
-- [medchem](../../notes/drug-discovery-chem/medchem.md) — Medicinal chemistry filters for compound triage
+- [medchem](../../notes/drug-discovery-chem/medchem.md) — Applies medicinal chemistry filters for compound triage, using drug-likeness rules (Lipinski, Veber, CNS), structural alert catalogs (PAINS, NIBR, ChEMBL), complexity metrics, and the...
 - [morning-briefing](../../notes/comms-productivity/morning-briefing.md) — Generates a morning briefing that triages your inbox and previews your day using the Superhuman Mail MCP server — acting as an AI chief of staff
 - [omics-target-evidence-mapper](../../notes/drug-discovery-chem/omics-target-evidence-mapper.md) — Aggregate public target-level evidence across omics and translational sources for research triage
 - [outlook-email](../../notes/comms-productivity/outlook-email.md) — Triage Outlook mail, extract tasks, clean up subscriptions, draft responses, and route shared mailbox work

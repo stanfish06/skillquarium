@@ -4,6 +4,7 @@ description: "Databricks Lakebase Postgres: projects, scaling, connectivity, Lak
 compatibility: Requires databricks CLI (>= v0.294.0)
 metadata:
   version: "0.2.0"
+  cli_command_groups: "postgres, database, psql"
 parent: databricks-core
 ---
 
@@ -64,7 +65,7 @@ Apply these whenever a design has per-user rows, RLS, or the Data API. Details a
 - **PostgreSQL connectivity** -- OAuth token refresh, connection pooling, SSL
 - **Data API** -- PostgREST-compatible HTTP CRUD (Autoscaling only)
 - **Lakebase synced tables** -- sync Unity Catalog Delta tables into Postgres (previously known as Reverse ETL)
-- **Databricks App integration** -- scaffold apps with Lakebase feature, deploy-first workflow
+- **Databricks App integration** -- for typed AppKit apps, use the [Database plugin](../databricks-apps/references/appkit/database.md) and its [DB commands workflow](../databricks-apps/references/appkit/database-workflow.md). Do not also register `lakebase()`. The raw-pool workflow below is for the `lakebase` feature.
 - **Cloud support** -- AWS, Azure, and GCP (all GA)
 
 **Reference docs:**

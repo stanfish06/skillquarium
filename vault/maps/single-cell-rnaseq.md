@@ -23,7 +23,7 @@ created: 2026-06-13
 - [bulk-rnaseq](../notes/single-cell-rnaseq/bulk-rnaseq.md) — End-to-end bulk RNA-seq orchestrator — takes raw FASTQ reads through QC and trimming (FastQC, fastp/Trim Galore), alignment and quantification (STAR, Salmon, featureCounts), assembles...
 - [cell-annotation](../notes/single-cell-rnaseq/cell-annotation.md) — Automated and marker-guided single-cell cell type annotation using CellTypist, marker review, reference transfer, and confidence-aware label curation
 - [cell-communication](../notes/single-cell-rnaseq/cell-communication.md) — Cell-cell / ligand-receptor communication analysis for single-cell data using LIANA+ (recommended consensus default), CellPhoneDB, CellChat (R), and squidpy's ligrec
-- [cellxgene-census](../notes/single-cell-rnaseq/cellxgene-census.md) — Query the CZ CELLxGENE Census programmatically for versioned public single-cell and spatial transcriptomics data
+- [cellxgene-census](../notes/single-cell-rnaseq/cellxgene-census.md) — Queries the CZ CELLxGENE Census programmatically for versioned public single-cell and spatial transcriptomics data
 - [chip-seq](../notes/single-cell-rnaseq/chip-seq.md) — ChIP-seq peak calling and downstream interpretation with MACS3, signal track export, annotation, motif analysis, and differential binding review
 - [de-summary](../notes/single-cell-rnaseq/de-summary.md) — Summarise pre-computed differential expression results with ranked gene lists, biological themes, and publication-ready interpretation
 - [deeptools](../notes/single-cell-rnaseq/deeptools.md) — NGS analysis toolkit. BAM to bigWig conversion, QC (correlation, PCA, fingerprints), heatmaps/profiles (TSS, peaks), for ChIP-seq, RNA-seq, ATAC-seq visualization
