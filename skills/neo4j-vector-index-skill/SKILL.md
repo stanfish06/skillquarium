@@ -10,7 +10,7 @@ description: Create and manage Neo4j vector indexes, run vector similarity searc
   Does NOT handle GraphRAG retrieval_query graph traversal — use neo4j-graphrag-skill.
   Does NOT handle fulltext-only/keyword-only search — use neo4j-cypher-skill.
   Does NOT compute GDS graph embeddings (FastRP, Node2Vec) — use neo4j-gds-skill.
-version: 1.0.19
+version: 1.0.20
 compatibility: Neo4j >= 2025.01; vector SEARCH requires 2026.01+; fulltext SEARCH requires 2026.09+
 allowed-tools: Bash WebFetch
 ---
@@ -379,7 +379,7 @@ CYPHER 25
 
 Provider strings are lowercase (`'openai'`, `'vertexai'`, `'bedrock-titan'`, `'azure-openai'`). Full provider config → `neo4j-genai-plugin-skill`.
 
-**Storing the result:** `ai.text.embed()` returns `VECTOR`. Storing `VECTOR` properties needs block format (Enterprise; Aura default). Community / aligned format → `SET c.embedding = toFloatList(ai.text.embed(...))` (stores `LIST<FLOAT>`); raw `VECTOR` fails with `51N77`.
+**Storing the result:** `ai.text.embed()` returns `VECTOR`. Storing `VECTOR` properties needs block format (Enterprise; Aura; Community 2026.11+ new-db default). Aligned format (Community < 2026.11 or older dbs) → `SET c.embedding = toFloatList(ai.text.embed(...))` (stores `LIST<FLOAT>`); raw `VECTOR` fails with `51N77`.
 
 Full query pattern — embed at query time, search immediately (procedure fallback for 2025.x):
 ```cypher

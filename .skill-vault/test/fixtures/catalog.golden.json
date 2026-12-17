@@ -14391,7 +14391,7 @@
   {
    "key": "neo4j-agent-memory-skill",
    "name": "neo4j-agent-memory-skill",
-   "description": "Authoritative reference for the neo4j-agent-memory Python package \u2014 a graph-native memory system for AI agents built on Neo4j \u2014 and for the hosted service (NAMS) at memory.neo4jlabs.com. Use this skill whenever the user mentions neo4j-agent-memory, agent memory with Neo4j, context graphs, the POLE+O model, MemoryClient/MemorySettings, the memory MCP server, or any of the framework integrations (LangChain, PydanticAI, CrewAI, AWS Strands, Google ADK, Microsoft Agent Framework, OpenAI Agents, LlamaIndex). Also use when the user mentions the hosted service at memory.neo4jlabs.com, NAMS, the Neo4j Agent Memory Service, the `nams_` API key prefix, or the hosted MCP endpoint. Also use when writing documentation, blog posts, tutorials, PRDs, or code samples for the project, when comparing agent memory approaches, or when positioning graph-native memory against vector-only approaches \u2014 even if the user doesn't explicitly name the package. Does NOT handle GraphRAG pipelines \u2014 use neo4j-graphrag-skill.",
+   "description": "Build, upgrade, or document graph-native agent memory with neo4j-agent-memory Python 0.9.0 or Neo4j Agent Memory Service (NAMS) at memory.neo4jlabs.com.",
    "directory": "skills/neo4j-agent-memory-skill",
    "category": "analytics-engineering",
    "claude_enabled": null,

@@ -71,10 +71,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/emilkowalski/skills.git",
       "skillPath": "skills/ask-emil/SKILL.md",
-      "skillFolderHash": "9c296e275fa3e737727b218fe58bae7fe35eff62",
+      "skillFolderHash": "224607f8abc3c5e44c844e71fa2f36112895ec65",
       "rewriteRefs": true,
       "installedAt": "2026-11-25T12:38:55.162Z",
-      "updatedAt": "2026-12-13T21:25:50.336Z"
+      "updatedAt": "2026-12-17T12:56:52.674Z"
     },
     "emil-ask-sonner": {
       "upstreamName": "ask-sonner",
@@ -93,10 +93,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/emilkowalski/skills.git",
       "skillPath": "skills/break-ui/SKILL.md",
-      "skillFolderHash": "3791eb2be45d61b865244bba0991d4a0275ed9ce",
+      "skillFolderHash": "ca83e368b9f04d90409a3f01f341ffcd7f2f9a67",
       "rewriteRefs": true,
       "installedAt": "2026-11-25T12:38:55.162Z",
-      "updatedAt": "2026-12-13T21:25:50.336Z"
+      "updatedAt": "2026-12-17T12:56:52.674Z"
     },
     "emil-choreograph": {
       "upstreamName": "choreograph",
@@ -148,10 +148,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/emilkowalski/skills.git",
       "skillPath": "skills/improve-animations/SKILL.md",
-      "skillFolderHash": "f85410c8642b64e3d4d805c845e006a89f21eb9c",
+      "skillFolderHash": "bbde4a415c7f197726e5bf860b0ee25feb097e5a",
       "rewriteRefs": true,
       "installedAt": "2026-11-25T12:38:55.162Z",
-      "updatedAt": "2026-12-13T21:25:50.336Z"
+      "updatedAt": "2026-12-17T12:56:52.674Z"
     },
     "emil-learn-taste": {
       "upstreamName": "learn-taste",

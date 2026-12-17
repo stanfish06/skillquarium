@@ -9,7 +9,7 @@ description: Import structured data into Neo4j — LOAD CSV, CALL IN TRANSACTION
   pipelines — use neo4j-document-import-skill. Does NOT handle live app write patterns
   (MERGE/CREATE) — use neo4j-cypher-skill. Does NOT handle neo4j-admin backup/restore/config
   — use neo4j-cli-tools-skill.
-version: 1.0.12
+version: 1.0.13
 allowed-tools: Bash WebFetch
 ---
 
@@ -280,7 +280,7 @@ p002,Bob,1990,7.1,false,Person
 | `prop:int` | Typed property; types: `int long float double boolean byte short string` |
 | `prop:date` | Temporal: `date localtime time localdatetime datetime duration`; Parquet `INTERVAL` columns import as `DURATION` [2026.07+] |
 | `prop:int[]` | Array — semicolon-separated values in cell: `1;2;3` |
-| `"prop:vector{coordinateType:float,dimensions:3}"` | Vector (2025.10+) — map must give `coordinateType` (`byte short int long float double`) and `dimensions` (1-4096); quote the header field (contains `,`). Coordinates semicolon-separated in CSV; imports directly from native Parquet list types [2026.06+]. Storing `VECTOR` needs `block` format (Enterprise); Community fails |
+| `"prop:vector{coordinateType:float,dimensions:3}"` | Vector (2025.10+) — map must give `coordinateType` (`byte short int long float double`) and `dimensions` (1-4096); quote the header field (contains `,`). Coordinates semicolon-separated in CSV; imports directly from native Parquet list types [2026.06+]. Storing `VECTOR` needs `block` format (Enterprise; Community 2026.11+ — default for new dbs); aligned format fails |
 
 ### Relationship header file format
 

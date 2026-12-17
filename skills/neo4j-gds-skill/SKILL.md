@@ -10,7 +10,7 @@ description: Neo4j Graph Data Science (GDS) embedded plugin via Python client or
   Cypher API projection/session management — use neo4j-aura-graph-analytics-skill.
   Does NOT handle Cypher authoring — use neo4j-cypher-skill.
   Does NOT cover driver setup — use neo4j-driver-python-skill or other driver skill.
-version: 1.0.23
+version: 1.0.24
 allowed-tools: Bash WebFetch
 ---
 
@@ -60,7 +60,7 @@ RETURN gds.version() AS gds_version
 GDS plugin unavailable: client raises `GdsNotFound` at construction; Cypher raises `Unknown function 'gds.version'`. AuraDB serverless analytics → `neo4j-aura-graph-analytics-skill`. Self-managed/local → install or enable GDS plugin.
 
 ```bash
-pip install "graphdatascience>=2.4"          # >= 2.3 required for GDS 2026.10; 2.1 for 2026.09
+pip install "graphdatascience>=2.5"          # >= 2.3 required for GDS 2026.10; 2.1 for 2026.09
 pip install "graphdatascience[rust-ext]"     # optional: faster serialization
 ```
 
@@ -68,6 +68,7 @@ Compatibility ([table](https://neo4j.com/docs/graph-data-science-client/current/
 
 | Client | GDS server | Python | pyarrow |
 |---|---|---|---|
+| 2.5 | >= 2.13, < 2.28, < 2026.11 | >= 3.11, < 3.16 | >= 26.0.1, < 27 |
 | 2.4 | >= 2.13, < 2.28, < 2026.11 | >= 3.11, < 3.16 | >= 26.0.1, < 27 |
 | 2.3 | >= 2.13, < 2.28, < 2026.11 | >= 3.11, < 3.16 | >= 22, < 27 |
 | 2.1 / 2.2 | >= 2.13, < 2.28, < 2026.10 | >= 3.10, < 3.15 | 21–25 |
@@ -309,7 +310,7 @@ gds.betweenness.write(G, write_property="betweenness")
 
 ### Node Similarity
 
-Jaccard similarity from common neighbors — no node properties required.
+Jaccard similarity from common neighbors — no node properties required. Other metrics via `similarity_metric` (`OVERLAP`, `COSINE`, Tversky [2026.11]) — see [references/algorithms.md](references/algorithms.md).
 
 ```python
 gds.node_similarity.stream(G, similarity_cutoff=0.1, top_k=10)
@@ -342,7 +343,7 @@ write_result = gds.fast_rp.write(G, embedding_dimension=256, write_property="emb
 print(write_result.write_millis)
 ```
 
-For ANN search over structural embeddings, after `write`, create a Neo4j vector index over the written property. Use `neo4j-vector-index-skill`.
+For ANN search over structural embeddings, after `write`, create a Neo4j vector index over the written property. Use `neo4j-vector-index-skill`. GDS 2026.11+: pass `result_as_vector=True` (Cypher `resultAsVector: true`) to write `VECTOR` instead of `LIST<FLOAT>`.
 
 ### KNN — K-Nearest Neighbors
 

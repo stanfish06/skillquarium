@@ -170,6 +170,9 @@ Config options (`neo4j.conf`):
 db.logs.query.enabled=INFO          # OFF | INFO (only queries over threshold, at end) | VERBOSE (all queries, start + end; default)
 db.logs.query.threshold=2s          # INFO logs queries taking longer than this
 db.logs.query.parameter_logging_enabled=true
+db.logs.query.obfuscate_literals=true                  # mask literals (also in SHOW TRANSACTIONS currentQuery); run CALL db.clearQueryCaches() to apply to cached queries
+db.logs.query.obfuscate_literals_format=PARAMETER      # [2026.11] ASTERISK (default, `******`) | PARAMETER (typed param placeholders — obfuscated query stays parseable; reveals literal types + equality)
+dbms.admin_report.query_log_obfuscation_enabled=true   # [2026.11] obfuscate JSON query log in `neo4j-admin server report` (PLAIN log omitted); per-run override `--obfuscate-query-log`
 ```
 
 Each log entry includes: `{elapsedMs} ms: {query}` with optional params, allocated bytes, page hits/misses.

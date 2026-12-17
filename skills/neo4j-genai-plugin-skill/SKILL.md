@@ -13,7 +13,7 @@ description: Use Neo4j GenAI Plugin ai.text.* functions and procedures for in-Cy
   Cypher queries. Does NOT handle neo4j-graphrag Python library pipelines — use
   neo4j-graphrag-skill. Does NOT handle vector index creation/search — use
   neo4j-vector-index-skill.
-version: 1.0.10
+version: 1.0.11
 status: active
 allowed-tools: Bash WebFetch
 ---
@@ -97,7 +97,7 @@ CALL (c) {
 } IN TRANSACTIONS OF 500 ROWS
 ```
 
-`ai.text.embed()` returns `VECTOR`. Storing a raw `VECTOR` property on self-managed needs Enterprise Edition + block format; on aligned format (Community default) `SET` fails with 51N77. Wrap in `toFloatList()` — vector index accepts the resulting `LIST<FLOAT>`.
+`ai.text.embed()` returns `VECTOR`. Storing a raw `VECTOR` property needs block format — Enterprise, Aura, Community 2026.11+ (default for new dbs). Aligned format (Community < 2026.11, or dbs created before upgrade) → `SET` fails with 51N77. Wrap in `toFloatList()` — portable everywhere; vector index accepts the resulting `LIST<FLOAT>`.
 
 ### Batch embed procedure [2025.11]
 

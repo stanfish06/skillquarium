@@ -40,7 +40,7 @@ Spider traps (closed groups, no outlinks) and sinks inflate scores — a high `d
 | K-Core Decomposition | `gds.kcore` | Dense subgraphs by degree threshold; UNDIRECTED projection required |
 | Triangle Count | `gds.triangleCount` | Counts triangles per node; prerequisite for LCC; UNDIRECTED projection required |
 | Local Clustering Coefficient | `gds.localClusteringCoefficient` | Ratio of closed triangles; UNDIRECTED projection required |
-| K-Means | `gds.kmeans` | Requires node embedding properties as input; `computeSilhouette` + `numberOfRestarts` together fail before GDS 2026.08.1 |
+| K-Means | `gds.kmeans` | Requires node embedding properties as input; `computeSilhouette` + `numberOfRestarts` together fail before GDS 2026.08.1; `VECTOR`-typed input properties rejected before GDS 2026.11 → upgrade GDS or store input as `LIST<FLOAT>` |
 | HDBSCAN | `gds.hdbscan` | Density-based; finds variable-density communities |
 
 ### WCC parameters
@@ -56,7 +56,7 @@ Spider traps (closed groups, no outlinks) and sinks inflate scores — a high `d
 | Algorithm | Procedure | Input | Notes |
 |---|---|---|---|
 | KNN | `gds.knn` | Node properties | Defaults metric by type; override with `{embedding: 'COSINE'}`. Filtered variant: `gds.knn.filtered` |
-| Node Similarity | `gds.nodeSimilarity` | Bipartite graph topology | Jaccard / Overlap / Cosine from common neighbors; no node properties needed |
+| Node Similarity | `gds.nodeSimilarity` | Bipartite graph topology | Jaccard / Overlap / Cosine / Tversky [2026.11] from common neighbors; no node properties needed |
 | Filtered Node Similarity | `gds.nodeSimilarity.filtered` | Bipartite graph topology | `sourceNodeFilter`/`targetNodeFilter`; plain `gds.nodeSimilarity` rejects these keys |
 
 ### KNN — key parameters
@@ -72,6 +72,12 @@ Spider traps (closed groups, no outlinks) and sinks inflate scores — a high `d
 | `mutate_property` | `mutateProperty` | required for mutate | Relationship property for similarity score |
 
 Available metrics by property type: `Float[]` → `COSINE`, `EUCLIDEAN`, `PEARSON`; `Integer[]` → `JACCARD`, `OVERLAP`; scalar numbers → default inverse distance metric only.
+
+### Node Similarity — `similarityMetric`
+| Value | Notes |
+|---|---|
+| `'JACCARD'` (default) / `'OVERLAP'` / `'COSINE'` | String |
+| `{TVERSKY_INDEX: {alpha: 1.0, beta: 1.0}}` [GDS 2026.11] | Map; `alpha`, `beta` ≥ 0. `1/1` = Jaccard, `0.5/0.5` = Sørensen-Dice, `alpha ≠ beta` → asymmetric (`1/0` = containment). Unweighted only — omit `relationshipWeightProperty` |
 
 ---
 
@@ -120,7 +126,7 @@ RETURN totalCost, [nodeId IN nodeIds | gds.util.asNode(nodeId).name] AS nodes
 | `random_seed` | `randomSeed` | — | Set for reproducibility |
 
 Client 2.4 + GDS 2026.11+:
-- `result_as_vector=True` on `stream` / `mutate` / `write` of `fast_rp`, `node2vec`, `hash_gnn`, `graph_sage` → Neo4j `VECTOR` values instead of `LIST<FLOAT>`. Older GDS server → parameter rejected; omit it.
+- `result_as_vector=True` (Cypher `resultAsVector: true`) on `stream` / `mutate` / `write` of `fast_rp`, `node2vec`, `hash_gnn`, `graph_sage` → Neo4j `VECTOR` values instead of `LIST<FLOAT>`. Older GDS server → parameter rejected; omit it.
 - `patience` on `gds.graph_sage.train` / `train.estimate` — stop early only after `patience` consecutive epochs with loss change < `tolerance`. Default `1` (previous behavior).
 
 ### Node2Vec — key parameters
