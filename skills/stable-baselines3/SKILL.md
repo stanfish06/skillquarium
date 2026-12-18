@@ -17,11 +17,12 @@ metadata:
 
 Stable Baselines3 (SB3) is a PyTorch-based library providing reliable implementations of reinforcement learning algorithms. This skill provides comprehensive guidance for training RL agents, creating custom environments, implementing callbacks, and optimizing training workflows using SB3's unified API.
 
-**Current upstream:** SB3 **2.9.0** (June 15, 2026). Docs: [stable-baselines3.readthedocs.io](https://stable-baselines3.readthedocs.io/en/v2.9.0/).
+**Current upstream:** SB3 **2.9.2** (October 26, 2026). This skill is pinned to 2.9.0; 2.9.2 is a bug-fix patch with no API change (closes a file-descriptor leak in `SubprocVecEnv.close()` that causes "too many open files" in long-running loops, and silences pandas `inplace` deprecation warnings). Docs: [stable-baselines3.readthedocs.io](https://stable-baselines3.readthedocs.io/en/v2.9.0/).
 
 ## Installation
 
 Tested against **stable-baselines3 2.9.0**. Requires **Python 3.10+** (3.9 dropped in 2.8.0) and **PyTorch >= 2.8**.
+Upstream states 2.9.2 is the last release to support Python 3.10 (EOL October 2026); target Python 3.11+ for new work.
 
 ```bash
 # Basic installation
