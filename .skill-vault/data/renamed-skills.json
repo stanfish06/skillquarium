@@ -219,6 +219,17 @@
       "installedAt": "2026-11-25T12:38:55.162Z",
       "updatedAt": "2026-12-13T21:25:50.336Z"
     },
+    "emil-ui-research": {
+      "upstreamName": "ui-research",
+      "source": "emilkowalski/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/emilkowalski/skills.git",
+      "skillPath": "skills/ui-research/SKILL.md",
+      "skillFolderHash": "5075f4e42a3326773d7c147ac0fb5092351c7f80",
+      "rewriteRefs": true,
+      "installedAt": "2026-12-18T05:42:23.201Z",
+      "updatedAt": "2026-12-18T05:42:23.201Z"
+    },
     "emil-write-swift": {
       "upstreamName": "write-swift",
       "source": "emilkowalski/skills",

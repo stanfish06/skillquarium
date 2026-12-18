@@ -1,14 +1,14 @@
 {
  "schema_version": 1,
  "metrics": {
-  "skills": 2288,
+  "skills": 2289,
   "expert_profiles": 503,
-  "nodes": 2361,
-  "edges": 17188,
+  "nodes": 2362,
+  "edges": 17197,
   "generic_names_blocked": 32,
-  "tier1_edges": 5095,
+  "tier1_edges": 5099,
   "tier2_edges": 805,
-  "alias_edges": 4804,
+  "alias_edges": 4806,
   "discipline_edges": 599,
   "ambiguous_aliases": 38,
   "artifact_edges": 548,
@@ -20,13 +20,13 @@
   "orphan_count": 121,
   "orphan_rate": 0.0529,
   "by_provenance": {
-   "EXTRACTED": 16402,
+   "EXTRACTED": 16411,
    "ASSERTED": 668,
    "INFERRED": 118
   },
   "by_relation": {
-   "in_domain": 2288,
-   "references": 13566,
+   "in_domain": 2289,
+   "references": 13574,
    "in_discipline": 599,
    "touches": 548,
    "has_step": 69,
@@ -10108,6 +10108,21 @@
    "source": "skills/emil-review-animations/SKILL.md",
    "aliases": [
     "emil review animations"
+   ],
+   "uses": 0,
+   "successes": 0,
+   "success_rate": null,
+   "last_used": null,
+   "deprecated": false
+  },
+  {
+   "id": "emil-ui-research",
+   "type": "Skill",
+   "label": "emil-ui-research",
+   "description": "Research a UI question before building — open the products, open-source components, and docs that solve it best, measure what they do (states, keyboard, motion, copy), and turn it into one recommendation with exact values for this project. Can deliver the result as a handoff prompt for another agent. Use when the user asks to research a component, pattern, flow, or interaction, asks \"how do the best apps do this?\", wants references, prior art, or inspiration before designing, or asks for UI research to hand off. Not for research unrelated to interfaces. For building several versions to compare use emil-prototype; for naming an effect use emil-animation-vocabulary.",
+   "source": "skills/emil-ui-research/SKILL.md",
+   "aliases": [
+    "emil ui research"
    ],
    "uses": 0,
    "successes": 0,
@@ -76004,6 +76019,15 @@
    "status": "accepted"
   },
   {
+   "src": "emil-animation-vocabulary",
+   "rel": "references",
+   "dst": "emil-ui-research",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "emil-animation-vocabulary named in emil-ui-research/SKILL.md body",
+   "status": "accepted"
+  },
+  {
    "src": "emil-apple-design",
    "rel": "in_domain",
    "dst": "domain:web-automation-frontend",
@@ -76825,6 +76849,15 @@
   {
    "src": "emil-prototype",
    "rel": "references",
+   "dst": "emil-ui-research",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "emil-prototype named in emil-ui-research/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "emil-prototype",
+   "rel": "references",
    "dst": "prototype",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -76982,6 +77015,51 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "emil-review-animations named in emil-remove-animations/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "emil-ui-research",
+   "rel": "in_domain",
+   "dst": "domain:web-automation-frontend",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "emil-ui-research",
+   "rel": "references",
+   "dst": "emil-animation-vocabulary",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "emil-animation-vocabulary named in emil-ui-research/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "emil-ui-research",
+   "rel": "references",
+   "dst": "emil-prototype",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "emil-prototype named in emil-ui-research/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "emil-ui-research",
+   "rel": "references",
+   "dst": "inspiration",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "inspiration named in emil-ui-research/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "emil-ui-research",
+   "rel": "references",
+   "dst": "prototype",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "prototype named in emil-ui-research/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -97142,6 +97220,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "inspiration named in design-taste-frontend/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "inspiration",
+   "rel": "references",
+   "dst": "emil-ui-research",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "inspiration named in emil-ui-research/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -140252,6 +140339,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "prototype named in emil-prototype/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "prototype",
+   "rel": "references",
+   "dst": "emil-ui-research",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "prototype named in emil-ui-research/SKILL.md body",
    "status": "accepted"
   },
   {

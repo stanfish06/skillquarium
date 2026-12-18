@@ -20,7 +20,7 @@ created: 2026-11-25
 
 ## Related skills
 
-_None auto-detected. Add your own links here, e.g. `[[scanpy]]`._
+- [emil-ui-research](../../notes/web-automation-frontend/emil-ui-research.md) — Research a UI question before building — open the products, open-source components, and docs that solve it best, measure what they do (states, keyboard, motion, copy), and turn it into...
 
 %% ---8<--- personal notes below are preserved on re-run ---8<--- %%
 
