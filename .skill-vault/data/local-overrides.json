@@ -1539,6 +1539,46 @@
       "file": "scripts/unsloth_sft_example.py",
       "find": "        print(\"  - ~60% less VRAM with Unsloth optimizations\")",
       "replace": "        print(\"  - ~70% less VRAM with Unsloth optimizations\")"
+    },
+    {
+      "id": "trl-scripts-grpo-url-methods",
+      "issue": 1658,
+      "source": "openai/plugins",
+      "file": "references/training_methods.md",
+      "find": "    \"script\": \"https://raw.githubusercontent.com/huggingface/trl/main/examples/scripts/grpo.py\",",
+      "replace": "    \"script\": \"https://raw.githubusercontent.com/huggingface/trl/main/trl/scripts/grpo.py\","
+    },
+    {
+      "id": "trl-scripts-grpo-url-patterns",
+      "issue": 1658,
+      "source": "openai/plugins",
+      "file": "references/training_patterns.md",
+      "find": "    \"script\": \"https://raw.githubusercontent.com/huggingface/trl/main/examples/scripts/grpo.py\",",
+      "replace": "    \"script\": \"https://raw.githubusercontent.com/huggingface/trl/main/trl/scripts/grpo.py\","
+    },
+    {
+      "id": "trl-scripts-grpo-url-docstring",
+      "issue": 1658,
+      "source": "openai/plugins",
+      "file": "scripts/train_grpo_example.py",
+      "find": "    https://raw.githubusercontent.com/huggingface/trl/main/examples/scripts/grpo.py",
+      "replace": "    https://raw.githubusercontent.com/huggingface/trl/main/trl/scripts/grpo.py"
+    },
+    {
+      "id": "trl-scripts-available-line",
+      "issue": 1658,
+      "source": "openai/plugins",
+      "file": "SKILL.md",
+      "find": "**Available:** Scripts are available from https://github.com/huggingface/trl/tree/main/examples/scripts",
+      "replace": "**Available:** Single-trainer CLI scripts live at https://github.com/huggingface/trl/tree/main/trl/scripts; the per-recipe examples are indexed at https://huggingface.co/docs/trl/example_overview"
+    },
+    {
+      "id": "trl-scripts-reference-link",
+      "issue": 1658,
+      "source": "openai/plugins",
+      "file": "SKILL.md",
+      "find": "- [TRL Example Scripts](https://github.com/huggingface/trl/tree/main/examples/scripts)",
+      "replace": "- [TRL Example Scripts](https://huggingface.co/docs/trl/example_overview)"
     }
   ],
   "huggingface-vision-trainer": [
