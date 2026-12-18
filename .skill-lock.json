@@ -1275,9 +1275,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/agent-browser.git",
       "skillPath": "skill-data/core/SKILL.md",
-      "skillFolderHash": "9921d4e80ee484a5d7380b1a2a165f656755fe63",
+      "skillFolderHash": "cfabd8c68b3986c90c5f363595074f6a5180adcc",
       "installedAt": "2026-06-09T19:25:40.383Z",
-      "updatedAt": "2026-12-11T23:22:57.295Z"
+      "updatedAt": "2026-12-18T12:38:01.880Z"
     },
     "dogfood": {
       "source": "vercel-labs/agent-browser",
@@ -1519,9 +1519,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/langfuse/skills.git",
       "skillPath": "skills/langfuse/SKILL.md",
-      "skillFolderHash": "58168e6c272a3f6fb3a42289a4ffe672f1018042",
+      "skillFolderHash": "9fc33af366753bf50820f451b45b451bcaf2faee",
       "installedAt": "2026-06-09T19:26:38.181Z",
-      "updatedAt": "2026-12-17T12:56:24.873Z"
+      "updatedAt": "2026-12-18T12:38:02.863Z"
     },
     "phoenix-cli": {
       "source": "arize-ai/phoenix",
@@ -2510,9 +2510,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/dotnet/skills.git",
       "skillPath": "plugins/dotnet-advanced/skills/csharp-scripts/SKILL.md",
-      "skillFolderHash": "6dc4766aa0f31c02790a639c9f0d54ae437e4040",
+      "skillFolderHash": "cb98b3bd15cc1fd8eb00543b9940b1eb39e11cd0",
       "installedAt": "2026-07-21T05:29:02.904Z",
-      "updatedAt": "2026-07-21T05:29:02.904Z"
+      "updatedAt": "2026-12-18T12:38:05.417Z"
     },
     "microbenchmarking": {
       "source": "dotnet/skills",
@@ -2528,9 +2528,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/dotnet/skills.git",
       "skillPath": "plugins/dotnet-aspnetcore/skills/dotnet-webapi/SKILL.md",
-      "skillFolderHash": "707993793ce3383a787f4e2c9f8810b33330ada6",
+      "skillFolderHash": "e11445505451d5f92dd693bd60557066174a2e1c",
       "installedAt": "2026-07-21T05:30:12.019Z",
-      "updatedAt": "2026-07-21T05:30:20.985Z"
+      "updatedAt": "2026-12-18T12:38:07.170Z"
     },
     "authoring-github-workflows": {
       "source": "dotnet/skills",
@@ -2672,9 +2672,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/dotnet/skills.git",
       "skillPath": "plugins/dotnet-advanced/skills/dotnet-pinvoke/SKILL.md",
-      "skillFolderHash": "5dc88b9a1af4e9114a8b358776acd4c4b65ccdab",
+      "skillFolderHash": "93c310ba9ea93f34ccb5f97ade9286573e3727a3",
       "installedAt": "2026-07-21T05:32:17.396Z",
-      "updatedAt": "2026-10-20T11:33:14.867Z"
+      "updatedAt": "2026-12-18T12:38:08.988Z"
     },
     "dotnet-trace-collect": {
       "source": "dotnet/skills",
@@ -2699,9 +2699,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/dotnet/skills.git",
       "skillPath": "plugins/dotnet-msbuild/skills/directory-build-organization/SKILL.md",
-      "skillFolderHash": "5ce4c1c32de40af04b05d10688442df2d32bf6e0",
+      "skillFolderHash": "cb6447eca7b22645657ac34ee75c456c6e4e5330",
       "installedAt": "2026-07-21T05:32:17.400Z",
-      "updatedAt": "2026-10-10T12:48:01.280Z"
+      "updatedAt": "2026-12-18T12:38:11.098Z"
     },
     "convert-to-cpm": {
       "source": "dotnet/skills",
@@ -2717,18 +2717,18 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/dotnet/skills.git",
       "skillPath": "plugins/dotnet-upgrade/skills/dotnet-aot-compat/SKILL.md",
-      "skillFolderHash": "1b0f12304e76f0072ecd0cfe328e053894eed640",
+      "skillFolderHash": "23b44ad6463e18a1784e90405cc286eacc0dfbcb",
       "installedAt": "2026-07-21T05:32:17.402Z",
-      "updatedAt": "2026-07-21T05:32:17.402Z"
+      "updatedAt": "2026-12-18T12:38:12.775Z"
     },
     "dotnet-maui-doctor": {
       "source": "dotnet/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/dotnet/skills.git",
       "skillPath": "plugins/dotnet-maui/skills/dotnet-maui-doctor/SKILL.md",
-      "skillFolderHash": "10aa195e6239157de8c0d1cbef6341acf5430def",
+      "skillFolderHash": "d9ce2b48af2ffb7b734757d97f53ec7f92e70d57",
       "installedAt": "2026-07-21T05:32:17.403Z",
-      "updatedAt": "2026-07-21T05:32:17.403Z"
+      "updatedAt": "2026-12-18T12:38:15.249Z"
     },
     "crap-score": {
       "source": "dotnet/skills",
@@ -2816,9 +2816,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/dotnet/skills.git",
       "skillPath": "plugins/dotnet-msbuild/skills/eval-performance/SKILL.md",
-      "skillFolderHash": "5abc3cf017061528d28af63e30824579a7c32a29",
+      "skillFolderHash": "88e894ec4a88a69b0b201fab784b1b9c520027b0",
       "installedAt": "2026-07-21T05:32:32.214Z",
-      "updatedAt": "2026-11-07T12:57:38.886Z"
+      "updatedAt": "2026-12-18T12:38:17.013Z"
     },
     "extension-points": {
       "source": "dotnet/skills",
@@ -2942,27 +2942,27 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/dotnet/skills.git",
       "skillPath": "plugins/dotnet-upgrade/skills/migrate-dotnet10-to-dotnet11/SKILL.md",
-      "skillFolderHash": "346a578e708d0b6815f27fe9e48f8bfdb882291b",
+      "skillFolderHash": "d4b238e687076a2cfbe562a33df2455ff20a712a",
       "installedAt": "2026-07-21T05:32:46.533Z",
-      "updatedAt": "2026-12-11T23:23:20.497Z"
+      "updatedAt": "2026-12-18T12:38:19.542Z"
     },
     "migrate-dotnet8-to-dotnet9": {
       "source": "dotnet/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/dotnet/skills.git",
       "skillPath": "plugins/dotnet-upgrade/skills/migrate-dotnet8-to-dotnet9/SKILL.md",
-      "skillFolderHash": "a4891245269829535bdc9dd4d45f909c1e77dcca",
+      "skillFolderHash": "5a5f1abc3e4a7a4dff7193fa41a0f036fd9bd2dd",
       "installedAt": "2026-07-21T05:32:46.535Z",
-      "updatedAt": "2026-07-21T05:32:46.535Z"
+      "updatedAt": "2026-12-18T12:38:22.266Z"
     },
     "migrate-dotnet9-to-dotnet10": {
       "source": "dotnet/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/dotnet/skills.git",
       "skillPath": "plugins/dotnet-upgrade/skills/migrate-dotnet9-to-dotnet10/SKILL.md",
-      "skillFolderHash": "4498155b9f038a7239b60d518d81d3ab49c6273a",
+      "skillFolderHash": "22da281129693429dbbacbef61b22c821a7af51b",
       "installedAt": "2026-07-21T05:32:46.536Z",
-      "updatedAt": "2026-07-21T05:32:46.536Z"
+      "updatedAt": "2026-12-18T12:38:24.391Z"
     },
     "maui-collectionview": {
       "source": "dotnet/skills",
@@ -3077,36 +3077,36 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/dotnet/skills.git",
       "skillPath": "plugins/dotnet-advanced/skills/nuget-trusted-publishing/SKILL.md",
-      "skillFolderHash": "103058afd1d7a2f17bc58aa9201236a05e8934b1",
+      "skillFolderHash": "315acc3641621d22deced9a68dcf7e540a423f00",
       "installedAt": "2026-07-21T05:32:59.970Z",
-      "updatedAt": "2026-07-21T05:32:59.970Z"
+      "updatedAt": "2026-12-18T12:38:26.269Z"
     },
     "optimizing-ef-core-queries": {
       "source": "dotnet/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/dotnet/skills.git",
       "skillPath": "plugins/dotnet-data/skills/optimizing-ef-core-queries/SKILL.md",
-      "skillFolderHash": "272b0f0a299e3372e2a8e7652659c6db0a339c0c",
+      "skillFolderHash": "c3370498ed92a4e4cb113748c66c63911e6c80e4",
       "installedAt": "2026-07-21T05:32:59.973Z",
-      "updatedAt": "2026-10-12T15:19:47.437Z"
+      "updatedAt": "2026-12-18T12:38:27.950Z"
     },
     "msbuild-antipatterns": {
       "source": "dotnet/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/dotnet/skills.git",
       "skillPath": "plugins/dotnet-msbuild/skills/msbuild-antipatterns/SKILL.md",
-      "skillFolderHash": "802ede2f0ce378c1e3bdbf7918b32e41de4d6b63",
+      "skillFolderHash": "2e5492105623b874853d5bfbb2fe2faf80fd2189",
       "installedAt": "2026-07-21T05:32:59.974Z",
-      "updatedAt": "2026-10-10T12:48:41.791Z"
+      "updatedAt": "2026-12-18T12:38:29.539Z"
     },
     "msbuild-modernization": {
       "source": "dotnet/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/dotnet/skills.git",
       "skillPath": "plugins/dotnet-msbuild/skills/msbuild-modernization/SKILL.md",
-      "skillFolderHash": "4293bc60b39a26eed77bafbf9f6e5178a78ebb10",
+      "skillFolderHash": "0192c62ecce8bfac210077b646cb04c0625d825d",
       "installedAt": "2026-07-21T05:32:59.975Z",
-      "updatedAt": "2026-10-10T12:48:42.854Z"
+      "updatedAt": "2026-12-18T12:38:31.807Z"
     },
     "msbuild-server": {
       "source": "dotnet/skills",
@@ -3176,9 +3176,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/dotnet/skills.git",
       "skillPath": "plugins/dotnet-test-migration/skills/migrate-xunit-to-mstest/SKILL.md",
-      "skillFolderHash": "6902570a47064198b468394e29f9070df2dcde3c",
+      "skillFolderHash": "6d3b07a0c1cb46742497d5c506cffe8d0b954e1b",
       "installedAt": "2026-07-21T05:32:59.982Z",
-      "updatedAt": "2026-12-11T23:23:25.930Z"
+      "updatedAt": "2026-12-18T12:38:34.260Z"
     },
     "migrate-xunit-to-xunit-v3": {
       "source": "dotnet/skills",
@@ -8801,9 +8801,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/github/gh-aw.git",
       "skillPath": ".github/skills/agentic-workflows/SKILL.md",
-      "skillFolderHash": "42cc0c77d938c0bae8c80f832e32fa91dbdd57d4",
+      "skillFolderHash": "2caaadc4f02281b40f299488480a945026a75193",
       "installedAt": "2026-08-17T03:21:27.911Z",
-      "updatedAt": "2026-12-16T17:09:32.151Z"
+      "updatedAt": "2026-12-18T12:38:50.856Z"
     },
     "reverse-skill-router": {
       "source": "zhaoxuya520/reverse-skill",
@@ -9509,9 +9509,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/Imbad0202/academic-research-skills.git",
       "skillPath": "academic-paper/SKILL.md",
-      "skillFolderHash": "7390bc4792bf3219c6c3bc4a3faff06922d50de6",
+      "skillFolderHash": "5d08128b87f1e03f07f6335d1c7323e651d5c1b9",
       "installedAt": "2026-08-21T01:50:31.544Z",
-      "updatedAt": "2026-12-16T02:15:54.408Z"
+      "updatedAt": "2026-12-18T12:38:57.294Z"
     },
     "academic-paper-reviewer": {
       "source": "Imbad0202/academic-research-skills",
@@ -9563,9 +9563,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/prisma/skills.git",
       "skillPath": "prisma-compute/SKILL.md",
-      "skillFolderHash": "9665c5c7c2aad0585b94d7d6646cc8ba76c5cb3c",
+      "skillFolderHash": "173d3c4ed9a4f041393340923b4f9ec07b4c776f",
       "installedAt": "2026-08-23T17:16:28.743Z",
-      "updatedAt": "2026-12-16T17:09:34.552Z"
+      "updatedAt": "2026-12-18T12:38:58.438Z"
     },
     "prisma-database-setup": {
       "source": "prisma/skills",
@@ -9590,9 +9590,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/prisma/skills.git",
       "skillPath": "prisma-mongodb-upgrade/SKILL.md",
-      "skillFolderHash": "0d357a0372ba62a1f30b794878c075d01d482364",
+      "skillFolderHash": "23943aa4bb835c396187d6cba2b2436abad32c4b",
       "installedAt": "2026-08-23T17:16:28.772Z",
-      "updatedAt": "2026-12-11T23:23:57.100Z"
+      "updatedAt": "2026-12-18T12:38:59.804Z"
     },
     "prisma-postgres": {
       "source": "prisma/skills",
@@ -9608,9 +9608,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/prisma/skills.git",
       "skillPath": "prisma-postgres-setup/SKILL.md",
-      "skillFolderHash": "9ca3390eb576104ed8903083f53512def6ddcdcf",
+      "skillFolderHash": "05259976cec98b53a4b9c64e51462bf5e4b9120e",
       "installedAt": "2026-08-23T17:16:28.788Z",
-      "updatedAt": "2026-12-16T17:09:35.758Z"
+      "updatedAt": "2026-12-18T12:39:00.968Z"
     },
     "prisma-upgrade-v7": {
       "source": "prisma/skills",
@@ -9774,9 +9774,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/clickhouse/agent-skills.git",
       "skillPath": "skills/clickstack-otel-collector/SKILL.md",
-      "skillFolderHash": "96b0f9854bd2cbd3404fb2d5aa41d93f556d051c",
+      "skillFolderHash": "861a94e99f4ad7b80d76c20299bb5190e8d24236",
       "installedAt": "2026-08-23T17:16:56.404Z",
-      "updatedAt": "2026-12-11T23:24:01.303Z"
+      "updatedAt": "2026-12-18T12:39:02.659Z"
     },
     "infra-clickhouse": {
       "source": "clickhouse/agent-skills",
@@ -10425,45 +10425,45 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-ai-functions/SKILL.md",
-      "skillFolderHash": "16dbc84088370b20e1216ee72eb793f86253831f",
+      "skillFolderHash": "ffc7f91c0a2fbc996ba366d2c605499535346552",
       "installedAt": "2026-08-23T17:20:36.096Z",
-      "updatedAt": "2026-12-07T19:11:43.158Z"
+      "updatedAt": "2026-12-18T12:39:04.390Z"
     },
     "databricks-aibi-dashboards": {
       "source": "databricks/databricks-agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-aibi-dashboards/SKILL.md",
-      "skillFolderHash": "b8ed06c645994f6226fbcc225b4095b40fb88a4c",
+      "skillFolderHash": "aab5896284d9d9c92c5545cbc8f041eb90b290c0",
       "installedAt": "2026-08-23T17:20:36.103Z",
-      "updatedAt": "2026-12-11T23:24:05.504Z"
+      "updatedAt": "2026-12-18T12:39:06.360Z"
     },
     "databricks-app-design": {
       "source": "databricks/databricks-agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-app-design/SKILL.md",
-      "skillFolderHash": "d6c46d4bc789111f0a1200225498448f87208d19",
+      "skillFolderHash": "6a4a111fc6bf7fecfb4177325d18c55dff647abc",
       "installedAt": "2026-08-23T17:20:36.109Z",
-      "updatedAt": "2026-12-11T23:24:07.476Z"
+      "updatedAt": "2026-12-18T12:39:08.651Z"
     },
     "databricks-apps": {
       "source": "databricks/databricks-agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-apps/SKILL.md",
-      "skillFolderHash": "f6349abd1f9c72b8b342eb69f3961b4a01d13fbd",
+      "skillFolderHash": "6bc04bd2152f8e353c439d3f06925ffeb3bb672b",
       "installedAt": "2026-08-23T17:20:36.114Z",
-      "updatedAt": "2026-12-17T12:56:27.671Z"
+      "updatedAt": "2026-12-18T12:39:10.659Z"
     },
     "databricks-apps-python": {
       "source": "databricks/databricks-agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-apps-python/SKILL.md",
-      "skillFolderHash": "5bf5bd049965c3baa5929607c364385c05ce1417",
+      "skillFolderHash": "931f15e41fe5bfe685c3bbe308befc1b09edccaa",
       "installedAt": "2026-08-23T17:20:36.119Z",
-      "updatedAt": "2026-12-04T14:47:49.770Z"
+      "updatedAt": "2026-12-18T12:39:12.582Z"
     },
     "databricks-core": {
       "source": "databricks/databricks-agent-skills",
@@ -10488,54 +10488,54 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-data-discovery/SKILL.md",
-      "skillFolderHash": "455eb2a521a5585a6d68b5bc8da01e5ddedd215d",
+      "skillFolderHash": "4af1da8a18c751a122aed8b3c04cb0b5ff717f45",
       "installedAt": "2026-08-23T17:20:36.134Z",
-      "updatedAt": "2026-12-17T12:56:32.200Z"
+      "updatedAt": "2026-12-18T12:39:14.154Z"
     },
     "databricks-dbsql": {
       "source": "databricks/databricks-agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-dbsql/SKILL.md",
-      "skillFolderHash": "395c8cb3f6f56c1f3e1510b2c253843b68f0a633",
+      "skillFolderHash": "f8e989964dbdf26fa17b61e9d0070a7530d9727d",
       "installedAt": "2026-08-23T17:20:36.141Z",
-      "updatedAt": "2026-12-11T23:24:15.344Z"
+      "updatedAt": "2026-12-18T12:39:16.003Z"
     },
     "databricks-docs": {
       "source": "databricks/databricks-agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-docs/SKILL.md",
-      "skillFolderHash": "1e84967223fc9b27219dd66e1e60ee20bbe09fb8",
+      "skillFolderHash": "14bf744f2f157d99c6a1f706f3ee93b1a07f8d4d",
       "installedAt": "2026-08-23T17:20:36.145Z",
-      "updatedAt": "2026-10-30T12:51:07.977Z"
+      "updatedAt": "2026-12-18T12:39:17.548Z"
     },
     "databricks-execution-compute": {
       "source": "databricks/databricks-agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-execution-compute/SKILL.md",
-      "skillFolderHash": "16d14caa113ca2bfa3678e57af574a9f9dbc9b88",
+      "skillFolderHash": "dbd703f56785b3e5c164f7c80da43278183a1d7d",
       "installedAt": "2026-08-23T17:20:36.149Z",
-      "updatedAt": "2026-12-11T23:24:16.802Z"
+      "updatedAt": "2026-12-18T12:39:18.971Z"
     },
     "databricks-genie-agents": {
       "source": "databricks/databricks-agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-genie-agents/SKILL.md",
-      "skillFolderHash": "9aac9ae968e172c9b9d1c9570574e22e6c8fd728",
+      "skillFolderHash": "2ed0bda58a93427f5f9bb7641d9878a32acf674f",
       "installedAt": "2026-08-23T17:20:36.152Z",
-      "updatedAt": "2026-12-11T23:24:18.359Z"
+      "updatedAt": "2026-12-18T12:39:20.504Z"
     },
     "databricks-iceberg": {
       "source": "databricks/databricks-agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-iceberg/SKILL.md",
-      "skillFolderHash": "b092eb8853973e57052db74f8ab649dd167cdc86",
+      "skillFolderHash": "c7997b5d38866a31d4b64f5b623279bc1cfb6ede",
       "installedAt": "2026-08-23T17:20:36.156Z",
-      "updatedAt": "2026-12-10T22:34:36.684Z"
+      "updatedAt": "2026-12-18T12:39:22.428Z"
     },
     "databricks-jobs": {
       "source": "databricks/databricks-agent-skills",
@@ -10551,9 +10551,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-lakebase/SKILL.md",
-      "skillFolderHash": "d56221d1fc4b8e4569822fbcdf626fb8f1a92274",
+      "skillFolderHash": "60bc8a43554eaa7d9a583549d750bfdc3de9ad5f",
       "installedAt": "2026-08-23T17:20:36.164Z",
-      "updatedAt": "2026-12-16T02:16:00.633Z"
+      "updatedAt": "2026-12-18T12:39:24.127Z"
     },
     "databricks-lakeflow-connect": {
       "source": "databricks/databricks-agent-skills",
@@ -10569,54 +10569,54 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-metric-views/SKILL.md",
-      "skillFolderHash": "3f18f1b6997bd0a7d718e3ed4b2c3274bee740e4",
+      "skillFolderHash": "11b6a8d2b9419880005bf10b8c51e14f829dd22f",
       "installedAt": "2026-08-23T17:20:36.172Z",
-      "updatedAt": "2026-12-17T12:56:33.842Z"
+      "updatedAt": "2026-12-18T12:39:26.739Z"
     },
     "databricks-ml-training": {
       "source": "databricks/databricks-agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-ml-training/SKILL.md",
-      "skillFolderHash": "e134e3e71c35ba124c6f05b7e1e01f331e6266ff",
+      "skillFolderHash": "957ed8d98c7af278d421b894b6db4f888ebc25b9",
       "installedAt": "2026-08-23T17:20:36.176Z",
-      "updatedAt": "2026-12-16T17:09:39.126Z"
+      "updatedAt": "2026-12-18T12:39:29.644Z"
     },
     "databricks-mlflow-evaluation": {
       "source": "databricks/databricks-agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-mlflow-evaluation/SKILL.md",
-      "skillFolderHash": "ceb635a3104442dacda0ac4432ad1f0c9c69781c",
+      "skillFolderHash": "8dd5efabaa20be0f5ef8f09830595508d3f2c440",
       "installedAt": "2026-08-23T17:20:36.180Z",
-      "updatedAt": "2026-12-11T23:24:23.267Z"
+      "updatedAt": "2026-12-18T12:39:31.618Z"
     },
     "databricks-model-serving": {
       "source": "databricks/databricks-agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-model-serving/SKILL.md",
-      "skillFolderHash": "ba00b80c0d1ee9266b1d6351effeab8f5b214faa",
+      "skillFolderHash": "36a238c7f18a31b07d40e020e5055d0a4047ec36",
       "installedAt": "2026-08-23T17:20:36.186Z",
-      "updatedAt": "2026-12-11T23:24:24.594Z"
+      "updatedAt": "2026-12-18T12:39:33.252Z"
     },
     "databricks-pipelines": {
       "source": "databricks/databricks-agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-pipelines/SKILL.md",
-      "skillFolderHash": "19125f13a0176e2c0197a2e7df7af26de78b744a",
+      "skillFolderHash": "6568519f5a359d70c4b4f6c5c865c9e1ba8649b4",
       "installedAt": "2026-08-23T17:20:36.191Z",
-      "updatedAt": "2026-12-16T17:09:41.472Z"
+      "updatedAt": "2026-12-18T12:39:36.573Z"
     },
     "databricks-python-sdk": {
       "source": "databricks/databricks-agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-python-sdk/SKILL.md",
-      "skillFolderHash": "a12657911637d5f14baf0d1a250c71abaa67fa58",
+      "skillFolderHash": "9911999ec65890d92829406822843e904d8d6dad",
       "installedAt": "2026-08-23T17:20:36.195Z",
-      "updatedAt": "2026-11-10T14:51:49.253Z"
+      "updatedAt": "2026-12-18T12:39:38.114Z"
     },
     "databricks-serverless-migration": {
       "source": "databricks/databricks-agent-skills",
@@ -10632,9 +10632,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-spark-structured-streaming/SKILL.md",
-      "skillFolderHash": "485a5319fa80752f14c1b95b05531b51a717f3c4",
+      "skillFolderHash": "a1f21d28ff0a07fb5978893d5ad9c8b0961a5184",
       "installedAt": "2026-08-23T17:20:36.202Z",
-      "updatedAt": "2026-12-07T19:12:03.298Z"
+      "updatedAt": "2026-12-18T12:39:39.784Z"
     },
     "databricks-synthetic-data-gen": {
       "source": "databricks/databricks-agent-skills",
@@ -10650,27 +10650,27 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-unity-catalog/SKILL.md",
-      "skillFolderHash": "e4f2f274fc8bc6192880601e293d26f42999875f",
+      "skillFolderHash": "457218b7fdf1bf6c9b8d8bda63509fdd545956c3",
       "installedAt": "2026-08-23T17:20:36.210Z",
-      "updatedAt": "2026-12-11T23:24:32.851Z"
+      "updatedAt": "2026-12-18T12:39:41.413Z"
     },
     "databricks-unstructured-pdf-generation": {
       "source": "databricks/databricks-agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-unstructured-pdf-generation/SKILL.md",
-      "skillFolderHash": "28dd0f07b6117825fb20387406a029962817bfae",
+      "skillFolderHash": "dc40f5e209fb8544281c32594768134178122801",
       "installedAt": "2026-08-23T17:20:36.213Z",
-      "updatedAt": "2026-10-28T12:49:25.509Z"
+      "updatedAt": "2026-12-18T12:39:43.665Z"
     },
     "databricks-vector-search": {
       "source": "databricks/databricks-agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-vector-search/SKILL.md",
-      "skillFolderHash": "c4acacc30315d149488e706e219e4dad91d27bc8",
+      "skillFolderHash": "5321b0eafb81308db6c11fb15ba0ebb5c942e9d5",
       "installedAt": "2026-08-23T17:20:36.217Z",
-      "updatedAt": "2026-12-16T17:09:43.126Z"
+      "updatedAt": "2026-12-18T12:39:45.277Z"
     },
     "databricks-zerobus-ingest": {
       "source": "databricks/databricks-agent-skills",
