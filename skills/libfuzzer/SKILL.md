@@ -609,7 +609,7 @@ libpng is a widely-used library for reading/writing PNG images. Bugs can lead to
 
 **1. Get source code:**
 ```bash
-curl -L -O https://downloads.sourceforge.net/project/libpng/libpng16/1.6.37/libpng-1.6.37.tar.xz
+curl -L -O https://downloads.sourceforge.net/project/libpng/libpng16/older-releases/1.6.37/libpng-1.6.37.tar.xz
 tar xf libpng-1.6.37.tar.xz
 cd libpng-1.6.37/
 ```
