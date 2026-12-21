@@ -20505,6 +20505,17 @@
    "error": null
   },
   {
+   "key": "shader-art-coding",
+   "name": "shader-art-coding",
+   "description": "Create, debug, optimize, port and explain procedural GLSL fragment shaders for Shadertoy (mainImage) and WebGL2 (GLSL ES 3.00). Use for .frag or .glsl code, SDF raymarching, procedural textures, terrain, water, volumetric clouds, generative graphics, lighting and multipass feedback. Includes a tested shader library, bundler, checker and offline preview. Excludes HLSL, Unity ShaderLab, CSS-only graphics and non-graphics compute tasks.",
+   "directory": "skills/shader-art-coding",
+   "category": "game-development",
+   "claude_enabled": null,
+   "codex_enabled": null,
+   "state": "local",
+   "error": null
+  },
+  {
    "key": "shaders",
    "name": "shaders",
    "description": "Use when writing, debugging, porting, or optimizing a GPU shader (fragment, vertex, or compute; GLSL, HLSL, WGSL; Shadertoy, twigl, WebGL/WebGPU, GameMaker, game engines). Covers coordinate setup, procedural noise and fBm, SDFs, raymarch/raymarcher loops (sphere tracing, soft shadows, volumetrics), dither (Bayer, blue noise), blur and bloom, anti-aliasing (fwidth, FXAA), CRT and chromatic aberration, gamma, tonemapping and OkLab, 2D/3D lighting, normal maps, shadow maps, 2D GI and radiance cascades, multi-pass buffers, and GPU limits. Language-agnostic techniques distilled from Xor's GM Shaders Mini.",
