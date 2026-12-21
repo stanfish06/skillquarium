@@ -1,17 +1,17 @@
 {
  "schema_version": 1,
  "metrics": {
-  "skills": 2288,
+  "skills": 2289,
   "expert_profiles": 503,
-  "nodes": 2361,
-  "edges": 17192,
+  "nodes": 2362,
+  "edges": 17198,
   "generic_names_blocked": 32,
-  "tier1_edges": 5096,
+  "tier1_edges": 5097,
   "tier2_edges": 805,
-  "alias_edges": 4805,
+  "alias_edges": 4806,
   "discipline_edges": 599,
   "ambiguous_aliases": 38,
-  "artifact_edges": 548,
+  "artifact_edges": 549,
   "asserted_edges": 0,
   "recipes": 7,
   "observations": 0,
@@ -20,15 +20,15 @@
   "orphan_count": 121,
   "orphan_rate": 0.0529,
   "by_provenance": {
-   "EXTRACTED": 16406,
+   "EXTRACTED": 16412,
    "ASSERTED": 668,
    "INFERRED": 118
   },
   "by_relation": {
-   "in_domain": 2288,
-   "references": 13570,
+   "in_domain": 2289,
+   "references": 13574,
    "in_discipline": 599,
-   "touches": 548,
+   "touches": 549,
    "has_step": 69,
    "co_occurs_with": 96,
    "chains_to": 22
@@ -28348,6 +28348,22 @@
    "description": "Manages shadcn components and projects — adding, searching, fixing, debugging, styling, and composing UI. Provides project context, component docs, and usage examples. Applies when working with shadcn/ui, component registries, presets, --preset codes, or any project with a components.json file. Also triggers for \"shadcn init\", \"create an app with --preset\", or \"switch to --preset\".",
    "source": "skills/shadcn/SKILL.md",
    "aliases": [],
+   "uses": 0,
+   "successes": 0,
+   "success_rate": null,
+   "last_used": null,
+   "deprecated": false
+  },
+  {
+   "id": "shader-art-coding",
+   "type": "Skill",
+   "label": "shader-art-coding",
+   "description": ">- Create, debug, optimize, port and explain procedural GLSL fragment shaders for Shadertoy (mainImage) and WebGL2 (GLSL ES 3.00). Use for .frag or .glsl code, SDF raymarching, procedural textures, terrain, water, volumetric clouds, generative graphics, lighting and multipass feedback. Includes a tested shader library, bundler, checker and offline preview. Excludes HLSL, Unity ShaderLab, CSS-only graphics and non-graphics compute tasks.",
+   "source": "skills/shader-art-coding/SKILL.md",
+   "aliases": [
+    "mainimage",
+    "shader art coding"
+   ],
    "uses": 0,
    "successes": 0,
    "success_rate": null,
@@ -57335,6 +57351,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "cms named in runtime-cache/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "cms",
+   "rel": "references",
+   "dst": "shader-art-coding",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of shader-art-coding appears in cms/SKILL.md",
    "status": "accepted"
   },
   {
@@ -162305,6 +162330,42 @@
    "status": "accepted"
   },
   {
+   "src": "shader-art-coding",
+   "rel": "in_domain",
+   "dst": "domain:game-development",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "domain from vault/notes layout",
+   "status": "accepted"
+  },
+  {
+   "src": "shader-art-coding",
+   "rel": "references",
+   "dst": "cms",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of shader-art-coding appears in cms/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "shader-art-coding",
+   "rel": "references",
+   "dst": "shaders",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "shaders named in shader-art-coding/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "shader-art-coding",
+   "rel": "touches",
+   "dst": "artifact:smiles",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "Small-molecule structure named in shader-art-coding/SKILL.md",
+   "status": "accepted"
+  },
+  {
    "src": "shaders",
    "rel": "in_domain",
    "dst": "domain:game-development",
@@ -162329,6 +162390,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "shaders named in data-visualization/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "shaders",
+   "rel": "references",
+   "dst": "shader-art-coding",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "shaders named in shader-art-coding/SKILL.md body",
    "status": "accepted"
   },
   {

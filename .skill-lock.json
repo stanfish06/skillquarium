@@ -13132,6 +13132,15 @@
       "skillFolderHash": "d255f9121740e8c279673809fb7c9d95bc78204d",
       "installedAt": "2026-12-12T16:03:05.047Z",
       "updatedAt": "2026-12-12T16:03:05.047Z"
+    },
+    "shader-art-coding": {
+      "source": "gokayfem/shader-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/gokayfem/shader-skills.git",
+      "skillPath": "skills/shader-art-coding/SKILL.md",
+      "skillFolderHash": "8c88bd179298cc7187bdc6e1b15acbdfea516d83",
+      "installedAt": "2026-12-21T21:26:04.124Z",
+      "updatedAt": "2026-12-21T21:26:04.124Z"
     }
   },
   "dismissed": {
