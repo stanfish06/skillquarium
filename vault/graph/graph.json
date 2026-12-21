@@ -4,11 +4,11 @@
   "skills": 2289,
   "expert_profiles": 503,
   "nodes": 2362,
-  "edges": 17197,
+  "edges": 17201,
   "generic_names_blocked": 32,
-  "tier1_edges": 5099,
+  "tier1_edges": 5100,
   "tier2_edges": 805,
-  "alias_edges": 4806,
+  "alias_edges": 4807,
   "discipline_edges": 599,
   "ambiguous_aliases": 38,
   "artifact_edges": 548,
@@ -20,13 +20,13 @@
   "orphan_count": 121,
   "orphan_rate": 0.0529,
   "by_provenance": {
-   "EXTRACTED": 16411,
+   "EXTRACTED": 16415,
    "ASSERTED": 668,
    "INFERRED": 118
   },
   "by_relation": {
    "in_domain": 2289,
-   "references": 13574,
+   "references": 13578,
    "in_discipline": 599,
    "touches": 548,
    "has_step": 69,
@@ -7166,7 +7166,7 @@
    "id": "databricks-ai-functions",
    "type": "Skill",
    "label": "databricks-ai-functions",
-   "description": "Use Databricks built-in AI Functions (ai_classify, ai_decide, ai_extract, ai_summarize, ai_mask, ai_translate, ai_fix_grammar, ai_gen, ai_analyze_sentiment, ai_similarity, ai_parse_document, ai_prep_search, ai_query, ai_forecast) to add AI capabilities directly to SQL and PySpark pipelines without managing model endpoints. Use when the user wants to redact, mask or anonymize PII (names, email addresses, phone numbers, street addresses) in a text column (to restrict who can see a column, use a Unity Catalog column mask: databricks-unity-catalog); classify, tag or route text; extract fields from text or documents; summarize, translate or score sentiment; or forecast a time series in SQL. Also covers document parsing and building custom RAG pipelines (parse → prep_search → index → query).",
+   "description": "Use Databricks built-in AI Functions (ai_classify, ai_decide, ai_extract, ai_summarize, ai_mask, ai_translate, ai_fix_grammar, ai_gen, ai_analyze_sentiment, ai_similarity, ai_parse_document, ai_prep_search, ai_query, ai_forecast) to add AI capabilities directly to SQL and PySpark pipelines without managing model endpoints. Use when the user wants to redact, mask or anonymize PII (names, email addresses, phone numbers, street addresses) in a text column (for access control, use databricks-unity-catalog); classify, tag or route text; extract fields from text or documents; summarize, translate or score sentiment; or forecast a time series in SQL. Also covers document parsing and building custom RAG pipelines (parse → prep_search → index → query).",
    "source": "skills/databricks-ai-functions/SKILL.md",
    "aliases": [
     "databricks ai functions"
@@ -7319,7 +7319,7 @@
    "id": "databricks-execution-compute",
    "type": "Skill",
    "label": "databricks-execution-compute",
-   "description": "Execute code and manage compute on Databricks: run Python/Scala/SQL/R via serverless, classic, or interactive clusters, and create/resize/delete clusters and SQL warehouses.",
+   "description": "Run code on Databricks compute now and manage that compute. Use when the user wants to run code and see its result: local PySpark code with Databricks Connect (serverless or a cluster), a one-off script or notebook run on serverless compute (`databricks jobs submit`, not a saved job), or Python/Scala/SQL/R commands on an interactive cluster; and to create, resize, start, stop or delete clusters and SQL warehouses. For a saved job or pipeline that is created, deployed or scheduled, use databricks-jobs or databricks-pipelines, and databricks-serverless for its compute. To only set up a local Python environment, use databricks-setup-local.",
    "source": "skills/databricks-execution-compute/SKILL.md",
    "aliases": [
     "databricks execution compute"
@@ -7469,7 +7469,7 @@
    "id": "databricks-pipelines",
    "type": "Skill",
    "label": "databricks-pipelines",
-   "description": "Spark Declarative Pipelines (formerly DLT) in Python or SQL: streaming tables, materialized views, expectations, Auto CDC, Auto Loader, and pipeline settings. Also covers continuous mode, run-as, parameters, rewind, views, sinks and ForEachBatch, append flows, pipeline setup, migrating from legacy DLT, cluster keys, streaming state, and dedup or windowed aggregations. Also file ingestion from volumes, cloud storage, SFTP, Google Drive, SharePoint or OneDrive and document parsing; showing pipeline run history and health, debugging failed, slow, or flaky updates; migrating dbt or Informatica projects to SDP; and Python unit testing and notebook refactoring.",
+   "description": "Spark Declarative Pipelines (formerly DLT) in Python or SQL: streaming tables, materialized views, expectations, Auto CDC, Auto Loader, and pipeline settings. Also covers continuous mode through Jobs schedules, run-as, parameters, rewind, views, sinks and ForEachBatch, append flows, pipeline setup, migrating from legacy DLT, cluster keys, streaming state, and dedup or windowed aggregations. Also file ingestion from volumes, cloud storage, SFTP, Google Drive, SharePoint or OneDrive and document parsing; showing pipeline run history and health, debugging failed, slow, or flaky updates; migrating dbt or Informatica projects to SDP; authoring, deploying, verifying and publishing community connectors; and Python unit testing and notebook refactoring.",
    "source": "skills/databricks-pipelines/SKILL.md",
    "aliases": [
     "databricks pipelines"
@@ -7484,7 +7484,7 @@
    "id": "databricks-python-sdk",
    "type": "Skill",
    "label": "databricks-python-sdk",
-   "description": "Databricks development guidance including Python SDK, Databricks Connect, CLI, and REST API. Use when working with databricks-sdk, databricks-connect, or Databricks APIs.",
+   "description": "Databricks development guidance including Python SDK, Databricks Connect, CLI, and REST API. Use when writing code with databricks-sdk, databricks-connect, or Databricks APIs. To run code now and see its result (Databricks Connect, a one-off serverless run, an interactive cluster), use databricks-execution-compute; to set up a local Python environment, use databricks-setup-local.",
    "source": "skills/databricks-python-sdk/SKILL.md",
    "aliases": [
     "databricks python sdk"
@@ -65788,6 +65788,24 @@
   {
    "src": "databricks-execution-compute",
    "rel": "references",
+   "dst": "databricks-pipelines",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "databricks-pipelines named in databricks-execution-compute/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "databricks-execution-compute",
+   "rel": "references",
+   "dst": "databricks-python-sdk",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "databricks-execution-compute named in databricks-python-sdk/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "databricks-execution-compute",
+   "rel": "references",
    "dst": "scikit-learn",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -66427,6 +66445,15 @@
   {
    "src": "databricks-pipelines",
    "rel": "references",
+   "dst": "databricks-execution-compute",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "databricks-pipelines named in databricks-execution-compute/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "databricks-pipelines",
+   "rel": "references",
    "dst": "databricks-jobs",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -66512,6 +66539,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "databricks-python-sdk named in databricks-docs/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "databricks-python-sdk",
+   "rel": "references",
+   "dst": "databricks-execution-compute",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "databricks-execution-compute named in databricks-python-sdk/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -81721,7 +81757,7 @@
    "dst": "firecrawl-crawl",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "firecrawl-crawl named in firecrawl/SKILL.md body",
+   "justification": "firecrawl named in firecrawl-crawl/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -81892,7 +81928,7 @@
    "dst": "firecrawl",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "firecrawl-crawl named in firecrawl/SKILL.md body",
+   "justification": "firecrawl named in firecrawl-crawl/SKILL.md body",
    "status": "accepted"
   },
   {

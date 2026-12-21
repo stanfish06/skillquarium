@@ -5129,7 +5129,7 @@
   {
    "key": "databricks-ai-functions",
    "name": "databricks-ai-functions",
-   "description": "Use Databricks built-in AI Functions (ai_classify, ai_decide, ai_extract, ai_summarize, ai_mask, ai_translate, ai_fix_grammar, ai_gen, ai_analyze_sentiment, ai_similarity, ai_parse_document, ai_prep_search, ai_query, ai_forecast) to add AI capabilities directly to SQL and PySpark pipelines without managing model endpoints. Use when the user wants to redact, mask or anonymize PII (names, email addresses, phone numbers, street addresses) in a text column (to restrict who can see a column, use a Unity Catalog column mask: databricks-unity-catalog); classify, tag or route text; extract fields from text or documents; summarize, translate or score sentiment; or forecast a time series in SQL. Also covers document parsing and building custom RAG pipelines (parse \u2192 prep_search \u2192 index \u2192 query).",
+   "description": "Use Databricks built-in AI Functions (ai_classify, ai_decide, ai_extract, ai_summarize, ai_mask, ai_translate, ai_fix_grammar, ai_gen, ai_analyze_sentiment, ai_similarity, ai_parse_document, ai_prep_search, ai_query, ai_forecast) to add AI capabilities directly to SQL and PySpark pipelines without managing model endpoints. Use when the user wants to redact, mask or anonymize PII (names, email addresses, phone numbers, street addresses) in a text column (for access control, use databricks-unity-catalog); classify, tag or route text; extract fields from text or documents; summarize, translate or score sentiment; or forecast a time series in SQL. Also covers document parsing and building custom RAG pipelines (parse \u2192 prep_search \u2192 index \u2192 query).",
    "directory": "skills/databricks-ai-functions",
    "category": "analytics-engineering",
    "claude_enabled": null,
@@ -5239,7 +5239,7 @@
   {
    "key": "databricks-execution-compute",
    "name": "databricks-execution-compute",
-   "description": "Execute code and manage compute on Databricks: run Python/Scala/SQL/R via serverless, classic, or interactive clusters, and create/resize/delete clusters and SQL warehouses.",
+   "description": "Run code on Databricks compute now and manage that compute. Use when the user wants to run code and see its result: local PySpark code with Databricks Connect (serverless or a cluster), a one-off script or notebook run on serverless compute (`databricks jobs submit`, not a saved job), or Python/Scala/SQL/R commands on an interactive cluster; and to create, resize, start, stop or delete clusters and SQL warehouses. For a saved job or pipeline that is created, deployed or scheduled, use databricks-jobs or databricks-pipelines, and databricks-serverless for its compute. To only set up a local Python environment, use databricks-setup-local.",
    "directory": "skills/databricks-execution-compute",
    "category": "analytics-engineering",
    "claude_enabled": null,
@@ -5349,7 +5349,7 @@
   {
    "key": "databricks-pipelines",
    "name": "databricks-pipelines",
-   "description": "Spark Declarative Pipelines (formerly DLT) in Python or SQL: streaming tables, materialized views, expectations, Auto CDC, Auto Loader, and pipeline settings. Also covers continuous mode, run-as, parameters, rewind, views, sinks and ForEachBatch, append flows, pipeline setup, migrating from legacy DLT, cluster keys, streaming state, and dedup or windowed aggregations. Also file ingestion from volumes, cloud storage, SFTP, Google Drive, SharePoint or OneDrive and document parsing; showing pipeline run history and health, debugging failed, slow, or flaky updates; migrating dbt or Informatica projects to SDP; and Python unit testing and notebook refactoring.",
+   "description": "Spark Declarative Pipelines (formerly DLT) in Python or SQL: streaming tables, materialized views, expectations, Auto CDC, Auto Loader, and pipeline settings. Also covers continuous mode through Jobs schedules, run-as, parameters, rewind, views, sinks and ForEachBatch, append flows, pipeline setup, migrating from legacy DLT, cluster keys, streaming state, and dedup or windowed aggregations. Also file ingestion from volumes, cloud storage, SFTP, Google Drive, SharePoint or OneDrive and document parsing; showing pipeline run history and health, debugging failed, slow, or flaky updates; migrating dbt or Informatica projects to SDP; authoring, deploying, verifying and publishing community connectors; and Python unit testing and notebook refactoring.",
    "directory": "skills/databricks-pipelines",
    "category": "analytics-engineering",
    "claude_enabled": null,
@@ -5360,7 +5360,7 @@
   {
    "key": "databricks-python-sdk",
    "name": "databricks-python-sdk",
-   "description": "Databricks development guidance including Python SDK, Databricks Connect, CLI, and REST API. Use when working with databricks-sdk, databricks-connect, or Databricks APIs.",
+   "description": "Databricks development guidance including Python SDK, Databricks Connect, CLI, and REST API. Use when writing code with databricks-sdk, databricks-connect, or Databricks APIs. To run code now and see its result (Databricks Connect, a one-off serverless run, an interactive cluster), use databricks-execution-compute; to set up a local Python environment, use databricks-setup-local.",
    "directory": "skills/databricks-python-sdk",
    "category": "analytics-engineering",
    "claude_enabled": null,
