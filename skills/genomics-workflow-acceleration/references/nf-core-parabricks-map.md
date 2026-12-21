@@ -3,8 +3,10 @@
 For Snakemake, WDL, or Python, use [parabricks-tool-map.md](parabricks-tool-map.md) and
 `pbrun` in the native framework.
 
-Load the [Nextflow agent skill](https://github.com/nextflow-io/agent-skills) when
-installing or wiring nf-core modules. Ask the user to install it if unavailable.
+Load the [Nextflow agent skill](https://github.com/seqeralabs/nextflow-plugin) when
+installing or wiring nf-core modules. Ask the user to install it if unavailable
+(`npx skills add seqeralabs/nextflow-plugin`). The former
+`nextflow-io/agent-skills` repository is archived.
 
 Confirm I/O against [nf-co.re/modules](https://nf-co.re/modules/) before implementing.
 
@@ -56,4 +58,4 @@ can merge into one fq2bam when `params.use_parabricks` is true. See
 
 ## References
 
-- [Nextflow agent skills](https://github.com/nextflow-io/agent-skills)
+- [Nextflow agent skills](https://github.com/seqeralabs/nextflow-plugin)
