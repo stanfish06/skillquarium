@@ -1248,9 +1248,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/skills.git",
       "skillPath": "skills/find-skills/SKILL.md",
-      "skillFolderHash": "58cfe75d8ea41708ad2d4b8e8985e1c6358b3c68",
+      "skillFolderHash": "0608b9862f6392aae590a5c5fc936dd76c7206ad",
       "installedAt": "2026-05-20T16:01:24.522Z",
-      "updatedAt": "2026-12-16T02:15:42.523Z"
+      "updatedAt": "2026-12-21T15:04:08.882Z"
     },
     "agent-browser": {
       "source": "openai/plugins",
@@ -2077,9 +2077,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/sickn33/agentic-awesome-skills.git",
       "skillPath": "skills/docker-expert/SKILL.md",
-      "skillFolderHash": "5e224cc06152c7e3257bfe158c7a79f1ec646680",
+      "skillFolderHash": "3bfbe05504eade813e30afca28692885bc968817",
       "installedAt": "2026-06-13T23:42:53.903Z",
-      "updatedAt": "2026-12-12T15:52:20.834Z"
+      "updatedAt": "2026-12-21T15:04:21.661Z"
     },
     "kubernetes-specialist": {
       "source": "jeffallan/claude-skills",
@@ -9509,9 +9509,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/Imbad0202/academic-research-skills.git",
       "skillPath": "academic-paper/SKILL.md",
-      "skillFolderHash": "cddc69b8ec371f427029a3ae30a9a6a3bd476715",
+      "skillFolderHash": "d5d21d2eca0d216a2d2f6cf599fbdacd8cc47510",
       "installedAt": "2026-08-21T01:50:31.544Z",
-      "updatedAt": "2026-12-19T11:57:43.151Z"
+      "updatedAt": "2026-12-21T15:04:29.171Z"
     },
     "academic-paper-reviewer": {
       "source": "Imbad0202/academic-research-skills",
@@ -10524,9 +10524,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-genie-agents/SKILL.md",
-      "skillFolderHash": "cddfd4ae678830f71d9b7726b29354c05233d876",
+      "skillFolderHash": "2ed0bda58a93427f5f9bb7641d9878a32acf674f",
       "installedAt": "2026-08-23T17:20:36.152Z",
-      "updatedAt": "2026-12-20T12:05:22.307Z"
+      "updatedAt": "2026-12-21T15:04:30.870Z"
     },
     "databricks-iceberg": {
       "source": "databricks/databricks-agent-skills",
