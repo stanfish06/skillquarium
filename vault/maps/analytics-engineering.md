@@ -35,14 +35,14 @@ created: 2026-06-13
 - [databricks-ai-functions](../notes/analytics-engineering/databricks-ai-functions.md) — Use Databricks built-in AI Functions (ai_classify, ai_decide, ai_extract, ai_summarize, ai_mask, ai_translate, ai_fix_grammar, ai_gen, ai_analyze_sentiment, ai_similarity...
 - [databricks-aibi-dashboards](../notes/analytics-engineering/databricks-aibi-dashboards.md) — Create Databricks AI/BI dashboards. Use when creating, updating, or deploying Lakeview dashboards as Databricks Dashboard have a unique json structure
 - [databricks-app-design](../notes/analytics-engineering/databricks-app-design.md) — Design the UX of custom-code Databricks Apps (AppKit/React) data screens — KPI/overview pages, reports, charts, tables, and Genie/chat data assistants — mapped to concrete AppKit...
-- [databricks-apps](../notes/analytics-engineering/databricks-apps.md) — Build apps on Databricks Apps platform. Use when asked to create data apps, analytics tools, or custom interactive visualizations
+- [databricks-apps](../notes/analytics-engineering/databricks-apps.md) — Build and change apps on the Databricks Apps platform (AppKit)
 - [databricks-apps-python](../notes/analytics-engineering/databricks-apps-python.md) — Python backend for Databricks Apps — FastAPI (default), Flask, Dash, Streamlit, Gradio, Reflex
 - [databricks-core](../notes/analytics-engineering/databricks-core.md) — Databricks CLI operations and the parent/entry-point skill for Databricks CLI use: authentication, profile selection, and bundles
 - [databricks-dabs](../notes/analytics-engineering/databricks-dabs.md) — Create, configure, validate, deploy, run, and manage Declarative Automation Bundles (DABs, formerly Databricks Asset Bundles)
 - [databricks-data-discovery](../notes/analytics-engineering/databricks-data-discovery.md) — Discover, explore, and query Databricks data via Genie — the CLI equivalent of the Genie One MCP
 - [databricks-dbsql](../notes/analytics-engineering/databricks-dbsql.md) — Databricks SQL (DBSQL) advanced features and SQL warehouse capabilities
 - [databricks-docs](../notes/analytics-engineering/databricks-docs.md) — Databricks documentation reference via llms.txt index
-- [databricks-execution-compute](../notes/analytics-engineering/databricks-execution-compute.md) — Execute code and manage compute on Databricks: run Python/Scala/SQL/R via serverless, classic, or interactive clusters, and create/resize/delete clusters and SQL warehouses
+- [databricks-execution-compute](../notes/analytics-engineering/databricks-execution-compute.md) — Run code on Databricks compute now and manage that compute
 - [databricks-genie-agents](../notes/analytics-engineering/databricks-genie-agents.md) — Create, manage, and query Databricks Genie Agents (formerly Genie Spaces): curated agents over Unity Catalog tables, Metric Views, and documents in UC volumes
 - [databricks-iceberg](../notes/analytics-engineering/databricks-iceberg.md) — Apache Iceberg tables on Databricks — Managed Iceberg tables, External Iceberg Reads (fka Uniform), Compatibility Mode, Iceberg REST Catalog (IRC), Iceberg v3, Snowflake interop...
 - [databricks-jobs](../notes/analytics-engineering/databricks-jobs.md) — Create and update Lakeflow Jobs: tasks, triggers, schedules, parameters, notifications, retries, timeouts, compute, and run-as

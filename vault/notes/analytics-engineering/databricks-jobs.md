@@ -20,7 +20,7 @@ created: 2026-08-23
 
 ## Related skills
 
-_None auto-detected. Add your own links here, e.g. `[[scanpy]]`._
+- [databricks-execution-compute](../../notes/analytics-engineering/databricks-execution-compute.md) — Run code on Databricks compute now and manage that compute
 
 %% ---8<--- personal notes below are preserved on re-run ---8<--- %%
 

@@ -19,6 +19,7 @@ created: 2026-12-11
 ## Related skills
 
 - [setup](../../notes/vault-meta/setup.md) — Verify Daloopa MCP connection and show available skills
+- [shader-art-coding](../../notes/game-development/shader-art-coding.md) — Create, debug, optimize, port and explain procedural GLSL fragment shaders for Shadertoy (mainImage) and WebGL2 (GLSL ES 3.00)
 
 %% ---8<--- personal notes below are preserved on re-run ---8<--- %%
 
