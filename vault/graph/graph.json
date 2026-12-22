@@ -4,11 +4,11 @@
   "skills": 2289,
   "expert_profiles": 503,
   "nodes": 2362,
-  "edges": 17198,
+  "edges": 17200,
   "generic_names_blocked": 32,
-  "tier1_edges": 5097,
+  "tier1_edges": 5098,
   "tier2_edges": 805,
-  "alias_edges": 4806,
+  "alias_edges": 4807,
   "discipline_edges": 599,
   "ambiguous_aliases": 38,
   "artifact_edges": 549,
@@ -20,13 +20,13 @@
   "orphan_count": 121,
   "orphan_rate": 0.0529,
   "by_provenance": {
-   "EXTRACTED": 16412,
+   "EXTRACTED": 16414,
    "ASSERTED": 668,
    "INFERRED": 118
   },
   "by_relation": {
    "in_domain": 2289,
-   "references": 13574,
+   "references": 13576,
    "in_discipline": 599,
    "touches": 549,
    "has_step": 69,
@@ -81152,6 +81152,15 @@
   {
    "src": "find-skills",
    "rel": "references",
+   "dst": "security-audit",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "security-audit named in find-skills/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "find-skills",
+   "rel": "references",
    "dst": "skills-hub",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -160293,6 +160302,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "security-audit named in entry-point-analyzer/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "security-audit",
+   "rel": "references",
+   "dst": "find-skills",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "security-audit named in find-skills/SKILL.md body",
    "status": "accepted"
   },
   {
