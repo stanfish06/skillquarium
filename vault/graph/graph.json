@@ -4,29 +4,29 @@
   "skills": 2289,
   "expert_profiles": 503,
   "nodes": 2362,
-  "edges": 17200,
-  "generic_names_blocked": 32,
-  "tier1_edges": 5098,
-  "tier2_edges": 805,
-  "alias_edges": 4807,
+  "edges": 17124,
+  "generic_names_blocked": 33,
+  "tier1_edges": 5055,
+  "tier2_edges": 809,
+  "alias_edges": 4806,
   "discipline_edges": 599,
   "ambiguous_aliases": 38,
   "artifact_edges": 549,
   "asserted_edges": 0,
   "recipes": 7,
   "observations": 0,
-  "mean_skill_degree": 5.96,
+  "mean_skill_degree": 5.93,
   "median_skill_degree": 4,
-  "orphan_count": 121,
-  "orphan_rate": 0.0529,
+  "orphan_count": 122,
+  "orphan_rate": 0.0533,
   "by_provenance": {
-   "EXTRACTED": 16414,
+   "EXTRACTED": 16338,
    "ASSERTED": 668,
    "INFERRED": 118
   },
   "by_relation": {
    "in_domain": 2289,
-   "references": 13576,
+   "references": 13500,
    "in_discipline": 599,
    "touches": 549,
    "has_step": 69,
@@ -45,7 +45,7 @@
    "id": "academic-paper",
    "type": "Skill",
    "label": "academic-paper",
-   "description": "12-agent academic writing pipeline. 11 modes (full/plan/outline/revision/revision-coach/abstract/lit-review/format-convert/citation-check/disclosure/rebuttal-audit). 6 paper types, 5 citation formats, bilingual abstracts, LaTeX/DOCX-via-Pandoc/PDF output. Style Calibration + Writing Quality Check + Anti-Patterns with IRON RULE markers. Triggers: write paper, academic paper, edit part of my paper, guide my paper, parse reviews, I got reviewer comments, revision roadmap, should we push back, conference rebuttal, grant panel response, audit my rebuttal, check my response draft, AI disclosure, check citations, citation check, check my references, verify references, look over the refs, 寫論文, 學術論文, 引導我寫論文, 審查意見, 我收到審查意見, 修訂路線圖, 評估回覆, 檢查引用, 引用檢查, 檢查參考文獻, 核對文獻, 논문 작성, 초록 작성, 논문 수정, 논문 계획을 도와줘, 심사 의견을 받았어, 심사 의견 반영, 답변서 점검, AI 사용 고지, 인용 확인, 인용 형식 검사, enmendar mi artículo, redactar artículo, guía mi artículo, analizar reseñas, auditar mi respuesta, verificar borrador de respuesta, verificar citas, divulgación de IA.",
+   "description": "12-agent academic writing pipeline. 11 modes (full/plan/outline/revision/revision-coach/abstract/lit-review/format-convert/citation-check/disclosure/rebuttal-audit). 6 paper types, 5 citation formats, bilingual abstracts, LaTeX/DOCX-via-Pandoc/PDF output. Style Calibration + Writing Quality Check + Anti-Patterns. Triggers: write paper, academic paper, edit part of my paper, guide my paper, parse reviews, I got reviewer comments, revision roadmap, should we push back, conference rebuttal, grant panel response, audit my rebuttal, check my response draft, AI disclosure, check citations, citation check, check my references, verify references, look over the refs, 寫論文, 學術論文, 修改論文, 改論文的一段, 引導我寫論文, 審查意見, 我收到審查意見, 修訂路線圖, 評估回覆, 檢查引用, 引用檢查, 檢查參考文獻, 核對文獻, 논문 작성, 초록 작성, 논문 수정, 논문 계획을 도와줘, 심사 의견을 받았어, 심사 의견 반영, 답변서 점검, AI 사용 고지, 인용 확인, 인용 형식 검사, enmendar mi artículo, redactar artículo, guía mi artículo, analizar reseñas, auditar mi respuesta, verificar borrador de respuesta, verificar citas, divulgación de IA.",
    "source": "skills/academic-paper/SKILL.md",
    "aliases": [
     "academic paper"
@@ -25040,7 +25040,7 @@
    "id": "pydantic-ai-harness",
    "type": "Skill",
    "label": "pydantic-ai-harness",
-   "description": "Extend Pydantic AI agents with capabilities from pydantic-ai-harness -- the Coder coding agent, file and shell tools in local or sandboxed workspaces (Modal, E2B, Sprites, smolvm), Code Mode, sub-agents and planning, memory and skills, context compaction, guardrails and spend limits, web research and browsers, hosted SaaS integrations, step persistence, and background agents on Render Workflows. Use when the user mentions pydantic-ai-harness or pydantic_ai_harness, imports a harness capability such as Coder, CodeMode, FileSystem, Shell, SubAgents, Memory, or ToolGuardrail, or wants a Pydantic AI agent that edits files, runs commands or agent-written Python, delegates, remembers, manages long context, stays within limits, or runs model and tool operations as chained Render task runs.",
+   "description": "Extend Pydantic AI agents with capabilities from pydantic-ai-harness -- the Coder coding agent, file and shell tools in local or sandboxed workspaces (Modal, E2B, Render, Sprites, Daytona, boxd, AgentCore, smolvm, BoxLite), Code Mode, sub-agents and planning, model routing, memory and skills, context compaction, guardrails and spend limits, web research and browsers, hosted SaaS integrations, step persistence, and background agents on Render Workflows. Use when the user mentions pydantic-ai-harness or pydantic_ai_harness, imports a harness capability such as Coder, CodeMode, FileSystem, Shell, SubAgents, ModelRouter, Memory, or ToolGuardrail, or wants a Pydantic AI agent that edits files, runs commands or agent-written Python, delegates, routes work between models, remembers, manages long context, stays within limits, or runs model and tool operations as chained Render task runs.",
    "source": "skills/pydantic-ai-harness/SKILL.md",
    "aliases": [
     "pydantic ai harness"
@@ -35817,15 +35817,6 @@
    "status": "accepted"
   },
   {
-   "src": "aerospace-engineer",
-   "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in aerospace-engineer/SKILL.md body",
-   "status": "accepted"
-  },
-  {
    "src": "affinity-proteomics",
    "rel": "in_domain",
    "dst": "domain:proteomics-metabolomics",
@@ -36314,6 +36305,15 @@
   {
    "src": "agentcore",
    "rel": "references",
+   "dst": "pydantic-ai-harness",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "agentcore named in pydantic-ai-harness/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "agentcore",
+   "rel": "references",
    "dst": "twilio-agent-connect",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -36435,15 +36435,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "agentic-workflows named in technology-selection/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "agentic-workflows",
-   "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in agentic-workflows/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -36804,15 +36795,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "ai-gateway named in cloudflare/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "ai-gateway",
-   "rel": "references",
-   "dst": "databricks-apps-python",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "ai-gateway named in databricks-apps-python/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -38010,15 +37992,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "alloy named in semiconductor-physicist/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "alloy",
-   "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in alloy/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -39926,7 +39899,7 @@
    "dst": "telemetry",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "telemetry named in apollo-mcp-server/SKILL.md body",
+   "justification": "telemetry referenced in code/link context in apollo-mcp-server/SKILL.md",
    "status": "accepted"
   },
   {
@@ -40007,7 +39980,7 @@
    "dst": "telemetry",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "telemetry named in apollo-router/SKILL.md body",
+   "justification": "telemetry referenced in code/link context in apollo-router/SKILL.md",
    "status": "accepted"
   },
   {
@@ -41421,15 +41394,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "scientific-agents referenced in code/link context in astronautical-engineer/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "astronautical-engineer",
-   "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in astronautical-engineer/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -44004,15 +43968,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "prometheus named in beyla/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "beyla",
-   "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in beyla/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -49268,7 +49223,7 @@
    "dst": "telemetry",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "telemetry named in build-run-debug/SKILL.md body",
+   "justification": "telemetry referenced in code/link context in build-run-debug/SKILL.md",
    "status": "accepted"
   },
   {
@@ -49949,10 +49904,10 @@
   {
    "src": "building-pydantic-ai-agents",
    "rel": "references",
-   "dst": "pytest",
+   "dst": "wizard",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "pytest named in building-pydantic-ai-agents/SKILL.md body",
+   "justification": "wizard named in building-pydantic-ai-agents/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -50880,15 +50835,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "scientific-agents referenced in code/link context in cardiologist/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "cardiologist",
-   "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in cardiologist/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -55059,15 +55005,6 @@
    "status": "accepted"
   },
   {
-   "src": "clickhouse-architecture-advisor",
-   "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in clickhouse-architecture-advisor/SKILL.md body",
-   "status": "accepted"
-  },
-  {
    "src": "clickhouse-best-practices",
    "rel": "in_domain",
    "dst": "domain:analytics-engineering",
@@ -55254,15 +55191,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "opentelemetry named in clickstack-otel-collector/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "clickstack-otel-collector",
-   "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in clickstack-otel-collector/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -55884,15 +55812,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "statistician named in clinical-reports/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "clinical-reports",
-   "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in clinical-reports/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -59525,15 +59444,6 @@
   {
    "src": "comparative-medicine-researcher",
    "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in comparative-medicine-researcher/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "comparative-medicine-researcher",
-   "rel": "references",
    "dst": "veterinary-microbiologist",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -61541,15 +61451,6 @@
   {
    "src": "conservation-scientist",
    "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in conservation-scientist/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "conservation-scientist",
-   "rel": "references",
    "dst": "wind-engineering-specialist",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -62400,15 +62301,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "promql named in cost-management/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "cost-management",
-   "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in cost-management/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -65168,15 +65060,6 @@
   {
    "src": "databricks-apps-python",
    "rel": "references",
-   "dst": "ai-gateway",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "ai-gateway named in databricks-apps-python/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "databricks-apps-python",
-   "rel": "references",
    "dst": "databricks-app-design",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -65253,6 +65136,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "streamlit named in databricks-apps-python/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "databricks-apps-python",
+   "rel": "references",
+   "dst": "uv",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "uv referenced in code/link context in databricks-apps-python/SKILL.md",
    "status": "accepted"
   },
   {
@@ -65499,15 +65391,6 @@
    "status": "accepted"
   },
   {
-   "src": "databricks-core",
-   "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in databricks-core/SKILL.md body",
-   "status": "accepted"
-  },
-  {
    "src": "databricks-dabs",
    "rel": "in_domain",
    "dst": "domain:analytics-engineering",
@@ -65577,6 +65460,24 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "databricks-dabs named in databricks-metric-views/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "databricks-dabs",
+   "rel": "references",
+   "dst": "datasources-provisioning",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of datasources-provisioning appears in databricks-dabs/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "databricks-dabs",
+   "rel": "references",
+   "dst": "terraform",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "terraform named in databricks-dabs/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -66878,28 +66779,10 @@
   {
    "src": "databricks-zerobus-ingest",
    "rel": "references",
-   "dst": "identity-federation",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "identity-federation named in databricks-zerobus-ingest/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "databricks-zerobus-ingest",
-   "rel": "references",
    "dst": "opentelemetry",
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "opentelemetry named in databricks-zerobus-ingest/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "databricks-zerobus-ingest",
-   "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in databricks-zerobus-ingest/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -66990,6 +66873,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "curated alias of datasources-provisioning appears in cloudflare/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "datasources-provisioning",
+   "rel": "references",
+   "dst": "databricks-dabs",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "curated alias of datasources-provisioning appears in databricks-dabs/SKILL.md",
    "status": "accepted"
   },
   {
@@ -68997,15 +68889,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "pnpm named in design-control-loop/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "design-control-loop",
-   "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in design-control-loop/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -72789,15 +72672,6 @@
    "status": "accepted"
   },
   {
-   "src": "domain-iot",
-   "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in domain-iot/SKILL.md body",
-   "status": "accepted"
-  },
-  {
    "src": "domain-ml",
    "rel": "in_domain",
    "dst": "domain:software-dev",
@@ -74607,15 +74481,6 @@
    "status": "accepted"
   },
   {
-   "src": "edge-embedded-ai-engineer",
-   "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in edge-embedded-ai-engineer/SKILL.md body",
-   "status": "accepted"
-  },
-  {
    "src": "edit-article",
    "rel": "in_domain",
    "dst": "domain:research-writing",
@@ -74676,15 +74541,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "reverse-skill-router named in edr-bypass-re/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "edr-bypass-re",
-   "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in edr-bypass-re/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -80376,15 +80232,6 @@
    "status": "accepted"
   },
   {
-   "src": "fetch-and-send-data",
-   "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in fetch-and-send-data/SKILL.md body",
-   "status": "accepted"
-  },
-  {
    "src": "fetching-dbt-docs",
    "rel": "in_domain",
    "dst": "domain:analytics-engineering",
@@ -81795,6 +81642,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "firecrawl-search named in firecrawl/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "firecrawl",
+   "rel": "references",
+   "dst": "pydantic-ai-harness",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "firecrawl named in pydantic-ai-harness/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -83487,15 +83343,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "prometheus named in fleet-management/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "fleet-management",
-   "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in fleet-management/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -95687,15 +95534,6 @@
   {
    "src": "identity-federation",
    "rel": "references",
-   "dst": "databricks-zerobus-ingest",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "identity-federation named in databricks-zerobus-ingest/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "identity-federation",
-   "rel": "references",
    "dst": "deployments-cicd",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -96483,15 +96321,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "micro named in industrial-brutalist-ui/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "industrial-brutalist-ui",
-   "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in industrial-brutalist-ui/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -100050,15 +99879,6 @@
    "status": "accepted"
   },
   {
-   "src": "landscape-ecologist",
-   "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in landscape-ecologist/SKILL.md body",
-   "status": "accepted"
-  },
-  {
    "src": "langchain-dependencies",
    "rel": "in_domain",
    "dst": "domain:ml-ai",
@@ -103317,15 +103137,6 @@
    "status": "accepted"
   },
   {
-   "src": "logfire-instrumentation",
-   "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in logfire-instrumentation/SKILL.md body",
-   "status": "accepted"
-  },
-  {
    "src": "logfire-query",
    "rel": "in_domain",
    "dst": "domain:analytics-engineering",
@@ -103373,15 +103184,6 @@
   {
    "src": "logfire-query",
    "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in logfire-query/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "logfire-query",
-   "rel": "references",
    "dst": "wizard",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -103413,15 +103215,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "query referenced in code/link context in logfire-ui/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "logfire-ui",
-   "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in logfire-ui/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -105576,15 +105369,6 @@
    "status": "accepted"
   },
   {
-   "src": "mammalogist",
-   "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in mammalogist/SKILL.md body",
-   "status": "accepted"
-  },
-  {
    "src": "manufacturing-engineer",
    "rel": "in_discipline",
    "dst": "discipline:engineering-technology",
@@ -105771,15 +105555,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "scientific-agents referenced in code/link context in marine-biologist/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "marine-biologist",
-   "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in marine-biologist/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -111387,15 +111162,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "k6 named in microbenchmarking/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "microbenchmarking",
-   "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in microbenchmarking/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -120183,15 +119949,6 @@
    "status": "accepted"
   },
   {
-   "src": "network-engineer",
-   "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in network-engineer/SKILL.md body",
-   "status": "accepted"
-  },
-  {
    "src": "network-scientist",
    "rel": "in_discipline",
    "dst": "discipline:computing-data-science",
@@ -120774,15 +120531,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "scientific-agents referenced in code/link context in neurologist/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "neurologist",
-   "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in neurologist/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -125549,15 +125297,6 @@
   {
    "src": "observability",
    "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in observability/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "observability",
-   "rel": "references",
    "dst": "verification",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -125661,15 +125400,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "shipping-and-launch named in observability-and-instrumentation/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "observability-and-instrumentation",
-   "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in observability-and-instrumentation/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -137861,15 +137591,6 @@
   {
    "src": "private-connectivity",
    "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in private-connectivity/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "private-connectivity",
-   "rel": "references",
    "dst": "terraform",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -137928,15 +137649,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "domain from vault/notes layout",
-   "status": "accepted"
-  },
-  {
-   "src": "probe-sdk",
-   "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in probe-sdk/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -138459,15 +138171,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "slack named in prometheus/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "prometheus",
-   "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in prometheus/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -141677,6 +141380,15 @@
   {
    "src": "pydantic-ai-harness",
    "rel": "references",
+   "dst": "agentcore",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "agentcore named in pydantic-ai-harness/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "pydantic-ai-harness",
+   "rel": "references",
    "dst": "alerting-irm",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -141690,6 +141402,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "building-pydantic-ai-agents named in pydantic-ai-harness/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "pydantic-ai-harness",
+   "rel": "references",
+   "dst": "firecrawl",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "firecrawl named in pydantic-ai-harness/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -142698,15 +142419,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "pytest named in bioinformatics-engineer/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "pytest",
-   "rel": "references",
-   "dst": "building-pydantic-ai-agents",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "pytest named in building-pydantic-ai-agents/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -160829,15 +160541,6 @@
   {
    "src": "semgrep",
    "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in semgrep/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "semgrep",
-   "rel": "references",
    "dst": "variant-analysis",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -170837,37 +170540,10 @@
   {
    "src": "telemetry",
    "rel": "references",
-   "dst": "aerospace-engineer",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in aerospace-engineer/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "agentic-workflows",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in agentic-workflows/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "alloy",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in alloy/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
    "dst": "apollo-mcp-server",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "telemetry named in apollo-mcp-server/SKILL.md body",
+   "justification": "telemetry referenced in code/link context in apollo-mcp-server/SKILL.md",
    "status": "accepted"
   },
   {
@@ -170876,25 +170552,7 @@
    "dst": "apollo-router",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "telemetry named in apollo-router/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "astronautical-engineer",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in astronautical-engineer/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "beyla",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in beyla/SKILL.md body",
+   "justification": "telemetry referenced in code/link context in apollo-router/SKILL.md",
    "status": "accepted"
   },
   {
@@ -170903,124 +170561,7 @@
    "dst": "build-run-debug",
    "weight": 1,
    "provenance": "EXTRACTED",
-   "justification": "telemetry named in build-run-debug/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "cardiologist",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in cardiologist/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "clickhouse-architecture-advisor",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in clickhouse-architecture-advisor/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "clickstack-otel-collector",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in clickstack-otel-collector/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "clinical-reports",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in clinical-reports/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "comparative-medicine-researcher",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in comparative-medicine-researcher/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "conservation-scientist",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in conservation-scientist/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "cost-management",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in cost-management/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "databricks-core",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in databricks-core/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "databricks-zerobus-ingest",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in databricks-zerobus-ingest/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "design-control-loop",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in design-control-loop/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "domain-iot",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in domain-iot/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "edge-embedded-ai-engineer",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in edge-embedded-ai-engineer/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "edr-bypass-re",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in edr-bypass-re/SKILL.md body",
+   "justification": "telemetry referenced in code/link context in build-run-debug/SKILL.md",
    "status": "accepted"
   },
   {
@@ -171030,213 +170571,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "curated alias of expo-module appears in telemetry/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "fetch-and-send-data",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in fetch-and-send-data/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "fleet-management",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in fleet-management/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "industrial-brutalist-ui",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in industrial-brutalist-ui/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "landscape-ecologist",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in landscape-ecologist/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "logfire-instrumentation",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in logfire-instrumentation/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "logfire-query",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in logfire-query/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "logfire-ui",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in logfire-ui/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "mammalogist",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in mammalogist/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "marine-biologist",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in marine-biologist/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "microbenchmarking",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in microbenchmarking/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "network-engineer",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in network-engineer/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "neurologist",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in neurologist/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "observability",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in observability/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "observability-and-instrumentation",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in observability-and-instrumentation/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "private-connectivity",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in private-connectivity/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "probe-sdk",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in probe-sdk/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "prometheus",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in prometheus/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "semgrep",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in semgrep/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "treatment-plans",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in treatment-plans/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "turbomachinery-engineer",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in turbomachinery-engineer/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "water-resources-scientist",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in water-resources-scientist/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "wildlife-biologist",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in wildlife-biologist/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "telemetry",
-   "rel": "references",
-   "dst": "zoologist",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in zoologist/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -171885,6 +171219,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "terraform named in cloudflare/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "terraform",
+   "rel": "references",
+   "dst": "databricks-dabs",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "terraform named in databricks-dabs/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -174561,15 +173904,6 @@
    "status": "accepted"
   },
   {
-   "src": "treatment-plans",
-   "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in treatment-plans/SKILL.md body",
-   "status": "accepted"
-  },
-  {
    "src": "trend-analysis",
    "rel": "in_domain",
    "dst": "domain:data-science-compute",
@@ -174999,15 +174333,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "scientific-agents referenced in code/link context in turbomachinery-engineer/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "turbomachinery-engineer",
-   "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in turbomachinery-engineer/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -181457,6 +180782,15 @@
   {
    "src": "uv",
    "rel": "references",
+   "dst": "databricks-apps-python",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "uv referenced in code/link context in databricks-apps-python/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "uv",
+   "rel": "references",
    "dst": "databricks-python-sdk",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -185316,15 +184650,6 @@
    "status": "accepted"
   },
   {
-   "src": "water-resources-scientist",
-   "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in water-resources-scientist/SKILL.md body",
-   "status": "accepted"
-  },
-  {
    "src": "wayfinder",
    "rel": "in_domain",
    "dst": "domain:reasoning-ideation",
@@ -186189,15 +185514,6 @@
    "status": "accepted"
   },
   {
-   "src": "wildlife-biologist",
-   "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in wildlife-biologist/SKILL.md body",
-   "status": "accepted"
-  },
-  {
    "src": "wind-engineering-specialist",
    "rel": "in_discipline",
    "dst": "discipline:engineering-technology",
@@ -186519,6 +185835,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "wizard named in aws-agent-toolkit/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "wizard",
+   "rel": "references",
+   "dst": "building-pydantic-ai-agents",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "wizard named in building-pydantic-ai-agents/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -188367,15 +187692,6 @@
    "status": "accepted"
   },
   {
-   "src": "zoologist",
-   "rel": "references",
-   "dst": "telemetry",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "telemetry named in zoologist/SKILL.md body",
-   "status": "accepted"
-  },
-  {
    "src": "zoom-apps-sdk",
    "rel": "in_domain",
    "dst": "domain:saas-platforms",
@@ -189760,6 +189076,7 @@
   "tpmi-phewas-skill",
   "transaction-concurrency-control-foundations",
   "transaction-protocol-reasoning",
+  "treatment-plans",
   "ukb-topmed-phewas-skill",
   "upgrading-expo",
   "use-modern-go",
