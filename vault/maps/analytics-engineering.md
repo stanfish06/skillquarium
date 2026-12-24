@@ -34,13 +34,13 @@ created: 2026-06-13
 - [databricks-agent-bricks](../notes/analytics-engineering/databricks-agent-bricks.md) — Create Agent Bricks: Knowledge Assistants (KA) for document Q&A and Supervisor Agents for multi-agent orchestration (MAS)
 - [databricks-ai-functions](../notes/analytics-engineering/databricks-ai-functions.md) — Use Databricks built-in AI Functions (ai_classify, ai_decide, ai_extract, ai_summarize, ai_mask, ai_translate, ai_fix_grammar, ai_gen, ai_analyze_sentiment, ai_similarity...
 - [databricks-aibi-dashboards](../notes/analytics-engineering/databricks-aibi-dashboards.md) — Create Databricks AI/BI dashboards. Use when creating, updating, or deploying Lakeview dashboards as Databricks Dashboard have a unique json structure
-- [databricks-app-design](../notes/analytics-engineering/databricks-app-design.md) — Design the UX of custom-code Databricks Apps (AppKit/React) data screens — KPI/overview pages, reports, charts, tables, and Genie/chat data assistants — mapped to concrete AppKit...
-- [databricks-apps](../notes/analytics-engineering/databricks-apps.md) — Build and change apps on the Databricks Apps platform (AppKit)
+- [databricks-app-design](../notes/analytics-engineering/databricks-app-design.md) — Design the UX of data screens in custom-code Databricks Apps (AppKit/React): KPI pages, reports, charts, tables and Genie/chat data assistants
+- [databricks-apps](../notes/analytics-engineering/databricks-apps.md) — Build and change apps on the Databricks Apps platform (AppKit): data apps, analytics tools, custom interactive visualizations, and changes to an existing AppKit app (package.json uses...
 - [databricks-apps-python](../notes/analytics-engineering/databricks-apps-python.md) — Python backend for Databricks Apps — FastAPI (default), Flask, Dash, Streamlit, Gradio, Reflex
 - [databricks-core](../notes/analytics-engineering/databricks-core.md) — Databricks CLI operations and the parent/entry-point skill for Databricks CLI use: authentication, profile selection, and bundles
 - [databricks-dabs](../notes/analytics-engineering/databricks-dabs.md) — Create, configure, validate, deploy, run, and manage Declarative Automation Bundles (DABs, formerly Databricks Asset Bundles)
 - [databricks-data-discovery](../notes/analytics-engineering/databricks-data-discovery.md) — Discover, explore, and query Databricks data via Genie — the CLI equivalent of the Genie One MCP
-- [databricks-dbsql](../notes/analytics-engineering/databricks-dbsql.md) — Databricks SQL (DBSQL) advanced features and SQL warehouse capabilities
+- [databricks-dbsql](../notes/analytics-engineering/databricks-dbsql.md) — Databricks SQL (DBSQL) advanced features and SQL warehouses
 - [databricks-docs](../notes/analytics-engineering/databricks-docs.md) — Databricks documentation reference via llms.txt index
 - [databricks-execution-compute](../notes/analytics-engineering/databricks-execution-compute.md) — Run code on Databricks compute now and manage that compute
 - [databricks-genie-agents](../notes/analytics-engineering/databricks-genie-agents.md) — Create, manage, and query Databricks Genie Agents (formerly Genie Spaces): curated agents over Unity Catalog tables, Metric Views, and documents in UC volumes
@@ -49,17 +49,17 @@ created: 2026-06-13
 - [databricks-lakebase](../notes/analytics-engineering/databricks-lakebase.md) — Databricks Lakebase Postgres: projects, scaling, connectivity, Lakebase synced tables, and Data API
 - [databricks-lakeflow-connect](../notes/analytics-engineering/databricks-lakeflow-connect.md) — Lakeflow Connect managed ingestion into Unity Catalog from databases (SQL Server, PostgreSQL, MySQL, Oracle) by CDC or query-based
 - [databricks-metric-views](../notes/analytics-engineering/databricks-metric-views.md) — Unity Catalog metric views: define, create, query, and manage governed business metrics in YAML
-- [databricks-ml-training](../notes/analytics-engineering/databricks-ml-training.md) — Train ML models on Databricks, and build real-time ML end to end
+- [databricks-ml-training](../notes/analytics-engineering/databricks-ml-training.md) — Train ML models on Databricks and build real-time ML end to end: classification, regression and deep learning (XGBoost, scikit-learn, LightGBM, PyTorch) with Optuna or a grid search...
 - [databricks-mlflow-evaluation](../notes/analytics-engineering/databricks-mlflow-evaluation.md) — MLflow GenAI evaluation and agent improvement on Databricks
-- [databricks-model-serving](../notes/analytics-engineering/databricks-model-serving.md) — Databricks Model Serving endpoint lifecycle and ops
-- [databricks-pipelines](../notes/analytics-engineering/databricks-pipelines.md) — Spark Declarative Pipelines (formerly DLT) in Python or SQL: streaming tables, materialized views, expectations, Auto CDC, Auto Loader, and pipeline settings
+- [databricks-model-serving](../notes/analytics-engineering/databricks-model-serving.md) — Databricks Model Serving endpoint ops: endpoint CRUD (CLI or MLflow Deployments client), A/B, canary and zero-downtime version swaps, OpenAPI schemas, diagnosing latency from logs and...
+- [databricks-pipelines](../notes/analytics-engineering/databricks-pipelines.md) — Spark Declarative Pipelines (formerly DLT) in Python or SQL: streaming tables, materialized views, expectations, Auto CDC, Auto Loader, pipeline settings, continuous mode through Jobs...
 - [databricks-python-sdk](../notes/analytics-engineering/databricks-python-sdk.md) — Databricks development guidance including Python SDK, Databricks Connect, CLI, and REST API
 - [databricks-serverless-migration](../notes/analytics-engineering/databricks-serverless-migration.md) — Make direct code and configuration changes to migrate Databricks workloads from classic compute to serverless
 - [databricks-spark-structured-streaming](../notes/analytics-engineering/databricks-spark-structured-streaming.md) — Comprehensive guide to Spark Structured Streaming for production workloads
 - [databricks-synthetic-data-gen](../notes/analytics-engineering/databricks-synthetic-data-gen.md) — Generate realistic synthetic data using Spark + Faker (strongly recommended)
 - [databricks-unity-catalog](../notes/analytics-engineering/databricks-unity-catalog.md) — Unity Catalog governance, access control, and observability
 - [databricks-unstructured-pdf-generation](../notes/analytics-engineering/databricks-unstructured-pdf-generation.md) — Build RAG / unstructured-document evaluation datasets and demo documents (e.g
-- [databricks-vector-search](../notes/analytics-engineering/databricks-vector-search.md) — Databricks AI Search (formerly Vector Search) endpoints and indexes for RAG and semantic search
+- [databricks-vector-search](../notes/analytics-engineering/databricks-vector-search.md) — Databricks AI Search (formerly Vector Search) endpoints and indexes for RAG and semantic search: Standard or Storage-Optimized endpoints, Delta Sync or Direct Access indexes...
 - [databricks-zerobus-ingest](../notes/analytics-engineering/databricks-zerobus-ingest.md) — Push records from apps, services, devices, or scripts directly into Unity Catalog Delta tables with Zerobus Ingest: SDKs (Python, TypeScript, Go, Java, Rust, C++, .NET), REST, OTLP...
 - [elasticsearch-esql](../notes/analytics-engineering/elasticsearch-esql.md) — Write and run ES|QL (Elasticsearch Query Language) queries: discover the schema, choose commands the cluster version supports, and execute them through the elastic CLI
 - [elasticsearch-index-design](../notes/analytics-engineering/elasticsearch-index-design.md) — Design and review Elasticsearch index mappings for stated access patterns: correct field types, text+keyword multi-fields, doc_values tuning, mapping-explosion avoidance, and explicit...

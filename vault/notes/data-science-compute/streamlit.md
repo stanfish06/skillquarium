@@ -18,7 +18,7 @@ created: 2026-08-13
 
 ## Related skills
 
-- [databricks-apps](../../notes/analytics-engineering/databricks-apps.md) — Build and change apps on the Databricks Apps platform (AppKit)
+- [databricks-apps](../../notes/analytics-engineering/databricks-apps.md) — Build and change apps on the Databricks Apps platform (AppKit): data apps, analytics tools, custom interactive visualizations, and changes to an existing AppKit app (package.json uses...
 - [databricks-apps-python](../../notes/analytics-engineering/databricks-apps-python.md) — Python backend for Databricks Apps — FastAPI (default), Flask, Dash, Streamlit, Gradio, Reflex
 
 %% ---8<--- personal notes below are preserved on re-run ---8<--- %%

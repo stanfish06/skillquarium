@@ -20,8 +20,8 @@ created: 2026-08-23
 
 ## Related skills
 
-- [databricks-app-design](../../notes/analytics-engineering/databricks-app-design.md) — Design the UX of custom-code Databricks Apps (AppKit/React) data screens — KPI/overview pages, reports, charts, tables, and Genie/chat data assistants — mapped to concrete AppKit...
-- [databricks-apps](../../notes/analytics-engineering/databricks-apps.md) — Build and change apps on the Databricks Apps platform (AppKit)
+- [databricks-app-design](../../notes/analytics-engineering/databricks-app-design.md) — Design the UX of data screens in custom-code Databricks Apps (AppKit/React): KPI pages, reports, charts, tables and Genie/chat data assistants
+- [databricks-apps](../../notes/analytics-engineering/databricks-apps.md) — Build and change apps on the Databricks Apps platform (AppKit): data apps, analytics tools, custom interactive visualizations, and changes to an existing AppKit app (package.json uses...
 
 %% ---8<--- personal notes below are preserved on re-run ---8<--- %%
 
