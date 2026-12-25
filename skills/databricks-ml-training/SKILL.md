@@ -1,7 +1,7 @@
 ---
 name: databricks-ml-training
 description: "Train ML models on Databricks and build real-time ML end to end: classification, regression and deep learning (XGBoost, scikit-learn, LightGBM, PyTorch) with Optuna or a grid search, @prod/@challenger aliases, batch scoring (spark_udf, fe.score_batch), custom PyFunc and ResponsesAgent (LangGraph) models; Feature Store and Feature Views (create_feature, time windows, point-in-time create_training_set, materialize_features to offline and Lakebase online stores, streaming features, Feature Serving); real-time predictions with automatic feature lookup (references/realtime-serving.md). Not for endpoint ops (databricks-model-serving) or MLflow evaluation (databricks-mlflow-evaluation)."
-compatibility: Requires databricks CLI (>= v0.294.0)
+compatibility: Requires databricks CLI (>= v1.0.0)
 metadata:
   version: "0.4.2"
 parent: databricks-core
