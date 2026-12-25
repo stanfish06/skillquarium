@@ -1,9 +1,9 @@
 ---
 name: databricks-vector-search
-description: "Databricks AI Search (formerly Vector Search) endpoints and indexes for RAG and semantic search. Use when asked to: create Standard or Storage-Optimized endpoints and Delta Sync or Direct Access indexes with AISearchClient; query with ANN, hybrid, or full-text search and filters; sync, monitor, or migrate indexes; run the built-in index search quality evaluation; set a target QPS, triage 429s, or load-test an endpoint; wire an index into an agent as a retriever tool. NOT for: MLflow evaluation of RAG apps/agents (databricks-mlflow-evaluation); no-code document Q&A (databricks-genie-agents); serving-endpoint CRUD (databricks-model-serving); custom ResponsesAgent authoring and deployment (databricks-ml-training)."
+description: "Databricks AI Search (formerly Vector Search) endpoints and indexes for RAG and semantic search: Standard or Storage-Optimized endpoints, Delta Sync or Direct Access indexes (AISearchClient), ANN, hybrid or full-text queries with filters, index sync, monitoring and migration, quality evaluation, QPS, 429s and load tests, and an index as an agent retriever tool. Not for MLflow evaluation of RAG apps (databricks-mlflow-evaluation), no-code document Q&A (databricks-genie-agents), serving endpoints (databricks-model-serving), or agent authoring (databricks-ml-training)."
 compatibility: Requires databricks-ai-search >= 0.79 (Python); >= 0.80 for start_endpoint/stop_endpoint; 0.82+ for the databricks-ai-search CLI
 metadata:
-  version: "0.2.0"
+  version: "0.2.3"
   cli_command_groups: "vector-search-endpoints, vector-search-indexes"
 parent: databricks-core
 ---
@@ -65,8 +65,8 @@ the package requires `mlflow-skinny>=3.10.1`, so installing it upgrades mlflow i
 `databricks.ai_search` first shipped in `databricks-ai-search` 0.73. This skill needs 0.79+:
 from 0.79, `get_endpoint`, `list_endpoints` and `list_indexes` always return snake_case keys,
 and 0.79 also includes the 0.78 fix that makes concurrent `similarity_search` calls thread-safe
-(needed for production traffic). From 0.81, service principal auth no longer requires the
-`all-apis` OAuth scope.
+(needed for production traffic). From 0.81, a service principal's secret can have narrower scopes
+than `all-apis` (see **OAuth scopes** below).
 
 **Existing `databricks-vectorsearch` code:** on `databricks-vectorsearch` 0.74+,
 `VectorSearchClient` is an alias of `AISearchClient`, so the calls in this skill work on it
@@ -78,6 +78,20 @@ The old class has no start/stop calls, and before 0.68 no `target_qps`.
 `workspace_url` plus a `personal_access_token`, or `service_principal_client_id` and
 `service_principal_client_secret` (needed for high-QPS traffic; see
 [Production and High QPS](#production-and-high-qps)).
+
+**OAuth scopes** (a service principal's secret, an app, or another OAuth client): `vector-search`
+covers the endpoint and index APIs, index queries included. To query an index that has a
+Databricks-managed embedding model, add `model-serving`; if the index embeds through a UC model
+service, also add `ai-gateway`. `all-apis` covers all of them. A secret limited to these scopes
+needs `databricks-ai-search` 0.81+: older clients request full workspace access and can't get a
+token from it. To request only the scopes that the client needs, list all of them in `oauth_scopes`,
+for example `oauth_scopes=["vector-search", "model-serving"]` for a managed-embedding index; this
+turns off the client's fallback to other scopes. Deprecated names:
+`vectorsearch.vector-search-endpoints` and `vectorsearch.vector-search-indexes` become
+`vector-search`, and `serving.serving-endpoints` and `serving.serving-endpoints-data-plane` become
+`model-serving`. Each old name covers one API group only: `vectorsearch.vector-search-endpoints`
+doesn't cover index queries. A scope only lets the token make the call: Unity Catalog grants
+(`USE CATALOG`, `USE SCHEMA`, `SELECT` on the index) must still allow it.
 
 `AISearchClient` takes plain strings (`endpoint_type="STANDARD"`, `pipeline_type="TRIGGERED"`).
 Don't pass the `databricks.sdk.service.vectorsearch` enums to it; those are for
@@ -121,9 +135,11 @@ index = client.create_delta_sync_index(
     pipeline_type="TRIGGERED",  # "CONTINUOUS" is Standard-only
     primary_key="id",
     embedding_source_column="content",
-    embedding_model_endpoint_name="databricks-gte-large-en"
+    embedding_model_endpoint_name="databricks-qwen3-embedding-0-6b"
 )
 ```
+
+Use the embedding model that the user or the project (for example, its README or config) names. When none is named, use `databricks-qwen3-embedding-0-6b`, which the AI Search docs recommend for production. See [Embedding Models](#embedding-models).
 
 **An index on an endpoint with no other active indexes can wait for compute even while the endpoint says `ONLINE`.** This typically takes 5-15 minutes, occasionally longer. Its `status.detailed_state` is `PROVISIONING_ENDPOINT` ("pending endpoint provisioning"), and `sync()` is rejected as not ready. The initial sync starts on its own. This also happens when an existing endpoint has released its compute after all indexes were deleted; deleting and recreating the only index can prolong the wait.
 
