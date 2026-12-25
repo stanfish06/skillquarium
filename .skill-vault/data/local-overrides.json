@@ -135,6 +135,48 @@
       "replace": "- [Jupyter Kernel Execution](https://quarto.org/docs/computations/python.html)"
     }
   ],
+  "dagster-expert": [
+    {
+      "id": "envvar-api-link",
+      "issue": 1737,
+      "source": "dagster-io/skills",
+      "file": "references/env-vars.md",
+      "find": "- [Dagster EnvVar API](https://docs.dagster.io/api/dagster/dagster.EnvVar)",
+      "replace": "- [Dagster EnvVar API](https://docs.dagster.io/api/dagster/config#dagster.EnvVar)"
+    },
+    {
+      "id": "celery-k8s-docs-link",
+      "issue": 1737,
+      "source": "dagster-io/skills",
+      "file": "references/integrations/dagster-celery-k8s/INDEX.md",
+      "find": "Docs: https://docs.dagster.io/integrations/libraries/celery-k8s",
+      "replace": "Docs: https://docs.dagster.io/api/libraries/dagster-celery-k8s"
+    },
+    {
+      "id": "celery-docker-docs-link",
+      "issue": 1737,
+      "source": "dagster-io/skills",
+      "file": "references/integrations/dagster-celery-docker/INDEX.md",
+      "find": "Docs: https://docs.dagster.io/integrations/libraries/celery-docker",
+      "replace": "Docs: https://docs.dagster.io/api/libraries/dagster-celery-docker"
+    },
+    {
+      "id": "polytomic-docs-link",
+      "issue": 1737,
+      "source": "dagster-io/skills",
+      "file": "references/integrations/dagster-polytomic/INDEX.md",
+      "find": "Docs: https://docs.dagster.io/integrations/libraries/polytomic",
+      "replace": "Docs: https://docs.dagster.io/api/libraries (dagster-polytomic has no docs page; package at https://pypi.org/project/dagster-polytomic/)"
+    },
+    {
+      "id": "list-components-link",
+      "issue": 1737,
+      "source": "dagster-io/skills",
+      "file": "references/components/creating-components.md",
+      "find": "- [`dg list components`](../cli/list/components.md)",
+      "replace": "- [`dg list components`](../cli/list-components.md)"
+    }
+  ],
   "databricks-python-sdk": [
     {
       "id": "cli-v1-0-0-pin-setup",
@@ -12784,48 +12826,6 @@
       "source": "langchain-ai/langchain-skills",
       "find": "use \"eval-engineering\" for Harbor-style",
       "replace": "use \"langchain-eval-engineering\" for Harbor-style"
-    }
-  ],
-  "dagster-expert": [
-    {
-      "id": "envvar-api-link",
-      "issue": 1737,
-      "source": "dagster-io/skills",
-      "file": "references/env-vars.md",
-      "find": "- [Dagster EnvVar API](https://docs.dagster.io/api/dagster/dagster.EnvVar)",
-      "replace": "- [Dagster EnvVar API](https://docs.dagster.io/api/dagster/config#dagster.EnvVar)"
-    },
-    {
-      "id": "celery-k8s-docs-link",
-      "issue": 1737,
-      "source": "dagster-io/skills",
-      "file": "references/integrations/dagster-celery-k8s/INDEX.md",
-      "find": "Docs: https://docs.dagster.io/integrations/libraries/celery-k8s",
-      "replace": "Docs: https://docs.dagster.io/api/libraries/dagster-celery-k8s"
-    },
-    {
-      "id": "celery-docker-docs-link",
-      "issue": 1737,
-      "source": "dagster-io/skills",
-      "file": "references/integrations/dagster-celery-docker/INDEX.md",
-      "find": "Docs: https://docs.dagster.io/integrations/libraries/celery-docker",
-      "replace": "Docs: https://docs.dagster.io/api/libraries/dagster-celery-docker"
-    },
-    {
-      "id": "polytomic-docs-link",
-      "issue": 1737,
-      "source": "dagster-io/skills",
-      "file": "references/integrations/dagster-polytomic/INDEX.md",
-      "find": "Docs: https://docs.dagster.io/integrations/libraries/polytomic",
-      "replace": "Docs: https://docs.dagster.io/api/libraries (dagster-polytomic has no docs page; package at https://pypi.org/project/dagster-polytomic/)"
-    },
-    {
-      "id": "list-components-link",
-      "issue": 1737,
-      "source": "dagster-io/skills",
-      "file": "references/components/creating-components.md",
-      "find": "- [`dg list components`](../cli/list/components.md)",
-      "replace": "- [`dg list components`](../cli/list-components.md)"
     }
   ]
 }
