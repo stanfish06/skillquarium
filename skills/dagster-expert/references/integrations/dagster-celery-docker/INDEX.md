@@ -6,4 +6,4 @@ triggers:
 
 # dagster-celery-docker
 
-Docs: https://docs.dagster.io/integrations/libraries/celery-docker
+Docs: https://docs.dagster.io/api/libraries/dagster-celery-docker
