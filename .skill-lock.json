@@ -8774,9 +8774,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/max-sixty/worktrunk.git",
       "skillPath": "skills/worktrunk/SKILL.md",
-      "skillFolderHash": "339aedaf77975623e9a08b39eaf438461b75afa3",
+      "skillFolderHash": "5decba6c1f87a7965c9a48f57f115a8247b5ddf8",
       "installedAt": "2026-08-13T09:15:09.693Z",
-      "updatedAt": "2026-12-24T13:46:10.466Z"
+      "updatedAt": "2026-12-25T13:39:44.265Z"
     },
     "ast-grep": {
       "source": "ast-grep/agent-skill",
@@ -9509,36 +9509,36 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/Imbad0202/academic-research-skills.git",
       "skillPath": "academic-paper/SKILL.md",
-      "skillFolderHash": "cd9270bf1fa5a7df7e22f8931b852fb64622593d",
+      "skillFolderHash": "20a8f83a26bcf03d2c49f3e6fa006ac26bb31b11",
       "installedAt": "2026-08-21T01:50:31.544Z",
-      "updatedAt": "2026-12-24T13:46:14.437Z"
+      "updatedAt": "2026-12-25T13:39:47.695Z"
     },
     "academic-paper-reviewer": {
       "source": "Imbad0202/academic-research-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/Imbad0202/academic-research-skills.git",
       "skillPath": "academic-paper-reviewer/SKILL.md",
-      "skillFolderHash": "320bee5238acc1fd1054d6c2499fa214291050a9",
+      "skillFolderHash": "08551e3299173909a20957fc1eb7a630af60ef0c",
       "installedAt": "2026-08-21T01:50:31.549Z",
-      "updatedAt": "2026-12-13T21:25:43.788Z"
+      "updatedAt": "2026-12-25T13:39:50.906Z"
     },
     "academic-pipeline": {
       "source": "Imbad0202/academic-research-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/Imbad0202/academic-research-skills.git",
       "skillPath": "academic-pipeline/SKILL.md",
-      "skillFolderHash": "4b302cb4a9664eab318493b280d3a4fd2e4b8f19",
+      "skillFolderHash": "c897aa7949c50df280a2117c9502bd36f0292be8",
       "installedAt": "2026-08-21T01:50:31.552Z",
-      "updatedAt": "2026-12-22T13:55:34.120Z"
+      "updatedAt": "2026-12-25T13:39:54.087Z"
     },
     "deep-research": {
       "source": "Imbad0202/academic-research-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/Imbad0202/academic-research-skills.git",
       "skillPath": "deep-research/SKILL.md",
-      "skillFolderHash": "9426f758812e8bf1e8bb02cd5aedf45a5d9f7db3",
+      "skillFolderHash": "a7d27f62e60341ffec2d322c51f9ca0a3e65d1dc",
       "installedAt": "2026-08-21T01:50:31.555Z",
-      "updatedAt": "2026-12-24T13:46:17.767Z"
+      "updatedAt": "2026-12-25T13:39:58.634Z"
     },
     "prisma-cli": {
       "source": "prisma/skills",
@@ -10161,9 +10161,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/grafana/skills.git",
       "skillPath": "skills/grafana-k6/k6-perf-test-website/SKILL.md",
-      "skillFolderHash": "a66db5482e4f0e59450e6aadc71f11bd2e6fe465",
+      "skillFolderHash": "28f369598eb36f66a365ef7ce4f4193ebb116985",
       "installedAt": "2026-08-23T17:17:09.469Z",
-      "updatedAt": "2026-10-28T12:49:02.017Z"
+      "updatedAt": "2026-12-25T13:40:00.464Z"
     },
     "k6-test-maintenance": {
       "source": "grafana/skills",
@@ -10605,9 +10605,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-pipelines/SKILL.md",
-      "skillFolderHash": "0b0dc1195a53b61d6ae1b78ff09aaf70b3d63fb8",
+      "skillFolderHash": "54364a6795b4260bb4021dad7c8a898a5f08de4a",
       "installedAt": "2026-08-23T17:20:36.191Z",
-      "updatedAt": "2026-12-24T13:46:53.791Z"
+      "updatedAt": "2026-12-25T13:40:04.629Z"
     },
     "databricks-python-sdk": {
       "source": "databricks/databricks-agent-skills",
@@ -11344,9 +11344,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel/next.js.git",
       "skillPath": "skills/next-dev-loop/SKILL.md",
-      "skillFolderHash": "231fbecd8696ab2a16ada2e711d6cb202e77dba8",
+      "skillFolderHash": "e94eaca006aae1f55857897641628c6387376695",
       "installedAt": "2026-08-23T17:24:04.384Z",
-      "updatedAt": "2026-12-09T20:51:30.252Z"
+      "updatedAt": "2026-12-25T13:40:07.720Z"
     },
     "next-cache-components-adoption": {
       "source": "vercel/next.js",
