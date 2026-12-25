@@ -21,8 +21,8 @@ created: 2026-08-23
 ## Related skills
 
 - [databricks-data-discovery](../../notes/analytics-engineering/databricks-data-discovery.md) — Discover, explore, and query Databricks data via Genie — the CLI equivalent of the Genie One MCP
-- [databricks-model-serving](../../notes/analytics-engineering/databricks-model-serving.md) — Databricks Model Serving endpoint lifecycle and ops
-- [databricks-vector-search](../../notes/analytics-engineering/databricks-vector-search.md) — Databricks AI Search (formerly Vector Search) endpoints and indexes for RAG and semantic search
+- [databricks-model-serving](../../notes/analytics-engineering/databricks-model-serving.md) — Databricks Model Serving endpoint ops: endpoint CRUD (CLI or MLflow Deployments client), A/B, canary and zero-downtime version swaps, OpenAPI schemas, diagnosing latency from logs and...
+- [databricks-vector-search](../../notes/analytics-engineering/databricks-vector-search.md) — Databricks AI Search (formerly Vector Search) endpoints and indexes for RAG and semantic search: Standard or Storage-Optimized endpoints, Delta Sync or Direct Access indexes...
 
 %% ---8<--- personal notes below are preserved on re-run ---8<--- %%
 

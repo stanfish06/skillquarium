@@ -11,8 +11,8 @@
 
 - `read_kafka(bootstrapServers => '...', subscribe => '...')` - Apache Kafka
 - `read_kinesis(streamName => '...', region => '...')` - AWS Kinesis
-- `read_pubsub(subscriptionId => '...', topicId => '...')` - Google Cloud Pub/Sub
-- `read_pulsar(serviceUrl => '...', topics => '...')` - Apache Pulsar
+- `read_pubsub(subscriptionId => '...', projectId => '...', topicId => '...')` - Google Cloud Pub/Sub
+- `read_pulsar(serviceUrl => '...', topic => '...')` - Apache Pulsar
 - Event Hubs: Use `read_kafka()` with Kafka-compatible Event Hubs config
 
 #### Critical Rules
@@ -53,7 +53,7 @@
 
 #### skipChangeCommits
 
-When a downstream streaming table reads from an upstream streaming table that has updates or deletes, use `skipChangeCommits` to ignore change commits:
+When a downstream streaming table may drop an upstream's updates or deletes, use `skipChangeCommits` (from an Auto CDC target, read `readChangeFeed`):
 
 ```sql
 CREATE OR REFRESH STREAMING TABLE downstream

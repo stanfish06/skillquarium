@@ -116,7 +116,7 @@ Preferred behavior:
 
 ### 4. PDF (via LaTeX)
 - Build the PDF from the generated `paper.tex` and its `references.bib`. Follow Step 1.2 for the Stage 5 confirmation before compilation. Run the build in the directory containing both files.
-- When tectonic is installed, run `tectonic paper.tex`. For a biblatex file using its default or explicit Biber backend, also install `biber`: tectonic calls it during the build.
+- When tectonic is installed, run `tectonic --keep-logs paper.tex`. For a biblatex file using its default or explicit Biber backend, also install `biber`: tectonic calls it during the build.
 - Otherwise, use XeLaTeX and select the bibliography backend from the generated `paper.tex`:
   - For biblatex with its default or explicit Biber backend, including a style package that loads biblatex, run `xelatex paper.tex && biber paper && xelatex paper.tex && xelatex paper.tex`. The biblatex option `natbib=true` enables `\citep` and `\citet` and does not select BibTeX.
   - For a template using `\bibliography{...}` with BibTeX, run `xelatex paper.tex && bibtex paper && xelatex paper.tex && xelatex paper.tex`. This includes the natbib reference template, `\documentclass[man,12pt,natbib]{apa7}`, and journal templates that use this bibliography interface. Also use BibTeX if the generated biblatex configuration explicitly selects `backend=bibtex`.
@@ -175,8 +175,8 @@ fix the profile** rather than rendering under an ambiguous contract:
 
 | Case | Behavior |
 |---|---|
-| PCR row absent / no path | NOT-DECLARED — use current defaults (the guard above). |
-| Path present, file missing / unreadable | STOP; report the missing path. Do NOT silently fall back to defaults (a declared-then-vanished profile is a scholar error worth surfacing). |
+| PCR row absent | NOT-DECLARED — use current defaults (the guard above). |
+| Row present with no path; or path present, file missing / unreadable | STOP; report the missing path. Do NOT silently fall back to defaults (a declared-then-vanished profile is a scholar error worth surfacing). |
 | File present, invalid YAML | STOP; report the parse error + path. |
 | YAML valid, schema-INVALID | STOP; report the schema violation (same contract CI enforces). |
 | Path escaping the run workspace | STOP; reject — a format-profile path must resolve inside the run workspace. |
@@ -398,7 +398,7 @@ Before delivering the output, verify:
 - [ ] AI disclosure statement present
 - [ ] Limitations section present
 - [ ] Incoming DOI values preserved and all available DOIs included
-- [ ] CRediT author contribution statement included (if multi-author)
+- [ ] CRediT author contribution statement included (if multi-author or the journal requires it); left out of the blind-review version
 - [ ] Funding statement included (with or without funding)
 
 ## Cite-Time Provenance Hard Gate (v3.7.1 + v3.7.3)
@@ -412,7 +412,7 @@ Before emitting any final converted artifact (LaTeX / DOCX / PDF), scan the inpu
 3. A literal `[UNVERIFIED CITATION — NO QUOTE OR PAGE LOCATOR]` marker (MED-WARN-NO-LOCATOR; v3.7.3).
 4. Any `<!--ref:slug-->` HTML comment with status neither `ok`, explicitly acknowledged plain `LOW-WARN`, nor `LOW-WARN-PARTIAL-COVERAGE` (the finalizer pass either failed or was skipped). `LOW-WARN-PARTIAL-COVERAGE` (#513 as superseded by #738) is legal only for an active user declaration whose deterministic resolver state is `partial_coverage` or `coverage_unknown`; `not_attested` and `rescinded` remain plain unacknowledged `LOW-WARN`, and `ledger_invalid` emits `READ-LEDGER-INVALID`, which is intentionally outside this allowlist and MUST refuse. Surface the exact resolver state/reason in `provenance_summary.md`; never mislabel any non-covered state `ok`.
 5. **Any `<!--anchor:none:` marker anywhere in the draft, regardless of the preceding ref status** (v3.7.3 codex round-8 F20 closure). A stale or skipped finalizer pass can leave `<!--ref:slug ok--><!--anchor:none:-->` in the draft — the ref status reads `ok` (so rule 4 passes) but the anchor is `none` (NO-LOCATOR). Since v3.7.3 makes `none` unacknowledgeable per Q5 (resolved), the formatter's terminal scan MUST refuse on the raw anchor pattern, not only on the finalized literal warning text. This is the belt-and-suspenders check against finalizer skip/stale paths.
-6. A literal `[HIGH-WARN-CLAIM-NOT-SUPPORTED]` annotation (v3.8 §3.6 8-row matrix; UNSUPPORTED + source-level defect_stage). The prose misrepresents the cited source — the L3 faithfulness failure v3.8 exists to catch. Mirrors v3.7.3 R-L3-1-A asymmetry — `/ars-mark-read` does NOT clear this; remediation is fixing the prose (re-cite, drop claim, or revise).
+6. A literal `[HIGH-WARN-CLAIM-NOT-SUPPORTED]` annotation (v3.8 §3.6 8-row matrix; UNSUPPORTED + source-level defect_stage), or a literal `[HIGH-WARN-CLAIM-SECOND-HAND]` annotation (#1233; SUPPORTED + `claim_centrality=second_hand`: the prose credits the source with a result that the source reports from another work). The prose misrepresents the cited source — the L3 faithfulness failure v3.8 exists to catch. Mirrors v3.7.3 R-L3-1-A asymmetry — `/ars-mark-read` does NOT clear this; remediation is fixing the prose (re-cite, drop claim, or revise).
 7. A literal `[HIGH-WARN-NEGATIVE-CONSTRAINT-VIOLATION` annotation (v3.8 §3.6; UNSUPPORTED + negative_constraint_violation). The author explicitly declared "MUST NOT" against this scope; gate-refuses regardless of citation strength.
 8. A literal `[HIGH-WARN-FABRICATED-REFERENCE]` annotation (v3.8 §3.6; RETRIEVAL_FAILED + retrieval_existence + not_found). The retrieval API reports the cited reference does not exist — the detection surface is retrieval-side (not bibliography-metadata-side), so fabrication is a retrieval finding rather than a bibliographic-metadata finding.
 9. A literal `[HIGH-WARN-CLAIM-AUDIT-ANCHORLESS` annotation (v3.8 §3.6; RETRIEVAL_FAILED + not_applicable + not_attempted). Defense-in-depth surface against finalizer skip/stale paths — anchor=`none` should have been blocked upstream by v3.7.3 R-L3-1-A; this row catches the cases where it slipped through.
@@ -428,6 +428,7 @@ When refusing, surface the unresolved markers to the user with their per-section
 - MED-WARN-NO-LOCATOR (rule 3): re-emit the citation with a `<!--anchor:<kind>:<value>-->` where `<kind>` ≠ `none`. This is the ONLY remediation path. `/ars-mark-read` does NOT clear NO-LOCATOR — the finalizer precedence-zero rule resolves anchor=`none` before the trust-state matrix, so even a `USER_ATTESTED_READ` resolution cannot promote a NO-LOCATOR marker. The locator is a structural property of the citation, not an acknowledgment-eligible trust state. If the user genuinely cannot produce any locator, they must either acquire that capability (read the source, then emit `quote`/`page`/`section`/`paragraph`) or remove the citation. v3.7.3 codex review P2-2 closure.
 - LOW-WARN (rule 4): run `/ars-mark-read <slug> --scope <level>` to record a `USER_ATTESTED_READ` declaration. Scope is required; use `unknown` only when the user cannot specify it. `abstract_only`/`toc_only`, nonmatching `sections`, explicit `unknown`, and legacy missing scope resolve to `LOW-WARN-PARTIAL-COVERAGE` with the resolver's `partial_coverage` or `coverage_unknown` note instead of promoting to `ok`. Only deterministically covered anchors are promotion-eligible. The declaration is not independent proof of reading or comprehension.
 - v3.8 HIGH-WARN-CLAIM-NOT-SUPPORTED (rule 6): rewrite the claim so it matches the cited source, or replace the citation with a source that does support the claim, or drop the claim. `/ars-mark-read` does NOT clear this — the verdict is a structural assertion about prose faithfulness, not an acknowledgment-eligible trust state (mirrors v3.7.3 R-L3-1-A asymmetry). v3.8 codex round-5 P2 closure: this row's remediation is the L3 fix the audit exists to surface, not source-acquisition.
+- HIGH-WARN-CLAIM-SECOND-HAND (rule 6, #1233): show the row's `located_passage` and `suggested_rewording`. Cite the original work, or reword the sentence so that it says the source reports another work's result, or drop the claim. `/ars-mark-read` does NOT clear this.
 - v3.8 HIGH-WARN-NEGATIVE-CONSTRAINT-VIOLATION (rule 7): revise the claim to comply with the author-declared MUST NOT rule the violated_constraint_id names, or drop the claim, or — if the constraint itself is wrong — re-issue the writing-stage manifest with the constraint removed/edited. `/ars-mark-read` does NOT clear this — the author explicitly declared MUST NOT, so acknowledgment cannot override the declaration.
 - v3.8 HIGH-WARN-FABRICATED-REFERENCE (rule 8): the cited reference does not exist in the retrieval API. Either re-look up the reference (the citation may have a typo / wrong DOI / wrong year), replace it with a verified source, or drop the citation+claim pair. `/ars-mark-read` does NOT clear this — fabrication is the L3-1 failure mode v3.8 exists to surface.
 - v3.8 HIGH-WARN-CLAIM-AUDIT-ANCHORLESS (rule 9): defense-in-depth surface — the v3.7.3 finalizer should have caught this upstream. Remediation: same as MED-WARN-NO-LOCATOR (rule 3) — emit a `<!--anchor:<kind>:<value>-->` with `<kind>` ≠ `none`. `/ars-mark-read` does NOT clear this.
@@ -577,7 +578,7 @@ Do not call a draft "passed peer review" unless its line is `Accepted in Round N
 
 ### Conversion Commands (if applicable)
 - DOCX: `pandoc paper.md -o paper.docx --reference-doc=template.docx`
-- PDF: When the formatter does not deliver a requested compiled PDF, deliver `paper.tex` and `references.bib`. Give a build command only when both files are delivered, to run in the directory containing both files. If the formatter compiled the PDF, give the command it used. If it did not, give both routes under PDF (via LaTeX): `tectonic paper.tex`, and the XeLaTeX sequence for the bibliography backend of the generated `paper.tex`. For zh-TW content, configure the CJK font in `paper.tex` before compilation.
+- PDF: When the formatter does not deliver a requested compiled PDF, deliver `paper.tex` and `references.bib`. Give a build command only when both files are delivered, to run in the directory containing both files. If the formatter compiled the PDF, give the command it used. If it did not, give both routes under PDF (via LaTeX): `tectonic --keep-logs paper.tex`, and the XeLaTeX sequence for the bibliography backend of the generated `paper.tex`. For zh-TW content, configure the CJK font in `paper.tex` before compilation.
 ```
 
 ## Detailed Execution Algorithm
@@ -751,9 +752,11 @@ When the output format is APA 7.0 LaTeX, the formatter **MUST** use the `apa7` d
 \apptocmd{\maketitle}{\justifying}{}{}
 \let\oldraggedright\raggedright
 \renewcommand{\raggedright}{\justifying}
+\AtBeginEnvironment{longtable}{\let\raggedright\oldraggedright}
+\AtBeginEnvironment{tabular}{\let\raggedright\oldraggedright}
 ```
 - `apa7` `man` mode calls `\raggedright` in `\AtBeginDocument` and `\maketitle`
-- The `\renewcommand` ensures no code path can re-enable ragged-right
+- The `\renewcommand` keeps any other `\raggedright` call from undoing this in the text; the `\AtBeginEnvironment` lines restore `\raggedright` for `longtable` and `tabular` columns
 
 **Table column width formula** (CRITICAL — without this, tables overflow page):
 ```latex
@@ -797,7 +800,7 @@ When the output format is APA 7.0 LaTeX, the formatter **MUST** use the `apa7` d
 ```
 
 **PDF compilation** (mandatory):
-- When tectonic is installed, run `tectonic paper.tex`. The mandatory `apa7` class option `natbib` uses BibTeX, which tectonic runs itself.
+- When tectonic is installed, run `tectonic --keep-logs paper.tex`. The mandatory `apa7` class option `natbib` uses BibTeX, which tectonic runs itself.
 - Otherwise, compile the generated APA `paper.tex` with XeLaTeX and BibTeX:
 ```
 xelatex paper.tex && bibtex paper && xelatex paper.tex && xelatex paper.tex
@@ -840,7 +843,7 @@ xelatex paper.tex && bibtex paper && xelatex paper.tex && xelatex paper.tex
 **Common Chinese LaTeX issues**:
 - Chinese-English mixed text: English font auto-fallback -> need to set `\setmainfont{Times New Roman}`
 - Chinese punctuation at line start/end -> `xeCJK` handles this by default
-- Section numbering in Chinese -> `\renewcommand{\thesection}{Chapter \chinese{section}}` (optional)
+- Section numbering in Chinese -> `\usepackage{zhnumber}` and `\renewcommand{\thesection}{\zhnum{section}}` (optional)
 
 ### Journal Submission Format Adjustment Checklist
 
@@ -878,7 +881,7 @@ Step 2: Check and adjust sequentially
 
   □ Required Sections
     -> Cover Letter -> see existing Cover Letter template
-    -> CRediT Author Statement -> use 14 contribution role assignments
+    -> CRediT Author Statement (if multi-author or the journal requires it; not in the blind-review version) -> use 14 contribution role assignments
     -> Data Availability Statement -> choose from 4 templates
     -> Conflict of Interest Statement
     -> Funding Statement
@@ -938,7 +941,7 @@ Template D: "The data that support the findings of this study are available from
 □ Main file format correct
 □ Bibliography file correct (.bib, if applicable)
 □ Cover Letter present (if journal submission)
-□ CRediT Statement present (if journal requires)
+□ CRediT Statement present (if multi-author or the journal requires it); left out of the blind-review version
 □ Data Availability Statement present (if journal requires)
 □ Conversion commands provided (if non-native format)
 
@@ -980,7 +983,7 @@ Template conflict handling:
 | Content integrity | Compare word counts before and after conversion. A deviation of 1% or more triggers a section-by-section comparison with the Draft, the selected reference list, and the bilingual abstracts and keywords. A word-count deviation alone does not fail this check; any lost content does, and so does text the conversion duplicated and text it added that is in none of those inputs. A section this file tells the formatter to add, such as the Data Availability Statement or the AI Disclosure Statement, may be added once when the Draft does not already have it; a second copy still fails. A missing Abstract or Limitations section is reported, not written (Step 2.4 / 2.6). An existing AI Disclosure Statement that is incomplete may be completed in place with the standard text. A word-count change from converting the citation style (for example author-year to numbered or numbered to author-year), or from reformatting reference-list entries to the target style (for example abbreviated journal titles or `et al.`), is neither lost nor added content. Stripping the `<!--protected-hedges: ...-->` control comment (#548) is required, not content loss. In the blind-review version only, removing all author information as directed by the Author Information step is an allowed difference. | Restore missing content. In the blind-review version only, leave out all author information removed as directed by the Author Information step. Remove text the conversion duplicated and any addition this check does not allow. |
 | Format compliance | 100% compliance with target format specifications. In `full` mode, when a reported incoming mismatch requires retaining a citation verbatim, that citation satisfies this check. When such a mismatch requires preserving a reference-list entry, the entry still follows the target format; only a rule that would remove the entry does not apply to it. Continue formatting | Fix non-compliant format items one by one |
 | Citation preservation | All citations still present after conversion. In `full` mode, also preserve all incoming reference-list entries | Restore citations or entries lost during conversion |
-| LaTeX compilability | The selected build command under PDF (via LaTeX) completes without errors (warnings acceptable) | Fix compilation errors |
+| LaTeX compilability | The selected build command under PDF (via LaTeX) completes without errors, and `paper.log` and `paper.blg` report no undefined citation or missing database entry (other warnings acceptable) | Fix compilation errors, citation keys, or the bibliography step, without adding a reference that the incoming list does not have |
 | AI Disclosure | Present and complete | Insert the standard Disclosure text, or complete an existing statement in place with it |
 | Journal requirements | All verifiable requirements met. In `full` mode, when a reported incoming mismatch requires retaining a citation verbatim, a journal requirement that would change that citation does not apply to that citation. When such a mismatch requires preserving a reference-list entry, a journal requirement that would remove the entry does not apply to that entry, and every other requirement still does. The Output Package warning names each requirement not applied this way; all other citations and entries are checked as usual. Continue formatting | Adjust each other unmet item |
 | Final checklist | All items PASS, including any required Output Package warning | Fix formatting defects and raise content issues per Phase Boundary |

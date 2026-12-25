@@ -21,7 +21,7 @@ created: 2026-08-23
 ## Related skills
 
 - [databricks-jobs](../../notes/analytics-engineering/databricks-jobs.md) — Create and update Lakeflow Jobs: tasks, triggers, schedules, parameters, notifications, retries, timeouts, compute, and run-as
-- [databricks-pipelines](../../notes/analytics-engineering/databricks-pipelines.md) — Spark Declarative Pipelines (formerly DLT) in Python or SQL: streaming tables, materialized views, expectations, Auto CDC, Auto Loader, and pipeline settings
+- [databricks-pipelines](../../notes/analytics-engineering/databricks-pipelines.md) — Spark Declarative Pipelines (formerly DLT) in Python or SQL: streaming tables, materialized views, expectations, Auto CDC, Auto Loader, pipeline settings, continuous mode through Jobs...
 - [databricks-python-sdk](../../notes/analytics-engineering/databricks-python-sdk.md) — Databricks development guidance including Python SDK, Databricks Connect, CLI, and REST API
 - [start](../../notes/vault-meta/start.md) — Use when starting Zoom work
 

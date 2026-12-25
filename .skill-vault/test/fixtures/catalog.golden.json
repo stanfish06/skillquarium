@@ -3,7 +3,7 @@
   {
    "key": "academic-paper",
    "name": "academic-paper",
-   "description": "12-agent academic writing pipeline. 11 modes (full/plan/outline/revision/revision-coach/abstract/lit-review/format-convert/citation-check/disclosure/rebuttal-audit). 6 paper types, 5 citation formats, bilingual abstracts, LaTeX/DOCX-via-Pandoc/PDF output. Style Calibration + Writing Quality Check + Anti-Patterns with IRON RULE markers. Triggers: write paper, academic paper, edit part of my paper, guide my paper, parse reviews, I got reviewer comments, revision roadmap, should we push back, conference rebuttal, grant panel response, audit my rebuttal, check my response draft, AI disclosure, check citations, citation check, check my references, verify references, look over the refs, \u5beb\u8ad6\u6587, \u5b78\u8853\u8ad6\u6587, \u5f15\u5c0e\u6211\u5beb\u8ad6\u6587, \u5be9\u67e5\u610f\u898b, \u6211\u6536\u5230\u5be9\u67e5\u610f\u898b, \u4fee\u8a02\u8def\u7dda\u5716, \u8a55\u4f30\u56de\u8986, \u6aa2\u67e5\u5f15\u7528, \u5f15\u7528\u6aa2\u67e5, \u6aa2\u67e5\u53c3\u8003\u6587\u737b, \u6838\u5c0d\u6587\u737b, \ub17c\ubb38 \uc791\uc131, \ucd08\ub85d \uc791\uc131, \ub17c\ubb38 \uc218\uc815, \ub17c\ubb38 \uacc4\ud68d\uc744 \ub3c4\uc640\uc918, \uc2ec\uc0ac \uc758\uacac\uc744 \ubc1b\uc558\uc5b4, \uc2ec\uc0ac \uc758\uacac \ubc18\uc601, \ub2f5\ubcc0\uc11c \uc810\uac80, AI \uc0ac\uc6a9 \uace0\uc9c0, \uc778\uc6a9 \ud655\uc778, \uc778\uc6a9 \ud615\uc2dd \uac80\uc0ac, enmendar mi art\u00edculo, redactar art\u00edculo, gu\u00eda mi art\u00edculo, analizar rese\u00f1as, auditar mi respuesta, verificar borrador de respuesta, verificar citas, divulgaci\u00f3n de IA.",
+   "description": "12-agent academic writing pipeline. 11 modes (full/plan/outline/revision/revision-coach/abstract/lit-review/format-convert/citation-check/disclosure/rebuttal-audit). 6 paper types, 5 citation formats, bilingual abstracts, LaTeX/DOCX-via-Pandoc/PDF output. Style Calibration + Writing Quality Check + Anti-Patterns. Triggers: write paper, academic paper, edit part of my paper, guide my paper, parse reviews, I got reviewer comments, revision roadmap, should we push back, conference rebuttal, grant panel response, audit my rebuttal, check my response draft, AI disclosure, check citations, citation check, check my references, verify references, look over the refs, \u5beb\u8ad6\u6587, \u5b78\u8853\u8ad6\u6587, \u4fee\u6539\u8ad6\u6587, \u6539\u8ad6\u6587\u7684\u4e00\u6bb5, \u5f15\u5c0e\u6211\u5beb\u8ad6\u6587, \u5be9\u67e5\u610f\u898b, \u6211\u6536\u5230\u5be9\u67e5\u610f\u898b, \u4fee\u8a02\u8def\u7dda\u5716, \u8a55\u4f30\u56de\u8986, \u6aa2\u67e5\u5f15\u7528, \u5f15\u7528\u6aa2\u67e5, \u6aa2\u67e5\u53c3\u8003\u6587\u737b, \u6838\u5c0d\u6587\u737b, \ub17c\ubb38 \uc791\uc131, \ucd08\ub85d \uc791\uc131, \ub17c\ubb38 \uc218\uc815, \ub17c\ubb38 \uacc4\ud68d\uc744 \ub3c4\uc640\uc918, \uc2ec\uc0ac \uc758\uacac\uc744 \ubc1b\uc558\uc5b4, \uc2ec\uc0ac \uc758\uacac \ubc18\uc601, \ub2f5\ubcc0\uc11c \uc810\uac80, AI \uc0ac\uc6a9 \uace0\uc9c0, \uc778\uc6a9 \ud655\uc778, \uc778\uc6a9 \ud615\uc2dd \uac80\uc0ac, enmendar mi art\u00edculo, redactar art\u00edculo, gu\u00eda mi art\u00edculo, analizar rese\u00f1as, auditar mi respuesta, verificar borrador de respuesta, verificar citas, divulgaci\u00f3n de IA.",
    "directory": "skills/academic-paper",
    "category": "academic-pipelines",
    "claude_enabled": null,
@@ -5129,7 +5129,7 @@
   {
    "key": "databricks-ai-functions",
    "name": "databricks-ai-functions",
-   "description": "Use Databricks built-in AI Functions (ai_classify, ai_decide, ai_extract, ai_summarize, ai_mask, ai_translate, ai_fix_grammar, ai_gen, ai_analyze_sentiment, ai_similarity, ai_parse_document, ai_prep_search, ai_query, ai_forecast) to add AI capabilities directly to SQL and PySpark pipelines without managing model endpoints. Use when the user wants to redact, mask or anonymize PII (names, email addresses, phone numbers, street addresses) in a text column (for access control, use databricks-unity-catalog); classify, tag or route text; extract fields from text or documents; summarize, translate or score sentiment; or forecast a time series in SQL. Also covers document parsing and building custom RAG pipelines (parse \u2192 prep_search \u2192 index \u2192 query).",
+   "description": "Use Databricks built-in AI Functions (ai_classify, ai_decide, ai_extract, ai_summarize, ai_mask, ai_translate, ai_fix_grammar, ai_gen, ai_analyze_sentiment, ai_similarity, ai_parse_document, ai_prep_search, ai_query, ai_forecast) in SQL and PySpark. Use when the user wants to redact, mask or anonymize PII (names, email addresses, phone numbers, street addresses) in a text column (for access control, use databricks-unity-catalog); classify or route text; extract fields from documents; summarize, translate or score sentiment; forecast a time series; or parse documents for a custom RAG pipeline (parse \u2192 prep_search \u2192 index \u2192 query).",
    "directory": "skills/databricks-ai-functions",
    "category": "analytics-engineering",
    "claude_enabled": null,
@@ -5151,7 +5151,7 @@
   {
    "key": "databricks-app-design",
    "name": "databricks-app-design",
-   "description": "Design the UX of custom-code Databricks Apps (AppKit/React) data screens \u2014 KPI/overview pages, reports, charts, tables, and Genie/chat data assistants \u2014 mapped to concrete AppKit components. Use when BUILDING, changing, planning or reviewing a page of an AppKit/React app that displays data or answers data questions: a new page with charts, tables or KPI cards, a fix to its loading, empty or error states or misleading numbers, or a review of what could mislead its readers. Covers genre, layout, charts, KPIs, semantic color, required states (loading/empty/error), IBCS notation, and AI-result trust (show generated SQL/sources). A plain \"create a dashboard\" request means a managed AI/BI (Lakeview) dashboard \u2192 use databricks-aibi-dashboards, NOT this skill. Also NOT for non-data frontend (forms, settings, auth, marketing) or scaffolding, build step, deploy (\u2192 databricks-apps). Complements databricks-apps; use it alongside whenever a custom app has a chart, table, KPI, report, or Genie/chat/AI surface.",
+   "description": "Design the UX of data screens in custom-code Databricks Apps (AppKit/React): KPI pages, reports, charts, tables and Genie/chat data assistants. Use when building, planning, changing or reviewing such a page: layout, semantic color, loading/empty/error states, IBCS notation, misleading numbers, trust in AI results. Use it alongside databricks-apps for any chart, table, KPI, report or Genie/chat surface. A plain \"create a dashboard\" request is an AI/BI dashboard \u2192 use databricks-aibi-dashboards. Not for non-data frontend (forms, settings, auth), scaffolding or deploy (\u2192 databricks-apps).",
    "directory": "skills/databricks-app-design",
    "category": "analytics-engineering",
    "claude_enabled": null,
@@ -5162,7 +5162,7 @@
   {
    "key": "databricks-apps",
    "name": "databricks-apps",
-   "description": "Build and change apps on the Databricks Apps platform (AppKit). Use when asked to create data apps, analytics tools, or custom interactive visualizations, and when changing an existing AppKit app (its package.json uses @databricks/appkit): adding or changing a page, form, chart, table or query, fixing a page, keeping it type-checking, reviewing it, or deploying it. For a Python app (FastAPI, Flask, Dash, Streamlit, Gradio), use databricks-apps-python. A plain \"create a dashboard\" request means a managed AI/BI (Lakeview) dashboard \u2192 use databricks-aibi-dashboards, not this skill. Evaluates data access patterns (analytics vs Lakebase synced tables) before scaffolding. Invoke BEFORE starting implementation.",
+   "description": "Build and change apps on the Databricks Apps platform (AppKit): data apps, analytics tools, custom interactive visualizations, and changes to an existing AppKit app (package.json uses @databricks/appkit), such as a page, form, chart, table or query, type checks, review and deploy. Chooses data access (analytics or Lakebase synced tables) before scaffolding. Invoke BEFORE implementation. For a Python app (FastAPI, Flask, Dash, Streamlit, Gradio), use databricks-apps-python. A plain \"create a dashboard\" request is an AI/BI dashboard \u2192 use databricks-aibi-dashboards.",
    "directory": "skills/databricks-apps",
    "category": "analytics-engineering",
    "claude_enabled": null,
@@ -5217,7 +5217,7 @@
   {
    "key": "databricks-dbsql",
    "name": "databricks-dbsql",
-   "description": "Databricks SQL (DBSQL) advanced features and SQL warehouse capabilities. This skill MUST be invoked when the user mentions: \"DBSQL\", \"Databricks SQL\", \"SQL warehouse\", \"SQL scripting\", \"stored procedure\", \"CALL procedure\", \"materialized view\", \"CREATE MATERIALIZED VIEW\", \"pipe syntax\", \"|>\", \"geospatial\", \"H3\", \"ST_\", \"spatial SQL\", \"collation\", \"COLLATE\", \"http_request\", \"remote_query\", \"read_files\", \"Lakehouse Federation\", \"recursive CTE\", \"WITH RECURSIVE\", \"multi-statement transaction\", \"temp table\", \"temporary view\", \"pipe operator\". SHOULD also invoke when the user asks about SQL best practices, data modeling patterns, or advanced SQL features on Databricks. For AI Functions in SQL or PySpark (ai_query, ai_classify, ai_extract, ai_gen, ai_forecast, ai_mask, ai_parse_document and the other ai_* functions), use databricks-ai-functions instead.",
+   "description": "Databricks SQL (DBSQL) advanced features and SQL warehouses. This skill MUST be invoked when the user mentions DBSQL, a SQL warehouse, SQL scripting, stored procedures (CALL), materialized views (CREATE MATERIALIZED VIEW), the pipe operator (|>), geospatial SQL (H3, ST_), collation (COLLATE), http_request, remote_query, read_files, Lakehouse Federation, recursive CTEs (WITH RECURSIVE), multi-statement transactions, or temp tables and temporary views; also for SQL best practices and data modeling on Databricks. For ai_query, ai_classify, ai_extract and the other ai_* functions, use databricks-ai-functions.",
    "directory": "skills/databricks-dbsql",
    "category": "analytics-engineering",
    "claude_enabled": null,
@@ -5316,7 +5316,7 @@
   {
    "key": "databricks-ml-training",
    "name": "databricks-ml-training",
-   "description": "Train ML models on Databricks, and build real-time ML end to end. Use for: real-time / online predictions served from an endpoint (Feature Views -> online feature store -> Model Serving with automatic feature lookup; see references/realtime-serving.md); classification/regression/deep-learning (XGBoost, scikit-learn, LightGBM, PyTorch) with Optuna, @prod/@challenger aliases, batch scoring (spark_udf for plain models, fe.score_batch for Feature Views-backed), custom PyFunc, custom ResponsesAgent (LangGraph + UC Function/Vector Search); Databricks Feature Store work: feature engineering with Feature Views (Feature, create_feature, DeltaTableSource/SdpSource/StreamSource/RequestSource, RollingWindow/SawtoothWindow/SlidingWindow/TumblingWindow, compute_features, point-in-time create_training_set, materialize_features to offline Delta + Lakebase online store, streaming features, Feature Serving). NOT for: endpoint ops (databricks-model-serving), MLflow evaluation (databricks-mlflow-evaluation).",
+   "description": "Train ML models on Databricks and build real-time ML end to end: classification, regression and deep learning (XGBoost, scikit-learn, LightGBM, PyTorch) with Optuna or a grid search, @prod/@challenger aliases, batch scoring (spark_udf, fe.score_batch), custom PyFunc and ResponsesAgent (LangGraph) models; Feature Store and Feature Views (create_feature, time windows, point-in-time create_training_set, materialize_features to offline and Lakebase online stores, streaming features, Feature Serving); real-time predictions with automatic feature lookup (references/realtime-serving.md). Not for endpoint ops (databricks-model-serving) or MLflow evaluation (databricks-mlflow-evaluation).",
    "directory": "skills/databricks-ml-training",
    "category": "analytics-engineering",
    "claude_enabled": null,
@@ -5338,7 +5338,7 @@
   {
    "key": "databricks-model-serving",
    "name": "databricks-model-serving",
-   "description": "Databricks Model Serving endpoint lifecycle and ops. Use when asked to: serve a Feature Views model with automatic online feature lookup (databricks-ml-training, real-time predictions); CRUD serving endpoints (CLI or MLflow Deployments client); route traffic for A/B / canary deploys and zero-downtime version swaps; retrieve OpenAPI schemas; inspect logs and metrics; inspect, grant or fix serving endpoint permissions (CAN_QUERY); manage legacy AI Gateway rate limits (not Unity Gateway); discover Foundation Model API endpoints at runtime; integrate endpoints into Databricks Apps; or stream from off-platform clients (Vercel AI SDK v6, standalone Node.js). NOT for: Unity Gateway CRUD and management (databricks-unity-gateway), training, MLflow autologging, UC registration, custom PyFunc/ResponsesAgent authoring (databricks-ml-training); no-code document / data agents incl. legacy Knowledge Assistants & Supervisor Agents (databricks-genie-agents); MLflow evaluation (databricks-mlflow-evaluation).",
+   "description": "Databricks Model Serving endpoint ops: endpoint CRUD (CLI or MLflow Deployments client), A/B, canary and zero-downtime version swaps, OpenAPI schemas, diagnosing latency from logs and metrics, inspecting, granting or fixing endpoint permissions (CAN_QUERY), legacy AI Gateway rate limits, Foundation Model API endpoints, serving Feature Views models (with databricks-ml-training), and calls from Databricks Apps or Vercel AI SDK clients. Not for Unity Gateway (databricks-unity-gateway); training, MLflow autologging, UC registration, custom PyFunc or ResponsesAgent authoring (databricks-ml-training); Knowledge Assistants and Supervisor Agents (databricks-genie-agents); MLflow evaluation (databricks-mlflow-evaluation).",
    "directory": "skills/databricks-model-serving",
    "category": "analytics-engineering",
    "claude_enabled": null,
@@ -5349,7 +5349,7 @@
   {
    "key": "databricks-pipelines",
    "name": "databricks-pipelines",
-   "description": "Spark Declarative Pipelines (formerly DLT) in Python or SQL: streaming tables, materialized views, expectations, Auto CDC, Auto Loader, and pipeline settings. Also covers continuous mode through Jobs schedules, run-as, parameters, rewind, views, sinks and ForEachBatch, append flows, pipeline setup, migrating from legacy DLT, cluster keys, streaming state, and dedup or windowed aggregations. Also file ingestion from volumes, cloud storage, SFTP, Google Drive, SharePoint or OneDrive and document parsing; showing pipeline run history and health, debugging failed, slow, or flaky updates; migrating dbt or Informatica projects to SDP; authoring, deploying, verifying and publishing community connectors; and Python unit testing and notebook refactoring.",
+   "description": "Spark Declarative Pipelines (formerly DLT) in Python or SQL: streaming tables, materialized views, expectations, Auto CDC, Auto Loader, pipeline settings, continuous mode through Jobs schedules, run-as, parameters, rewind, sinks, ForEachBatch, append flows, cluster keys, streaming state, dedup and windowed aggregations, and migration from legacy DLT. Also file ingestion from volumes, cloud storage, SFTP, Google Drive, SharePoint or OneDrive; document parsing; run history and health; debugging failed, slow or flaky updates; dbt or Informatica migration; authoring, deploying, verifying and publishing community connectors; Python unit tests and notebook refactoring.",
    "directory": "skills/databricks-pipelines",
    "category": "analytics-engineering",
    "claude_enabled": null,
@@ -5426,7 +5426,7 @@
   {
    "key": "databricks-vector-search",
    "name": "databricks-vector-search",
-   "description": "Databricks AI Search (formerly Vector Search) endpoints and indexes for RAG and semantic search. Use when asked to: create Standard or Storage-Optimized endpoints and Delta Sync or Direct Access indexes with AISearchClient; query with ANN, hybrid, or full-text search and filters; sync, monitor, or migrate indexes; run the built-in index search quality evaluation; set a target QPS, triage 429s, or load-test an endpoint; wire an index into an agent as a retriever tool. NOT for: MLflow evaluation of RAG apps/agents (databricks-mlflow-evaluation); no-code document Q&A (databricks-genie-agents); serving-endpoint CRUD (databricks-model-serving); custom ResponsesAgent authoring and deployment (databricks-ml-training).",
+   "description": "Databricks AI Search (formerly Vector Search) endpoints and indexes for RAG and semantic search: Standard or Storage-Optimized endpoints, Delta Sync or Direct Access indexes (AISearchClient), ANN, hybrid or full-text queries with filters, index sync, monitoring and migration, quality evaluation, QPS, 429s and load tests, and an index as an agent retriever tool. Not for MLflow evaluation of RAG apps (databricks-mlflow-evaluation), no-code document Q&A (databricks-genie-agents), serving endpoints (databricks-model-serving), or agent authoring (databricks-ml-training).",
    "directory": "skills/databricks-vector-search",
    "category": "analytics-engineering",
    "claude_enabled": null,
@@ -18120,7 +18120,7 @@
   {
    "key": "pydantic-ai-harness",
    "name": "pydantic-ai-harness",
-   "description": "Extend Pydantic AI agents with capabilities from pydantic-ai-harness -- the Coder coding agent, file and shell tools in local or sandboxed workspaces (Modal, E2B, Sprites, smolvm), Code Mode, sub-agents and planning, memory and skills, context compaction, guardrails and spend limits, web research and browsers, hosted SaaS integrations, step persistence, and background agents on Render Workflows. Use when the user mentions pydantic-ai-harness or pydantic_ai_harness, imports a harness capability such as Coder, CodeMode, FileSystem, Shell, SubAgents, Memory, or ToolGuardrail, or wants a Pydantic AI agent that edits files, runs commands or agent-written Python, delegates, remembers, manages long context, stays within limits, or runs model and tool operations as chained Render task runs.",
+   "description": "Extend Pydantic AI agents with capabilities from pydantic-ai-harness -- the Coder coding agent, file and shell tools in local or sandboxed workspaces (Modal, E2B, Render, Sprites, Daytona, boxd, AgentCore, smolvm, BoxLite), Code Mode, sub-agents and planning, model routing, memory and skills, context compaction, guardrails and spend limits, web research and browsers, hosted SaaS integrations, step persistence, and background agents on Render Workflows. Use when the user mentions pydantic-ai-harness or pydantic_ai_harness, imports a harness capability such as Coder, CodeMode, FileSystem, Shell, SubAgents, ModelRouter, Memory, or ToolGuardrail, or wants a Pydantic AI agent that edits files, runs commands or agent-written Python, delegates, routes work between models, remembers, manages long context, stays within limits, or runs model and tool operations as chained Render task runs.",
    "directory": "skills/pydantic-ai-harness",
    "category": "ml-ai",
    "claude_enabled": null,
@@ -20510,6 +20510,17 @@
    "description": "Manages shadcn components and projects \u2014 adding, searching, fixing, debugging, styling, and composing UI. Provides project context, component docs, and usage examples. Applies when working with shadcn/ui, component registries, presets, --preset codes, or any project with a components.json file. Also triggers for \"shadcn init\", \"create an app with --preset\", or \"switch to --preset\".",
    "directory": "skills/shadcn",
    "category": "web-automation-frontend",
+   "claude_enabled": null,
+   "codex_enabled": null,
+   "state": "local",
+   "error": null
+  },
+  {
+   "key": "shader-art-coding",
+   "name": "shader-art-coding",
+   "description": "Create, debug, optimize, port and explain procedural GLSL fragment shaders for Shadertoy (mainImage) and WebGL2 (GLSL ES 3.00). Use for .frag or .glsl code, SDF raymarching, procedural textures, terrain, water, volumetric clouds, generative graphics, lighting and multipass feedback. Includes a tested shader library, bundler, checker and offline preview. Excludes HLSL, Unity ShaderLab, CSS-only graphics and non-graphics compute tasks.",
+   "directory": "skills/shader-art-coding",
+   "category": "game-development",
    "claude_enabled": null,
    "codex_enabled": null,
    "state": "local",
