@@ -3649,6 +3649,32 @@
       "replace": "\"$schema\": \"./node_modules/wrangler/config-schema.json\","
     }
   ],
+  "markdown-mermaid-writing": [
+    {
+      "id": "mermaid-v13-docs-cutover-current-rendering-1",
+      "issue": 1704,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/current-rendering.md",
+      "find": "[`%%{init: ...}%%` directives are deprecated](https://mermaid.js.org/config/directives.html)",
+      "replace": "[`%%{init: ...}%%` directives are deprecated](https://mermaid.js.org/v12/config/directives.html)"
+    },
+    {
+      "id": "mermaid-v13-docs-cutover-current-rendering-2",
+      "issue": 1704,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/current-rendering.md",
+      "find": "See [official accessibility syntax](https://mermaid.js.org/config/accessibility.html).",
+      "replace": "See [official accessibility syntax](https://mermaid.js.org/v12/config/accessibility.html)."
+    },
+    {
+      "id": "mermaid-v13-docs-cutover-mermaid_style_guide-1",
+      "issue": 1704,
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "file": "references/mermaid_style_guide.md",
+      "find": "[Accessibility](https://mermaid.js.org/config/accessibility.html)",
+      "replace": "[Accessibility](https://mermaid.js.org/v12/config/accessibility.html)"
+    }
+  ],
   "supabase-postgres-best-practices": [
     {
       "id": "vacuum-docs-url-moved",
