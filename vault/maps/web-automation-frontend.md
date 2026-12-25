@@ -14,7 +14,7 @@ created: 2026-06-13
 
 **Related maps:** [Cloud, Infra & MLOps](cloud-devops.md) | [Documents, Office & Media](documents-office.md) | [Scientific Writing, Figures & Publishing](research-writing.md) | [Analytics Engineering & LLM Operations](analytics-engineering.md) | [.NET & C# Development](dotnet-development.md)
 
-## Skills (140)
+## Skills (141)
 
 - [accessibility-and-inclusive-visualization](../notes/web-automation-frontend/accessibility-and-inclusive-visualization.md) — Make data visualizations accessible and inclusive
 - [admission-control](../notes/web-automation-frontend/admission-control.md) — Use when the user asks to "write a validator", "add validation", "implement admission control", "write a mutating webhook", "add a mutation handler", "validate incoming resources"...
@@ -65,6 +65,7 @@ created: 2026-06-13
 - [emil-prototype](../notes/web-automation-frontend/emil-prototype.md) — Build multiple genuinely different versions of a UI piece you describe, rendered behind a visual picker so you can flip through them live and promote the one that feels right
 - [emil-remove-animations](../notes/web-automation-frontend/emil-remove-animations.md) — Find the animations an interface doesn't need and remove them — motion on keyboard actions, high-frequency surfaces, functional data, and decoration with no purpose — then clean up...
 - [emil-review-animations](../notes/web-automation-frontend/emil-review-animations.md) — Reviews animation and motion code against a high craft bar derived from Emil Kowalski's design engineering philosophy
+- [emil-ui-research](../notes/web-automation-frontend/emil-ui-research.md) — Research a UI question before building — open the products, open-source components, and docs that solve it best, measure what they do (states, keyboard, motion, copy), and turn it into...
 - [figma-code-connect](../notes/web-automation-frontend/figma-code-connect.md) — Creates and maintains Figma Code Connect template files that map Figma components to code snippets
 - [figma-create-new-file](../notes/web-automation-frontend/figma-create-new-file.md) — Load this skill before every `create_new_file` tool call
 - [figma-design-to-code](../notes/web-automation-frontend/figma-design-to-code.md) — Load this skill before calling the `get_design_context` Figma MCP tool
