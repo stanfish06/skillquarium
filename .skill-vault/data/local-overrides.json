@@ -2303,6 +2303,16 @@
       "replace": "- Classic metadata fixes alone (title, description, canonical, Open Graph) → use `fixing-metadata`\n- Accessibility audits → use `fixing-accessibility`\n- Page performance and Core Web Vitals → use `web-perf`"
     }
   ],
+  "libfuzzer": [
+    {
+      "id": "libpng-tarball-archive-path",
+      "issue": 1682,
+      "source": "trailofbits/skills",
+      "file": "SKILL.md",
+      "find": "curl -L -O https://downloads.sourceforge.net/project/libpng/libpng16/1.6.37/libpng-1.6.37.tar.xz",
+      "replace": "curl -L -O https://downloads.sourceforge.net/project/libpng/libpng16/older-releases/1.6.37/libpng-1.6.37.tar.xz"
+    }
+  ],
   "mermaid-studio": [
     {
       "id": "description-narrow-triggers",
