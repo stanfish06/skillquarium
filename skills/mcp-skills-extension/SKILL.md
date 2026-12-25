@@ -5,7 +5,7 @@ metadata:
   source-repo: modelcontextprotocol/ext-skills
   source-url: https://github.com/modelcontextprotocol/ext-skills
   source-commit: 0e85d4db8860a305c857f26fdede64f416675b92
-  source-path: specification/stable/skills.mdx
+  source-path: specification/beta/skills.mdx
   source-checked: "2026-09-18"
   protocol-revision: "2026-07-28"
 ---
@@ -19,8 +19,8 @@ The extension transports the existing `SKILL.md` format without redefining it.
 
 This is a locally authored guide based on
 [modelcontextprotocol/ext-skills](https://github.com/modelcontextprotocol/ext-skills).
-The [stable specification](https://github.com/modelcontextprotocol/ext-skills/blob/main/specification/stable/skills.mdx)
-defines the protocol. Read [sources and drift checks](references/sources.md) before
+The [published specification](https://github.com/modelcontextprotocol/ext-skills/blob/main/specification/beta/skills.mdx),
+which upstream keeps under `specification/beta/`, defines the protocol. Read [sources and drift checks](references/sources.md) before
 implementing against a newer revision or updating this skill. Its frontmatter pins
 the reviewed source; a newer repository commit is a review signal, not proof of a
 protocol change.
