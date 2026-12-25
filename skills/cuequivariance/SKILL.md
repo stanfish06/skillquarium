@@ -235,7 +235,7 @@ e = cue.descriptors.symmetric_contraction(
 
 ### IrDictPolynomial descriptors
 
-> **Not yet on PyPI.** As of `cuequivariance` 0.10.0 (the current PyPI release), `IrDictPolynomial`, `split_polynomial_by_irreps`, and all `*_ir_dict` descriptor variants below are unreleased — they exist on the `main` branch but ship with no public wheel yet. `pip install cuequivariance` will not have them; importing them raises `ImportError`/`AttributeError`. To use this section, install from source: `pip install git+https://github.com/NVIDIA/cuEquivariance.git`. Check the [releases page](https://github.com/NVIDIA/cuEquivariance/releases) before relying on this in a pinned environment.
+> **Needs 0.11.0 or newer.** `IrDictPolynomial`, `split_polynomial_by_irreps` and the `*_ir_dict` descriptor variants below ship in the public wheel from `cuequivariance` 0.11.0 on; the current PyPI release is 0.14.1. They are exported from the package root, so `import cuequivariance as cue` is enough — no source install. On 0.10.0 or older, importing them raises `ImportError`/`AttributeError`; pin `cuequivariance>=0.11.0`.
 
 Each `_ir_dict` variant returns an `IrDictPolynomial` whose polynomial is already split by irrep. The `input_irreps` and `output_irreps` tuples describe the operand groups.
 
