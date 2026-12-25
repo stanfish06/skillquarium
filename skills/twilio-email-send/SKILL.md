@@ -17,7 +17,7 @@ description: >
 
 | | Twilio Email (this skill) | SendGrid |
 |---|---|---|
-| **Base URL** | `https://comms.twilio.com/v1/emails` | `https://api.sendgrid.com/v3/mail/send` |
+| **Base URL** | `https://comms.twilio.com/v1/Emails` | `https://api.sendgrid.com/v3/mail/send` |
 | **Auth** | Twilio Account SID + Auth Token (or API Key SID + Secret) | SendGrid API key (`SG.`-prefix) |
 | **Templating** | Liquid (`{{variable}}`) | Handlebars (`{{variable}}`) |
 | **Max recipients/request** | 10,000 | 1,000 |
@@ -156,7 +156,7 @@ Ensure every recipient has all referenced variables defined.
 
 After submitting a send, use the Operation resource to monitor batch status.
 
-1. Submit email via `POST /v1/emails` — response includes `operationId` and `operationLocation`
+1. Submit email via `POST /v1/Emails` — response includes `operationId` and `operationLocation`
 2. Poll status via `GET` to the `operationLocation` URI
 3. The operation tracks progress for the entire batch
 
