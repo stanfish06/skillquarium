@@ -20,7 +20,7 @@ created: 2026-11-25
 
 ## Related skills
 
-- [emil-design-eng](../../notes/web-automation-frontend/emil-design-eng.md) — Emil Kowalski's design-engineering philosophy for UI polish, component design, animation decisions, and the invisible details that make software feel great
+- [emil-design-eng](../../notes/web-automation-frontend/emil-design-eng.md) — Build and polish UI motion and the invisible details that make an interface feel great
 
 %% ---8<--- personal notes below are preserved on re-run ---8<--- %%
 

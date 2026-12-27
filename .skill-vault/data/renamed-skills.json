@@ -49,10 +49,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/emilkowalski/skills.git",
       "skillPath": "skills/animation-vocabulary/SKILL.md",
-      "skillFolderHash": "2625f099de5e12c35a6e3334174633c225f66421",
+      "skillFolderHash": "1b823c74ed5948137caa1c0677be40788fbb3de8",
       "rewriteRefs": true,
       "installedAt": "2026-11-25T12:38:55.162Z",
-      "updatedAt": "2026-12-13T21:25:50.336Z"
+      "updatedAt": "2026-12-27T13:07:43.538Z"
     },
     "emil-apple-design": {
       "upstreamName": "apple-design",
@@ -60,10 +60,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/emilkowalski/skills.git",
       "skillPath": "skills/apple-design/SKILL.md",
-      "skillFolderHash": "2c7cd38f7c24b7300cd4d724ae1179e92fab72bd",
+      "skillFolderHash": "1827ebcbc388c42c40c532af39907bf4cfa70b34",
       "rewriteRefs": true,
       "installedAt": "2026-11-25T12:38:55.162Z",
-      "updatedAt": "2026-12-13T21:25:50.336Z"
+      "updatedAt": "2026-12-27T13:07:43.538Z"
     },
     "emil-ask-emil": {
       "upstreamName": "ask-emil",
@@ -71,10 +71,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/emilkowalski/skills.git",
       "skillPath": "skills/ask-emil/SKILL.md",
-      "skillFolderHash": "224607f8abc3c5e44c844e71fa2f36112895ec65",
+      "skillFolderHash": "1603733c55d403fd22e7a4b59100da6ed85ce182",
       "rewriteRefs": true,
       "installedAt": "2026-11-25T12:38:55.162Z",
-      "updatedAt": "2026-12-17T12:56:52.674Z"
+      "updatedAt": "2026-12-27T13:07:43.538Z"
     },
     "emil-ask-sonner": {
       "upstreamName": "ask-sonner",
@@ -115,10 +115,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/emilkowalski/skills.git",
       "skillPath": "skills/emil-design-eng/SKILL.md",
-      "skillFolderHash": "0d39dd82bfa90d0725894f95ee6c4ec830faabb4",
+      "skillFolderHash": "47682fd05b9e27c56b19a6093bb25cefcb01b4b6",
       "rewriteRefs": true,
       "installedAt": "2026-11-25T12:38:55.162Z",
-      "updatedAt": "2026-12-13T21:25:50.336Z"
+      "updatedAt": "2026-12-27T13:07:43.538Z"
     },
     "emil-find-animation-opportunities": {
       "upstreamName": "find-animation-opportunities",
