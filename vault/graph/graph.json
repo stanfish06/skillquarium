@@ -4,10 +4,10 @@
   "skills": 2289,
   "expert_profiles": 503,
   "nodes": 2362,
-  "edges": 17124,
+  "edges": 17122,
   "generic_names_blocked": 33,
   "tier1_edges": 5053,
-  "tier2_edges": 810,
+  "tier2_edges": 809,
   "alias_edges": 4804,
   "discipline_edges": 599,
   "ambiguous_aliases": 38,
@@ -20,13 +20,13 @@
   "orphan_count": 122,
   "orphan_rate": 0.0533,
   "by_provenance": {
-   "EXTRACTED": 16338,
+   "EXTRACTED": 16336,
    "ASSERTED": 668,
    "INFERRED": 118
   },
   "by_relation": {
    "in_domain": 2289,
-   "references": 13500,
+   "references": 13498,
    "in_discipline": 599,
    "touches": 549,
    "has_step": 69,
@@ -28374,7 +28374,7 @@
    "id": "shaders",
    "type": "Skill",
    "label": "shaders",
-   "description": "Use when writing, debugging, porting, or optimizing a GPU shader (fragment, vertex, or compute; GLSL, HLSL, WGSL; Shadertoy, twigl, WebGL/WebGPU, GameMaker, game engines). Covers coordinate setup, procedural noise and fBm, SDFs, raymarch/raymarcher loops (sphere tracing, soft shadows, volumetrics), dither (Bayer, blue noise), blur and bloom, anti-aliasing (fwidth, FXAA), CRT and chromatic aberration, gamma, tonemapping and OkLab, 2D/3D lighting, normal maps, shadow maps, 2D GI and radiance cascades, multi-pass buffers, and GPU limits. Language-agnostic techniques distilled from Xor's GM Shaders Mini.",
+   "description": "Use when writing, debugging, porting, or optimizing a GPU shader (fragment, vertex, or compute; GLSL, HLSL, WGSL; Shadertoy, twigl, WebGL/WebGPU, GameMaker, game engines). Covers coordinate setup, procedural noise and fBm, SDFs, raymarch/raymarcher loops (sphere tracing, soft shadows, volumetrics), dither (Bayer, blue noise), blur and bloom, anti-aliasing (fwidth, FXAA), CRT and chromatic aberration, gamma, tonemapping and OkLab, 2D/3D lighting, normal maps, shadow maps, 2D GI and radiance cascades, multi-pass buffers, and GPU limits. Includes GGX PBR, BRDF sampling, image-based lighting, toon and halftone shaders, Kuwahara, temporal AA (TAA), stochastic filtering, Gaussian splatting, Gerstner waves and compute fluid simulation. Covers spline evaluation, Bézier distance, Catmull-Rom, Hermite, PCHIP, NURBS, curvature and cubic B-spline texture filtering.",
    "source": "skills/shaders/SKILL.md",
    "aliases": [],
    "uses": 0,
@@ -162142,15 +162142,6 @@
   },
   {
    "src": "shaders",
-   "rel": "references",
-   "dst": "uv",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "uv referenced in code/link context in shaders/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "shaders",
    "rel": "touches",
    "dst": "artifact:smiles",
    "weight": 1,
@@ -181101,15 +181092,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "uv referenced in code/link context in scvelo/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "uv",
-   "rel": "references",
-   "dst": "shaders",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "uv referenced in code/link context in shaders/SKILL.md",
    "status": "accepted"
   },
   {

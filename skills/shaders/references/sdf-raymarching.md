@@ -11,6 +11,7 @@ step size for raymarching.
 - [2D SDF rendering: AA, outline, glow, tiling](#2d-sdf-rendering)
 - [Jump flooding: distance fields from images](#jump-flooding)
 - [Sphere tracing](#sphere-tracing)
+- [Bounds and cell pruning](#bounds-and-cell-pruning)
 - [Normals, soft shadows, ambient occlusion](#normals-soft-shadows-ambient-occlusion)
 - [Volumetric raymarching](#volumetric-raymarching)
 - [Fractals](#fractals)
@@ -37,20 +38,20 @@ For everything else, use Inigo Quilez's catalogues: iquilezles.org/articles/dist
 | Subtraction | `max(a, -b)` | a minus b |
 | Smooth union | `-k*log2(exp2(-a/k) + exp2(-b/k))`, or iq's polynomial `smin` | The polynomial form has bounded influence |
 | Round | `d - r` | Shrink the base shape by r first to keep its size |
-| Shell / outline | `abs(d) - t` | Hollow, thickness t |
+| Shell / outline | `abs(d) - t` | Hollow, total thickness 2t |
 | Onion | `abs(mod(d + s/2, s) - s/2) - t` | Concentric shells |
 | Mirror | `p.x = abs(p.x)`; across unit n: `p -= 2n*max(dot(p,n), 0)` | Creates concave corners the field doesn't know about |
 | Repeat | `p = mod(p + s/2, s) - s/2` | Exact only for shapes symmetric in the cell. Otherwise take the min over the ±1 neighbour cells. |
 
-Twists, bends, displacement, smooth unions and non-uniform scale return a *bound*, not an exact
-distance. A raymarcher must then scale its step by about 0.5–0.8, or it tunnels through thin
-parts. When an exact field matters (outlines, glow width), regenerate it with jump flooding.
+A warp or displacement can overestimate the free distance. Derive a
+[step bound](#bounds-and-cell-pruning) before marching. For constant-width outlines
+on a sampled mask, [jump flooding](#jump-flooding) gives an approximate distance transform.
 
 ## 2D SDF rendering
 
 - **Anti-aliasing:** `alpha = clamp(0.5 - d/w, 0, 1)` with d in pixels and w = 1–3 px (2 is a
-  good default). If d isn't in pixels, use `w = fwidth(d)`, or
-  `length(vec2(dFdx(d), dFdy(d)))`.
+  good default). If d isn't in pixels, use `w = max(fwidth(d), 1e-6)` in high precision.
+  Take derivatives in uniform control flow.
 - **Outline:** evaluate the same AA formula on `d - thickness` and draw it under the fill.
 - **Glow / soft shadow:** use a falloff of the distance as intensity, `1/d` or `exp(-k*d)`. A drop
   shadow is the same falloff evaluated at an offset position.
@@ -78,33 +79,55 @@ distance = |texel - nearestSeed|            // gradient = normalize(texel - near
     width at 256.
   - Use RG16F/RG32F, or split 16-bit values across two 8-bit channels.
   - Store distance divided by the target diagonal so it fits 0..1.
-- For a true signed field, run a second JFA on the inverted mask and subtract.
-- Plain JFA has rare errors; one or two extra passes at jump 1 remove most of them.
+- For negative inside, subtract distance to background from distance to foreground.
+  Both are approximate distances to texel centres. Handle empty masks before subtracting.
+- [Plain JFA](https://www.comp.nus.edu.sg/~tants/jfa/i3d06.pdf) can miss the nearest seed.
+  Extra passes at jump 1 can reduce errors.
 - Measure in pixels, not UV, or non-square targets skew the field.
 - The gradient output is useful by itself: laser bounces, gravity toward surfaces, and normals for
   2D lighting.
 
 ## Sphere tracing
 
-The SDF value is the radius of an empty sphere around the point, so the ray can always advance
-that far.
+For a unit ray starting outside, advance by a lower bound on distance to the zero surface.
+If |f(x)−f(y)| ≤ L |x−y|, take y on the nearest surface where f(y)=0. Then |f(x)|/L
+cannot exceed |x−y|. Use L=1 for an exact SDF. See [Hart, §§2.1–2.2](https://graphics.stanford.edu/courses/cs348b-20-spring-content/uploads/hart.pdf).
 
 ```
-rd = normalize(vec3(fragCoord - 0.5*res, res.y))    // ≈53° vertical FOV; then rotate by camera
-t = 0
-for i < 100:
-    d = sdf(ro + rd*t)
-    if d < 0.001*t or t > 50: break                 // hit epsilon grows with distance
-    t += d                                          // ×0.5–0.8 for bound (inexact) fields
-hit = d < 0.001*t
+rd = normalize(vec3(fragCoord - 0.5*res, res.y))    // rotate by camera
+t = near
+hit = false
+for i < maxSteps:
+    if t > far: break
+    stepBound = abs(field(ro + t*rd)) / L           // L > 0 over the march domain
+    if stepBound <= max(epsWorld, epsSlope*t):
+        hit = true
+        break
+    t += stepBound
 ```
 
-- A fixed epsilon makes distant hits over-precise and slow. An epsilon proportional to `t` (a
-  cone) fixes that.
-- Too few steps band on grazing rays. Raise the step count or relax the epsilon.
-- Shade a first test with `1/t` to check the geometry.
-- Raymarched SDFs port to the CPU unchanged: march for projectile hits, and push the player out
-  along the gradient for collision.
+Set epsWorld > 0 in world units and start epsSlope near half a pixel's angular width,
+`tan(verticalFov/2)/res.y` for a perspective camera. A small **lower** bound only suggests
+a hit. A loose L can trigger early hits, so check with a tighter local field near silhouettes.
+Track budget exhaustion separately from a far-plane miss. For collision tests use an exact
+distance or a verified intersection. A rendering tolerance alone cannot certify contact.
+
+## Bounds and cell pruning
+
+- For diagonal scale s with nonzero components, evaluate the local SDF at p/s and multiply
+  by min(|sx|, |sy|, |sz|). This compensates for the largest stretch of the inverse map.
+- For `f(p) = sdf(p) + A*sin(dot(k,p))`, a valid L is `1 + abs(A)*length(k)` by the
+  triangle inequality. For A=0.1 and |k|=40 use L=5. A fixed half-step can overshoot.
+  A gradient sampled only at the current point cannot bound the whole step.
+- To accelerate a large union, precompute active children per cell. For 1-Lipschitz a and b
+  and a cell enclosed by a sphere of centre c and radius R, each field changes by at most R.
+  If `b(c)-a(c) > 2R`, then min(a,b) equals a everywhere in the cell. Reverse the test to
+  drop a. For a smooth minimum that equals min outside a blend band k use `2R+k`.
+  Log-sum-exp never switches off exactly, so this exact pruning test does not apply to it.
+
+Re-select the cell on each evaluation, including normal probes. Rebuild affected lists for
+animated shapes. Compare against the unpruned field at cell corners and across boundaries.
+See [Barbier et al., Eurographics 2025, §3.4 and Appendix A](https://wbrbr.org/publications/LipschitzPruning/).
 
 ## Normals, soft shadows, ambient occlusion
 
@@ -156,8 +179,8 @@ The source post writes the blend as `acc = mix(acc, vec4(rgb, 1), (1 - acc.a)*a)
 what is already accumulated at every step. For two 50 % samples, red then blue, it gives alpha 0.625
 instead of 0.75 and shifts the foreground colour. Add the new sample instead, as above.
 
-- Physically based media need Beer–Lambert transmittance, `T *= exp(-σ*density*Δt)`, plus a
-  short march toward the light per sample for self-shadowing.
+- For smoke with extinction σt use `a = 1-exp(-σt*stepLength)`. For emission and light
+  scattering use the [integrated source](volumes-splats.md#single-scattering-in-fog).
 - Jitter the start per pixel (blue noise), or fixed steps band.
 - Per-sample noise is the main cost. Use dot noise or turbulence, not multi-octave lattice noise
   ([procedural.md](procedural.md#choosing-a-noise)).
