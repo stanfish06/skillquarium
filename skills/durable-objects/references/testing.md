@@ -1,28 +1,32 @@
 # Testing Durable Objects
 
-Use `@cloudflare/vitest-pool-workers` to test DOs inside the Workers runtime.
+Use `@cloudflare/vitest-plugin` to test DOs inside the Workers runtime. The older
+`@cloudflare/vitest-pool-workers` package is deprecated on npm and renamed to this one;
+it receives no further updates.
 
 ## Setup
 
 ### Install Dependencies
 
 ```bash
-npm i -D vitest@~3.2.0 @cloudflare/vitest-pool-workers
+npm i -D vitest @cloudflare/vitest-plugin
 ```
+
+`@cloudflare/vitest-plugin` peer-requires Vitest `^4.1.0 || ^5.0.0`; Vitest 5 needs
+plugin 1.4.0 or later.
 
 ### vitest.config.ts
 
 ```typescript
-import { defineWorkersConfig } from "@cloudflare/vitest-pool-workers/config";
+import { cloudflareTest } from "@cloudflare/vitest-plugin";
+import { defineConfig } from "vitest/config";
 
-export default defineWorkersConfig({
-  test: {
-    poolOptions: {
-      workers: {
-        wrangler: { configPath: "./wrangler.toml" },
-      },
-    },
-  },
+export default defineConfig({
+  plugins: [
+    cloudflareTest({
+      wrangler: { configPath: "./wrangler.toml" },
+    }),
+  ],
 });
 ```
 
@@ -33,7 +37,7 @@ export default defineWorkersConfig({
   "extends": "../tsconfig.json",
   "compilerOptions": {
     "moduleResolution": "bundler",
-    "types": ["@cloudflare/vitest-pool-workers"]
+    "types": ["@cloudflare/vitest-plugin/types"]
   },
   "include": ["./**/*.ts", "../src/worker-configuration.d.ts"]
 }
