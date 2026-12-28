@@ -3668,6 +3668,16 @@
       "replace": "[Signed Event Webhook Requests](https://www.twilio.com/docs/sendgrid/for-developers/tracking-events/getting-started-event-webhook-security-features)"
     }
   ],
+  "dotnet-reverse": [
+    {
+      "id": "dnlib-repo-url",
+      "issue": "#1755",
+      "source": "https://github.com/0xd4d/dnlib",
+      "file": "references/sharp-tools.md",
+      "find": "- **dnlib** — 元数据编程：https://github.com/dnlib/dnlib",
+      "replace": "- **dnlib** — 元数据编程：https://github.com/0xd4d/dnlib"
+    }
+  ],
   "twilio-regulatory-compliance-bundles": [
     {
       "id": "copies-and-replace-items-doc-urls",
