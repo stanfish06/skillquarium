@@ -7,7 +7,7 @@ description: Build and configure a GraphQL API backed by Neo4j using @neo4j/grap
   Federation. Use when writing typeDefs, securing fields, or wiring Neo4j to Apollo Server.
   Does NOT handle raw Cypher outside resolvers — use neo4j-cypher-skill.
   Does NOT cover Spring Data Neo4j entity mapping — use neo4j-spring-data-skill.
-version: 1.0.6
+version: 1.0.7
 allowed-tools: Bash WebFetch
 ---
 
@@ -32,8 +32,8 @@ allowed-tools: Bash WebFetch
 
 | Version | Status | Notes |
 |---|---|---|
-| v7 | Current — use ≥ 7.6.4 | `@node` required; `options` removed; explicit `eq` syntax |
-| v5 | LTS — use ≥ 5.12.15 | Older syntax; `options: {limit, offset, sort}` still valid |
+| v7 | Current — use ≥ 7.6.9 | `@node` required; `options` removed; explicit `eq` syntax |
+| v5 | LTS — use ≥ 5.12.18 | Older syntax; `options: {limit, offset, sort}` still valid |
 
 Default to v7 unless codebase is on v5. Upgrade past these security patches before shipping auth:
 
@@ -44,8 +44,12 @@ Default to v7 unless codebase is on v5. Upgrade past these security patches befo
 | `@authorization` rules not applied on create-relationship operations | 7.6.2 |
 | Source `@authorization` rules not applied to source node on delete-relationship | 7.6.3 |
 | Type-level `@authentication` not enforced on entities returned by `@cypher` fields; `none` quantifier inverted in authorization filters | 7.6.4 |
+| Schema-level `@authentication` not enforced | 7.6.6 |
+| `@authentication` JWT `where` evaluated only first condition (now all, `AND`-combined) | 7.6.7 |
+| `@authentication` not enforced on aggregation selections / root aggregate connections | 7.6.8 / 5.12.17 |
+| `@authentication` skipped on some root Query/Mutation fields with user-defined resolvers; non-list `operations: CREATE` silently ignored (now schema error → use `operations: [CREATE]`) | 7.6.9 / 5.12.18 |
 
-7.6.5 / 5.12.16 fix Apollo Federation `getSubgraphSchema()` only. Prefer latest patch.
+7.6.5 / 5.12.16 fix Apollo Federation `getSubgraphSchema()` only. 7.6.9: subscriptions stop sending events once JWT `exp` passes — refresh token or open new subscription before expiry; `@vector` provider with `undefined`/`null` settings in `features.vector` fails at schema build. Prefer latest patch.
 
 ---
 

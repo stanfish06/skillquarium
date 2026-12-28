@@ -8,7 +8,7 @@ description: Use when reading from or writing to Neo4j with Apache Spark or Data
   examples, Databricks cluster config, Databricks secrets for credentials, Delta Lake to Neo4j
   pipelines. Does NOT handle Cypher authoring — use neo4j-cypher-skill. Does NOT handle the Python
   bolt driver — use neo4j-driver-python-skill. Does NOT handle GDS algorithms — use neo4j-gds-skill.
-version: 1.0.5
+version: 1.0.6
 allowed-tools: Bash WebFetch
 ---
 
@@ -36,10 +36,12 @@ allowed-tools: Bash WebFetch
 
 | Connector | Spark | Scala | Java | Databricks Runtime | Neo4j | Maven coordinate |
 |-----------|-------|-------|------|--------------------|-------|------------------|
-| 6.1.x / 6.0.x (latest 6.1.2) | 4.0, 4.1 | 2.13 | 17+ | 17.3 LTS | 5.x, 2025.x, 2026.x | `org.neo4j.connectors:spark:6.1.2-s_2.13` |
+| 6.3.x (latest 6.3.0) | 4.0, 4.1, 4.2, 4.3 | 2.13 | 17+ | 17.3 LTS, 18 LTS | 5.x, 2025.x, 2026.x | `org.neo4j.connectors:spark:6.3.0-s_2.13` |
+| 6.2.x | 4.0, 4.1, 4.2 | 2.13 | 17+ | 17.3 LTS, 18 LTS | 5.x, 2025.x, 2026.x | `org.neo4j.connectors:spark:6.2.1-s_2.13` |
+| 6.1.x / 6.0.x | 4.0, 4.1 | 2.13 | 17+ | 17.3 LTS, 18 LTS | 5.x, 2025.x, 2026.x | `org.neo4j.connectors:spark:6.1.2-s_2.13` |
 | 5.6.x / 5.5.x / 5.4.x (latest 5.6.0) | 3.4, 3.5 | 2.12, 2.13 | 8+ | 14.3–16.4 LTS | 4.4, 5.x, 2025.x, 2026.x | `org.neo4j:neo4j-connector-apache-spark_2.13:5.6.0_for_spark_3` |
 
-Group ID changed in 6.0 — `org.neo4j:neo4j-connector-apache-spark_<scala>` is now a relocation POM pointing at `org.neo4j.connectors:spark`. On Spark 3.x stay on 5.x. Check [Maven Central](https://central.sonatype.com/artifact/org.neo4j.connectors/spark) for the latest patch.
+Group ID changed in 6.0 — `org.neo4j:neo4j-connector-apache-spark_<scala>` is now a relocation POM pointing at `org.neo4j.connectors:spark`. On Spark 3.x stay on 5.x. Composite databases unsupported (all versions). Check [Maven Central](https://central.sonatype.com/artifact/org.neo4j.connectors/spark) for the latest patch.
 
 ### 6.0 breaking changes
 
@@ -66,7 +68,7 @@ from pyspark.sql import SparkSession
 spark = (SparkSession.builder
     .appName("neo4j-app")
     .config("spark.jars.packages",
-            "org.neo4j.connectors:spark:6.1.2-s_2.13")   # Spark 3.x: org.neo4j:neo4j-connector-apache-spark_2.13:5.6.0_for_spark_3
+            "org.neo4j.connectors:spark:6.3.0-s_2.13")   # Spark 3.x: org.neo4j:neo4j-connector-apache-spark_2.13:5.6.0_for_spark_3
     .config("neo4j.url", "neo4j+s://xxxx.databases.neo4j.io")
     .config("neo4j.authentication.type", "basic")
     .config("neo4j.authentication.basic.username", "neo4j")
@@ -80,7 +82,7 @@ spark = (SparkSession.builder
 val spark = SparkSession.builder
   .appName("neo4j-app")
   .config("spark.jars.packages",
-    "org.neo4j.connectors:spark:6.1.2-s_2.13")
+    "org.neo4j.connectors:spark:6.3.0-s_2.13")
   .config("neo4j.url", "neo4j+s://xxxx.databases.neo4j.io")
   .config("neo4j.authentication.type", "basic")
   .config("neo4j.authentication.basic.username", "neo4j")
@@ -91,7 +93,7 @@ val spark = SparkSession.builder
 ### Databricks — Cluster Installation
 
 1. Cluster → **Libraries** → **Install New** → **Maven**
-2. Coordinate `org.neo4j.connectors:spark:6.1.2-s_2.13` on DBR 17.3 LTS; `org.neo4j:neo4j-connector-apache-spark_2.13:5.6.0_for_spark_3` on DBR 14.3–16.4 LTS
+2. Coordinate `org.neo4j.connectors:spark:6.3.0-s_2.13` on DBR 17.3 LTS / 18 LTS; `org.neo4j:neo4j-connector-apache-spark_2.13:5.6.0_for_spark_3` on DBR 14.3–16.4 LTS
 3. Cluster → **Advanced Options** → **Spark** tab — add config:
    ```
    neo4j.url neo4j+s://xxxx.databases.neo4j.io
@@ -134,6 +136,9 @@ spark.conf.set("neo4j.authentication.basic.password", neo4j_pass)
 | `neo4j.database` | Target database | driver default |
 | `neo4j.access.mode` | `read` or `write` | `read` |
 | `neo4j.encryption.enabled` | TLS (ignored with `+s`/`+ssc` URI) | `false` |
+| `neo4j.encryption.client.certificate.path` / `neo4j.encryption.client.key.path` | mTLS client cert + private key (PEM); set both [6.2] | — |
+| `neo4j.encryption.client.key.password` | Password for encrypted client key [6.2] | — |
+| `neo4j.encryption.client.certificate.rotation.enabled` | Reload cert/key on file change without job restart [6.2] | `true` |
 | `neo4j.db.transaction.timeout` | Transaction timeout (ms) | driver default |
 | `neo4j.db.transaction.metadata.<key>` | Custom transaction metadata surfaced in query log [6.0] | empty |
 | `neo4j.authentication.type` = supplier name | Custom `AuthenticationTokenSupplierFactory` (e.g. `keycloak` via `org.neo4j.connectors:commons-authn-keycloak`) for expiring OAuth/OIDC tokens | — |
@@ -403,11 +408,12 @@ orders_df.coalesce(1).write.format("org.neo4j.spark.DataSource").mode("Overwrite
 | Schema all `string` columns | No APOC, schema not sampled | Set `schema.flatten.limit` higher; or use `query` mode with explicit types |
 | `Access mode is read` error on write | Session opened in read mode | Remove `neo4j.access.mode` or set to `write` |
 | Databricks Shared cluster fails | Unity Catalog shared mode unsupported | Switch to Single User access mode |
-| `NoSuchMethodError` / `IncompatibleClassChangeError` on Spark 4 | 5.x connector on a Spark 4 runtime | Use `org.neo4j.connectors:spark:6.1.2-s_2.13` |
+| `NoSuchMethodError` / `IncompatibleClassChangeError` on Spark 4 | 5.x connector on a Spark 4 runtime | Use `org.neo4j.connectors:spark:6.3.0-s_2.13` |
 | `[UNSUPPORTED_DATA_SOURCE_SAVE_MODE] ... "ErrorIfExists" mode` | `.mode()` omitted (Spark default) or `ErrorIfExists` | `.mode("Append")` or `.mode("Overwrite")` |
 | `` `<id>` `` column not found on 6.x | Read columns renamed in 6.0 | Use `<elementId>` (`<rel.elementId>`, `<source.elementId>`, `<target.elementId>`) |
 | Relationship write ignores `rel.*` / `source.*` columns after upgrade | 6.0 default strategy is `keys`, not `native` | `.option("relationship.save.strategy", "native")` |
 | `script` option rejected with multiple statements | 6.0 removed `;`-separated scripts | Split into `script.1`, `script.2`, … |
+| Custom `query` fails naming a Cypher 25 clause (`FILTER`, `LET`, `NEXT`, `FOR`, `REPEATABLE ELEMENTS`, `DIFFERENT RELATIONSHIPS`) [6.2.1+] | Query rewriter parses Cypher 5 only; ≤ 6.2.0 silently dropped these (top-level `NEXT` truncated query → wrong results) | Rewrite with Cypher 5 equivalents (`WHERE`, `WITH`, `UNWIND`, `CALL {}`); upgrade from ≤ 6.2.0 if such queries ran |
 
 ---
 

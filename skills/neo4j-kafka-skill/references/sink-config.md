@@ -54,6 +54,7 @@ Pattern syntax:
 | `neo4j.cdc.source-id.topics` | STRING | — | Topics for CDC source-id sub-strategy |
 | `neo4j.cdc.source-id.label-name` | STRING | `SourceEvent` | Label added to merged nodes |
 | `neo4j.cdc.source-id.property-name` | STRING | `sourceId` | Property storing source elementId |
+| `neo4j.cdc.strict-mode` | BOOLEAN | `false` | [6.1] Fail task + roll back batch on unappliable events (create of existing entity, update/delete/rel on missing entity); error names topic/partition/offsets; not sent to DLQ. Requires `neo4j.eos-offset-label` |
 
 ## CUD Strategy Properties
 

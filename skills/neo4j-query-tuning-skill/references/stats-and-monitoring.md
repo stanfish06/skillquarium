@@ -200,4 +200,6 @@ From SHOW TRANSACTIONS:
 
 Set page cache to hold the entire graph store (`graph.db/` directory size).
 
+[2026.11] `dbms.memory.pagecache.prefetch_enabled=true` (default) prefetches pages touched by transaction commands before applying them; store fully resident in page cache → set `false` to drop small overhead.
+
 [2026.09] Page cache reserves its full configured size at startup and never exceeds `server.memory.pagecache.size` — heap + page cache + OS headroom must fit host RAM from startup, not just under load [derived].

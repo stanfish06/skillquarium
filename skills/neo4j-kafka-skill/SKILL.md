@@ -9,7 +9,7 @@ description: Configure and operate the Neo4j Connector for Kafka (sink + source)
   query authoring — use neo4j-cypher-skill. Does NOT handle bulk CSV/file import — use
   neo4j-import-skill. Does NOT handle GDS algorithms — use neo4j-gds-skill.
 allowed-tools: Bash WebFetch
-version: 1.0.5
+version: 1.0.6
 ---
 
 # Neo4j Kafka Skill
@@ -54,7 +54,9 @@ version: 1.0.5
 - For CDC sink strategies and query source: any Neo4j edition — CDC sink only reads CDC events from Kafka; target needs no CDC
 - Java 11+ (5.x connector)
 
-**Connector 6.0** (6.0.0 released 2026-10-15; docs `current` = 6.0): needs Kafka Connect 4.3.0+ (Confluent Platform/Cloud 8.3+) and Java 17+. Sink task fails to start when the EOS offset constraint is missing; `neo4j.eos-offset-auto-constraint=true` creates it. Check [6.0 release notes](https://github.com/neo4j/neo4j-kafka-connector/releases) before upgrading. Stay on 5.x (≥ 5.5.2) for older Connect/Java.
+**Connector 6.x** (6.0.0 released 2026-10-15; latest 6.1.0; docs `current` = 6.1): needs Kafka Connect 4.3.0+ (Confluent Platform/Cloud 8.3+) and Java 17+. Sink task fails to start when the EOS offset constraint is missing; `neo4j.eos-offset-auto-constraint=true` creates it. Check [6.0 release notes](https://github.com/neo4j/neo4j-kafka-connector/releases) before upgrading. Stay on 5.x (≥ 5.5.2; latest 5.6.1) for older Connect/Java. 5.6.0 changes COMPACT-mode shape of lists of maps/nodes/rels with differing keys (now merged list, not `e0`, `e1` … struct) — update consumers.
+
+6.1.0: `neo4j.cdc.strict-mode=true` fails CDC sink (schema / source-id) on events that find nothing to act on or duplicate creates, instead of silently merging/ignoring — requires `neo4j.eos-offset-label`; duplicate-create detection needs uniqueness/key constraint on target. Native batching caps each transaction at `neo4j.batch-size`. CDC source fetches full `neo4j.batch-size` per request (more memory, fewer round trips).
 
 ---
 

@@ -10,7 +10,7 @@ description: Use when installing, configuring, or troubleshooting the official N
   Does NOT cover Aura instance provisioning — use neo4j-aura-provisioning-skill.
   Does NOT cover Laravel Boost integration — use neo4j-laravel-boost-skill.
 allowed-tools: Bash, WebFetch
-version: 1.0.6
+version: 1.0.7
 ---
 
 # Neo4j MCP Skill
@@ -52,6 +52,8 @@ Installs and configures the [official Neo4j MCP server](https://github.com/neo4j
 | `read-cypher` | read | Executes read-only Cypher (`MATCH`, `RETURN`, `SHOW`) |
 | `write-cypher` | write | Executes write Cypher (`MERGE`, `CREATE`, `SET`, `DELETE`) — not exposed when `NEO4J_MCP_READ_ONLY=true` |
 | `list-gds-procedures` | read | Lists available Graph Data Science procedures; omitted from the tool list when GDS is not installed |
+
+`read-cypher` / `write-cypher` accept `omitEmbeddings: true` [2.2.0] (default `false`) → `VECTOR` values and float lists ≥ 128 (incl. inside nodes/rels/paths) replaced by `<embedding: N values omitted>`. Prefer returning only needed properties; use flag when whole nodes carry embeddings.
 
 ---
 
@@ -238,6 +240,7 @@ neo4j-mcp
 ```
 
 Each request: `POST /db/{database}/mcp` with headers `X-Neo4j-MCP-URI: <bolt URI>` (missing → 400) and `Authorization: Basic <base64(user:password)>` or `Bearer <token>` (missing → 401). Optional per-request narrowing: `X-Neo4j-MCP-ReadOnly: true`, `X-Neo4j-MCP-Tools: get-schema,read-cypher`.
+Wrong Basic password / invalid Bearer → `401` + `WWW-Authenticate` [2.1.1]. Inbound `X-Request-Id` logged as `request_id` [2.1.0]; absent → generated UUID.
 
 Generate the Basic value:
 ```bash
@@ -284,6 +287,7 @@ Windsurf, Kiro, Cline, Claude Desktop: check the editor's docs for remote-server
 | `NEO4J_MCP_READ_ONLY` | no | `false` | Set `true` to hide `write-cypher` (safe default for exploration) |
 | `NEO4J_MCP_TELEMETRY` | no | `true` | Set `false` to opt out |
 | `NEO4J_MCP_TOOLS` | no | all four | Comma-separated tool allowlist |
+| `NEO4J_MCP_SCHEMA_SAMPLE_SIZE` | no | `100` | Nodes sampled per label by `get-schema`. Flag `--schema-sample-size` overrides — ignored before 2.1.2 (use env var) |
 
 Full list (HTTP/TLS, timeouts, logging): [configuration reference](https://neo4j.com/docs/mcp/current/configuration/).
 

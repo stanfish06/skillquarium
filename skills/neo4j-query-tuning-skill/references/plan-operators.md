@@ -103,6 +103,7 @@ Read plans bottom-up: leaf operators at bottom, `ProduceResults` at top.
 |---|---|
 | `Create` | Creates nodes/rels. |
 | `Merge` | Merge with lock semantics. Requires constraint for atomicity. |
+| `MergeUniqueNode` | [2026.02+] Single-node `MERGE` on property with uniqueness constraint — cheaper locking than `Merge`. [2026.11] also planned when `ON CREATE`/`ON MATCH` sets a label (`SET n:Label`). Seeing `Merge` instead → add uniqueness constraint on merge key. |
 | `SetProperty` / `SetProperties` | Sets properties. `SetProperties` batch-sets from map. |
 | `SetLabels` / `RemoveLabels` | Label mutation. |
 | `Delete` | Deletes node (fails if has rels). Use DetachDelete. |

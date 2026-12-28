@@ -8,7 +8,7 @@ description: Neo4j Java Driver v6 — driver lifecycle, Maven/Gradle setup, exec
   Does NOT handle Cypher authoring — use neo4j-cypher-skill.
   Does NOT cover driver version upgrades — use neo4j-migration-skill.
   Does NOT cover Spring Data Neo4j (@Node, Neo4jRepository) — use neo4j-spring-data-skill.
-version: 1.0.13
+version: 1.0.14
 allowed-tools: Bash WebFetch
 ---
 
@@ -32,13 +32,13 @@ allowed-tools: Bash WebFetch
 <dependency>
     <groupId>org.neo4j.driver</groupId>
     <artifactId>neo4j-java-driver</artifactId>
-    <version>6.3.0</version>
+    <version>6.5.0</version>
 </dependency>
 ```
 
 ### Gradle
 ```groovy
-implementation 'org.neo4j.driver:neo4j-java-driver:6.3.0'
+implementation 'org.neo4j.driver:neo4j-java-driver:6.5.0'
 ```
 
 Check latest: https://central.sonatype.com/artifact/org.neo4j.driver/neo4j-java-driver
@@ -46,6 +46,8 @@ Check latest: https://central.sonatype.com/artifact/org.neo4j.driver/neo4j-java-
 6.2.0 [2026-06]: Neo4j `UUID` type + Bolt 6.1 support; `QueryProfile` in result summary.
 6.2.1 [2026-08]: fixes `Value#asObject()` on `UUID` values — required if reading UUID properties generically. Neo4j 2026.08 server bundles 6.2.1; 2026.07 bundles 6.2.0.
 6.3.0 [2026-09]: Property Encryption preview — client-side envelope encryption of property values (`driver.propertyEncryption()`) → [references/property-encryption.md](references/property-encryption.md).
+6.4.0 [2026-12]: Query API (HTTP) preview → add `org.neo4j.driver:neo4j-java-driver-query-api` (same version as driver); replaces direct `neo4j-bolt-connection-query-api` dependency. `neo4j-java-driver-bom` no longer imports `neo4j-bolt-connection-bom` — pin bolt-connection separately if managed via BOM.
+6.5.0 [2026-12]: Bolt 6.2 — propagates W3C Trace Context to server (needs server speaking Bolt 6.2; older servers negotiate lower Bolt, no propagation).
 
 Server-side `UUID` type and `uuid()` constructors ship in Neo4j 2026.08 — use driver >= 6.2.1 against those servers.
 

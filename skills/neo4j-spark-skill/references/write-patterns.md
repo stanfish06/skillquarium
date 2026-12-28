@@ -28,8 +28,10 @@ Full option reference for `.write.format("org.neo4j.spark.DataSource")`.
 | `node.properties` | all columns | Subset of DataFrame columns to write as node properties. |
 | `node.keys.skip.nulls` | `false` | Skip rows with null in any `node.keys` column. |
 | `batch.size` | `5000` | Rows per UNWIND batch; each batch commits in its own transaction. Aggressive: 20000. |
-| `transaction.retries` | `3` | Retry budget per task (not per batch). |
+| `transaction.retries` | `3` | Retries per batch [6.2+]; each batch starts with full count (≤ 6.1: budget per task). |
 | `transaction.retry.timeout` | `0` | Wait in ms before retry. |
+| `transaction.codes.fail` | — | Error codes that fail task immediately, no retry: `Neo.*` status codes; GQL codes (e.g. `12N34`) [6.2]. |
+| `transaction.commit.unknown.outcome` | `RETRY` | Connection lost mid-commit: `RETRY` (may duplicate non-idempotent batch) or `FAIL` (`Neo4jUnknownCommitOutcomeException`; pair with `spark.task.maxFailures=1`) [6.1]. |
 | `schema.optimization.node.keys` | `NONE` | `UNIQUE` — uniqueness constraint; `KEY` — node key constraint. Rejected with `query` mode — use `script.N`. |
 | `schema.optimization.relationship.keys` | `NONE` | `UNIQUE` / `KEY` constraints on `relationship.keys` properties. |
 | `schema.optimization` | — | Comma-separated `TYPE`, `EXISTS` — property type and existence constraints from the DataFrame schema. |
