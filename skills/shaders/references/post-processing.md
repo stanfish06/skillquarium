@@ -52,7 +52,7 @@ recursive: M₂ₙ = [4Mₙ+0, 4Mₙ+2; 4Mₙ+3, 4Mₙ+1]
   right before writing. Triangular noise (`t1 + t2 - 1`) hides the noise better than uniform.
 - Undersampled effects (raymarched shadows, volumetrics, DOF, motion blur): offset each ray's
   start or sample position by `t*stepSize`. Banding turns into fine noise, which a small blur or
-  TAA removes.
+  temporal accumulation can reduce. See [spatiotemporal noise](reconstruction.md#spatiotemporal-noise).
 - Animate the noise for temporal accumulation: `fract(t + frame*0.618034)`. Keep it static for
   stylized looks, or it flickers.
 
@@ -117,9 +117,9 @@ Select the glowing pixels, blur them wide, and add them back.
 **Analytic (preferred).** Turn a hard `d < 0` test into estimated pixel coverage:
 
 ```glsl
-float aa(float d) {                         // d: signed field, positive inside
+float aa(float d) {                         // d: signed field, negative inside
     float w = length(vec2(dFdx(d), dFdy(d)));
-    return clamp(0.5 + d/max(w, 1e-7), 0.0, 1.0);
+    return clamp(0.5 - d/max(w, 1e-7), 0.0, 1.0);
 }
 ```
 
@@ -145,7 +145,7 @@ out = luma(B) outside [min, max] of the 5 lumas ? A : B
 ```
 
 FXAA misses edges between equal-luma colours and softens text, so run it before drawing the UI.
-Feed it sRGB-encoded values. It isn't temporally stable; for that you need TAA.
+Feed it sRGB-encoded values. For stability in motion, see [TAA and history validation](reconstruction.md#temporal-antialiasing).
 
 ## Chromatic aberration
 

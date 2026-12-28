@@ -1,212 +1,153 @@
-# Shader math
+# Shader math shortcuts
 
-Notation is GLSL-flavoured pseudo-code: `mix` = lerp, `fract(x) = x - floor(x)`, vectors are
-component-wise. Port names per [pipeline.md](pipeline.md#porting-between-languages).
+## Frames and rotations
 
-## Contents
-
-- [Coordinates](#coordinates)
-- [Dot product](#dot-product)
-- [mix, remap, weighted averages](#mix-remap-weighted-averages)
-- [Curves: smoothstep, quintic, tanh](#curves-smoothstep-quintic-tanh)
-- [Matrices](#matrices)
-- [Rotation](#rotation)
-- [Golden ratio sampling](#golden-ratio-sampling)
-- [Screen-space derivatives](#screen-space-derivatives)
-- [Fake perspective](#fake-perspective)
-- [Reading math papers](#reading-math-papers)
-- [Code golf identities](#code-golf-identities)
-
-## Coordinates
-
-| Space | Range / origin | Use |
-| --- | --- | --- |
-| Texture UV | 0..1 across the bound texture | Sampling. Not 0..1 for a sprite on a shared atlas page. |
-| Texel / pixel | `px = uv * res`, `uv = px / res` | Effects measured in pixels (blur radius, outline width) |
-| Fragment coord | Pixel centres at `n + 0.5` of the render target | Screen-space patterns, independent of the sprite |
-| Centred, aspect-corrected | `p = (fragCoord - 0.5*res) / res.y` | Procedural shapes: y spans -0.5..0.5, circles stay round |
-| Object / world / view / clip | `clip = P * V * M * vec4(pos, 1)` | Vertex stage. Compose right to left. |
-
-- `w = 1` for points (translation applies), `w = 0` for directions (translation ignored).
-- The divide by `w` after the vertex stage is what makes perspective; a matrix alone can't divide.
-- Clip xy is -1..1 after the divide on every API. Depth range is -1..1 on OpenGL and 0..1 on
-  D3D/Vulkan/Metal/WebGPU.
-- Y direction differs: OpenGL/Shadertoy fragment y points up; D3D, GameMaker and most 2D engines
-  point y down. Flip when porting.
-- Nearest texel centre: `uv_c = (floor(uv*res) + 0.5) / res`. Without the `+0.5`, a linear
-  sampler blends four texels.
-
-## Dot product
-
-`dot(a, b) = Σ aᵢbᵢ = |a||b|cos θ`: the length of `a` measured along `b`, scaled by `|b|`.
-
-- Alignment of unit vectors: 1 same, 0 perpendicular, -1 opposite.
-- Luma: `dot(rgb, vec3(0.2126, 0.7152, 0.0722))` (Rec. 709, linear RGB).
-- Stripes along any direction: `mod(floor(dot(p, dir)), 2.0)`. `|dir|` sets the frequency.
-- Squared length without sqrt: `dot(d, d)`. Inverse-square falloff `1/dot(d,d)` needs an epsilon
-  or clamp near 0.
-- Lambert diffuse: `max(dot(N, L), 0)`.
-
-## mix, remap, weighted averages
-
-- `mix(x, y, a) = x + (y - x)*a`. `a` outside 0..1 extrapolates, which is useful:
-  - saturation: `mix(vec3(luma), c, s)`; s > 1 boosts, s < 0 shifts toward the complement;
-  - contrast: `mix(vec3(mid), c, k)`.
-- Atlas sub-rect: `uv_atlas = mix(rect.xy, rect.zw, uv_local)`.
-- Remap [a,b] → [c,d]: `(x - a)/(b - a)*(d - c) + c`. Guard a = b.
-- Radial blur / god rays: sample along `mix(uv, focus, i*strength)` for i in 0..1. The source uses
-  20 steps with strength 0.2.
-- Weighted average: accumulate `Σ wᵢxᵢ` and `Σ wᵢ`, divide once at the end. You never need
-  pre-normalized weights. Blur kernels and fBm octaves both use this.
-- Perceptually even colour blends: mix in OkLab, not RGB ([color.md](color.md#oklab)).
-
-**Alpha "over" in a shader.** `mix(dst, src, src.a)` is right for rgb, but applying it to alpha
-makes an opaque destination partly transparent. Correct straight-alpha over:
-
-```
-a   = src.a + dst.a*(1 - src.a)
-rgb = (src.rgb*src.a + dst.rgb*dst.a*(1 - src.a)) / a
-```
-
-Premultiplied alpha makes it one line: `out = src + dst*(1 - src.a)` for all four channels. The
-fixed-function equivalent is a separate alpha blend: colour (SRC_ALPHA, ONE_MINUS_SRC_ALPHA),
-alpha (ONE, ONE_MINUS_SRC_ALPHA). The target then holds premultiplied colour, so composite it
-with (ONE, ONE_MINUS_SRC_ALPHA). The source post's `min(top.a + bot.a, 1)` shortcut gives
-`top.a²` over a transparent target; don't copy it.
-
-## Curves: smoothstep, quintic, tanh
-
-| Curve | Formula | Notes |
-| --- | --- | --- |
-| Cubic Hermite | `x*x*(3 - 2x)` = `smoothstep(0,1,x)` | Zero slope at the ends; value noise |
-| Quintic | `x*x*x*(x*(6x - 15) + 10)` | Also zero 2nd derivative; gradient noise |
-| tanh | `2/(1 + exp(-2x)) - 1` | (-∞,∞) → (-1,1), no hard endpoints |
-
-- tanh uses:
-  - endpoint-free blends: `mix(a, b, tanh(k*x)*0.5 + 0.5)`;
-  - a one-call tonemap: `tanh(col)`;
-  - a debug view of unbounded values that preserves order.
-- GLSL ES 1.00 / WebGL 1 has no `tanh`; use the single-exp form above. The naive
-  `(eˣ - e⁻ˣ)/(eˣ + e⁻ˣ)` returns NaN for large |x|.
-
-## Matrices
-
-- GLSL fills matrices **column by column**: `mat2(a, b, c, d)` has column 0 = (a, b). `m[i]` is
-  column i. `matN(s)` is s on the diagonal.
-- `M * v = Σ vᵢ·M[i]` (sum of columns). `v * M = (dot(v, M[0]), dot(v, M[1]), …)`, which is the
-  same as multiplying by the transpose. The two rotate in opposite directions.
-- Translation needs homogeneous coordinates: `vec4(p, 1)` with the offset in column 3.
-- Scalars multiply matrices fine (`s * M`).
-- `mat2(a,b,c,d) * mat2(x,y,z,w)` has column 0 = (ax + cy, bx + dy) and column 1 =
-  (az + cw, bz + dw). The source post's expansion of this product is wrong.
-- Camera position from a rigid view matrix [R|t]: `-(view[3].xyz * mat3(view))`, i.e. `-Rᵀt`.
-- Square grid → triangular grid: `mat2(1.155, 0, 0.577, 1)` (2/√3, 1/√3).
-- GLSL ES 1.00 lacks `inverse`, `transpose`, `determinant` and non-square matrices; write them by
-  hand.
-
-HLSL `float2x2(a,b,c,d)` fills **rows**, so the same literal is the transpose of GLSL's. See
-[pipeline.md](pipeline.md#porting-between-languages).
-
-## Rotation
-
-2D, angle θ in radians:
+**Basis from a unit normal.** For isotropic sampling, construct a right-handed orthonormal
+frame with one reciprocal and no normalization. The denominator has magnitude 1 + |n.z|,
+avoiding cancellation near the south pole. Use an explicit ±1 at zero.
 
 ```glsl
-mat2 rot(float a) { float c = cos(a), s = sin(a); return mat2(c, s, -s, c); }
-p = rot(a) * p;   // counter-clockwise with y up: (x c - y s, x s + y c)
+mat3 normalFrame(vec3 n) {
+    float s = n.z < 0.0 ? -1.0 : 1.0;
+    vec2 u = n.xy / (1.0 + abs(n.z));
+    vec3 T = vec3(vec2(1, 0) - n.x*u, -s*n.x);
+    vec3 B = vec3(s*(vec2(0, 1) - n.y*u), -n.y);
+    return mat3(T, B, n);
+}
 ```
 
-- `p * rot(a)` rotates the other way. Pick one form per codebase.
-- In 3D, rotate one plane at a time: `p.xz = rot(yaw)*p.xz; p.yz = rot(pitch)*p.yz`. Order
-  matters, and Euler chains gimbal-lock at 90° pitch.
-- Axis-angle (Rodrigues), unit axis `k`:
-  `v' = v*cos θ + cross(k, v)*sin θ + k*dot(k, v)*(1 - cos θ)`.
-  Golfed form: `mix(dot(v,k)*k, v, cos θ) + sin θ*cross(v, k)`, which rotates by -θ because
-  `cross(v,k) = -cross(k,v)`.
-- To interpolate orientations, use quaternions, not Euler angles.
-- Golf: `mat2(cos(a + vec4(0, 11, 33, 0)))` ≈ `mat2(c, s, -s, c)`, since 11 ≈ 3.5π and 33 ≈ 10.5π.
-  The error is about 0.004 rad.
+The frame jumps across n.z=0. Preserve an authored tangent for anisotropy or a coherent
+orientation across frames. [Duff et al., Listing 3](https://jcgt.org/published/0006/01/01/paper.pdf#page=6).
 
-## Golden ratio sampling
+**Shortest rotation from unit f to unit t.** Apply Rodrigues directly to v with no
+angle, normalized axis or matrix. With k = f×t, c = f·t, use (1−c)/|k|² = 1/(1+c).
 
-φ = 1.6180340, 1/φ = 0.6180340, golden angle = 2.3999632 rad (137.5°). Stepping by φ and
-wrapping with `fract` never lines up, so any sample count covers an area evenly.
+```
+u = cross(k,v)
+R(v) = v + u + cross(k,u)/(1+c)
+```
 
-- Rectangle, n samples: `(i/n, fract(i*φ))`.
-- Disk, n samples (Vogel spiral):
-  `off = r*sqrt((i + 0.5)/n) * vec2(cos(i*2.39996), sin(i*2.39996))`. The `sqrt` is required:
-  area grows with r², so a linear radius clusters samples at the centre.
-- Temporal sequences: `fract(noise + frame*0.618034)` gives each pixel a low-discrepancy
-  sequence over time.
-- Use these for single-pass blurs, bokeh, soft-shadow taps, and hemisphere samples.
+For c near −1 the denominator loses precision. If k is still resolved, substitute
+`(1-c)/dot(k,k)` for the reciprocal. At exact opposition choose a perpendicular unit
+axis a (e.g. the first column above) and return `2*a*dot(a,v)-v`. The axis is ambiguous
+there. [Möller and Hughes](https://cs.brown.edu/people/jhughes/papers/Moller-EBA-1999/paper.pdf).
+
+- Known unit axis a and angle θ, compact positive rotation via
+  `mix(a*dot(a,v), v, cos(θ)) + cross(a,v)*sin(θ)`.
+- Camera origin from a rigid GLSL view matrix via `-(view[3].xyz * mat3(view))`.
+  Scale or shear invalidates this transpose shortcut.
+- For deformed normals use [transformed tangents](deformation-simulation.md#deformed-normals)
+  to avoid inverting the per-vertex Jacobian.
 
 ## Screen-space derivatives
 
-Fragments run in 2×2 quads. `dFdx(v)` / `dFdy(v)` return the difference of any expression `v`
-between horizontal / vertical neighbours in the quad. `fwidth(v) = |dFdx v| + |dFdy v|`.
+### Exact square-pixel coverage for a linear edge
 
-- Resolution-independent AA for any distance or threshold: `alpha = clamp(d/fwidth(d) + 0.5, 0, 1)`
-  with d > 0 inside. `length(vec2(dFdx(d), dFdy(d)))` is more accurate than `fwidth`.
-- Flat face normal from an interpolated position: `normalize(cross(dFdx(p), dFdy(p)))`.
-- Normal maps on rotated or scaled sprites: build the tangent frame from `dFdx(uv)` and `dFdy(uv)`.
-- Cheap emboss: `dFdx(luma)` reuses the neighbour's expensive value at no cost, but it is blocky
-  per 2×2 quad.
-- Mip selection uses UV derivatives. A discontinuity such as `fract(uv)` tiling or an `atan` seam
-  selects the smallest mip on a 1-pixel line. Fix it with `textureGrad(tex, uv, dFdx(uvCont),
-  dFdy(uvCont))` using the continuous coordinate.
-- Derivatives are undefined inside non-uniform control flow. Compute them before the branch.
-- GLSL ES 1.00 needs `GL_OES_standard_derivatives`.
-
-## Fake perspective
-
-A floor or ceiling plane without raytracing: centre the pixel coords, then divide by a scale that
-varies linearly with y.
+Let d be negative inside and affine over a unit pixel. The gradient projects the two
+pixel axes onto intervals of widths a ≥ b. Convolving those intervals gives a trapezoid.
+Its integrated tail is quadratic near the corners and linear through the middle.
+This replaces the single linear `fwidth` ramp when diagonal edge coverage matters.
 
 ```glsl
-vec2 p  = fragCoord - 0.5*res;
-vec2 uv = p / (res.y - p.y*ratio);   // ratio 0 = flat, 1 = strong perspective
+float edgeCoverage(float d) {
+    vec2 g = abs(vec2(dFdx(d), dFdy(d)));
+    float a = max(g.x, g.y), b = min(g.x, g.y);
+    if (a == 0.0) return d < 0.0 ? 1.0 : 0.0;
+    float x = max(0.0, 0.5*(a+b) - abs(d));
+    float tail = x < b ? 0.5*(x/a)*(x/b) : (x-0.5*b)/a;
+    return d < 0.0 ? 1.0-tail : tail;
+}
 ```
 
-Use `fract(uv)` for a grid. Use `p.x` for a wall, or `dot(p, dir)` for any axis.
+The linear branch handles b=0. For d(x,y)=x+y+0.5 about the pixel centre, coverage is
+1/8, versus 1/4 from the linear ramp. Curvature and multiple crossings violate the affine
+assumption. For periodic strokes use [integrated hatching](stylization.md#hatching-and-halftones).
 
-## Reading math papers
+### Height gradients without a UV tangent frame
 
-- Bold **v** or v⃗ is a vector, with components indexed from 1 (GLSL: from 0). â is a unit vector.
-  **A** is a matrix written row by row (GLSL constructors take columns).
-- Σ and Π are sum and product loops. `‖v‖` = `length(v)`, `·` = `dot`, `×` = `cross`.
-- `[a,b]` is closed and `(a,b)` open, so `fract ∈ [0,1)`. ℤ ↔ int, ℝ ↔ float. Treat ℂ as vec2.
-  GLSL returns NaN or undefined where the result would be complex, e.g. `sqrt(-1)`.
+For position P, unit shading normal N and height h in the same length units as P, solve
+G·Px = hx, G·Py = hy, G·N = 0. Subscripts denote screen derivatives.
 
-## Code golf identities
+```
+A = cross(Py,N)                  B = cross(N,Px)
+det = dot(Px,A)
+G = (hx*A + hy*B)/det
+N_bumped = normalize(N - G)
+```
 
-Useful outside golf too, for spotting what a terse shader does:
+Skip the perturbation if |det| ≤ ε |Px| |Py|. Keep the determinant's sign across mirrored
+projections. Combine height layers by adding their gradients before normalization. A varying
+mask m needs the product rule G(mh) = m G(h) + h G(m) to retain the ridge at its edge.
+[Mikkelsen, Surface Gradient–Based Bump Mapping](https://jcgt.org/published/0009/03/04/paper.pdf).
 
-- `floor(x) = x - fract(x)`, `ceil(x) = x + fract(-x)`, `mod(x,y) = x - y*floor(x/y)`.
-- `step(e, x) = x < e ? 0 : 1`, `abs(x) = x*sign(x)`.
-- `dot(v,v) = length(v)²`, `reflect(i,n) = i - 2*dot(i,n)*n`, `cos(x) = sin(x + π/2)`.
-- Golf habits:
-  - single-letter names;
-  - `1e3` and `.5` literals;
-  - one shared vec4 type;
-  - `for(init; cond; step)` loops with comma-joined bodies;
-  - ternaries instead of `if`.
-  These cut a typical Shadertoy by about 40 %.
-- `round(0.5)` is implementation-defined. Use `floor(x + 0.5)` when the result must match across
-  GPUs. `modf` truncates toward zero, so it differs from `floor`/`fract` for negative x.
+### Seam-free polar gradients
 
-Sources: Xor, GM Shaders Mini:
-[texels-and-pixels](https://mini.gmshaders.com/p/gm-shaders-mini-texels-and-pixels-1308242),
-[vector-spaces](https://mini.gmshaders.com/p/vector-spaces),
-[dot product](https://mini.gmshaders.com/p/gm-shaders-mini-the-dot-product-1329407),
-[mix](https://mini.gmshaders.com/p/func-mix),
-[common formulas](https://mini.gmshaders.com/p/math1),
-[interpolation](https://mini.gmshaders.com/p/gm-shaders-mini-interpolation-1430549),
-[tanh](https://mini.gmshaders.com/p/func-tanh),
-[matrix](https://mini.gmshaders.com/p/matrix),
-[rotation](https://mini.gmshaders.com/p/gm-shaders-mini-rotation-1364623),
-[3D rotation](https://mini.gmshaders.com/p/3d-rotation),
-[phi](https://mini.gmshaders.com/p/phi),
-[derivatives](https://mini.gmshaders.com/p/gm-shaders-mini-derivatives),
-[limits](https://mini.gmshaders.com/p/limits),
-[reading math](https://mini.gmshaders.com/p/readingmath),
-[code golfing](https://mini.gmshaders.com/p/code-golfing).
+For q = (x,y), u = atan(y,x)/(2π) + 0.5 and v = |q|, differentiate **before** the angle wrap.
+For each screen differential dq in {dFdx(q), dFdy(q)} pass the corresponding gradient to
+`textureGrad` with repeat wrapping on u.
+
+```
+du = dot(vec2(-y,x),dq) / (2π dot(q,q))
+dv = dot(q,dq) / length(q)
+```
+
+At the pole the angle is undefined. For pixels covering the origin use an angular average
+or a prefiltered centre texel. Compute derivatives before divergent branches
+([WGSL derivative rules](https://www.w3.org/TR/WGSL/#derivative-builtin-functions)).
+
+## Curves: smoothstep, quintic, tanh
+
+**Warp a bilinear lookup into a quintic lattice interpolant.** For a fixed mip with size S,
+let t = uv*S − 0.5 and f = fract(t). Sample once at `(floor(t)+0.5+Q(f))/S`. This works
+for scalar or vector lattice values with linear filtering and the intended border mode.
+For trilinear filtering warp each level independently, then mix.
+
+```
+Q(f)  = f³ (f (6f − 15) + 10)
+Q′(f) = 30 f² (1−f)²
+```
+
+Q has zero first and second derivatives at both ends. Cubic smoothstep loses the second
+condition. Use Q′ for analytic slopes or the original unwarped gradients for LOD to avoid
+over-sharpening at lattice boundaries. [Perlin, GPU Gems §5](https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-5-implementing-improved-perlin-noise).
+
+**Overflow-safe tanh fallback** for GLSL ES 1.00. Set e = exp(−2|x|) and return
+`sign(x)*(1-e)/(1+e)`. Use x near zero where subtracting e from 1 loses precision.
+
+## Incremental Gaussian weights
+
+For unit tap spacing and σ > 0, generate the half-kernel with one exponential. The ratio
+w[i+1]/w[i] = exp(−(2i+1)/(2σ²)) itself has constant ratio exp(−1/σ²).
+
+```
+w = 1, r = exp(-0.5/(σ*σ)), decay = r*r
+sum = centre, norm = 1
+for i = 1..radius:
+    w *= r
+    r *= decay
+    sum += w * (sample(-i) + sample(i))
+    norm += 2*w
+return sum/norm
+```
+
+Use float32 for the recurrence. If r rounds to 1 the kernel flattens. Combine with
+[bilinear tap merging](post-processing.md#blur) for neighbouring positive weights.
+[Turkowski, GPU Gems 3 §40](https://developer.nvidia.com/gpugems/gpugems3/part-vi-gpu-computing/chapter-40-incremental-computation-gaussian).
+
+## Golden ratio sampling
+
+For n disk taps, start u = (cos φ,sin φ) with one rotation φ per pixel. Advance by
+the golden angle θ = π(3−√5) using a constant complex multiply inside the loop.
+
+```
+c = cos(θ), s = sin(θ)                  precompute outside loop
+offset[i] = radius * sqrt((i+0.5)/n) * u
+u = c*u + s*vec2(-u.y,u.x)
+```
+
+For cosine-weighted hemisphere samples use the unit disk offset p and append
+`sqrt(max(0,1-dot(p,p)))` as z. Rotate by the normal frame above. The density for a
+uniform disk lifted this way is z/π, cancelling the cosine and 1/π in Lambert sampling.
+The spiral is deterministic quadrature. Randomizing φ alone leaves the radii fixed.
+See [PBRT, cosine-weighted sampling](https://pbr-book.org/4ed/Sampling_Algorithms/Sampling_Multidimensional_Functions)
+and [Xor, golden ratio](https://mini.gmshaders.com/p/phi).

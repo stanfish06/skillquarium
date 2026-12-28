@@ -78,7 +78,8 @@ blinnPhong  = pow(max(dot(N, normalize(L + V)), 0), shininess)   // about 4× Ph
 ```
 
 - Blinn-Phong behaves better at grazing angles.
-- Screen-blend specular onto the diffuse result to avoid clipping: `1 - (1 - diffuse)*(1 - spec)`.
+- For a stylized LDR screen blend use `1 - (1 - diffuse)*(1 - spec)`. For physical materials
+  add the linear contributions as in [direct GGX](materials.md#direct-ggx-and-brushed-metal).
 - A common sign bug is `L = pos - lightPos`. L points from the surface **to** the light:
   `normalize(lightPos - pos)`.
 - A 2D point light needs a height for the light vector: `L = normalize(vec3(lightXY - fragXY,
@@ -149,30 +150,28 @@ encode: rgb = n*0.5 + 0.5          decode: n = normalize(rgb*2 - 1)
 
 ## Volumetric fog with shadows
 
-This is a full-screen pass that marches from the camera to each pixel's scene depth. It adds fog
-density per step and removes it where the step is shadowed, which gives light shafts.
+This is a full-screen pass that marches from the camera to each pixel's scene depth. It adds
+light only at unshadowed samples. It leaves the background unattenuated.
 
 ```
 ray = normalize(interpolated far-corner direction)      // renormalize per pixel
 end = camPos + ray*sceneDistance                         // distance along the ray, not view z
-t = blueNoise(px)/N                                      // jitter is what makes 24 steps enough
+t = blueNoise(px)/N                                      // jitter the sample within each segment
 for i < N (≈24):
     P = mix(camPos, end, min(t, 1)); t += 1/N
     dens = n(P.xy*a)*n(P.xz*b)*n(P.yz*c)                 // 3 planar noise taps ≈ 3D noise
     fog += dens*fogRamp*(shadowTest(P) ? 0 : 1)*(sceneDistance/N)   // × step length
 ```
 
-- Scaling by the step length makes the result independent of N, and makes long rays gather more
-  fog than short ones. The source post omits the factor and tunes `fogRamp` by eye instead, so
+- Scaling by the step length keeps a uniform unshadowed fog independent of N. With varying
+  density or shadows there is still sampling error. The source post omits the factor and tunes `fogRamp` by eye instead, so
   its fog density changes whenever the step count changes.
 - Run it at ¼ resolution, upscale bilinearly, apply a 2-pass blur, and add it onto the scene tinted
   by the fog colour.
-- Without jitter, 48 steps still band. With blue-noise jitter, 24 steps give noise that the blur
-  removes.
+- Jitter trades bands for noise. Test after filtering at the intended camera speed.
 - Convert view-axis depth to ray distance (divide by `dot(ray, camForward)`), or off-centre pixels
   overshoot.
-- This model has no scattering phase function. For physically based fog, use Beer–Lambert
-  transmittance and a phase function such as Henyey–Greenstein.
+- For extinction and directional scattering see [single scattering in fog](volumes-splats.md#single-scattering-in-fog).
 
 ## 2D shadows from a height map
 
@@ -264,7 +263,7 @@ reflection: d = reflect(normalize(worldPos - camPos), N)
   derivatives of a continuous coordinate, or disable mips.
 - An 8-bit PNG panorama clips the sun. Use a float texture or an RGBM encoding for HDR
   reflections.
-- Blurred lookups (high mip or prefiltered) give cheap ambient light.
+- For rough specular reflections see [split-sum image-based lighting](materials.md#split-sum-image-based-lighting).
 
 Sources: Xor, GM Shaders Mini:
 [lights](https://mini.gmshaders.com/p/gm-shaders-mini-lights),

@@ -2,7 +2,6 @@
 
 ## Contents
 
-- [Stages and what they can do](#stages-and-what-they-can-do)
 - [Vertex shader techniques](#vertex-shader-techniques)
 - [Render targets and formats](#render-targets-and-formats)
 - [Multi-pass, ping-pong, feedback](#multi-pass-ping-pong-feedback)
@@ -15,27 +14,12 @@
 - [Porting between languages](#porting-between-languages)
 - [Shadertoy and twigl](#shadertoy-and-twigl)
 
-## Stages and what they can do
-
-The pipeline runs vertex shader → primitive assembly → rasterization → fragment shader → blending.
-
-- A vertex shader moves vertices and writes varyings and the clip-space `gl_Position`. It can't
-  add or remove vertices; to hide a triangle, collapse it.
-- A fragment shader runs only inside rasterized primitives, including fully transparent pixels.
-  It outputs colours (one per target) or `discard`s.
-- Fragments run in 2×2 quads. A cheap pixel next to an expensive one pays for the expensive one,
-  and divergent branches cost the worse path.
-- Sprites and glyphs are textured quads, so an effect can't draw outside its quad. For a blur,
-  glow or outline that spills out, expand the quad in the vertex shader and pad the UVs, or render
-  into a larger target.
-
 ## Vertex shader techniques
 
-- Displacement before projection gives wind, water, ripples and shockwaves, e.g.
-  `pos.xy += amp*cos(pos.yx/8 + time)`.
-- Varyings interpolate linearly. Compute linear quantities per vertex; per-vertex (Gouraud)
-  lighting gives a cheap retro look.
-- Flat normals per face, without vertex normals: `normalize(cross(dFdx(wpos), dFdy(wpos)))`.
+- For per-vertex displacement with consistent normals see [deformation Jacobians](deformation-simulation.md#deformed-normals).
+  For persistent grid state see [compute dispatch and halo barriers](deformation-simulation.md#ripple-compute-kernel).
+- Extend sprite geometry and UVs together for filters that spill outside the source quad.
+- Flat normals per face in the fragment shader: `normalize(cross(dFdx(wpos), dFdy(wpos)))`.
 - Per-quad transforms inside one batched draw: recover the corner index (`gl_VertexID % 4`, or
   data hidden in a vertex attribute), then offset from the quad centre to billboard, tilt or flap
   sprites without a per-sprite matrix.
@@ -142,8 +126,7 @@ taps.
 - Bake expensive functions (noise, colour grades, curves) into textures (LUTs). An artist can then
   edit them too.
 - Loops dominate cost. Keep counts low, `break` early, and prefer more passes with fewer taps.
-  Budget about 32 texture taps per pixel as a conservative cap; mid-range GPUs handle hundreds,
-  low-end mobile doesn't.
+  Count reads at the actual output resolution and include intermediate writes when splitting a pass.
 - Run blurs, bloom, fog and GI at ½ or ¼ resolution and upscale.
 - `atan`, `acos` and `asin` are expensive in hot loops.
 - Use precision qualifiers on mobile: `lowp` for colours, `mediump` for small UVs, `highp` for
