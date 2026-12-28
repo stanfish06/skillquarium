@@ -1275,9 +1275,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/agent-browser.git",
       "skillPath": "skill-data/core/SKILL.md",
-      "skillFolderHash": "83ca29dd24ddc5a98ab226f0183d627d9dd6083d",
+      "skillFolderHash": "cd7f8dda08a377a7b84dd3bf0e71b7e43f397fd6",
       "installedAt": "2026-06-09T19:25:40.383Z",
-      "updatedAt": "2026-12-22T13:55:25.841Z"
+      "updatedAt": "2026-12-26T12:56:14.060Z"
     },
     "dogfood": {
       "source": "vercel-labs/agent-browser",
@@ -8774,9 +8774,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/max-sixty/worktrunk.git",
       "skillPath": "skills/worktrunk/SKILL.md",
-      "skillFolderHash": "5decba6c1f87a7965c9a48f57f115a8247b5ddf8",
+      "skillFolderHash": "f46f18429bbc44599f24b5cb9801165b8249c73f",
       "installedAt": "2026-08-13T09:15:09.693Z",
-      "updatedAt": "2026-12-25T13:39:44.265Z"
+      "updatedAt": "2026-12-26T12:56:17.831Z"
     },
     "ast-grep": {
       "source": "ast-grep/agent-skill",
@@ -9509,36 +9509,36 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/Imbad0202/academic-research-skills.git",
       "skillPath": "academic-paper/SKILL.md",
-      "skillFolderHash": "20a8f83a26bcf03d2c49f3e6fa006ac26bb31b11",
+      "skillFolderHash": "ea4b7e1682b06d0c4a916a232f11ed7c16e8202d",
       "installedAt": "2026-08-21T01:50:31.544Z",
-      "updatedAt": "2026-12-25T13:39:47.695Z"
+      "updatedAt": "2026-12-26T12:56:21.679Z"
     },
     "academic-paper-reviewer": {
       "source": "Imbad0202/academic-research-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/Imbad0202/academic-research-skills.git",
       "skillPath": "academic-paper-reviewer/SKILL.md",
-      "skillFolderHash": "08551e3299173909a20957fc1eb7a630af60ef0c",
+      "skillFolderHash": "40bd7645d4d67a3b0e36412b9bdc0aaa1c355d85",
       "installedAt": "2026-08-21T01:50:31.549Z",
-      "updatedAt": "2026-12-25T13:39:50.906Z"
+      "updatedAt": "2026-12-26T12:56:25.022Z"
     },
     "academic-pipeline": {
       "source": "Imbad0202/academic-research-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/Imbad0202/academic-research-skills.git",
       "skillPath": "academic-pipeline/SKILL.md",
-      "skillFolderHash": "c897aa7949c50df280a2117c9502bd36f0292be8",
+      "skillFolderHash": "e4ed7400e498b1e456e6f4968d0ef1de05f279c9",
       "installedAt": "2026-08-21T01:50:31.552Z",
-      "updatedAt": "2026-12-25T13:39:54.087Z"
+      "updatedAt": "2026-12-26T12:56:28.411Z"
     },
     "deep-research": {
       "source": "Imbad0202/academic-research-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/Imbad0202/academic-research-skills.git",
       "skillPath": "deep-research/SKILL.md",
-      "skillFolderHash": "a7d27f62e60341ffec2d322c51f9ca0a3e65d1dc",
+      "skillFolderHash": "1673821d40451cedd8f1041c02884ee5c40cf1f5",
       "installedAt": "2026-08-21T01:50:31.555Z",
-      "updatedAt": "2026-12-25T13:39:58.634Z"
+      "updatedAt": "2026-12-26T12:56:32.135Z"
     },
     "prisma-cli": {
       "source": "prisma/skills",
@@ -10479,9 +10479,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-dabs/SKILL.md",
-      "skillFolderHash": "0928fa41f4dbcac7462b165a81af2ed8dfa6e5ad",
+      "skillFolderHash": "6e6733f3e6d203fb58b6ec7f691b70a254177ddd",
       "installedAt": "2026-08-23T17:20:36.129Z",
-      "updatedAt": "2026-12-24T13:46:31.941Z"
+      "updatedAt": "2026-12-26T12:56:34.520Z"
     },
     "databricks-data-discovery": {
       "source": "databricks/databricks-agent-skills",
@@ -11886,9 +11886,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/tech-leads-club/agent-skills.git",
       "skillPath": "packages/skills-catalog/skills/(security)/security-best-practices/SKILL.md",
-      "skillFolderHash": "e2ee7217371faefc8d4bb336cc9471f2da770d12",
+      "skillFolderHash": "c1c95345a0f325e904d6835677853a2992a47596",
       "installedAt": "2026-09-13T23:11:44.621Z",
-      "updatedAt": "2026-09-13T23:11:44.621Z"
+      "updatedAt": "2026-12-26T12:56:38.583Z"
     },
     "tlc-generative-engine-optimization": {
       "source": "tech-leads-club/agent-skills",

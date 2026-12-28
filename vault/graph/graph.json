@@ -4,11 +4,11 @@
   "skills": 2290,
   "expert_profiles": 503,
   "nodes": 2363,
-  "edges": 17137,
+  "edges": 17133,
   "generic_names_blocked": 33,
-  "tier1_edges": 5060,
-  "tier2_edges": 809,
-  "alias_edges": 4809,
+  "tier1_edges": 5057,
+  "tier2_edges": 810,
+  "alias_edges": 4806,
   "discipline_edges": 599,
   "ambiguous_aliases": 38,
   "artifact_edges": 549,
@@ -20,13 +20,13 @@
   "orphan_count": 122,
   "orphan_rate": 0.0533,
   "by_provenance": {
-   "EXTRACTED": 16351,
+   "EXTRACTED": 16347,
    "ASSERTED": 668,
    "INFERRED": 118
   },
   "by_relation": {
    "in_domain": 2290,
-   "references": 13512,
+   "references": 13508,
    "in_discipline": 599,
    "touches": 549,
    "has_step": 69,
@@ -7826,7 +7826,7 @@
    "id": "deep-research",
    "type": "Skill",
    "label": "deep-research",
-   "description": "Universal deep research agent team. 13-agent pipeline for rigorous academic research on any topic. 8 modes: full research, quick brief, paper review, lit-review, fact-check, three-way literature scan, Socratic guided research dialogue, and systematic review with optional meta-analysis. Covers research question formulation, Socratic mentoring, methodology design, systematic literature search, source verification, cross-source synthesis, risk of bias assessment, meta-analysis, APA 7.0 report compilation, editorial review, devil's advocate challenges, ethics review, and post-research literature monitoring. Triggers on: research, deep research, literature review, systematic review, meta-analysis, PRISMA, evidence synthesis, fact-check, WHY HOW WHAT papers, 3W literature scan, guide my research, help me think through, 研究, 深度研究, 文獻回顧, 文獻探討, 系統性回顧, 後設分析, 事實查核, 三段式文獻掃描, 引導我的研究, 幫我釐清, 幫我想想, 我不確定要研究什麼, 研究方向, 研究主題, 심층 연구, 문헌 조사, 체계적 문헌고찰, 메타분석, 사실 확인, 연구 방향을 잡아줘, 연구 주제 정하는 것을 도와줘, revisión de literatura, metaanálisis",
+   "description": "Universal deep research agent team. 13-agent pipeline for rigorous academic research on any topic. 8 modes: full research, quick brief, source review, lit-review, fact-check, three-way literature scan, Socratic guided research dialogue, and systematic review with optional meta-analysis. Covers research question formulation, Socratic mentoring, methodology design, systematic literature search, source verification, cross-source synthesis, risk of bias assessment, meta-analysis, APA 7.0 report compilation, editorial review, devil's advocate challenges, ethics review, and post-research literature monitoring. Triggers on: research, deep research, literature review, systematic review, meta-analysis, PRISMA, evidence synthesis, fact-check, WHY HOW WHAT papers, 3W literature scan, guide my research, help me think through, 研究, 深度研究, 文獻回顧, 文獻探討, 系統性回顧, 後設分析, 事實查核, 三段式文獻掃描, 引導我的研究, 幫我釐清, 幫我想想, 我不確定要研究什麼, 研究方向, 研究主題, 심층 연구, 문헌 조사, 체계적 문헌고찰, 메타분석, 사실 확인, 연구 방향을 잡아줘, 연구 주제 정하는 것을 도와줘, revisión de literatura, metaanálisis",
    "source": "skills/deep-research/SKILL.md",
    "aliases": [
     "deep research"
@@ -9969,7 +9969,7 @@
    "id": "emil-design-eng",
    "type": "Skill",
    "label": "emil-design-eng",
-   "description": "Emil Kowalski's design-engineering philosophy for UI polish, component design, animation decisions, and the invisible details that make software feel great. Use when building or reviewing a UI component's interactions and polish (press and hover states, popover origin, tooltip timing, transitions vs keyframes, clip-path techniques, drag details) and no narrower skill fits.",
+   "description": "Build and polish UI motion and the invisible details that make an interface feel great. Decides whether something should animate, then picks the tool, properties, easing, duration, and exit, and writes it. Use when adding or changing an animation, transition, hover or press state, when polishing a popover, dropdown, tooltip, modal, toast, button, or card, or when asked what would make a component or page feel better. For React Native use animate-expo.",
    "source": "skills/emil-design-eng/SKILL.md",
    "aliases": [
     "emil design eng"
@@ -75920,15 +75920,6 @@
   {
    "src": "emil-animation-performance",
    "rel": "references",
-   "dst": "emil-ask-emil",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "emil-animation-performance named in emil-ask-emil/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "emil-animation-performance",
-   "rel": "references",
    "dst": "emil-review-animations",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -76019,15 +76010,6 @@
   {
    "src": "emil-ask-emil",
    "rel": "references",
-   "dst": "emil-animation-performance",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "emil-animation-performance named in emil-ask-emil/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "emil-ask-emil",
-   "rel": "references",
    "dst": "emil-animation-vocabulary",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -76082,15 +76064,6 @@
   {
    "src": "emil-ask-emil",
    "rel": "references",
-   "dst": "emil-find-animation-opportunities",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "emil-find-animation-opportunities named in emil-ask-emil/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "emil-ask-emil",
-   "rel": "references",
    "dst": "emil-gestures",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -76140,24 +76113,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "emil-prototype named in emil-ask-emil/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "emil-ask-emil",
-   "rel": "references",
-   "dst": "emil-remove-animations",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "emil-remove-animations named in emil-ask-emil/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "emil-ask-emil",
-   "rel": "references",
-   "dst": "emil-review-animations",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "emil-review-animations named in emil-ask-emil/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -76395,6 +76350,24 @@
    "status": "accepted"
   },
   {
+   "src": "emil-design-eng",
+   "rel": "references",
+   "dst": "emil-pick-ui-library",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "emil-pick-ui-library named in emil-design-eng/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "emil-design-eng",
+   "rel": "references",
+   "dst": "linear",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "linear referenced in code/link context in emil-design-eng/SKILL.md",
+   "status": "accepted"
+  },
+  {
    "src": "emil-find-animation-opportunities",
    "rel": "in_domain",
    "dst": "domain:web-automation-frontend",
@@ -76410,15 +76383,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "emil-find-animation-opportunities named in emil-animate/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "emil-find-animation-opportunities",
-   "rel": "references",
-   "dst": "emil-ask-emil",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "emil-find-animation-opportunities named in emil-ask-emil/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -76703,6 +76667,15 @@
   {
    "src": "emil-pick-ui-library",
    "rel": "references",
+   "dst": "emil-design-eng",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "emil-pick-ui-library named in emil-design-eng/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "emil-pick-ui-library",
+   "rel": "references",
    "dst": "emil-gestures",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -76820,15 +76793,6 @@
   {
    "src": "emil-remove-animations",
    "rel": "references",
-   "dst": "emil-ask-emil",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "emil-remove-animations named in emil-ask-emil/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "emil-remove-animations",
-   "rel": "references",
    "dst": "emil-choreograph",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -76887,15 +76851,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "emil-review-animations named in emil-animation-performance/SKILL.md body",
-   "status": "accepted"
-  },
-  {
-   "src": "emil-review-animations",
-   "rel": "references",
-   "dst": "emil-ask-emil",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "emil-review-animations named in emil-ask-emil/SKILL.md body",
    "status": "accepted"
   },
   {
@@ -101808,6 +101763,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "linear referenced in code/link context in emil-choreograph/SKILL.md",
+   "status": "accepted"
+  },
+  {
+   "src": "linear",
+   "rel": "references",
+   "dst": "emil-design-eng",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "linear referenced in code/link context in emil-design-eng/SKILL.md",
    "status": "accepted"
   },
   {
