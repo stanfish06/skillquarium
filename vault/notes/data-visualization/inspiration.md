@@ -19,6 +19,7 @@ created: 2026-11-17
 ## Related skills
 
 - [d3](../../notes/data-visualization/d3.md) — Use when building, fixing or animating a chart with D3.js inside a React or Next.js app (barplot, scatterplot, line chart, treemap, map…)
+- [emil-ui-research](../../notes/web-automation-frontend/emil-ui-research.md) — Research a UI question before building — open the products, open-source components, and docs that solve it best, measure what they do (states, keyboard, motion, copy), and turn it into...
 - [geopandas](../../notes/data-science-compute/geopandas.md) — Guidance and local audit tools for Python workflows that directly use GeoPandas GeoSeries, GeoDataFrame, spatial operations, or vector-data I/O
 - [ggplot2](../../notes/data-visualization/ggplot2.md) — Generate, review, or refactor ggplot2 code in R following an opinionated set of best practices
 - [matplotlib](../../notes/data-science-compute/matplotlib.md) — Creates and customizes scientific plots with Matplotlib

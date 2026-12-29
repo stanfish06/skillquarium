@@ -12785,5 +12785,19 @@
       "find": "use \"eval-engineering\" for Harbor-style",
       "replace": "use \"langchain-eval-engineering\" for Harbor-style"
     }
+  ],
+  "emil-ui-research": [
+    {
+      "id": "rename-ref-prototype-1",
+      "source": "emilkowalski/skills",
+      "find": "compare use prototype;",
+      "replace": "compare use emil-prototype;"
+    },
+    {
+      "id": "rename-ref-animation-vocabulary-2",
+      "source": "emilkowalski/skills",
+      "find": "effect use animation-vocabulary.",
+      "replace": "effect use emil-animation-vocabulary."
+    }
   ]
 }

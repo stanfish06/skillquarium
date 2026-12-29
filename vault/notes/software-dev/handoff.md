@@ -19,6 +19,7 @@ created: 2026-06-20
 ## Related skills
 
 - [case-review](../../notes/security-auditing/case-review.md) — Reviews a reverse-skill case package for scope readiness, Evidence to Finding to Path traceability, work item coverage, timeline references, and optional artifact hash integrity before...
+- [emil-ui-research](../../notes/web-automation-frontend/emil-ui-research.md) — Research a UI question before building — open the products, open-source components, and docs that solve it best, measure what they do (states, keyboard, motion, copy), and turn it into...
 - [improve-ui](../../notes/web-automation-frontend/improve-ui.md) — Audit an existing product surface against its own design evidence, identify verified UI problems, and write self-contained implementation plans for another agent
 - [matlab-review-code](../../notes/matlab-development/matlab-review-code.md) — Review MATLAB code for quality, performance, maintainability, and adherence to MathWorks coding standards
 - [neo4j-aura-provisioning-skill](../../notes/analytics-engineering/neo4j-aura-provisioning-skill.md) — Connects to and manages Neo4j Aura with neo4j-cli
