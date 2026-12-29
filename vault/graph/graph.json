@@ -4,11 +4,11 @@
   "skills": 2289,
   "expert_profiles": 503,
   "nodes": 2362,
-  "edges": 17124,
+  "edges": 17126,
   "generic_names_blocked": 33,
-  "tier1_edges": 5053,
+  "tier1_edges": 5054,
   "tier2_edges": 810,
-  "alias_edges": 4804,
+  "alias_edges": 4805,
   "discipline_edges": 599,
   "ambiguous_aliases": 38,
   "artifact_edges": 549,
@@ -20,13 +20,13 @@
   "orphan_count": 122,
   "orphan_rate": 0.0533,
   "by_provenance": {
-   "EXTRACTED": 16338,
+   "EXTRACTED": 16340,
    "ASSERTED": 668,
    "INFERRED": 118
   },
   "by_relation": {
    "in_domain": 2289,
-   "references": 13500,
+   "references": 13502,
    "in_discipline": 599,
    "touches": 549,
    "has_step": 69,
@@ -66401,6 +66401,15 @@
   {
    "src": "databricks-pipelines",
    "rel": "references",
+   "dst": "databricks-spark-structured-streaming",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "databricks-pipelines named in databricks-spark-structured-streaming/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "databricks-pipelines",
+   "rel": "references",
    "dst": "google-drive",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -66531,6 +66540,15 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "databricks-core named in databricks-spark-structured-streaming/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "databricks-spark-structured-streaming",
+   "rel": "references",
+   "dst": "databricks-pipelines",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "databricks-pipelines named in databricks-spark-structured-streaming/SKILL.md body",
    "status": "accepted"
   },
   {

@@ -854,7 +854,7 @@ $ wt step prune --min-age=2d     # skip candidates younger than 2 days
 
 ### JSON output
 
-`--format=json` prints one object per candidate to stdout. A live run reports `branch_outcome`, as [`wt remove`](https://worktrunk.dev/remove/#json-output) does. `--dry-run` reports `branch_deleted` (whether the removal would delete the branch), `reason` (why the candidate qualifies), and `target` (what it was measured against).
+`--format=json` prints a JSON array to stdout, one object per candidate. A live run reports `branch_outcome`, as [`wt remove`](https://worktrunk.dev/remove/#json-output) does. `--dry-run` reports `branch_deleted` (whether the removal would delete the branch), `reason` (why the candidate qualifies), and `target` (what it was measured against).
 
 ### Examples
 
@@ -976,10 +976,10 @@ refuses), unless `--commit` is passed.
 
 - **Dirty main worktree** (without `--commit`) — use `--commit` to auto-commit first
 - **Locked** — unlock with `git worktree unlock`
+- **Submodules checked out**, even if since deinitialized — `git worktree move` refuses them
 - **Target blocked** (without `--clobber`) — use `--clobber` to backup blocker
 - **Target is a worktree outside this relocation** — relocate or remove that worktree first
 - **Target contains a worktree** (even with `--clobber`) — relocate or remove that worktree first
-- **Contains another worktree** that can't move out first — relocate or remove the inner worktree first
 - **Unresolved conflicts** (with `--commit`) — resolve them first
 - **Detached HEAD** — no branch to compute expected path
 

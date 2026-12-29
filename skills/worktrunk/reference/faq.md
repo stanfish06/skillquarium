@@ -178,7 +178,7 @@ Worktrunk creates temporary Git index copies inside `$TMPDIR/worktrunk-temp-inde
 
 ### What Worktrunk does NOT create
 
-- No files outside the six sections above: `.git/`, worktrunk's config directory, worktree directories, the shell startup files and wrapper paths of section 3, the agent config paths of section 5 (only when you run a `wt config plugins` install), and the system temporary directory
+- No files outside the six sections above: `.git/`, worktrunk's config directory, worktree directories, the shell startup files and wrapper paths of section 3, the Codex commit instructions file of section 2 (only when you accept first-run Codex commit setup), the agent config paths of section 5 (only when you run a `wt config plugins` install), and the system temporary directory
 - No global git hooks
 - No modifications to `~/.gitconfig`
 - No long-running background processes or daemons
@@ -189,11 +189,11 @@ Worktrunk can delete **worktrees** and **branches**. Both have safeguards.
 
 ### Worktree removal
 
-`wt remove` mirrors `git worktree remove`: it refuses to remove worktrees with uncommitted changes (staged, modified, or untracked files). The `--force` flag removes the worktree anyway, after saving those changes (except ignored files and changes inside submodules) to `refs/wt-backup/<branch>` and printing a command to recover them.
+`wt remove` mirrors `git worktree remove`: it refuses to remove worktrees with uncommitted changes (staged, modified, or untracked files). The `--force` flag removes the worktree anyway, after saving those changes (except ignored files and changes inside submodules) to `refs/wt-backup/<branch>` and printing a command to recover them. It treats a detached worktree's commits the same way when they are on no branch or tag, unless they're already integrated.
 
 Removal also refuses, `--force` included, when the directory at a registered path no longer holds the worktree registered there — a clone made there after the worktree was deleted, say, or another worktree of the same repository moved onto the path. `--force` waives uncommitted changes, not the check for what the directory holds, and `git worktree remove` refuses the same cases.
 
-Removing a worktree also deletes any worktree nested inside its directory, as `git worktree remove` does. Locking the nested worktree doesn't prevent this, and the `--force` backup doesn't include its files. `wt step prune` skips a worktree that contains another.
+Removing a worktree also deletes any worktree nested inside its directory, as `git worktree remove` does. Locking the nested worktree doesn't prevent this, and the `--force` backup doesn't include its files.
 
 To protect a worktree from removal entirely (say it holds a local database), lock it:
 

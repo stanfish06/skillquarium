@@ -1248,9 +1248,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/skills.git",
       "skillPath": "skills/find-skills/SKILL.md",
-      "skillFolderHash": "6cb366873ddff7901347c9518a34e9c0a828eaa0",
+      "skillFolderHash": "63e2824d113ce6d6a6a0786200260a30d23aada8",
       "installedAt": "2026-05-20T16:01:24.522Z",
-      "updatedAt": "2026-12-22T13:55:23.177Z"
+      "updatedAt": "2026-12-29T14:57:47.114Z"
     },
     "agent-browser": {
       "source": "openai/plugins",
@@ -8774,9 +8774,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/max-sixty/worktrunk.git",
       "skillPath": "skills/worktrunk/SKILL.md",
-      "skillFolderHash": "6b1aad84ee9c3e5ee564f85a9b6908750dfc7963",
+      "skillFolderHash": "adfd302ba1e1502f4a77e75beef2e00e7e9c2753",
       "installedAt": "2026-08-13T09:15:09.693Z",
-      "updatedAt": "2026-12-28T16:29:42.253Z"
+      "updatedAt": "2026-12-29T14:57:49.823Z"
     },
     "ast-grep": {
       "source": "ast-grep/agent-skill",
@@ -9509,9 +9509,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/Imbad0202/academic-research-skills.git",
       "skillPath": "academic-paper/SKILL.md",
-      "skillFolderHash": "026c57b11c05afb268a11119ba4539b0309e56f9",
+      "skillFolderHash": "c34112289e1c3930d2ed387e449f1393a650f02e",
       "installedAt": "2026-08-21T01:50:31.544Z",
-      "updatedAt": "2026-12-28T16:29:47.153Z"
+      "updatedAt": "2026-12-29T14:57:51.911Z"
     },
     "academic-paper-reviewer": {
       "source": "Imbad0202/academic-research-skills",
@@ -9527,18 +9527,18 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/Imbad0202/academic-research-skills.git",
       "skillPath": "academic-pipeline/SKILL.md",
-      "skillFolderHash": "4e7de39ae470ef051d3cccb9d7d019024f145fbc",
+      "skillFolderHash": "a7032d787473de66284d9dc0289f1651543d24db",
       "installedAt": "2026-08-21T01:50:31.552Z",
-      "updatedAt": "2026-12-28T16:29:53.653Z"
+      "updatedAt": "2026-12-29T14:57:53.707Z"
     },
     "deep-research": {
       "source": "Imbad0202/academic-research-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/Imbad0202/academic-research-skills.git",
       "skillPath": "deep-research/SKILL.md",
-      "skillFolderHash": "21a0e992b24ba7360014883bb06c2fc1b8eeb0fe",
+      "skillFolderHash": "268e43f9d4a5c3bd375a183495022dc7a26cce9f",
       "installedAt": "2026-08-21T01:50:31.555Z",
-      "updatedAt": "2026-12-28T16:29:57.937Z"
+      "updatedAt": "2026-12-29T14:57:55.589Z"
     },
     "prisma-cli": {
       "source": "prisma/skills",
@@ -10452,9 +10452,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-apps/SKILL.md",
-      "skillFolderHash": "588ce0d4a975f08059e983d69128fdd78c43278e",
+      "skillFolderHash": "1068c1ec5f6a11bcfa703507ba77f767447f9c0e",
       "installedAt": "2026-08-23T17:20:36.114Z",
-      "updatedAt": "2026-12-24T13:46:28.627Z"
+      "updatedAt": "2026-12-29T14:57:57.569Z"
     },
     "databricks-apps-python": {
       "source": "databricks/databricks-agent-skills",
@@ -10605,9 +10605,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-pipelines/SKILL.md",
-      "skillFolderHash": "d07eed42d205d4e904ef57ad7c1858778c797295",
+      "skillFolderHash": "d1ccc24c8a0d32df9f555a25b3d4cfd4ef44aa91",
       "installedAt": "2026-08-23T17:20:36.191Z",
-      "updatedAt": "2026-12-28T16:30:04.168Z"
+      "updatedAt": "2026-12-29T14:58:00.037Z"
     },
     "databricks-python-sdk": {
       "source": "databricks/databricks-agent-skills",
@@ -10632,9 +10632,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-spark-structured-streaming/SKILL.md",
-      "skillFolderHash": "a1f21d28ff0a07fb5978893d5ad9c8b0961a5184",
+      "skillFolderHash": "3c80cf3972accb0f8c9f1f8836718d0ddc18e5e7",
       "installedAt": "2026-08-23T17:20:36.202Z",
-      "updatedAt": "2026-12-18T12:39:39.784Z"
+      "updatedAt": "2026-12-29T14:58:01.912Z"
     },
     "databricks-synthetic-data-gen": {
       "source": "databricks/databricks-agent-skills",
@@ -10668,9 +10668,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-vector-search/SKILL.md",
-      "skillFolderHash": "5517a9880b2f0f5db44ab6b495d23289db220faf",
+      "skillFolderHash": "cbc580f4f0317bbc773343252dc749e38f3e3685",
       "installedAt": "2026-08-23T17:20:36.217Z",
-      "updatedAt": "2026-12-24T13:46:55.761Z"
+      "updatedAt": "2026-12-29T14:58:03.724Z"
     },
     "databricks-zerobus-ingest": {
       "source": "databricks/databricks-agent-skills",
@@ -12588,9 +12588,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/iOfficeAI/OfficeCLI.git",
       "skillPath": "skills/morph-ppt-3d/SKILL.md",
-      "skillFolderHash": "4411a170cce777b800361ad59a4fdec9f208a969",
+      "skillFolderHash": "b941ddf0f9b6e492cc3f29d6f90a767221f41d08",
       "installedAt": "2026-11-08T17:39:04.000Z",
-      "updatedAt": "2026-11-08T17:39:04.000Z"
+      "updatedAt": "2026-12-29T14:58:12.480Z"
     },
     "socratic-tutor": {
       "source": "janestreet/agent_skills",
