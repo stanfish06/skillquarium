@@ -20,7 +20,7 @@ created: 2026-08-23
 
 ## Related skills
 
-- [promptfoo-provider-setup](../../notes/ml-ai/promptfoo-provider-setup.md) — Connect Promptfoo to a model, live HTTP API, local Python/JavaScript provider, or app code
+- [promptfoo-provider-setup](../../notes/ml-ai/promptfoo-provider-setup.md) — Connect or repair a Promptfoo model, HTTP, OpenAPI, Python, or JavaScript provider
 - [promptfoo-redteam-setup](../../notes/ml-ai/promptfoo-redteam-setup.md) — Create or refine a Promptfoo red team scan from an application, code or docs
 
 %% ---8<--- personal notes below are preserved on re-run ---8<--- %%

@@ -3401,9 +3401,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/pydantic/skills.git",
       "skillPath": "skills/building-pydantic-ai-agents/SKILL.md",
-      "skillFolderHash": "d758dd94377bc68c13c5bae3eaf8f47ccd562cc6",
+      "skillFolderHash": "3c5de6a33fcf7623a5de9faaaa615637cf972f14",
       "installedAt": "2026-07-21T11:27:04.643Z",
-      "updatedAt": "2026-12-23T13:40:35.788Z"
+      "updatedAt": "2026-12-30T14:13:42.473Z"
     },
     "logfire-instrumentation": {
       "source": "pydantic/skills",
@@ -3437,9 +3437,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/pydantic/skills.git",
       "skillPath": "skills/pydantic-ai-harness/SKILL.md",
-      "skillFolderHash": "fe084f419b9303c6f5b8183dd1d5f8b51ae7fb5b",
+      "skillFolderHash": "745388468139a99beb78c99d0e43645afe3b9a81",
       "installedAt": "2026-07-21T11:27:04.649Z",
-      "updatedAt": "2026-12-23T13:40:37.197Z"
+      "updatedAt": "2026-12-30T14:13:44.114Z"
     },
     "screenshot-cli": {
       "source": "stanfish06/screenshot-skill",
@@ -8774,9 +8774,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/max-sixty/worktrunk.git",
       "skillPath": "skills/worktrunk/SKILL.md",
-      "skillFolderHash": "adfd302ba1e1502f4a77e75beef2e00e7e9c2753",
+      "skillFolderHash": "af036beb0989c3c0b76c8b7145b3677b509e1eab",
       "installedAt": "2026-08-13T09:15:09.693Z",
-      "updatedAt": "2026-12-29T14:57:49.823Z"
+      "updatedAt": "2026-12-30T14:13:46.562Z"
     },
     "ast-grep": {
       "source": "ast-grep/agent-skill",
@@ -9509,9 +9509,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/Imbad0202/academic-research-skills.git",
       "skillPath": "academic-paper/SKILL.md",
-      "skillFolderHash": "c34112289e1c3930d2ed387e449f1393a650f02e",
+      "skillFolderHash": "e0b281c39d96678f2635b51b780a96978b10bf5f",
       "installedAt": "2026-08-21T01:50:31.544Z",
-      "updatedAt": "2026-12-29T14:57:51.911Z"
+      "updatedAt": "2026-12-30T14:13:50.501Z"
     },
     "academic-paper-reviewer": {
       "source": "Imbad0202/academic-research-skills",
@@ -9527,9 +9527,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/Imbad0202/academic-research-skills.git",
       "skillPath": "academic-pipeline/SKILL.md",
-      "skillFolderHash": "a7032d787473de66284d9dc0289f1651543d24db",
+      "skillFolderHash": "a7d02b1a125c47393d3ff78203f0b5da3ee80594",
       "installedAt": "2026-08-21T01:50:31.552Z",
-      "updatedAt": "2026-12-29T14:57:53.707Z"
+      "updatedAt": "2026-12-30T14:13:53.823Z"
     },
     "deep-research": {
       "source": "Imbad0202/academic-research-skills",
@@ -9563,9 +9563,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/prisma/skills.git",
       "skillPath": "prisma-compute/SKILL.md",
-      "skillFolderHash": "d70caeccf2357406705a2fd4bdcebe81a293b2d1",
+      "skillFolderHash": "838018e54655040bf47b6e1b4da79930b705fa4e",
       "installedAt": "2026-08-23T17:16:28.743Z",
-      "updatedAt": "2026-12-22T13:55:35.449Z"
+      "updatedAt": "2026-12-30T14:13:55.296Z"
     },
     "prisma-database-setup": {
       "source": "prisma/skills",
@@ -9608,9 +9608,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/prisma/skills.git",
       "skillPath": "prisma-postgres-setup/SKILL.md",
-      "skillFolderHash": "e2fe81c8dc043903f4504aefa8a2c02e2001f462",
+      "skillFolderHash": "2145bd6a3c828568908232ec8843d24d02560a72",
       "installedAt": "2026-08-23T17:16:28.788Z",
-      "updatedAt": "2026-12-23T13:41:03.720Z"
+      "updatedAt": "2026-12-30T14:13:57.354Z"
     },
     "prisma-upgrade-v7": {
       "source": "prisma/skills",
@@ -10542,9 +10542,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-jobs/SKILL.md",
-      "skillFolderHash": "e8036c6d6e6e7c65ff1b47e5456e9ffd23f79883",
+      "skillFolderHash": "2f72b3eb23520691740a52f800349869e2d7bbf8",
       "installedAt": "2026-08-23T17:20:36.160Z",
-      "updatedAt": "2026-12-23T13:41:18.677Z"
+      "updatedAt": "2026-12-30T14:14:01.140Z"
     },
     "databricks-lakebase": {
       "source": "databricks/databricks-agent-skills",
@@ -10605,9 +10605,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-pipelines/SKILL.md",
-      "skillFolderHash": "d1ccc24c8a0d32df9f555a25b3d4cfd4ef44aa91",
+      "skillFolderHash": "c8a6ededb0484ab66b5fd382487538bd825716ef",
       "installedAt": "2026-08-23T17:20:36.191Z",
-      "updatedAt": "2026-12-29T14:58:00.037Z"
+      "updatedAt": "2026-12-30T14:14:05.056Z"
     },
     "databricks-python-sdk": {
       "source": "databricks/databricks-agent-skills",
@@ -11236,36 +11236,36 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/promptfoo/promptfoo.git",
       "skillPath": ".claude/skills/promptfoo-evals/SKILL.md",
-      "skillFolderHash": "281b816e526e5b659ad60e4c624342ade7bfafc4",
+      "skillFolderHash": "f88d56413e6e18eeb10b63036987995216f84304",
       "installedAt": "2026-08-23T17:21:53.037Z",
-      "updatedAt": "2026-10-10T12:51:30.642Z"
+      "updatedAt": "2026-12-30T14:14:13.373Z"
     },
     "promptfoo-provider-setup": {
       "source": "promptfoo/promptfoo",
       "sourceType": "github",
       "sourceUrl": "https://github.com/promptfoo/promptfoo.git",
       "skillPath": "plugins/promptfoo/skills/promptfoo-provider-setup/SKILL.md",
-      "skillFolderHash": "2625fff05776bbd37913d0fd579c7fa63157e37b",
+      "skillFolderHash": "76fb8e4b8352db148bbab6d6d420427fafe3fdea",
       "installedAt": "2026-08-23T17:22:18.829Z",
-      "updatedAt": "2026-12-15T01:30:24.040Z"
+      "updatedAt": "2026-12-30T14:14:20.054Z"
     },
     "promptfoo-redteam-setup": {
       "source": "promptfoo/promptfoo",
       "sourceType": "github",
       "sourceUrl": "https://github.com/promptfoo/promptfoo.git",
       "skillPath": "plugins/promptfoo/skills/promptfoo-redteam-setup/SKILL.md",
-      "skillFolderHash": "ad96bfc8d63505021f539eb7eb6037e794493e1b",
+      "skillFolderHash": "a84e8e76a18fd3432d5b90848e6b0744bac6ceb3",
       "installedAt": "2026-08-23T17:22:36.994Z",
-      "updatedAt": "2026-12-15T01:30:29.984Z"
+      "updatedAt": "2026-12-30T14:14:27.091Z"
     },
     "promptfoo-redteam-run": {
       "source": "promptfoo/promptfoo",
       "sourceType": "github",
       "sourceUrl": "https://github.com/promptfoo/promptfoo.git",
       "skillPath": "plugins/promptfoo/skills/promptfoo-redteam-run/SKILL.md",
-      "skillFolderHash": "39ef3098e9e6237f2ac7fd877b507b1b12d5215e",
+      "skillFolderHash": "c914024d67680b4145e8f97df19e2bf30e9c92de",
       "installedAt": "2026-08-23T17:22:56.025Z",
-      "updatedAt": "2026-12-08T18:18:14.606Z"
+      "updatedAt": "2026-12-30T14:14:33.956Z"
     },
     "browser-use": {
       "source": "browser-use/browser-use",
@@ -13003,9 +13003,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/prisma/skills.git",
       "skillPath": "prisma-orm-setup/SKILL.md",
-      "skillFolderHash": "e7858a3cf33a250d89d7f6503d288bce1eaabf75",
+      "skillFolderHash": "1c6653166f4f048f013e4206faec7bc537bb8e6f",
       "installedAt": "2026-11-28T11:26:06.429Z",
-      "updatedAt": "2026-12-11T23:24:00.421Z"
+      "updatedAt": "2026-12-30T14:13:58.659Z"
     },
     "prisma-postgres-upgrade": {
       "source": "prisma/skills",

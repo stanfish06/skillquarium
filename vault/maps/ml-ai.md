@@ -78,7 +78,7 @@ created: 2026-06-13
 - [optuna](../notes/ml-ai/optuna.md) — Hyperparameter optimization (HPO) for ML models using Optuna
 - [predictingthepast](../notes/ml-ai/predictingthepast.md) — Ancient text restoration, attribution, dating, contextualization, and embedding via Aeneas (Latin) / Ithaca (Ancient Greek)
 - [promptfoo-evals](../notes/ml-ai/promptfoo-evals.md) — Write, refine, run, and QA promptfoo evaluation suites: promptfooconfig.yaml, prompts, providers, vars, tests, assertions, model-graded rubrics, transforms, datasets, exports, and CI...
-- [promptfoo-provider-setup](../notes/ml-ai/promptfoo-provider-setup.md) — Connect Promptfoo to a model, live HTTP API, local Python/JavaScript provider, or app code
+- [promptfoo-provider-setup](../notes/ml-ai/promptfoo-provider-setup.md) — Connect or repair a Promptfoo model, HTTP, OpenAPI, Python, or JavaScript provider
 - [promptfoo-redteam-run](../notes/ml-ai/promptfoo-redteam-run.md) — Execute, inspect, and rerun an existing Promptfoo redteam scan
 - [promptfoo-redteam-setup](../notes/ml-ai/promptfoo-redteam-setup.md) — Create or refine a Promptfoo red team scan from an application, code or docs
 - [pufferlib](../notes/ml-ai/pufferlib.md) — Version-aware guidance for PufferLib reinforcement-learning environments, vectorization, policies, PuffeRL training, evaluation, and safe checkpoint review

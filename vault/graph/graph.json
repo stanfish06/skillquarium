@@ -4,14 +4,14 @@
   "skills": 2289,
   "expert_profiles": 503,
   "nodes": 2362,
-  "edges": 17126,
+  "edges": 17125,
   "generic_names_blocked": 33,
-  "tier1_edges": 5054,
+  "tier1_edges": 5055,
   "tier2_edges": 810,
   "alias_edges": 4805,
   "discipline_edges": 599,
   "ambiguous_aliases": 38,
-  "artifact_edges": 549,
+  "artifact_edges": 548,
   "asserted_edges": 0,
   "recipes": 7,
   "observations": 0,
@@ -20,7 +20,7 @@
   "orphan_count": 122,
   "orphan_rate": 0.0533,
   "by_provenance": {
-   "EXTRACTED": 16340,
+   "EXTRACTED": 16339,
    "ASSERTED": 668,
    "INFERRED": 118
   },
@@ -28,7 +28,7 @@
    "in_domain": 2289,
    "references": 13502,
    "in_discipline": 599,
-   "touches": 549,
+   "touches": 548,
    "has_step": 69,
    "co_occurs_with": 96,
    "chains_to": 22
@@ -24158,7 +24158,7 @@
    "id": "prisma-postgres-setup",
    "type": "Skill",
    "label": "prisma-postgres-setup",
-   "description": "Obtain or reuse a Prisma Postgres database and connect an application. Use when the user needs a database and has none configured (\"I need a database\", \"add a Postgres database\", \"set up a database for this app\"), is about to deploy, host, publish or share an app that has no hosted database yet (\"deploy my app\", \"put it online\", \"share it with a friend\"), runs or mentions `create-db` or `npx create-db`, or asks to set up or connect Prisma Postgres, including in v0 and the Vercel Marketplace. Hands Prisma ORM configuration to prisma-orm-setup; reuses an existing connection first and honors an explicit provider, driver, alternative ORM, or database-only choice.",
+   "description": "Obtain or reuse a Prisma Postgres database and connect an application. Use when the user needs a database and has none configured (\"I need a database\", \"add a Postgres database\", \"set up a database for this app\"), is about to deploy, host, publish or share an app that has no hosted database yet (\"deploy my app\", \"put it online\", \"share it with a friend\"), runs or mentions `create-db` or `npx create-db`, or asks to set up or connect Prisma Postgres, including in v0 and the Vercel Marketplace. Also read it before you describe, compare or recommend Prisma Postgres, `create-db` or Prisma Compute, because facts from memory are often outdated. Prisma Postgres has no query cache, unclaimed `create-db` databases last 72 hours by default, and every plan has point-in-time recovery. Hands Prisma ORM configuration to prisma-orm-setup; reuses an existing connection first and honors an explicit provider, driver, alternative ORM, or database-only choice.",
    "source": "skills/prisma-postgres-setup/SKILL.md",
    "aliases": [
     "prisma postgres setup"
@@ -24379,7 +24379,7 @@
    "id": "promptfoo-provider-setup",
    "type": "Skill",
    "label": "promptfoo-provider-setup",
-   "description": "> Connect Promptfoo to a model, live HTTP API, local Python/JavaScript provider, or app code. Use for local-only YAML setup, request/auth mapping, HTTP errors and guardrail flags, response parsing, OpenAPI setup, and connection smoke tests. Use promptfoo-evals for broader eval coverage, promptfoo-redteam-setup for attack selection, and promptfoo-enterprise-target for saving or managing Enterprise team targets.",
+   "description": "> Connect or repair a Promptfoo model, HTTP, OpenAPI, Python, or JavaScript provider. Use for local YAML, request/auth mapping, response parsing, HTTP errors, guardrails, and connection smoke tests. Use promptfoo-evals for suite design, promptfoo-redteam-setup for attacks, and promptfoo-enterprise-target for saved team targets.",
    "source": "skills/promptfoo-provider-setup/SKILL.md",
    "aliases": [
     "promptfoo provider setup"
@@ -66426,15 +66426,6 @@
    "status": "accepted"
   },
   {
-   "src": "databricks-pipelines",
-   "rel": "touches",
-   "dst": "artifact:parquet",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "Columnar table named in databricks-pipelines/SKILL.md",
-   "status": "accepted"
-  },
-  {
    "src": "databricks-python-sdk",
    "rel": "in_domain",
    "dst": "domain:analytics-engineering",
@@ -102617,15 +102608,6 @@
   {
    "src": "llm-agent-security-redteam",
    "rel": "references",
-   "dst": "promptfoo-redteam-setup",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of llm-agent-security-redteam appears in promptfoo-redteam-setup/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "llm-agent-security-redteam",
-   "rel": "references",
    "dst": "pydantic-ai-harness",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -138381,6 +138363,15 @@
    "status": "accepted"
   },
   {
+   "src": "promptfoo-evals",
+   "rel": "references",
+   "dst": "promptfoo-redteam-run",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "promptfoo-evals named in promptfoo-redteam-run/SKILL.md body",
+   "status": "accepted"
+  },
+  {
    "src": "promptfoo-provider-setup",
    "rel": "in_domain",
    "dst": "domain:ml-ai",
@@ -138437,6 +138428,15 @@
   {
    "src": "promptfoo-redteam-run",
    "rel": "references",
+   "dst": "promptfoo-evals",
+   "weight": 1,
+   "provenance": "EXTRACTED",
+   "justification": "promptfoo-evals named in promptfoo-redteam-run/SKILL.md body",
+   "status": "accepted"
+  },
+  {
+   "src": "promptfoo-redteam-run",
+   "rel": "references",
    "dst": "promptfoo-provider-setup",
    "weight": 1,
    "provenance": "EXTRACTED",
@@ -138468,15 +138468,6 @@
    "weight": 1,
    "provenance": "EXTRACTED",
    "justification": "curated alias of caveman appears in promptfoo-redteam-setup/SKILL.md",
-   "status": "accepted"
-  },
-  {
-   "src": "promptfoo-redteam-setup",
-   "rel": "references",
-   "dst": "llm-agent-security-redteam",
-   "weight": 1,
-   "provenance": "EXTRACTED",
-   "justification": "curated alias of llm-agent-security-redteam appears in promptfoo-redteam-setup/SKILL.md",
    "status": "accepted"
   },
   {
