@@ -1275,9 +1275,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/agent-browser.git",
       "skillPath": "skill-data/core/SKILL.md",
-      "skillFolderHash": "cd7f8dda08a377a7b84dd3bf0e71b7e43f397fd6",
+      "skillFolderHash": "78d4d44c597f0af9c210cfeab4198d6e52573950",
       "installedAt": "2026-06-09T19:25:40.383Z",
-      "updatedAt": "2026-12-26T12:56:14.060Z"
+      "updatedAt": "2026-12-31T14:26:55.217Z"
     },
     "dogfood": {
       "source": "vercel-labs/agent-browser",
@@ -8774,9 +8774,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/max-sixty/worktrunk.git",
       "skillPath": "skills/worktrunk/SKILL.md",
-      "skillFolderHash": "af036beb0989c3c0b76c8b7145b3677b509e1eab",
+      "skillFolderHash": "5dc068a2653cbc2802330b8efca267652b970110",
       "installedAt": "2026-08-13T09:15:09.693Z",
-      "updatedAt": "2026-12-30T14:13:46.562Z"
+      "updatedAt": "2026-12-31T14:26:58.489Z"
     },
     "ast-grep": {
       "source": "ast-grep/agent-skill",
@@ -10605,9 +10605,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git",
       "skillPath": "skills/databricks-pipelines/SKILL.md",
-      "skillFolderHash": "c8a6ededb0484ab66b5fd382487538bd825716ef",
+      "skillFolderHash": "27e1d28cb23ce1623038c032ec8aebc693fd5e7c",
       "installedAt": "2026-08-23T17:20:36.191Z",
-      "updatedAt": "2026-12-30T14:14:05.056Z"
+      "updatedAt": "2026-12-31T14:27:01.341Z"
     },
     "databricks-python-sdk": {
       "source": "databricks/databricks-agent-skills",
