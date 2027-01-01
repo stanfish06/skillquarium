@@ -75,7 +75,7 @@ correct subcommand below.
 uv run scripts/gtex_cli.py resolve-gencode-id TNF --output /tmp/tnf_id.json
 
 # Get median expression of a gene by GENCODE ID
-uv run scripts/gtex_cli.py get-median-expression ENSG00000232810.2 --output /tmp/tnf_expr.json
+uv run scripts/gtex_cli.py get-median-expression ENSG00000232810.4 --output /tmp/tnf_expr.json
 ```
 
 All subcommands write JSON to disk. Always save output in the `/tmp/` directory.
@@ -104,7 +104,7 @@ Retrieves the median TPM for a gene across all 54 GTEx tissue sites or specified
 tissues.
 
 ```bash
-uv run scripts/gtex_cli.py get-median-expression ENSG00000232810.2 \
+uv run scripts/gtex_cli.py get-median-expression ENSG00000232810.4 \
   --tissues "Whole Blood,Spleen" --output /tmp/expr.json
 ```
 
@@ -120,7 +120,7 @@ uv run scripts/gtex_cli.py get-median-expression ENSG00000232810.2 \
 Returns the `n` tissues with the highest median expression for the target gene.
 
 ```bash
-uv run scripts/gtex_cli.py get-top-expressed-tissues ENSG00000232810.2 \
+uv run scripts/gtex_cli.py get-top-expressed-tissues ENSG00000232810.4 \
   --n 5 --output /tmp/top_tissues.json
 ```
 
@@ -136,7 +136,7 @@ Returns every significant eQTL associated with the gene across specified
 tissues.
 
 ```bash
-uv run scripts/gtex_cli.py get-gene-eqtls ENSG00000232810.2 \
+uv run scripts/gtex_cli.py get-gene-eqtls ENSG00000232810.4 \
   --tissues "Whole Blood" --output /tmp/eqtls.json
 ```
 
