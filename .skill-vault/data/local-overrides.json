@@ -12785,5 +12785,37 @@
       "find": "use \"eval-engineering\" for Harbor-style",
       "replace": "use \"langchain-eval-engineering\" for Harbor-style"
     }
+  ],
+  "docker-sandboxes-lifecycle": [
+    {
+      "id": "skill-health-1727-compatibility-version",
+      "issue": 1727,
+      "source": "docker/skills",
+      "find": "and cross-checked against the v0.56.0 standalone CLI help.",
+      "replace": "and cross-checked against the v0.57.0 standalone CLI help."
+    },
+    {
+      "id": "skill-health-1727-ro-mount-restriction-note",
+      "issue": 1727,
+      "source": "docker/skills",
+      "find": "  sbx run claude . /path/to/docs:ro\n  ```\n  **Never mount a secrets/credentials file this way**",
+      "replace": "  sbx run claude . /path/to/docs:ro\n  ```\n  As of v0.57.0, a mount that overlaps the Sandboxes credentials bindings\n  directory is rejected outright, read-only or not, including through a\n  parent directory (mounting all of `~/.config` can overlap\n  `~/.config/sbx`). Narrow the mount to the specific path you need if it is\n  refused.\n  **Never mount a secrets/credentials file this way**"
+    },
+    {
+      "id": "skill-health-1727-sources-cli-help-version",
+      "issue": 1727,
+      "source": "docker/skills",
+      "file": "references/sources.md",
+      "find": "## Captured standalone CLI help, cross-checked against v0.56.0\n\nThe v0.56.0 release binary's `sbx <cmd> --help` output was checked without\nstarting a daemon. It differs from the older pinned source in several\nuser-facing details, so current v0.56.0 help takes precedence here:",
+      "replace": "## Captured standalone CLI help, cross-checked against v0.57.0\n\nThe v0.57.0 release binary's `sbx <cmd> --help` output was checked without\nstarting a daemon. It differs from the older pinned source in several\nuser-facing details, so current v0.57.0 help takes precedence here:"
+    },
+    {
+      "id": "skill-health-1727-sources-mount-restriction-bullet",
+      "issue": 1727,
+      "source": "docker/skills",
+      "file": "references/sources.md",
+      "find": "- `sbx create --help` and `sbx run --help` both state that `-p`/`--publish`\n  applies only at creation and is ignored on reattach.\n\n## Not verified / explicitly excluded",
+      "replace": "- `sbx create --help` and `sbx run --help` both state that `-p`/`--publish`\n  applies only at creation and is ignored on reattach.\n- The v0.57.0 release notes (github.com/docker/sbx-releases, tag v0.57.0)\n  state that local sandboxes now reject a new mount that overlaps the\n  credentials bindings directory, read-only or not, including through a\n  parent directory. They also mark sandbox kit formats v1 and v2 deprecated\n  in favor of v3.\n\n## Not verified / explicitly excluded"
+    }
   ]
 }

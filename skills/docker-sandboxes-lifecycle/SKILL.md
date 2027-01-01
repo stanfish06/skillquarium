@@ -2,7 +2,7 @@
 name: docker-sandboxes-lifecycle
 description: Use this skill when creating, running, reattaching to, listing, stopping, or removing Docker Sandboxes (the standalone `sbx` CLI that runs AI coding agents in isolated microVMs), even if the user just says they want to "run claude in a sandbox", "isolate an agent from my repo", "give an agent its own git clone", or "clean up old sandboxes". Covers `sbx run`/`sbx create` (including the built-in agents claude, codex, copilot, cursor, devin, docker-agent, droid, kiro, opencode, shell), workspace bind-mount vs `--clone` isolation, additional read-only workspaces, reattaching by `--name`, `sbx ls`/`stop`/`rm`/`prune`, `sbx exec`, `sbx cp`, and `sbx port`.
 license: Apache-2.0
-compatibility: Standalone `sbx` CLI (not the legacy `docker sandbox` plugin wrapper). Source-verified against docker/sandboxes (github.com/docker/sandboxes) @ commit df5c96ba60484fa2c375469dbac912c205da6c37 and cross-checked against the v0.56.0 standalone CLI help. See references/sources.md for version-specific differences. `docker_help` does not cover standalone `sbx` syntax.
+compatibility: Standalone `sbx` CLI (not the legacy `docker sandbox` plugin wrapper). Source-verified against docker/sandboxes (github.com/docker/sandboxes) @ commit df5c96ba60484fa2c375469dbac912c205da6c37 and cross-checked against the v0.57.0 standalone CLI help. See references/sources.md for version-specific differences. `docker_help` does not cover standalone `sbx` syntax.
 ---
 
 # Docker Sandboxes: Local Lifecycle & Workspace Isolation
@@ -143,6 +143,11 @@ Do not use this skill when:
   ```bash
   sbx run claude . /path/to/docs:ro
   ```
+  As of v0.57.0, a mount that overlaps the Sandboxes credentials bindings
+  directory is rejected outright, read-only or not, including through a
+  parent directory (mounting all of `~/.config` can overlap
+  `~/.config/sbx`). Narrow the mount to the specific path you need if it is
+  refused.
   **Never mount a secrets/credentials file this way** (`:ro` or otherwise) —
   a read-only mount still lets the sandbox (and, through it, the proxy-less
   agent process) read the secret in the clear. Use the credential store

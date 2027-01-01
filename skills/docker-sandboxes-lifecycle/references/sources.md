@@ -26,11 +26,11 @@ Paths below are relative to the repository root.
   and directs users to `sbx port publish`.
 - `docs/yml/sbx_prune.yaml` — current, pinned-source usage text: `--filter until=TIMESTAMP` ("stopped before TIMESTAMP... RFC 3339 timestamp, Unix timestamp, or Go duration relative to now, e.g. until=168h"), not `since=`.
 
-## Captured standalone CLI help, cross-checked against v0.56.0
+## Captured standalone CLI help, cross-checked against v0.57.0
 
-The v0.56.0 release binary's `sbx <cmd> --help` output was checked without
+The v0.57.0 release binary's `sbx <cmd> --help` output was checked without
 starting a daemon. It differs from the older pinned source in several
-user-facing details, so current v0.56.0 help takes precedence here:
+user-facing details, so current v0.57.0 help takes precedence here:
 
 - `sbx run --help` lists `-d, --detach`; `--detached` is rejected.
 - The built-in agent list is `claude`, `codex`, `copilot`, `cursor`, `devin`,
@@ -46,6 +46,11 @@ user-facing details, so current v0.56.0 help takes precedence here:
   command whose help directs users to `sbx port` subcommands.
 - `sbx create --help` and `sbx run --help` both state that `-p`/`--publish`
   applies only at creation and is ignored on reattach.
+- The v0.57.0 release notes (github.com/docker/sbx-releases, tag v0.57.0)
+  state that local sandboxes now reject a new mount that overlaps the
+  credentials bindings directory, read-only or not, including through a
+  parent directory. They also mark sandbox kit formats v1 and v2 deprecated
+  in favor of v3.
 
 ## Not verified / explicitly excluded
 
