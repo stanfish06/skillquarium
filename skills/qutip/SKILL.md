@@ -2,7 +2,7 @@
 name: qutip
 description: Simulate and audit closed and open quantum-system models with QuTiP 5, including deterministic, trajectory, steady-state, spectral, and phase-space workflows. Use for local quantum-dynamics work where physical assumptions, dimensions, and numerical convergence must be explicit.
 license: MIT
-compatibility: Requires Python 3.11+, uv, and qutip==5.3.1 for executable simulations. Bundled planners and all script help run with the Python standard library; plotting requires the graphics extra. No network service or credentials are used.
+compatibility: Requires Python 3.12+, uv, and qutip==5.4.0 for executable simulations. Bundled planners and all script help run with the Python standard library; plotting requires the graphics extra. No network service or credentials are used.
 metadata:
   version: "1.4"
   skill-author: K-Dense Inc.
@@ -19,23 +19,23 @@ Floquet, HEOM, and permutational-invariance methods. It is not a hardware
 execution SDK. Circuit and control functionality moved to separate QuTiP family
 packages.
 
-This skill targets **QuTiP 5.3.1**, released 2026-08-04. QuTiP 5.3 requires
-Python 3.11 or newer. Its required distributions are NumPy (`>=1.23.2`), SciPy
-(`>=1.9.2`, excluding `1.16.0` and `1.17.0`), and `packaging`.
+This skill targets **QuTiP 5.4.0**, released 2026-12-14. QuTiP 5.4 requires
+Python 3.12 or newer. Its required distributions are NumPy (`>=1.26.0`), SciPy
+(`>=1.13`, excluding `1.16.0` and `1.17.0`), and `packaging`.
 
 ## Reproducible uv snapshot
 
 Create a dedicated environment and pin every direct distribution:
 
 ```bash
-uv venv --python 3.11
-uv pip install "qutip==5.3.1"
+uv venv --python 3.12
+uv pip install "qutip==5.4.0"
 ```
 
 For plots:
 
 ```bash
-uv pip install "qutip[graphics]==5.3.1"
+uv pip install "qutip[graphics]==5.4.0"
 ```
 
 Optional QuTiP family packages are independently versioned:
@@ -321,8 +321,8 @@ python skills/qutip/scripts/result_audit.py two-level.json
 
 Verified **2026-10-01**:
 
-- [QuTiP 5.3.1 PyPI metadata](https://pypi.org/project/qutip/)
-- [QuTiP 5.3.1 release](https://github.com/qutip/qutip/releases/tag/v5.3.1)
+- [QuTiP 5.4.0 PyPI metadata](https://pypi.org/project/qutip/)
+- [QuTiP 5.4.0 release](https://github.com/qutip/qutip/releases/tag/v5.4.0)
 - [QuTiP 5.3 changelog](https://qutip.readthedocs.io/en/stable/changelog.html)
 - [QuTiP 5.3 API](https://qutip.readthedocs.io/en/stable/apidoc/apidoc.html)
 - [QuTiP version-5 tutorials](https://github.com/qutip/qutip-tutorials/tree/main/tutorials-v5)
