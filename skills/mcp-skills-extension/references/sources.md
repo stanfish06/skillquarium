@@ -9,20 +9,20 @@ metadata rather than an upstream skill-folder entry in `.skill-lock.json`.
 - GitHub source: <https://github.com/modelcontextprotocol/ext-skills>
 - Reviewed commit: `0e85d4db8860a305c857f26fdede64f416675b92`
 - Checked on: 2026-09-18
-- Normative source path: `specification/stable/skills.mdx`
+- Normative source path: `specification/beta/skills.mdx` (it was `specification/stable/skills.mdx` at the reviewed commit; upstream has since moved it)
 - [Pinned specification](https://github.com/modelcontextprotocol/ext-skills/blob/0e85d4db8860a305c857f26fdede64f416675b92/specification/stable/skills.mdx)
 - Base protocol revision used by that specification: `2026-07-28`
 
 ## Live references
 
-- [Stable specification](https://github.com/modelcontextprotocol/ext-skills/blob/main/specification/stable/skills.mdx): protocol requirements and message shapes.
+- [Published specification](https://github.com/modelcontextprotocol/ext-skills/blob/main/specification/beta/skills.mdx): protocol requirements and message shapes.
 - [Decision log](https://github.com/modelcontextprotocol/ext-skills/blob/main/docs/decisions.md): accepted changes and pending proposals; check each entry's status.
 - [Official overview](https://modelcontextprotocol.io/extensions/skills/overview): explanatory flow and examples.
 - [Client matrix](https://modelcontextprotocol.io/extensions/client-matrix) and [implementation tracker](https://github.com/modelcontextprotocol/ext-skills/blob/main/docs/implementations.md): compatibility leads; verify against the actual product release before relying on support.
 - [Agent Skills specification](https://agentskills.io/specification): directory layout, frontmatter, and naming rules delegated by this extension.
 - [MCP conformance tooling](https://github.com/modelcontextprotocol/conformance): check current scenarios and supported revisions when testing an implementation.
 
-The stable specification is authoritative for this skill. Archived working-group
+The published specification under `specification/beta/` is authoritative for this skill. Archived working-group
 documents describe earlier designs; SDK demos and open PRs can also target a
 different revision. Do not promote their behavior into a current requirement.
 
