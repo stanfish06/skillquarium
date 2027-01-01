@@ -123,4 +123,4 @@ dg launch --env-file .env.prod --assets my_asset
 ## References
 
 - [CLI list envs reference](./cli/list/envs.md) - `dg list envs` command
-- [Dagster EnvVar API](https://docs.dagster.io/api/dagster/dagster.EnvVar)
+- [Dagster EnvVar API](https://docs.dagster.io/api/dagster/config#dagster.EnvVar)

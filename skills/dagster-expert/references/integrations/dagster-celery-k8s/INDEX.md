@@ -6,4 +6,4 @@ triggers:
 
 # dagster-celery-k8s
 
-Docs: https://docs.dagster.io/integrations/libraries/celery-k8s
+Docs: https://docs.dagster.io/api/libraries/dagster-celery-k8s
