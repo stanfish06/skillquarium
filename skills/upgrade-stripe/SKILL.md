@@ -4,7 +4,7 @@ description: Guide for upgrading Stripe API versions and SDKs
 
 ---
 
-The latest Stripe API version is 2026-07-29.dahlia - use this version when upgrading unless the user specifies a different target version.
+The latest Stripe API version is 2026-12-16.endive (verify against https://docs.stripe.com/api/versioning before relying on this — Stripe ships new named versions roughly twice a year) - use this version when upgrading unless the user specifies a different target version.
 
 # Upgrading Stripe Versions
 
@@ -12,7 +12,7 @@ This guide covers upgrading Stripe API versions, server-side SDKs, Stripe.js, an
 
 ## Understanding Stripe API Versioning
 
-Stripe uses date-based API versions (e.g., `2026-07-29.dahlia`, `2025-08-27.basil`, `2024-12-18.acacia`). Your account’s API version determines request/response behavior.
+Stripe uses date-based API versions (e.g., `2026-12-16.endive`, `2026-07-29.dahlia`, `2025-08-27.basil`). Your account’s API version determines request/response behavior.
 
 ### Types of Changes
 
@@ -44,16 +44,16 @@ These SDKs offer flexible version control:
 
 ```python
 import stripe
-stripe.api_version = '2026-07-29.dahlia'
+stripe.api_version = '2026-12-16.endive'
 ```
 
 ```ruby
-Stripe.api_version = '2026-07-29.dahlia'
+Stripe.api_version = '2026-12-16.endive'
 ```
 
 ```javascript
 const stripe = require('stripe')('sk_test_xxx', {
-  apiVersion: '2026-07-29.dahlia'
+  apiVersion: '2026-12-16.endive'
 });
 ```
 
@@ -62,7 +62,7 @@ const stripe = require('stripe')('sk_test_xxx', {
 ```python
 stripe.Customer.create(
   email="customer@example.com",
-  stripe_version='2026-07-29.dahlia'
+  stripe_version='2026-12-16.endive'
 )
 ```
 
@@ -77,7 +77,7 @@ Always specify the API version you’re integrating against in your code instead
 ```javascript
 // Good: Explicit version
 const stripe = require('stripe')('sk_test_xxx', {
-  apiVersion: '2026-07-29.dahlia'
+  apiVersion: '2026-12-16.endive'
 });
 
 // Avoid: Relying on account default
@@ -88,14 +88,14 @@ const stripe = require('stripe')('sk_test_xxx');
 
 See [Stripe.js Versioning](https://docs.stripe.com/sdks/stripejs-versioning.md) for details.
 
-Stripe.js uses an evergreen model with major releases (Acacia, Basil, Clover, Dahlia) on a biannual basis.
+Stripe.js uses an evergreen model with major releases (Basil, Clover, Dahlia, Endive) on a biannual basis.
 
 ### Loading Versioned Stripe.js
 
 **Via Script Tag:**
 
 ```html
-<script src="https://js.stripe.com/dahlia/stripe.js"></script>
+<script src="https://js.stripe.com/endive/stripe.js"></script>
 ```
 
 **Via npm:**
@@ -110,8 +110,8 @@ Major npm versions correspond to specific Stripe.js versions.
 
 Each Stripe.js version automatically pairs with its corresponding API version. For instance:
 
+- Endive Stripe.js uses `2026-12-16.endive` API
 - Dahlia Stripe.js uses `2026-07-29.dahlia` API
-- Acacia Stripe.js uses `2024-12-18.acacia` API
 
 You can’t override this association.
 
@@ -166,14 +166,14 @@ Use the `Stripe-Version` header to test your code against a new version without 
 ```bash
 curl https://api.stripe.com/v1/customers \
   -u sk_test_xxx: \
-  -H "Stripe-Version: 2026-07-29.dahlia"
+  -H "Stripe-Version: 2026-12-16.endive"
 ```
 
 Or in code:
 
 ```javascript
 const stripe = require('stripe')('sk_test_xxx', {
-  apiVersion: '2026-07-29.dahlia'  // Test with new version
+  apiVersion: '2026-12-16.endive'  // Test with new version
 });
 ```
 
