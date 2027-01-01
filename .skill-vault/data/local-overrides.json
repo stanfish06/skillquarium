@@ -5760,6 +5760,24 @@
       "replace": "## Basic Usage\n\nUse Node's `IncomingMessage` / `ServerResponse` handler contract. `serve(handler)`\nreturns a request listener; attach it to an HTTP server and start listening:\n\n```js\n// server.js\nconst { createServer } = require('node:http')\nconst { serve } = require('micro')\n\nconst handler = (req, res) => 'Hello, World!'\nconst server = createServer(serve(handler))\nserver.listen(3000, '127.0.0.1')\n```\n\nRun the programmatic server with:\n\n```bash\nnode server.js\n```\n\nOr export a Node handler for the Micro CLI:\n\n```js\n// index.js\nmodule.exports = (req, res) => {\n  res.end('Hello, World!')\n}\n```\n\nRun the exported handler with:\n\n```bash\nnpx micro index.js\n```\n"
     }
   ],
+  "genomics-workflow-acceleration": [
+    {
+      "id": "nextflow-agent-skills-repo-moved",
+      "issue": 1659,
+      "source": "NVIDIA-BioNeMo/bionemo-agent-toolkit",
+      "file": "references/nf-core-parabricks-map.md",
+      "find": "Load the [Nextflow agent skill](https://github.com/nextflow-io/agent-skills) when\ninstalling or wiring nf-core modules. Ask the user to install it if unavailable.",
+      "replace": "Load the [Nextflow agent skill](https://github.com/seqeralabs/nextflow-plugin) when\ninstalling or wiring nf-core modules. Ask the user to install it if unavailable\n(`npx skills add seqeralabs/nextflow-plugin`). The former\n`nextflow-io/agent-skills` repository is archived."
+    },
+    {
+      "id": "nextflow-agent-skills-repo-moved",
+      "issue": 1659,
+      "source": "NVIDIA-BioNeMo/bionemo-agent-toolkit",
+      "file": "references/nf-core-parabricks-map.md",
+      "find": "- [Nextflow agent skills](https://github.com/nextflow-io/agent-skills)",
+      "replace": "- [Nextflow agent skills](https://github.com/seqeralabs/nextflow-plugin)"
+    }
+  ],
   "migrate-xunit-to-xunit-v3": [
     {
       "id": "library-projects-use-extensibility-core",
