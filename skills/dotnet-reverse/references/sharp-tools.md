@@ -144,7 +144,7 @@ brew install --cask dotnet-sdk
   - 核心观点：**不要过度依赖 dnSpy 的 C# 反编译器，要熟悉 IL 编辑器**（与本项目 IL 优先原则一致）
 - **dnSpyEx** — dnSpy 的活跃维护分支：https://github.com/dnSpyEx/dnSpy
 - **de4dot** — .NET 脱混淆：https://github.com/de4dot/de4dot
-- **dnlib** — 元数据编程：https://github.com/dnlib/dnlib
+- **dnlib** — 元数据编程：https://github.com/0xd4d/dnlib
 
 ### 实战教程
 
