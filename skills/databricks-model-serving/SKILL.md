@@ -1,7 +1,7 @@
 ---
 name: databricks-model-serving
 description: "Databricks Model Serving endpoint ops: endpoint CRUD (CLI or MLflow Deployments client), A/B, canary and zero-downtime version swaps, OpenAPI schemas, diagnosing latency from logs and metrics, inspecting, granting or fixing endpoint permissions (CAN_QUERY), legacy AI Gateway rate limits, Foundation Model API endpoints, serving Feature Views models (with databricks-ml-training), and calls from Databricks Apps or Vercel AI SDK clients. Not for Unity Gateway (databricks-unity-gateway); training, MLflow autologging, UC registration, custom PyFunc or ResponsesAgent authoring (databricks-ml-training); Knowledge Assistants and Supervisor Agents (databricks-genie-agents); MLflow evaluation (databricks-mlflow-evaluation)."
-compatibility: Requires databricks CLI (>= v0.294.0)
+compatibility: Requires databricks CLI (>= v1.0.0)
 metadata:
   version: "0.6.5"
   cli_command_groups: "serving-endpoints"

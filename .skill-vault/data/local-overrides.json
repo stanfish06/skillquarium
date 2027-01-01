@@ -12766,6 +12766,13 @@
       "source": "databricks/databricks-agent-skills",
       "find": "AWS and Azure (GA), GCP (Beta)",
       "replace": "AWS, Azure, and GCP (all GA)"
+    },
+    {
+      "id": "stale-cli-compat-floor",
+      "issue": 1696,
+      "source": "databricks/databricks-agent-skills",
+      "find": "compatibility: Requires databricks CLI (>= v0.294.0)",
+      "replace": "compatibility: Requires databricks CLI (>= v1.0.0)"
     }
   ],
   "nextjs": [
@@ -12784,6 +12791,50 @@
       "source": "langchain-ai/langchain-skills",
       "find": "use \"eval-engineering\" for Harbor-style",
       "replace": "use \"langchain-eval-engineering\" for Harbor-style"
+    }
+  ],
+  "databricks-apps": [
+    {
+      "id": "stale-cli-compat-floor",
+      "issue": 1696,
+      "source": "databricks/databricks-agent-skills",
+      "find": "compatibility: Requires databricks CLI (>= v0.294.0)",
+      "replace": "compatibility: Requires databricks CLI (>= v1.0.0)"
+    }
+  ],
+  "databricks-ml-training": [
+    {
+      "id": "stale-cli-compat-floor",
+      "issue": 1696,
+      "source": "databricks/databricks-agent-skills",
+      "find": "compatibility: Requires databricks CLI (>= v0.294.0)",
+      "replace": "compatibility: Requires databricks CLI (>= v1.0.0)"
+    }
+  ],
+  "databricks-model-serving": [
+    {
+      "id": "stale-cli-compat-floor",
+      "issue": 1696,
+      "source": "databricks/databricks-agent-skills",
+      "find": "compatibility: Requires databricks CLI (>= v0.294.0)",
+      "replace": "compatibility: Requires databricks CLI (>= v1.0.0)"
+    }
+  ],
+  "databricks-serverless-migration": [
+    {
+      "id": "stale-cli-compat-floor",
+      "issue": 1696,
+      "source": "databricks/databricks-agent-skills",
+      "find": "compatibility: Requires databricks CLI (>= v0.292.0)",
+      "replace": "compatibility: Requires databricks CLI (>= v1.0.0)"
+    },
+    {
+      "id": "stale-cli-compat-floor-genie-ref",
+      "issue": 1696,
+      "source": "databricks/databricks-agent-skills",
+      "file": "references/install-in-databricks-genie-code.md",
+      "find": "This skill's frontmatter declares `compatibility: Requires databricks CLI (>= v0.292.0)` because",
+      "replace": "This skill's frontmatter declares `compatibility: Requires databricks CLI (>= v1.0.0)` because"
     }
   ]
 }

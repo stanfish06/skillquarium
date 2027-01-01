@@ -60,7 +60,7 @@ The installer copies the entire skill directory as listed in `manifest.json`.
 
 ## Caveats specific to this skill
 
-⚠️ **Databricks CLI is not pre-installed on serverless compute.** This skill's frontmatter declares `compatibility: Requires databricks CLI (>= v0.292.0)` because several recommended commands shell out to `databricks bundle deploy`, `databricks jobs update`, and `databricks fs cp`.
+⚠️ **Databricks CLI is not pre-installed on serverless compute.** This skill's frontmatter declares `compatibility: Requires databricks CLI (>= v1.0.0)` because several recommended commands shell out to `databricks bundle deploy`, `databricks jobs update`, and `databricks fs cp`.
 
 Inside Genie Code on serverless compute, those commands will fail with `databricks: command not found`. Three options to reconcile:
 
