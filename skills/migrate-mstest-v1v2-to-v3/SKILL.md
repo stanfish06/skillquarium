@@ -155,14 +155,14 @@ Use one package model; do not leave duplicate framework/adapter references.
 Remove individual `MSTest.TestFramework` and `MSTest.TestAdapter` package references and replace with the unified `MSTest` metapackage:
 
 ```xml
-<PackageReference Include="MSTest" Version="3.8.0" />
+<PackageReference Include="MSTest" Version="3.11.1" />
 ```
 
-Keep `Microsoft.NET.Test.Sdk` when the project remains on VSTest, but update it to a version compatible with the selected MSTest release. For example, `MSTest` 3.8.0 requires `Microsoft.NET.Test.Sdk` 17.13.0 or later; leaving an older explicit version causes `NU1605`. If package versions are centrally managed, update `Directory.Packages.props` rather than adding inline versions.
+Keep `Microsoft.NET.Test.Sdk` when the project remains on VSTest, but update it to a version compatible with the selected MSTest release. For example, `MSTest` 3.11.1 requires `Microsoft.NET.Test.Sdk` 17.13.0 or later; leaving an older explicit version causes `NU1605`. If package versions are centrally managed, update `Directory.Packages.props` rather than adding inline versions.
 
 **Use MSTest.Sdk only when the user requests it or the repository already standardizes on it (SDK-style projects only):**
 
-Change `<Project Sdk="Microsoft.NET.Sdk">` to `<Project Sdk="MSTest.Sdk/3.8.0">`. MSTest.Sdk automatically provides the MSTest framework, adapter, and analyzers.
+Change `<Project Sdk="Microsoft.NET.Sdk">` to `<Project Sdk="MSTest.Sdk/3.11.1">`. MSTest.Sdk automatically provides the MSTest framework, adapter, and analyzers.
 
 > **Important**: MSTest.Sdk defaults to Microsoft.Testing.Platform (MTP). When the
 > project itself must remain on VSTest, set `<UseVSTest>true</UseVSTest>`. MSTest.Sdk

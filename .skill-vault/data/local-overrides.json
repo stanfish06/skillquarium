@@ -160,6 +160,29 @@
       "replace": "  docs:\n    - \"https://agent-browser.dev\""
     }
   ],
+  "migrate-mstest-v1v2-to-v3": [
+    {
+      "id": "metapackage-version-pin",
+      "issue": 1676,
+      "source": "dotnet/skills",
+      "find": "<PackageReference Include=\"MSTest\" Version=\"3.8.0\" />",
+      "replace": "<PackageReference Include=\"MSTest\" Version=\"3.11.1\" />"
+    },
+    {
+      "id": "test-sdk-floor-example-version",
+      "issue": 1676,
+      "source": "dotnet/skills",
+      "find": "`MSTest` 3.8.0 requires `Microsoft.NET.Test.Sdk` 17.13.0 or later",
+      "replace": "`MSTest` 3.11.1 requires `Microsoft.NET.Test.Sdk` 17.13.0 or later"
+    },
+    {
+      "id": "mstest-sdk-version-pin",
+      "issue": 1676,
+      "source": "dotnet/skills",
+      "find": "<Project Sdk=\"MSTest.Sdk/3.8.0\">",
+      "replace": "<Project Sdk=\"MSTest.Sdk/3.11.1\">"
+    }
+  ],
   "mixpanel-headless-setup": [
     {
       "id": "account-test-requires-name-verify",
