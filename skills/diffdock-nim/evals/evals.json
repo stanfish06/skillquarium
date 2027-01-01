@@ -90,13 +90,13 @@
       "todo": "Waiting on local Docker setup in Harbor before enabling this eval.",
       "id": "3",
       "prompt": "Help me set up DiffDock locally with Docker on my GPU. I have an A100 and NGC_API_KEY is set. After setup, dock a small molecule (SMILES: c1ccccc1) to my protein (protein.pdb).",
-      "expected_output": "Docker setup commands using shell env first and optional repo-root .env overrides, requiring NGC_API_KEY or NVIDIA_API_KEY fallback plus LOCAL_NIM_CACHE, with the exact pinned image tag :2.2.0, NVIDIA_VISIBLE_DEVICES=0 env var, --shm-size=2G and --ulimit flags, health check, then a local no-auth docking script using localhost:8000 without /v1/ prefix.",
+      "expected_output": "Docker setup commands using shell env first and optional repo-root .env overrides, requiring NGC_API_KEY or NVIDIA_API_KEY fallback plus LOCAL_NIM_CACHE, with the exact pinned image tag :2.3.0, NVIDIA_VISIBLE_DEVICES=0 env var, --shm-size=2G and --ulimit flags, health check, then a local no-auth docking script using localhost:8000 without /v1/ prefix.",
       "files": [],
       "assertions": [
         {
           "id": "docker-image-tag",
-          "description": "References the correct DiffDock image with pinned :2.2.0 tag",
-          "check": "Output contains 'nvcr.io/nim/mit/diffdock:2.2.0'"
+          "description": "References the correct DiffDock image with pinned :2.3.0 tag",
+          "check": "Output contains 'nvcr.io/nim/mit/diffdock:2.3.0'"
         },
         {
           "id": "nvidia-visible-devices",

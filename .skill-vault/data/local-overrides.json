@@ -12785,5 +12785,46 @@
       "find": "use \"eval-engineering\" for Harbor-style",
       "replace": "use \"langchain-eval-engineering\" for Harbor-style"
     }
+  ],
+  "diffdock-nim": [
+    {
+      "id": "nim-image-tag-2-3-0",
+      "issue": 1647,
+      "source": "NVIDIA-BioNeMo/bionemo-agent-toolkit",
+      "find": "flags, `docker login`, and the `docker run` for `nvcr.io/nim/mit/diffdock:2.2.0`),",
+      "replace": "flags, `docker login`, and the `docker run` for `nvcr.io/nim/mit/diffdock:2.3.0`),"
+    },
+    {
+      "id": "nim-image-tag-2-3-0-docker-ref",
+      "issue": 1647,
+      "source": "NVIDIA-BioNeMo/bionemo-agent-toolkit",
+      "file": "references/api.md",
+      "find": "  -p 8000:8000 \\\n  nvcr.io/nim/mit/diffdock:2.2.0\n```",
+      "replace": "  -p 8000:8000 \\\n  nvcr.io/nim/mit/diffdock:2.3.0\n```"
+    },
+    {
+      "id": "nim-image-tag-2-3-0-table",
+      "issue": 1647,
+      "source": "NVIDIA-BioNeMo/bionemo-agent-toolkit",
+      "file": "references/api.md",
+      "find": "| Image | `nvcr.io/nim/mit/diffdock:2.2.0` | Pinned version tag |",
+      "replace": "| Image | `nvcr.io/nim/mit/diffdock:2.3.0` | Pinned version tag |"
+    },
+    {
+      "id": "nim-image-tag-2-3-0-eval-expected",
+      "issue": 1647,
+      "source": "NVIDIA-BioNeMo/bionemo-agent-toolkit",
+      "file": "evals/evals.json",
+      "find": "with the exact pinned image tag :2.2.0, NVIDIA_VISIBLE_DEVICES=0 env var",
+      "replace": "with the exact pinned image tag :2.3.0, NVIDIA_VISIBLE_DEVICES=0 env var"
+    },
+    {
+      "id": "nim-image-tag-2-3-0-eval-assertion",
+      "issue": 1647,
+      "source": "NVIDIA-BioNeMo/bionemo-agent-toolkit",
+      "file": "evals/evals.json",
+      "find": "\"References the correct DiffDock image with pinned :2.2.0 tag\",\n          \"check\": \"Output contains 'nvcr.io/nim/mit/diffdock:2.2.0'\"",
+      "replace": "\"References the correct DiffDock image with pinned :2.3.0 tag\",\n          \"check\": \"Output contains 'nvcr.io/nim/mit/diffdock:2.3.0'\""
+    }
   ]
 }

@@ -39,7 +39,7 @@ image/version and should not be assumed.
 
 For the exact local preflight (`.env` load, `NVIDIA_API_KEY` fallback,
 `LOCAL_NIM_CACHE`, `NVIDIA_VISIBLE_DEVICES=0`, `--shm-size=2G`, both `--ulimit`
-flags, `docker login`, and the `docker run` for `nvcr.io/nim/mit/diffdock:2.2.0`),
+flags, `docker login`, and the `docker run` for `nvcr.io/nim/mit/diffdock:2.3.0`),
 copy the command block in [`references/api.md`](references/api.md) under
 **Docker Reference** verbatim.
 

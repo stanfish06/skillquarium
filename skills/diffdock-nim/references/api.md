@@ -111,7 +111,7 @@ docker run --rm -it --name diffdock-nim \
   -e NGC_API_KEY \
   -v "${LOCAL_NIM_CACHE}:/opt/nim/.cache" \
   -p 8000:8000 \
-  nvcr.io/nim/mit/diffdock:2.2.0
+  nvcr.io/nim/mit/diffdock:2.3.0
 ```
 
 | Flag | Value | Notes |
@@ -121,7 +121,7 @@ docker run --rm -it --name diffdock-nim \
 | `--ulimit memlock` | `-1` | Required |
 | `--ulimit stack` | `67108864` | Required |
 | Cache mount | `/opt/nim/.cache` | ~40 GB |
-| Image | `nvcr.io/nim/mit/diffdock:2.2.0` | Pinned version tag |
+| Image | `nvcr.io/nim/mit/diffdock:2.3.0` | Pinned version tag |
 
 ---
 
