@@ -27,8 +27,8 @@ use `_meta`. Recipe defaults to EUR.
 
 ```bash
 # Download (e.g. cholesterol biomarker 30760)
-wget https://pan-ukb-us-east-1.s3.amazonaws.com/sumstats_release/biomarkers-30760-both_sexes-irnt.tsv.bgz
-wget https://pan-ukb-us-east-1.s3.amazonaws.com/sumstats_release/biomarkers-30760-both_sexes-irnt.tsv.bgz.tbi
+wget https://pan-ukb-us-east-1.s3.amazonaws.com/sumstats_flat_files/biomarkers-30760-both_sexes-irnt.tsv.bgz
+wget https://pan-ukb-us-east-1.s3.amazonaws.com/sumstats_flat_files/biomarkers-30760-both_sexes-irnt.tsv.bgz.tbi
 
 # Harmonise to canonical schema (EUR ancestry)
 bash skills/locuscompare-region-render/examples/recipes/pan_ukbb_direct/harmonise.sh \

@@ -19,7 +19,7 @@ FinnGen direct download: <https://finngen.gitbook.io/documentation/data-download
 
 ```bash
 # 1. Download a phenotype (e.g. heart failure I9_HEARTFAIL)
-wget https://storage.googleapis.com/finngen-public-data-r12/summary_stats/finngen_R12_I9_HEARTFAIL.gz
+wget https://storage.googleapis.com/finngen-public-data-r12/summary_stats/release/finngen_R12_I9_HEARTFAIL.gz
 
 # 2. Harmonise to canonical schema
 bash skills/locuscompare-region-render/examples/recipes/finngen_direct/harmonise.sh \
