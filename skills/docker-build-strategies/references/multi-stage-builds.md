@@ -30,7 +30,7 @@ Go produces static binaries, so the runtime stage can use `scratch` or distroles
 ```dockerfile
 # syntax=docker/dockerfile:1
 
-FROM golang:1.23-alpine AS build
+FROM golang:1.27-alpine AS build
 WORKDIR /src
 RUN --mount=type=bind,source=go.mod,target=go.mod \
     --mount=type=bind,source=go.sum,target=go.sum \

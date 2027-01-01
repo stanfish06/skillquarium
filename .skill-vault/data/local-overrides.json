@@ -10025,6 +10025,16 @@
       "replace": "uv pip install \"pandas==3.0.6\" \"polars==2.1.0\"\n"
     }
   ],
+  "docker-build-strategies": [
+    {
+      "id": "go-build-stage-supported-toolchain",
+      "issue": "#1757",
+      "source": "https://endoflife.date/go",
+      "file": "references/multi-stage-builds.md",
+      "find": "FROM golang:1.23-alpine AS build",
+      "replace": "FROM golang:1.27-alpine AS build"
+    }
+  ],
   "zarr-python": [
     {
       "id": "skill-health-1258-1",
