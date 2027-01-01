@@ -41,7 +41,7 @@ Use top-level `layout`; `flowchart.defaultRenderer`, `class.defaultRenderer`, an
 when needed, not the deprecated `flowchart.htmlLabels` field. These options are
 host-controlled in many integrations; a file cannot override every host setting.
 
-[`%%{init: ...}%%` directives are deprecated](https://mermaid.js.org/config/directives.html)
+[`%%{init: ...}%%` directives are deprecated](https://mermaid.js.org/v12/config/directives.html)
 since 10.5. Prefer a `config` mapping in Mermaid's diagram frontmatter or the
 host's initialization settings. This is separate from the outer Markdown file's
 frontmatter. Custom `style` and `classDef` rules are valid for types that implement
@@ -126,7 +126,7 @@ and inspected its `<title>`/`<desc>`. Results apply to the tested versions:
 | C4 | Tested SVG omitted the accessible title; retain a visible description and inspect export metadata |
 | ZenUML | Plugin-specific; use a visible text alternative and inspect the output |
 
-See [official accessibility syntax](https://mermaid.js.org/config/accessibility.html).
+See [official accessibility syntax](https://mermaid.js.org/v12/config/accessibility.html).
 `accDescr: ...` is single-line; multiline descriptions use `accDescr { ... }`.
 A valid annotation does not prove screen-reader usability in an embedded host.
 Keep a concise visible explanation and a data table when exact values matter.
