@@ -26,7 +26,7 @@ Fetch the relevant doc page when implementing features.
 - Implementing RPC methods, alarms, or WebSocket handlers
 - Reviewing existing DO code for best practices
 - Configuring wrangler.jsonc/toml for DO bindings and migrations
-- Writing tests with `@cloudflare/vitest-pool-workers`
+- Writing tests with `@cloudflare/vitest-plugin`
 - Designing sharding strategies and parent-child relationships
 
 ## Reference Documentation
