@@ -8774,9 +8774,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/max-sixty/worktrunk.git",
       "skillPath": "skills/worktrunk/SKILL.md",
-      "skillFolderHash": "5dc068a2653cbc2802330b8efca267652b970110",
+      "skillFolderHash": "89b9d082f8c7d26ff9f75c9c89ae62444455fa6c",
       "installedAt": "2026-08-13T09:15:09.693Z",
-      "updatedAt": "2026-12-31T14:26:58.489Z"
+      "updatedAt": "2027-01-01T14:54:04.202Z"
     },
     "ast-grep": {
       "source": "ast-grep/agent-skill",
@@ -8810,9 +8810,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/zhaoxuya520/reverse-skill.git",
       "skillPath": "skills/SKILL.md",
-      "skillFolderHash": "2f461cd00e4059127c38806ce599a89cff21bc3a",
+      "skillFolderHash": "f362617495efbf7697d7bf0ee7be231d0ef767f3",
       "installedAt": "2026-08-20T02:13:18.927Z",
-      "updatedAt": "2026-11-15T13:55:57.312Z"
+      "updatedAt": "2027-01-01T14:54:13.989Z"
     },
     "api-security": {
       "source": "zhaoxuya520/reverse-skill",
@@ -8828,9 +8828,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/zhaoxuya520/reverse-skill.git",
       "skillPath": "skills/apk-reverse/SKILL.md",
-      "skillFolderHash": "60554126d7b0f8c8632984cd3f4be2c84eef58e3",
+      "skillFolderHash": "12e53ef22c58384322d8f15906e298fb09fb9fbe",
       "installedAt": "2026-08-20T02:13:18.950Z",
-      "updatedAt": "2026-11-14T13:30:41.804Z"
+      "updatedAt": "2027-01-01T14:54:15.687Z"
     },
     "attack-chain": {
       "source": "zhaoxuya520/reverse-skill",
@@ -8909,9 +8909,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/zhaoxuya520/reverse-skill.git",
       "skillPath": "skills/diagram-generator/SKILL.md",
-      "skillFolderHash": "f4a3160a5262a1a956b3234b5f03b604a19dfc20",
+      "skillFolderHash": "14e9ee4824788289540abc34f629268428bd5251",
       "installedAt": "2026-08-20T02:13:19.332Z",
-      "updatedAt": "2026-08-20T02:19:55.524Z"
+      "updatedAt": "2027-01-01T14:54:17.142Z"
     },
     "digital-forensics": {
       "source": "zhaoxuya520/reverse-skill",
@@ -8981,9 +8981,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/zhaoxuya520/reverse-skill.git",
       "skillPath": "skills/go-rust-reverse/SKILL.md",
-      "skillFolderHash": "d7ab4d950db5d163753c3e16c542456f537c81ab",
+      "skillFolderHash": "4059f1f8e0a26819fd204c922d4998481129b3ab",
       "installedAt": "2026-08-20T02:13:19.619Z",
-      "updatedAt": "2026-11-14T13:30:46.563Z"
+      "updatedAt": "2027-01-01T14:54:18.713Z"
     },
     "hardware-security": {
       "source": "zhaoxuya520/reverse-skill",
@@ -8999,9 +8999,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/zhaoxuya520/reverse-skill.git",
       "skillPath": "skills/ida-reverse/SKILL.md",
-      "skillFolderHash": "043e18fe105616dabe9be4ab78af55730a8bfa35",
+      "skillFolderHash": "3b85d701d6a84b72b05a938d6de6ba9e902e3b3a",
       "installedAt": "2026-08-20T02:13:19.667Z",
-      "updatedAt": "2026-11-14T13:30:48.291Z"
+      "updatedAt": "2027-01-01T14:54:20.528Z"
     },
     "identity-federation": {
       "source": "zhaoxuya520/reverse-skill",
@@ -9107,9 +9107,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/zhaoxuya520/reverse-skill.git",
       "skillPath": "skills/radare2/SKILL.md",
-      "skillFolderHash": "7df919615c16c8f853383658c0006d51ba3bd037",
+      "skillFolderHash": "d54a50321488557641c00e25b5db25ccf82f3a00",
       "installedAt": "2026-08-20T02:13:19.737Z",
-      "updatedAt": "2026-11-15T13:56:00.799Z"
+      "updatedAt": "2027-01-01T14:54:22.030Z"
     },
     "radio-sdr": {
       "source": "zhaoxuya520/reverse-skill",
@@ -11245,9 +11245,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/promptfoo/promptfoo.git",
       "skillPath": "plugins/promptfoo/skills/promptfoo-provider-setup/SKILL.md",
-      "skillFolderHash": "76fb8e4b8352db148bbab6d6d420427fafe3fdea",
+      "skillFolderHash": "09ab948dee6207f68b9c55dd58e6399e0ea12925",
       "installedAt": "2026-08-23T17:22:18.829Z",
-      "updatedAt": "2026-12-30T14:14:20.054Z"
+      "updatedAt": "2027-01-01T14:54:29.425Z"
     },
     "promptfoo-redteam-setup": {
       "source": "promptfoo/promptfoo",

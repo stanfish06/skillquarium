@@ -269,7 +269,7 @@ import json, pathlib, re, socket, sys, urllib.request
 manifest_path, claude_config_path, codex_config_path, tool_records_path, out_path = sys.argv[1:6]
 
 try:
-    manifest = json.loads(pathlib.Path(manifest_path).read_text(encoding='utf-8'))
+    manifest = json.loads(pathlib.Path(manifest_path).read_text(encoding='utf-8-sig'))
 except Exception:
     manifest = {'capabilities': []}
 capabilities = manifest.get('capabilities', [])
@@ -411,7 +411,9 @@ records_path, output_json, generated_at, platform, uname, cap_records_path = sys
 tools=[]
 with open(records_path, encoding='utf-8') as f:
     for line in f:
-        parts = line.rstrip('\n').split('\t', 7)
+        # Split on every tab: maxsplit=7 would fold extra separators into the
+        # last field and make a malformed 9-column record look valid.
+        parts = line.rstrip('\n').split('\t')
         if len(parts) != 8:
             print('WARN: skipping malformed tool-index record: %r' % line[:80], file=sys.stderr)
             continue
