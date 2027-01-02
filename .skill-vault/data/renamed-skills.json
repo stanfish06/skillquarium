@@ -115,10 +115,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/emilkowalski/skills.git",
       "skillPath": "skills/emil-design-eng/SKILL.md",
-      "skillFolderHash": "47682fd05b9e27c56b19a6093bb25cefcb01b4b6",
+      "skillFolderHash": "870fa82ab11d6ba8bd44b3acbc9fa45edcfccbe0",
       "rewriteRefs": true,
       "installedAt": "2026-11-25T12:38:55.162Z",
-      "updatedAt": "2026-12-27T13:07:43.538Z"
+      "updatedAt": "2027-01-02T13:36:52.474Z"
     },
     "emil-find-animation-opportunities": {
       "upstreamName": "find-animation-opportunities",
@@ -225,10 +225,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/emilkowalski/skills.git",
       "skillPath": "skills/write-swift/SKILL.md",
-      "skillFolderHash": "b982960b85a97e324ad4ed905c687f4d21a933a8",
+      "skillFolderHash": "92646af661a4689991d3bd5ed3e17eb2d5090c9a",
       "rewriteRefs": true,
       "installedAt": "2026-11-25T12:38:55.162Z",
-      "updatedAt": "2026-12-10T22:35:14.924Z"
+      "updatedAt": "2027-01-02T13:36:52.474Z"
     },
     "matplotlib-design": {
       "upstreamName": "matplotlib",
